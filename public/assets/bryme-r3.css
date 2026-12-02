@@ -299,6 +299,93 @@ html[data-theme="dark"] .main-nav .home-link svg { stroke: var(--navy); }
 .verify-badge .vdot { margin-right: 6px; }
 .trust-icon .vdot { width: 11px; height: 11px; margin: 0; }
 
+/* The legend. Six statuses, each with the sentence the badge abbreviates. */
+.legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px 30px; margin: 0 0 26px; }
+.legend-item { display: flex; gap: 12px; align-items: flex-start; }
+.legend-item .verify-badge { flex: none; margin-top: 2px; }
+.legend-item p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.legend-notes { max-width: 720px; border-top: 1px solid var(--line); padding-top: 18px; }
+.legend-notes p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft, #5a5347); }
+
+/* The ledger section carried the generic 84px of section padding top and
+   bottom, which reads as an empty band above the first row and another below
+   the last. The rows already have their own 20/22px rhythm. */
+section.alt:has(#opp-list) { padding-top: 10px; padding-bottom: 26px; }
+
+/* ---------- 6a. The A-Z rail ----------------------------------------------
+   The ledger is 304 full-width rows, 98 screens at 1440px. It cannot be
+   paginated: a gate here asserts that a bare URL shows every card, and that
+   guarantee is worth more than a shorter page. So the reader gets somewhere
+   to jump to instead - a letter rail counted from the records, sticky under
+   the site nav, with every letter an anchor to a real section heading. */
+.az-rail {
+  position: sticky; top: 0; z-index: 6; margin: 0 0 6px;
+  padding: 10px 0 8px; background: var(--paper-2);
+  border-bottom: 1px solid var(--line-strong, #cbbfa5);
+}
+.az-rail-h {
+  margin: 0 0 7px; font-family: var(--sans); font-size: 10.5px; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.az-rail-h span { font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--dim); }
+.az-letters { display: flex; flex-wrap: wrap; gap: 3px; }
+.az-letters a {
+  display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 6px 2px;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 800; letter-spacing: .04em;
+  color: var(--ink); text-decoration: none; border: 1px solid transparent; border-radius: 2px;
+}
+.az-letters a b { font-size: 9.5px; font-weight: 600; color: var(--dim); }
+.az-letters a:hover { border-color: var(--brass); color: var(--brass); }
+.az-letters a:hover b { color: var(--brass); }
+.az-off {
+  display: inline-flex; padding: 3px 6px 2px; font-family: var(--sans);
+  font-size: 12.5px; font-weight: 800; letter-spacing: .04em; color: #c4bba8;
+}
+
+/* Letter sections. The heading is a small tab, not a headline: it marks the
+   boundary in a 98-screen list without competing with the row titles. */
+.ledger-group { display: block; }
+.ledger-letter {
+  position: relative; display: flex; align-items: baseline; gap: 8px;
+  margin: 34px 0 6px; padding: 0 0 6px; border-bottom: 2px solid var(--ink);
+  font-family: var(--display); font-size: 40px; font-weight: 500; line-height: 1;
+  letter-spacing: -.02em; color: var(--ink); scroll-margin-top: 96px;
+}
+.ledger-letter span {
+  font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--dim);
+}
+#opp-list .job-card:first-of-type { border-top: 0; }
+.ledger-group:first-of-type .ledger-letter { margin-top: 10px; }
+
+/* Jump targets sit below the sticky rail plus the sticky site nav. */
+#opp-list .job-card { scroll-margin-top: 104px; }
+
+/* ---------- 6b. The desk: /writing/ ---------------------------------------
+   The ledger is a deliberate editorial form - full-width rows, facts in a
+   two-column definition list, not a card grid. Kept. What was wrong was
+   placement and volume: the 13-control filter sat 2,744px down the page,
+   below the hero and the country band, and all 304 rows painted at once.
+   Measured: 93,329px of list, 99 screens, single column. */
+.opp-filter-sec { padding-top: 0; padding-bottom: 10px; }
+section.alt .wrap { padding-left: 0; padding-right: 0; }
+/* The ledger rows read better as a two-column paper sheet above 1,000px: the
+   badge row and title on the left, the four facts on the right, so a row is
+   scanned in one horizontal pass rather than top-to-bottom. */
+@media (min-width: 1000px) {
+  #opp-list .job-card {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    grid-template-areas: "badges facts" "title facts" "sub facts" "foot facts";
+    column-gap: 44px; align-items: start; padding: 20px 0 22px;
+  }
+  #opp-list .job-card-badges { grid-area: badges; }
+  #opp-list .job-card-title { grid-area: title; }
+  #opp-list .job-card-sub { grid-area: sub; margin-bottom: 0; }
+  #opp-list .pub-facts { grid-area: facts; border-top: 0; align-self: start; }
+  #opp-list .job-card-foot { grid-area: foot; margin-top: 6px; padding-top: 8px; }
+}
+
 /* ---------- 6c. Guide pages: opening, jump list, checklist ----------
    Measured on how-to-handle-a-rejection at 1440px: the article body started
    187px below the back-link, and the first thing in it was a paragraph with

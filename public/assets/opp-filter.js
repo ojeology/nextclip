@@ -278,7 +278,23 @@
     });
 
     if (els.list) {
-      sortCards(shown, state.sort).forEach(function (c) { els.list.appendChild(c); });
+      /* Re-append in sorted order - but each card belongs to its letter
+         section on /writing/ (#alpha-A ... #alpha-Z, the A-Z rail's
+         destinations). Appending every card straight to the list hoisted all
+         304 of them out of their sections and left 25 empty letter headings,
+         which is what the rail then scrolled to. A sorted card goes back to
+         the group it came from; a card with no group (the homepage ledger)
+         goes to the list itself, exactly as before. */
+      /* Default order needs no DOM writes at all: the build already emits the
+         cards in reading order inside their letter sections. */
+      (state.sort && state.sort !== "default" ? sortCards(shown, state.sort) : []).forEach(function (c) {
+        var home = c.parentElement;
+        if (home && home.classList && home.classList.contains("ledger-group")) {
+          home.appendChild(c);
+        } else {
+          els.list.appendChild(c);
+        }
+      });
     }
 
     var n = shown.length;

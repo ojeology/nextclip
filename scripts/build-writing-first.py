@@ -1043,6 +1043,12 @@ def verify_badge(rec: dict) -> str:
     return f'<span class="verify-badge verify">{label}</span>'
 
 
+def _alpha_key(name: str) -> str:
+    """First letter for the A-Z rail, with non-Latin names filed under #."""
+    c = (name or "?").strip()[:1].upper()
+    return c if "A" <= c <= "Z" else "#"
+
+
 def pub_card(rec: dict, heading: str = "h2") -> str:
     pay = (rec.get("pay") or {}).get("display") or "See page"
     wc = (rec.get("wordCount") or {}).get("display") or "—"
@@ -1086,7 +1092,7 @@ def pub_card(rec: dict, heading: str = "h2") -> str:
         rec.get("excerpt", ""), " ".join(rec.get("keywords") or []), region_label,
     ])).lower()
 
-    return f'''<article class="job-card" data-country="{base}" data-region="{region}" data-open="{open_to}"
+    return f'''<article class="job-card" id="pub-{esc(rec['slug'])}" data-alpha="{_alpha_key(rec.get('publication') or '')}" data-country="{base}" data-region="{region}" data-open="{open_to}"
   data-open-to="{esc(open_to_attr)}" data-elig="{esc(elig_attr)}"
   data-status="{esc(st)}" data-types="{esc(" ".join(types))}" data-currency="{esc(cur)}"
   data-usd="{"" if usd is None else usd}" data-wcmin="{wcmin if wcmin is not None else ""}"
@@ -2705,16 +2711,105 @@ def country_band() -> str:
             '<span class="chip-name">Open to anyone</span><span class="chip-n">'
             + str(n_ww) + '</span></a></div></div></section>')
 
+def alpha_rail(rows: list) -> str:
+    """A-Z jump rail for the ledger, built from the records themselves.
+
+    The ledger is 304 full-width rows and came to 98 screens at 1440px. The
+    filter is the right tool when you know what you want; when you know the
+    publication's name you just need to get to the Ws. Every letter here is
+    counted from the data - no letter is offered that has nothing behind it,
+    and non-Latin names file under #.
+
+    Server-rendered, so it works with JS off, unpaginated (the filter gate
+    requires a bare URL to show every card), and each anchor is a real id on
+    the row below. Sticky under the site nav so it is reachable from anywhere
+    in the list.
+    """
+    groups: dict[str, int] = {}
+    for r in rows:
+        k = _alpha_key(r.get("publication") or "")
+        groups[k] = groups.get(k, 0) + 1
+    letters = [chr(c) for c in range(65, 91)] + ["#"]
+    items = []
+    for L in letters:
+        n = groups.get(L, 0)
+        if not n:
+            items.append(f'<span class="az-off" aria-hidden="true">{L}</span>')
+        else:
+            items.append(f'<a href="#alpha-{L}"><span>{L}</span><b>{n}</b></a>')
+    total = sum(groups.values())
+    return ('<nav class="az-rail" aria-label="Jump to a publication by first letter">'
+            f'<p class="az-rail-h">Jump to <span>{total} publications, A to Z</span></p>'
+            '<div class="az-letters">' + "".join(items) + "</div></nav>")
+
+
+def ledger_sections(rows: list) -> str:
+    """The ledger, split into letter sections with a heading each.
+
+    Same cards, same order the filter expects (pub_card order), with a section
+    per letter so the rail has somewhere real to land. The heading names the
+    letter and its count, which doubles as a census of the desk.
+    """
+    buckets: dict[str, list] = {}
+    for r in rows:
+        buckets.setdefault(_alpha_key(r.get("publication") or ""), []).append(r)
+    out = []
+    for L in [chr(c) for c in range(65, 91)] + ["#"]:
+        group = buckets.get(L)
+        if not group:
+            continue
+        out.append(f'<section class="ledger-group" id="alpha-{L}">'
+                   f'<h3 class="ledger-letter">{L}<span>{len(group)}</span></h3>'
+                   + "".join(pub_card(r, "h2") for r in group) + "</section>")
+    return "".join(out)
+
+
+def desk_legend() -> str:
+    """What the badges on a ledger row actually mean.
+
+    The ledger shows a status badge, a verified month and up to two other
+    labels on every row, and the page never said what any of them meant. A
+    reader had to infer that "Accepted, scheduled" is a claim about BRYME's
+    own test rather than the publication's status. Every line below is the
+    same wording the badges are drawn from, so the legend cannot drift.
+    """
+    items = []
+    for key in ("open", "rolling", "seasonal", "deadline", "closed", "unknown"):
+        label, desc = STATUS_LABELS[key]
+        items.append(f'<div class="legend-item"><span class="verify-badge {key}">'
+                     f'<span class="vdot is-{key}" aria-hidden="true"></span>{esc(label)}</span>'
+                     f'<p>{esc(desc)}</p></div>')
+    tested = sum(1 for r in WRITING if (r.get("editorExperience") or {}).get("applied"))
+    return ('<section class="section alt desk-legend-sec"><div class="wrap">'
+            '<div class="section-head"><div><p class="eyebrow">How to read a row</p>'
+            '<h2>What the badges mean.</h2></div></div>'
+            '<div class="legend-grid">' + "".join(items) + '</div>'
+            '<div class="legend-notes">'
+            '<p><b>Verified (2026-08)</b> is the month a person last opened the '
+            'publication&rsquo;s own guideline and confirmed the row. Nothing on this desk is '
+            'carried over from a directory or an old blog post.</p>'
+            f'<p><b>Personally tested</b> marks the {tested} publications BRYME has actually '
+            'sent a pitch to. It is a claim about the desk&rsquo;s own experience, never about '
+            'yours: a tested publication is not a publication that will accept you.</p>'
+            '<p><b>Result counts change as you filter.</b> The number beside each option is '
+            'computed from the records, so any count you see is a real count.</p>'
+            '</div></div></section>')
+
+
 def writing_hub() -> None:
     n_open = sum(1 for r in WRITING if status_of(r)[2] == "open")
-    cards = "".join(pub_card(r, "h2") for r in WRITING)
+    # A-Z: the ledger is grouped into letter sections so the rail can reach
+    # them. Cards are still emitted once each, in the same order.
+    cards = ledger_sections(WRITING)
     body = f'''<div class="wrap"><nav class="breadcrumb"><a href="/">Home</a> / Writing opportunities</nav>
 <section class="page-hero"><p class="kicker"><span class="kicker-dot"></span>Publications that pay writers</p>
 <h1>Writing opportunities.</h1>
 <p>{len(WRITING)} publications researched by BRYME. Each permanent page shows the type of writing, the published pay, word count, who it's open to, the submission method, and the official guideline to confirm before you pitch. A listing is an invitation to pitch — not a job offer or a promise of payment.</p>
 <div class="source-line"><span><b>{len(WRITING)}</b> researched publications</span><span><b>{n_open}</b> currently accepting</span><span><b>{len([r for r in WRITING if (r.get("editorExperience") or {}).get("applied")])}</b> personally tested by BRYME</span></div></section>
+<section class="section opp-filter-sec">{writing_nav()}</section>
+<section class="section alt"><div class="wrap">{alpha_rail(WRITING)}<div class="opp-list" id="opp-list">{cards}</div></div></section>
+{desk_legend()}
 {country_band()}
-{writing_nav()}
 <section class="section"><div class="how-steps"><h2 class="section-sub">How make-money writing works with BRYME</h2><ol class="steps">
 <li><b>Pick an opportunity.</b> Each page names who it is open to — BRYME does not treat a missing country list as "open worldwide." Eligibility and diaspora rules are recorded where the publication states them.</li>
 <li><b>Check the docket before you pitch.</b> Every publication page opens with nine answers in one block — pay, length, who can submit, when they read, how long a reply takes, whether you may submit elsewhere at the same time, the AI policy, the rights, and what the guideline assumes about experience — and then names the ones the publication does not give. A missing answer is recorded as missing rather than filled in with a plausible one, because the gap is itself something you need to know before you spend an evening on the pitch.</li>
@@ -2724,7 +2819,7 @@ def writing_hub() -> None:
 <li><b>Pitch exactly as asked.</b> Send what the guideline requests through the official channel — a submission URL, form, or email.</li>
 <li><b>Track it honestly.</b> Where BRYME has personally tested an opportunity, the journey is shown as it happens — pitch sent, response, accepted, scheduled, published, paid — and payment is only marked confirmed once it actually lands.</li>
 </ol></div></section>
-<section class="section alt"><div class="wrap opp-list" id="opp-list">{cards}</div></section>
+
 <script src="/assets/country-picker.js" defer></script>
 <script src="/assets/opp-filter.js" defer></script></div>'''
     write("/writing/", page_wf(title="Writing opportunities for African and international writers | BRYME",
