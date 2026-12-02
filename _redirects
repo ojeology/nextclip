@@ -1,4 +1,6 @@
-# Authoritative local redirect rules mirrored with render.yaml.
-# All legacy root writers routes redirect to /writers/*.
+# NOT the site's redirect scheme. Render does not read this file; the rules that
+# serve live traffic are in render.yaml (verified on the host by
+# audit/verify_redirects.py). These two lines exist only so the local dev/preview
+# server can resolve the two nested /writing/by-country paths.
 /writing/by-country  /writers/writing-opportunities/  301
 /writing/by-country/  /writers/writing-opportunities/  301

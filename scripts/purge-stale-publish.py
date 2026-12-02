@@ -1,29 +1,41 @@
 #!/usr/bin/env python3
-"""Enforce the legacy-route scheme at FILE level, and purge the stale publish.
+"""Purge the stale publish: remove every retired legacy path from the artifact.
 
 Every legacy root the site ever served (the pre-routing writers scheme, plus the
 retired jobs / make-money / opportunities hubs) has a 301 declared in
-render.yaml. Edge rules are configuration: they can drift, they are only visible
-through Render's dedicated /routes endpoint, and a published FILE always outranks
-them. So the same scheme is also enforced inside the artifact, where nothing can
-silently disagree with it. This runs as the final step of `npm run build`:
+render.yaml. That file is the only authority on where a retired URL goes.
 
-  a. PURGE: deletes public/<segment>/ for every legacy segment whose root scheme
-     is not live (guard: the routed allowlist must contain no route at
-     /<segment>/... - a segment that ever becomes a real property is skipped
-     loudly instead of purged).
-  b. STUB: regenerates, byte-stably, the file-level equivalents of the
-     render.yaml rules, using the batch-66c stub shape already proven in this
-     repo (noindex,follow; instant meta-refresh; canonical to the destination;
-     a visible link for no-JS visitors):
-       - one root stub per legacy segment  (/<seg>/  -> destination)
-       - one stub per routed sub-page      (/<seg>/<rest>/ -> /writers/<seg>/<rest>/)
-     Flat-mapped segments (jobs, make-money, opportunities - whose wildcard rules
-     collapse to /writers/writing/ without capture) get the root stub only,
-     exactly like the rules they mirror.
+DEPLOY B (round 8b, 19 Nov 2026) - what changed and why
+-------------------------------------------------------
+This script used to do two things: purge the stale directories, and then write a
+"stub" file at every one of those paths (200 + noindex,follow + instant
+meta-refresh + a cross-canonical). The stubs were added when the host appeared to
+ignore render.yaml. That premise is false today: the rules fire, and they were
+verified live on 19 Nov 2026 (file-less legacy paths answer a real 301; e.g.
+/make-money/<anything> 301s to /writers/writing-opportunities/ and /tech/<any>
+404s because its rules were retired). What actually happens is simpler and was
+always true of a static host:
+
+    a published file outranks a route
+
+So a stub at a legacy path did not "protect" anything - it replaced a 301 with a
+200 soft-redirect, which passes no signal, and (before that) 500+ index,follow
+duplicates. The stubs were the defect wearing the costume of the fix.
+
+This script now does the purge only, and writes a machine-readable manifest of
+what it removed so the test suite can prove, against the built artifact, that
+(a) nothing was missed and (b) every removed path is covered by a render.yaml
+rule. It never writes a file into a retired path.
+
+  PURGE:   deletes public/<segment>/ for every legacy segment whose root scheme is
+           not live (guard: the routed allowlist must contain no route at
+           /<segment>/... - a segment that ever becomes a real property is skipped
+           loudly instead of purged).
+  MANIFEST: reports/legacy-purge-manifest.json - every path removed, plus the
+           segments and the rule count it was working from.
 
 The segment table and destinations are parsed from render.yaml at runtime - one
-source of truth, no duplicated list to drift. Output carries no dates, so
+source of truth, no duplicated list to drift. The output carries no dates, so
 regeneration is byte-identical and the CI reproducibility diff stays clean.
 """
 from __future__ import annotations
@@ -61,26 +73,10 @@ def parse_rules() -> dict[str, str]:
     return bare
 
 
-# Redirect stubs and archive tombstones are real served URLs, so they carry the
-# same GA4 head block as every other page. It comes from the shared module and
-# is placed exactly where scripts/inject-analytics.py puts it - immediately
-# before </head> - so a regenerated stub is byte-identical to an injected one
-# and `git diff --exit-code` in CI stays clean.
-import sys as _sys
-_sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analytics_head import ga_head as _ga_head
-GA_HEAD = _ga_head()
-
-def stub_html(dest: str, label: str) -> str:
-    return (
-        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>" + label + " moved | THE BRYME</title>"
-        '<meta name="robots" content="noindex,follow">'
-        '<meta http-equiv="refresh" content="0;url=' + dest + '">'
-        '<link rel="canonical" href="' + SITE + dest + '">' + GA_HEAD + '</head>'
-        '<body><p>This page moved. Continue to <a href="' + dest + '">the current page</a>.</p></body></html>'
-    )
+# No stub_html() here any more. A page that answers a retired URL is the thing
+# this script exists to remove; see the module docstring. If a host ever stops
+# honouring render.yaml, the correct response is to fix the host or add the rule,
+# not to republish a file that shadows it.
 
 
 def main() -> int:
@@ -92,9 +88,9 @@ def main() -> int:
     al = json.loads(ALLOWLIST.read_text(encoding="utf-8"))
     routes = al["routes"] if isinstance(al, dict) else al
 
-    purged = skipped = root_stubs = sub_stubs = 0
+    purged = skipped = 0
+    removed: list[str] = []          # every URL path removed from the artifact
     for seg in sorted(bare):
-        dest = bare[seg]
         # Guard: never touch a segment that is a live root property.
         live = [r for r in routes if r == f"/{seg}/" or r.startswith(f"/{seg}/")]
         if live:
@@ -104,26 +100,13 @@ def main() -> int:
 
         d = PUBLIC / seg
         if d.exists():
+            # Record what is being removed before removing it: the manifest is the
+            # only record a test can check against render.yaml afterwards.
+            for f in sorted(d.rglob("index.html")):
+                rel = f.parent.relative_to(PUBLIC).as_posix()
+                removed.append("/" + (rel.strip("/") + "/" if rel else ""))
             shutil.rmtree(d)
             purged += 1
-
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(stub_html(dest, seg), encoding="utf-8")
-        root_stubs += 1
-
-        # Sub-stubs: the file-level twin of the dormant `/<seg>/* -> /writers/<seg>/*`
-        # rule. Flat-mapped hubs (jobs, make-money, opportunities) need no special
-        # case: they have no routes under /writers/<seg>/, so this loop writes
-        # nothing for them and the root stub above is their whole coverage.
-        prefix = f"/writers/{seg}/"
-        for r in routes:
-            if not r.startswith(prefix) or r == prefix:
-                continue
-            rel = r[len(prefix):].strip("/")
-            sub = PUBLIC / seg / rel
-            sub.mkdir(parents=True, exist_ok=True)
-            (sub / "index.html").write_text(stub_html(r, rel.split("/")[-1]), encoding="utf-8")
-            sub_stubs += 1
 
     # Defensive sweep for Render's cached build workspace, which keeps UNTRACKED
     # files across deploys. Earlier builds copied a "_recovered" archive store of
@@ -139,19 +122,38 @@ def main() -> int:
                 shutil.rmtree(d)
                 stale_rec += 1
 
-    # Batch 11d: Render static-site deploys OVERLAY files - deletions never reach the
-    # serving side (the 2026-09-14 vintage of public/*/_recovered/ still answered 200
-    # after the store moved to content/). The only proven way to retire a served path
-    # is to overwrite it, exactly like the root stubs did for the 18 stale 2026-09-14
-    # root dirs. Write noindex tombstones for every recovery-store name (the Sep-14
-    # listing is byte-identical to today's - verified via GitHub API against 0473ead981).
-    # Committed as ordinary tracked public/ files AND regenerated here on every build,
-    # so they survive both the regeneration-runs and committed-output-fallback paths.
+    # CORRECTED 2026-11-19 (round 8b). This block used to assert that "deletions
+    # never reach the serving side" and that the only way to retire a path was to
+    # overwrite it with a file. That was true of one broken pipeline (the build's
+    # `git clean public/` was failing silently, so a cached workspace kept
+    # republishing the 2026-09-14 vintage), and it is false now: nine retired
+    # properties - /tech/, /movies/, /anime/, /articles/, /sports/,
+    # /entertainment/, /money/, /home/, /series/ - were once published pages and
+    # all answer 404 today, because the purge removes them and nothing puts them
+    # back. Deletion is the mechanism; a file is not. See the module docstring.
     tomb = 0
 
-    print(f"purge-stale-publish: purged {purged} stale dirs, skipped {skipped} live, "
-          f"wrote {root_stubs} root stubs + {sub_stubs} sub-stubs, "
-          f"removed {stale_rec} stale _recovered dirs, wrote {tomb} _recovered tombstones")
+    # Manifest of the purge, for scripts/validate-http.js to check against the
+    # artifact and against render.yaml. Written outside public/ on purpose: it is
+    # build evidence, not a served resource.
+    reports = ROOT / "reports"
+    reports.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "generatedBy": "scripts/purge-stale-publish.py",
+        "renderYamlRules": len(RULE_RE.findall(RENDER_YAML.read_text(encoding="utf-8"))),
+        "segments": sorted(bare),
+        "skippedLiveSegments": skipped,
+        "removedCount": len(removed),
+        "removed": sorted(removed),
+        "stubsWritten": 0,
+    }
+    (reports / "legacy-purge-manifest.json").write_text(
+        json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+
+    print(f"purge-stale-publish: purged {purged} stale dirs ({len(removed)} paths), "
+          f"skipped {skipped} live segments, wrote 0 stubs "
+          f"(render.yaml rules are authoritative), removed {stale_rec} stale _recovered dirs, "
+          f"wrote {tomb} _recovered tombstones")
     return 0
 
 

@@ -1988,33 +1988,16 @@ def disclosure_page() -> None:
         route="/disclosure/", current="", robots="index,follow", body=body))
 
 
-def _legacy_redirect(route: str, dest: str) -> None:
-    write(route, page_wf(
-        title="Page moved | BRYME",
-        description=f"This page has moved to {dest}.",
-        route=route, current="", robots="noindex,follow",
-        head_extra=f'<meta http-equiv="refresh" content="0;url={dest}">',
-        schema_data={"@context": "https://schema.org", "@type": "WebPage",
-                     "name": "Page moved", "url": BASE + route},
-        body=f'<div class="wrap"><section class="page-hero"><h1>This page moved.</h1>'
-             f'<p>Continue to <a href="{dest}">the current page</a>.</p></section></div>'))
-
-
-def legacy_redirect_stubs() -> None:
-    """Static redirect stubs for retired multi-niche URLs.
-
-    Render's routes: redirects are not honoured on this service (verified live
-    2026-09-07) and dashboard-level rules shadow some of these paths, so each
-    stub only wins where the file is actually served — which is still better
-    than a 404 or a stale self-canonical page.
-    """
-    _legacy_redirect("/opportunities/", "/writing/")
-    _legacy_redirect("/jobs/", "/writing/")
-    _legacy_redirect("/make-money/", "/writing/")
-    # /tech/ stub REMOVED 2026-09-15: Tech is a live 156-page property again; the old
-    # redirect noindexed an allowlisted route and crashed build-discovery (order-dependent).
-    _legacy_redirect("/make-money/writing/mcsweeneys/", "/writing/mcsweeneys/")
-    _legacy_redirect("/make-money/writing/longreads-personal-essay/", "/writing/longreads-personal-essay/")
+# DEPLOY B (round 8b, 19 Nov 2026): the "moved page" stubs that used to live here
+# are gone. They wrote a 200 + noindex + meta-refresh page at /jobs/,
+# /opportunities/, /make-money/ and the two /make-money/writing/ article paths,
+# which the routing pass then republished under /writers/… . Five of those routed
+# URLs had no render.yaml rule at all, so the file was the only thing serving
+# them -- and a published file outranks a rule, so none of them could ever 301.
+# render.yaml now carries explicit rules for all five (Deploy A), and the live
+# 301s are verified on the host by audit/verify_redirects.py. Do not reintroduce
+# a file here: a file at a retired path defeats the rule. The docstring of
+# scripts/validate-http.js §5 records the same rule from the test side.
 
 
 def studio_page() -> None:
@@ -2164,30 +2147,14 @@ def country_discovery_page() -> None:
         '</div></section></div>'
         '<script src="/assets/country-filter.js" defer></script>')
 
-    # Retired 2026-09-07: /writing/by-country/ duplicated /writing-opportunities/.
-    #
-    # DEPLOY A (round 8b, 19 Nov 2026): the refresh target is corrected to the
-    # same URL the canonical names. It used to point at the *unrouted* legacy
-    # path /writing-opportunities/, which is itself a redirect stub, so a client
-    # that obeys the refresh took two hops instead of one -- and a client that
-    # ignores it saw a noindex page whose canonical named a different URL than
-    # its own redirect target. The canonical is written here as the routed
-    # destination; scripts/fix-stub-canonicals.py used to derive it from the
-    # single internal link in the body and would otherwise overwrite this.
-    # Deploy B removes this page entirely (render.yaml now carries the rule for
-    # /writers/writing/by-country), so this consistency fix is the state the
-    # page is deleted from -- not a replacement for its removal.
-    write("/writing/by-country/", page_wf(
-        title="Writing opportunities moved | BRYME",
-        description="The country pages have moved to /writers/writing-opportunities/.",
-        route="/writing/by-country/", current="writing", robots="noindex,follow",
-        head_extra='<meta http-equiv="refresh" content="0;url=/writers/writing-opportunities/">',
-        schema_data={"@context": "https://schema.org", "@type": "WebPage",
-                     "name": "Writing opportunities moved", "url": BASE + "/writing/by-country/"},
-        body='<div class="wrap"><section class="page-hero"><h1>These pages moved.</h1>'
-             '<p>The country pages now live at <a href="/writing-opportunities/">'
-             'BRYME writing opportunities</a> &mdash; every country, one page each, '
-             'the same verified data.</p></section></div>'))
+    # DEPLOY B (round 8b, 19 Nov 2026): the /writing/by-country/ moved page is
+    # gone, together with the rest of the file-level redirect scheme. Deploy A
+    # corrected this page's refresh target so it agreed with its canonical, and
+    # added the render.yaml rules for /writers/writing/by-country (its routed
+    # URL), so deleting the page now yields a real 301 at the edge instead of a
+    # 200 noindex soft-redirect. Nothing replaces it: a file at a retired path
+    # defeats the rule that should serve it.
+
 
 
 
@@ -4505,7 +4472,8 @@ if __name__ == "__main__":
     # /tested/, /about/ and the trust/legal pages.
     writing_hub()
     country_discovery_page()
-    legacy_redirect_stubs()
+    # legacy_redirect_stubs() removed in Deploy B (round 8b): retired URLs are
+    # served by render.yaml rules, never by a published file.
     newsletter_page()
     disclosure_page()
     tracker_page()
