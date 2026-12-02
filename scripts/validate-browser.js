@@ -117,13 +117,22 @@ try{await ready(base+"/healthz");browser=await chromium.launch({headless:true});
     YouTube thumbnails on /entertainment/ cannot stall the probe. */
    for(const route of ["/","/writers/","/about/","/privacy/"]){const r=await page.goto(base+route,{waitUntil:"domcontentloaded"});check(r.status()===200,`${route}: browser HTTP ${r.status()}`)}
    for(const route of ["/movie/example/","/anime/","/not-a-page/","/sports/","/entertainment/","/tech/","/fitness/","/home/","/money/","/event-calendar/"]){const r=await page.goto(base+route,{waitUntil:"domcontentloaded"});check(r.status()===404,`${route}: browser HTTP ${r.status()}`);const t404=(await page.textContent("body"))||"";check(/404/.test(t404)&&/(?:does not exist|never existed|page not found)/i.test(t404),`${route}: 404 explanation missing`)}
-   /* Unprefixed legacy roots 2026-09-16: noindex meta-refresh stubs, not 404s.
-      Production ignores the redirect rules declared in render.yaml (the live
-      service was never synced to it and still runs dashboard-era rules), so
-      scripts/purge-stale-publish.py ships the file-level equivalent: a stub per
-      legacy root and per legacy sub-page, noindex,follow with an instant
-      meta-refresh and canonical to the exact routed twin. Assert the stub shape
-      and that a real browser lands on the twin. */
-   for(const [route,twin] of [["/writing/","/writers/writing/"],["/guides/","/writers/guides/"],["/tools/","/writers/tools/"],["/today/","/writers/today/"]]){const sr=await page.request.get(base+route);check(sr.status()===200,`legacy stub ${route}: HTTP ${sr.status()}`);const th=await sr.text();check(/noindex/i.test(th),`legacy stub ${route}: lacks noindex`);check(!/index,follow/i.test(th.replace(/noindex,follow/g,"")),`legacy stub ${route}: looks indexable`);check(/http-equiv="refresh" content="0;url=\/writers\//i.test(th),`legacy stub ${route}: no instant meta-refresh to a /writers/ twin`);await page.goto(base+route,{waitUntil:"domcontentloaded"});await page.waitForURL(u=>u.pathname===twin,{timeout:5000}).catch(()=>{});check(page.url().endsWith(twin),`legacy stub ${route}: meta-refresh did not land on ${twin} (at ${page.url()})`)}await context.close();
+   /* Unprefixed legacy roots: the redirect is the rule, not a file. Deploy A put
+      the 113-rule table on the service and verified it on the host; Deploy B
+      stopped shipping the file-level meta-refresh stubs, because a published file
+      outranks a rule and the stubs were shadowing the redirects. The local server
+      replays only _redirects, so it answers 404 here -- that is the artifact truth
+      this gate can see offline. What must still hold, and what this asserts: no
+      stub is regenerated, render.yaml still carries the 301 to the twin, and the
+      twin is a real page a browser can load. */
+   const yamlRules=[...fs.readFileSync(path.join(ROOT,"render.yaml"),"utf8").matchAll(/\{\s*type:\s*redirect,\s*source:\s*(\S+?),\s*destination:\s*(\S+?)\s*\}/g)].map(m=>({src:m[1],dst:m[2]}));
+   const ruleFor=u=>{for(const r of yamlRules){if(r.src.endsWith("*")){if(u.startsWith(r.src.slice(0,-1)))return r.dst.endsWith("*")?r.dst.slice(0,-1)+u.slice(r.src.length-1):r.dst}else if(r.src===u||r.src===u.replace(/\/$/,""))return r.dst}return null};
+   for(const [route,twin] of [["/writing/","/writers/writing/"],["/guides/","/writers/guides/"],["/tools/","/writers/tools/"],["/today/","/writers/today/"]]){
+     const stub=path.join(ROOT,"public",route.replace(/^\//,""),"index.html");
+     check(!fs.existsSync(stub),`legacy ${route}: a stub file is back in public/ -- a file outranks the rule`);
+     check(ruleFor(route)===twin,`legacy ${route}: render.yaml carries no 301 to ${twin} (got ${ruleFor(route)})`);
+     const sr=await page.request.get(base+twin);check(sr.status()===200,`legacy ${route}: twin ${twin} answers ${sr.status()}`);
+   }
+   await context.close();
  console.log(JSON.stringify({ok:failures.length===0,routes:routes.length,viewports:viewports.map(v=>`${v.width}x${v.height}`),renderedCases:rendered,concurrency:CONCURRENCY,emptyRenderRetries:recovered,recoveredRoutes,elapsedSec:Math.round((Date.now()-T0)/1000),failures:failures.slice(0,5000)},null,2));if(failures.length)process.exitCode=1;
 }catch(e){console.error(e.stack||e);process.exitCode=1}finally{if(browser)await browser.close();child.kill("SIGTERM")}})();
