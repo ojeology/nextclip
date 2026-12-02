@@ -514,7 +514,7 @@ def howto_nav(current: str = "") -> str:
     for key, href, label in HOWTO_LINKS:
         aria = ' aria-current="page"' if key == current else ""
         items.append(f'<a{aria} href="{href}">{label}</a>')
-    return f'''<nav class="section-nav" aria-label="How-to guides">{"".join(items)}</nav>'''
+    return f'''<div class="section-nav-shell"><nav class="section-nav" aria-label="How-to guides">{"".join(items)}</nav></div>'''
 
 
 def section_nav(links, label="Sections", current="", field=("key", "href", "text")):
@@ -524,7 +524,7 @@ def section_nav(links, label="Sections", current="", field=("key", "href", "text
         key, href, text = link[0], link[1], link[2]
         aria = ' aria-current="page"' if key == current else ""
         items.append(f'<a{aria} href="{href}">{esc(text)}</a>')
-    return f'<nav class="section-nav" aria-label="{esc(label)}">{"".join(items)}</nav>'
+    return f'<div class="section-nav-shell"><nav class="section-nav" aria-label="{esc(label)}">{"".join(items)}</nav></div>'
 
 
 # --- Country selector for the writing hub -----------------------------------

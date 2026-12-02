@@ -299,6 +299,33 @@ html[data-theme="dark"] .main-nav .home-link svg { stroke: var(--navy); }
 .verify-badge .vdot { margin-right: 6px; }
 .trust-icon .vdot { width: 11px; height: 11px; margin: 0; }
 
+/* ---------- 7c. Section navs ----------
+   A subject bar wider than the screen has to lose an end: 22 links, 2,257px,
+   on a 1,440px laptop. site-nav.js parks the current link just inside the
+   right edge with the least scroll that does it, so the LEFT edge is where the
+   list continues.
+
+   The fade has to live on a wrapper, not on .section-nav::before: a pseudo
+   inside a scrolling flex container is a content item, so position:sticky on
+   it cannot pin it to the viewport edge and the fade scrolls away with the
+   row. The shell is the non-scrolling parent, so its ::before stays put.
+   pointer-events off: a hint, not a control. */
+.section-nav-shell { position: relative; background: var(--paper-2); }
+.section-nav-shell::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 64px; z-index: 2;
+  pointer-events: none; opacity: 0; transition: opacity .12s linear;
+  background: linear-gradient(270deg, rgba(234, 227, 213, 0), var(--paper-2) 72%);
+}
+.section-nav-shell.is-scrolled::before { opacity: 1; }
+html[data-theme="dark"] .section-nav-shell::before {
+  background: linear-gradient(270deg, rgba(14, 20, 18, 0), var(--paper-2) 72%);
+}
+.section-nav { position: relative; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  .section-nav { scroll-behavior: auto; }
+  .section-nav-shell::before { transition: none; }
+}
+
 /* ---------- 8. Rules as hierarchy ---------- */
 
 .section-head, .page-hero, .prose h2, .foot-bottom { border-color: var(--line); }

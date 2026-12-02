@@ -582,7 +582,7 @@ def render(writing: list[dict], guides: list[dict], tools: list[dict], articles:
   </form>
 
   <div class="r3-count-line">
-    <span id="r3-count"><b>{len(pubs)}</b> publications match</span>
+    <span id="r3-count" role="status" aria-live="polite" aria-atomic="true"><b>{len(pubs)}</b> publications match</span>
     <span>Sorted by most recently verified</span>
   </div>
 
