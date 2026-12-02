@@ -32,7 +32,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-RATE_RE = re.compile(r"[$£€₦]")
+# A currency mark, a unit that names money, or a per-word rate. The symbol set
+# alone missed "(5¢/word)": cents are written with ¢ on several
+# records and 10 of them print their rate that way, so a symbol-only test
+# undercounted paid markets by twelve and printed "Rate not stated" over an
+# excerpt that named the rate.
+RATE_RE = re.compile(r"[$£€₦¢]|\b(?:cents?|pence|usd|gbp|ngn|cad|aud|eur)\b|\bper\s+word\b|/word", re.I)
 
 # Editorial labels for the writing types the dataset uses. Not a thesaurus:
 # anything not listed falls back to a title-cased slug, so a new type appears
@@ -102,6 +107,9 @@ def states_rate(rec: dict) -> bool:
     pay = rec.get("pay") or {}
     display = str(pay.get("display") or "").strip()
     if NO_RATE_RE.search(display):
+        return False
+    # A rate has to contain a number. "Pays contributors" has neither.
+    if not re.search(r"\d", display) and not pay.get("amountMin"):
         return False
     if pay.get("amountMin"):
         return bool(pay.get("currency")) or bool(RATE_RE.search(display))
