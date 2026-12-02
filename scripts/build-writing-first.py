@@ -2165,15 +2165,23 @@ def country_discovery_page() -> None:
         '<script src="/assets/country-filter.js" defer></script>')
 
     # Retired 2026-09-07: /writing/by-country/ duplicated /writing-opportunities/.
-    # Render's routes: redirects proved inert on this service (the /opportunities
-    # rules have never fired live), so retirement is enforced with a static
-    # redirect stub inside the shared shell: noindex + canonical + instant
-    # meta-refresh. Google treats a root meta-refresh like a 301 over time.
+    #
+    # DEPLOY A (round 8b, 19 Nov 2026): the refresh target is corrected to the
+    # same URL the canonical names. It used to point at the *unrouted* legacy
+    # path /writing-opportunities/, which is itself a redirect stub, so a client
+    # that obeys the refresh took two hops instead of one -- and a client that
+    # ignores it saw a noindex page whose canonical named a different URL than
+    # its own redirect target. The canonical is written here as the routed
+    # destination; scripts/fix-stub-canonicals.py used to derive it from the
+    # single internal link in the body and would otherwise overwrite this.
+    # Deploy B removes this page entirely (render.yaml now carries the rule for
+    # /writers/writing/by-country), so this consistency fix is the state the
+    # page is deleted from -- not a replacement for its removal.
     write("/writing/by-country/", page_wf(
         title="Writing opportunities moved | BRYME",
-        description="The country pages have moved to /writing-opportunities/.",
+        description="The country pages have moved to /writers/writing-opportunities/.",
         route="/writing/by-country/", current="writing", robots="noindex,follow",
-        head_extra='<meta http-equiv="refresh" content="0;url=/writing-opportunities/">',
+        head_extra='<meta http-equiv="refresh" content="0;url=/writers/writing-opportunities/">',
         schema_data={"@context": "https://schema.org", "@type": "WebPage",
                      "name": "Writing opportunities moved", "url": BASE + "/writing/by-country/"},
         body='<div class="wrap"><section class="page-hero"><h1>These pages moved.</h1>'

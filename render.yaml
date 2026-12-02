@@ -57,12 +57,40 @@ services:
       # guide; the page was removed the same day. The 301 keeps any indexed or
       # linked copy pointing at the surviving page. Restored with the Money
       # desk relaunch 2026-10-03.
-      - { type: redirect, source: /opportunities, destination: /writers/writing/ }
-      - { type: redirect, source: /opportunities/*, destination: /writers/writing/ }
-      - { type: redirect, source: /jobs, destination: /writers/writing/ }
-      - { type: redirect, source: /jobs/*, destination: /writers/writing/ }
-      - { type: redirect, source: /make-money, destination: /writers/writing/ }
-      - { type: redirect, source: /make-money/*, destination: /writers/writing/ }
+      # DEPLOY A (round 8b, 19 Nov 2026) - eight destinations corrected.
+      # The retired hubs are not articles: a reader arriving at /jobs/ is asking
+      # "where is the paid work", which the market directory answers and the
+      # 16k-word department front does not. The Money desk's successor is the
+      # freelance-earning guide tree. No rule in this file points at / or at a
+      # bare category; every destination below was checked on the build for 200
+      # + index,follow + self-canonical before this change was written.
+      - { type: redirect, source: /opportunities, destination: /writers/writing-opportunities/ }
+      - { type: redirect, source: /opportunities/*, destination: /writers/writing-opportunities/ }
+      - { type: redirect, source: /jobs, destination: /writers/writing-opportunities/ }
+      - { type: redirect, source: /jobs/*, destination: /writers/writing-opportunities/ }
+      - { type: redirect, source: /make-money, destination: /writers/learn/freelance-paid-writing/ }
+      - { type: redirect, source: /make-money/*, destination: /writers/learn/freelance-paid-writing/ }
+      # DEPLOY A - explicit rules for the six URLs that had none. Until now these
+      # were served only by generated files (five "moved" pages written inside the
+      # writers tree, plus /writers/writing/by-country/). A file outranks a rule,
+      # so none of these could ever 301; once Deploy B stops writing the files,
+      # these rules are what serve them. Without these six rules Deploy B would
+      # turn them into 404s.
+      - { type: redirect, source: /writers/jobs, destination: /writers/writing-opportunities/ }
+      - { type: redirect, source: /writers/jobs/*, destination: /writers/writing-opportunities/ }
+      - { type: redirect, source: /writers/opportunities, destination: /writers/writing-opportunities/ }
+      - { type: redirect, source: /writers/opportunities/*, destination: /writers/writing-opportunities/ }
+      # The two article URLs are listed BEFORE the /writers/make-money/* wildcard:
+      # first match wins, so the specific twins must not be swallowed by the
+      # family rule.
+      - { type: redirect, source: /writers/make-money/writing/mcsweeneys/, destination: /writers/writing/mcsweeneys/ }
+      - { type: redirect, source: /writers/make-money/writing/longreads-personal-essay/, destination: /writers/writing/longreads-personal-essay/ }
+      - { type: redirect, source: /writers/make-money/writing/mcsweeneys, destination: /writers/writing/mcsweeneys/ }
+      - { type: redirect, source: /writers/make-money/writing/longreads-personal-essay, destination: /writers/writing/longreads-personal-essay/ }
+      - { type: redirect, source: /writers/make-money, destination: /writers/learn/freelance-paid-writing/ }
+      - { type: redirect, source: /writers/make-money/*, destination: /writers/learn/freelance-paid-writing/ }
+      - { type: redirect, source: /writers/writing/by-country, destination: /writers/writing-opportunities/ }
+      - { type: redirect, source: /writers/writing/by-country/*, destination: /writers/writing-opportunities/ }
       # Removed 2026-09-15: `/tech` and `/tech/*` used to 301 to `/guides/`.
       # That predates Tech becoming a live property — /tech/ now serves 182
       # indexable pages (see tech/sitemap.xml), so the rule only ever fired for
