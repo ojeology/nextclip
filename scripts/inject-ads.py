@@ -157,7 +157,14 @@ ADSTERRA_BAND = (
     # Unfilled (no creative, or blocked): draw nothing at all rather than an
     # 'Advertisement' label over an empty box.
     '.adband-native:has(.adband-slot:empty){display:none}'
-    '.adband-native::before{content:"";display:block;max-width:1100px;margin:0 auto 26px;'
+    # Layout cost, measured not assumed (2026-11-19, /writers/writing/the-republic/):
+    # when a creative arrives the band un-hides and the content below moves down
+    # 284px, once. Reserving 250px in the slot does NOT remove that shift - a
+    # display:none box reserves nothing - and un-hiding the band unconditionally
+    # would put a labelled empty box on every page for every reader who blocks
+    # ads. The owner's rule in docs/ADS.md is the deliberate choice here: no
+    # void, at the cost of one bounded shift on the pages where an ad fills.
+'.adband-native::before{content:"";display:block;max-width:1100px;margin:0 auto 26px;'
     'padding:0 20px;border-top:1px solid rgba(0,0,0,.08)}'
     '.adband-native[data-placement="top"]::before{display:none}'
     '</style>'

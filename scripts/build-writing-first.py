@@ -433,12 +433,22 @@ def nav(current: str = "") -> str:
             ("/catalogue/#cat-markets", "Markets"), ("/catalogue/#cat-guides", "Guides"),
             ("/catalogue/#cat-tools", "Tools"), ("/catalogue/#cat-essays", "Essays"),
             ("/catalogue/#cat-articles", "Articles"), ("/catalogue/#cat-desk", "The desk itself")]),
+        # The house method belongs in the primary navigation, not only in the
+        # footer: a reader deciding whether to trust a rate should be able to
+        # reach the account of how the desk is put together from any page. It
+        # points at the existing /writers/about/ page (restyled in R3), not a
+        # new route and not an anchor on the landing page.
+        ("about", "/about/", "About BRYME", [
+            ("/about/", "About the desk"), ("/verification/", "What statuses mean"),
+            ("/editorial-policy/", "Editorial policy"), ("/corrections/", "Corrections"),
+            ("/contact/", "Contact")]),
     ]
     # Long labels read better on a laptop, short ones fit a phone. The long label
     # stays the only text in the DOM (so the accessible name and the navigation
     # audit both see one string); the short one is an attribute that CSS turns
     # into the visible label under 900px.
-    SHORT = {"Learn to write": "Learn", "Catalogue": "Index"}
+    SHORT = {"Learn to write": "Learn", "Catalogue": "Index", "About BRYME": "About",
+             "BRYME Articles": "Articles"}
     for key, href, label, children in MEGA:
         aria = ' aria-current="page"' if key == current else ""
         cls = ' class="nav-cta"' if key == "writing" else ""
@@ -504,7 +514,7 @@ def howto_nav(current: str = "") -> str:
     for key, href, label in HOWTO_LINKS:
         aria = ' aria-current="page"' if key == current else ""
         items.append(f'<a{aria} href="{href}">{label}</a>')
-    return f'''<nav class="section-nav" aria-label="How-to guides">{"".join(items)}</nav>'''
+    return f'''<div class="section-nav-shell"><nav class="section-nav" aria-label="How-to guides">{"".join(items)}</nav></div>'''
 
 
 def section_nav(links, label="Sections", current="", field=("key", "href", "text")):
@@ -514,7 +524,7 @@ def section_nav(links, label="Sections", current="", field=("key", "href", "text
         key, href, text = link[0], link[1], link[2]
         aria = ' aria-current="page"' if key == current else ""
         items.append(f'<a{aria} href="{href}">{esc(text)}</a>')
-    return f'<nav class="section-nav" aria-label="{esc(label)}">{"".join(items)}</nav>'
+    return f'<div class="section-nav-shell"><nav class="section-nav" aria-label="{esc(label)}">{"".join(items)}</nav></div>'
 
 
 # --- Country selector for the writing hub -----------------------------------
@@ -925,7 +935,7 @@ def page_wf(*, title: str, description: str, route: str, current: str, body: str
 <html lang="en-NG"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f2e8">
+<meta name="theme-color" content="#f4efe5">
 <meta name="color-scheme" content="light dark">
 <script src="/assets/theme.js"></script>
 <title>{esc(title)}</title>
@@ -941,6 +951,7 @@ def page_wf(*, title: str, description: str, route: str, current: str, body: str
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any">
 {head_extra}
 <link rel="stylesheet" href="/assets/bryme-v2.css">
+<link rel="stylesheet" href="/assets/bryme-r3.css">
 {schema(site_graph)}
 {schema(structured)}{schema(schema_extra) if schema_extra else ""}
 </head><body>{nav(current)}<main id="main">{body}</main>{mobile_nav(current)}{drawer(current)}<script src="/assets/site-nav.js" defer></script><script src="/assets/level-filter.js" defer></script><script src="/assets/purpose-finder.js" defer></script>{body_scripts}{follow_strip()}{footer()}</body></html>'''
@@ -949,13 +960,19 @@ def page_wf(*, title: str, description: str, route: str, current: str, body: str
 # ---------------------------------------------------------------------------
 # Status helpers
 # ---------------------------------------------------------------------------
+def dot(state: str) -> str:
+    """The status dot, drawn in CSS. The label beside it spells the state out,
+    so colour reinforces the words instead of carrying them alone."""
+    return f'<span class="vdot is-{state}" aria-hidden="true"></span>'
+
+
 STATUS_ROBOTS = {
-    "open":   ("🟢 Currently accepting",            "accepting",  "open"),
-    "rolling":("🟢 Rolling submissions",            "rolling",    "open"),
-    "upcoming":("🟡 Opens soon",                    "upcoming",   "unknown"),
-    "deadline":("🟡 Limited window",                "limited",    "unknown"),
-    "closed": ("🔴 Currently closed",               "closed",     "closed"),
-    "unknown":("🟡 Information needs verification", "needs-verification", "unknown"),
+    "open":   (dot("open") + "Currently accepting", "accepting", "open"),
+    "rolling":(dot("open") + "Rolling submissions", "rolling", "open"),
+    "upcoming":(dot("soon") + "Opens soon", "upcoming", "unknown"),
+    "deadline":(dot("soon") + "Limited window", "limited", "unknown"),
+    "closed": (dot("closed") + "Currently closed", "closed", "closed"),
+    "unknown":(dot("unknown") + "Information needs verification", "needs-verification", "unknown"),
 }
 
 
@@ -1005,8 +1022,11 @@ def status_of(rec: dict) -> tuple[str, str, str]:
 
 
 def status_badge(rec: dict) -> str:
+    """The status pill. `label` already carries its own dot span, so it is not
+    escaped here (it would print as text); everything in it is a literal
+    written in this file, never a record field."""
     label, cls, _ = status_of(rec)
-    return f'<span class="verify-badge {cls}">{esc(label)}</span>'
+    return f'<span class="verify-badge {cls}">{label}</span>'
 
 
 def verify_badge(rec: dict) -> str:
@@ -1014,10 +1034,19 @@ def verify_badge(rec: dict) -> str:
     ex = rec.get("editorExperience") or {}
     st = ex.get("status")
     if not ex.get("applied"):
-        return '<span class="verify-badge board-listed">🟡 Research only</span>'
-    m = {"submitted": "🔵 Submitted", "accepted": "🟢 Accepted", "accepted-scheduled": "🟢 Accepted, scheduled",
-         "published": "📖 Published", "paid": "💰 Paid", "rejected": "🔴 Rejected", "closed": "⚪ Closed"}
-    return f'<span class="verify-badge verify">{m.get(st, st or "🔵 Submitted")}</span>'
+        return '<span class="verify-badge board-listed">' + dot("soon") + 'Research only</span>'
+    m = {"submitted": dot("unknown") + "Submitted", "accepted": dot("open") + "Accepted",
+         "accepted-scheduled": dot("open") + "Accepted, scheduled",
+         "published": dot("open") + "Published", "paid": dot("open") + "Paid",
+         "rejected": dot("closed") + "Rejected", "closed": dot("unknown") + "Closed"}
+    label = m.get(st) or dot("unknown") + "Submitted"
+    return f'<span class="verify-badge verify">{label}</span>'
+
+
+def _alpha_key(name: str) -> str:
+    """First letter for the A-Z rail, with non-Latin names filed under #."""
+    c = (name or "?").strip()[:1].upper()
+    return c if "A" <= c <= "Z" else "#"
 
 
 def pub_card(rec: dict, heading: str = "h2") -> str:
@@ -1063,7 +1092,7 @@ def pub_card(rec: dict, heading: str = "h2") -> str:
         rec.get("excerpt", ""), " ".join(rec.get("keywords") or []), region_label,
     ])).lower()
 
-    return f'''<article class="job-card" data-country="{base}" data-region="{region}" data-open="{open_to}"
+    return f'''<article class="job-card" id="pub-{esc(rec['slug'])}" data-alpha="{_alpha_key(rec.get('publication') or '')}" data-country="{base}" data-region="{region}" data-open="{open_to}"
   data-open-to="{esc(open_to_attr)}" data-elig="{esc(elig_attr)}"
   data-status="{esc(st)}" data-types="{esc(" ".join(types))}" data-currency="{esc(cur)}"
   data-usd="{"" if usd is None else usd}" data-wcmin="{wcmin if wcmin is not None else ""}"
@@ -2682,16 +2711,105 @@ def country_band() -> str:
             '<span class="chip-name">Open to anyone</span><span class="chip-n">'
             + str(n_ww) + '</span></a></div></div></section>')
 
+def alpha_rail(rows: list) -> str:
+    """A-Z jump rail for the ledger, built from the records themselves.
+
+    The ledger is 304 full-width rows and came to 98 screens at 1440px. The
+    filter is the right tool when you know what you want; when you know the
+    publication's name you just need to get to the Ws. Every letter here is
+    counted from the data - no letter is offered that has nothing behind it,
+    and non-Latin names file under #.
+
+    Server-rendered, so it works with JS off, unpaginated (the filter gate
+    requires a bare URL to show every card), and each anchor is a real id on
+    the row below. Sticky under the site nav so it is reachable from anywhere
+    in the list.
+    """
+    groups: dict[str, int] = {}
+    for r in rows:
+        k = _alpha_key(r.get("publication") or "")
+        groups[k] = groups.get(k, 0) + 1
+    letters = [chr(c) for c in range(65, 91)] + ["#"]
+    items = []
+    for L in letters:
+        n = groups.get(L, 0)
+        if not n:
+            items.append(f'<span class="az-off" aria-hidden="true">{L}</span>')
+        else:
+            items.append(f'<a href="#alpha-{L}"><span>{L}</span><b>{n}</b></a>')
+    total = sum(groups.values())
+    return ('<nav class="az-rail" aria-label="Jump to a publication by first letter">'
+            f'<p class="az-rail-h">Jump to <span>{total} publications, A to Z</span></p>'
+            '<div class="az-letters">' + "".join(items) + "</div></nav>")
+
+
+def ledger_sections(rows: list) -> str:
+    """The ledger, split into letter sections with a heading each.
+
+    Same cards, same order the filter expects (pub_card order), with a section
+    per letter so the rail has somewhere real to land. The heading names the
+    letter and its count, which doubles as a census of the desk.
+    """
+    buckets: dict[str, list] = {}
+    for r in rows:
+        buckets.setdefault(_alpha_key(r.get("publication") or ""), []).append(r)
+    out = []
+    for L in [chr(c) for c in range(65, 91)] + ["#"]:
+        group = buckets.get(L)
+        if not group:
+            continue
+        out.append(f'<section class="ledger-group" id="alpha-{L}">'
+                   f'<h3 class="ledger-letter">{L}<span>{len(group)}</span></h3>'
+                   + "".join(pub_card(r, "h2") for r in group) + "</section>")
+    return "".join(out)
+
+
+def desk_legend() -> str:
+    """What the badges on a ledger row actually mean.
+
+    The ledger shows a status badge, a verified month and up to two other
+    labels on every row, and the page never said what any of them meant. A
+    reader had to infer that "Accepted, scheduled" is a claim about BRYME's
+    own test rather than the publication's status. Every line below is the
+    same wording the badges are drawn from, so the legend cannot drift.
+    """
+    items = []
+    for key in ("open", "rolling", "seasonal", "deadline", "closed", "unknown"):
+        label, desc = STATUS_LABELS[key]
+        items.append(f'<div class="legend-item"><span class="verify-badge {key}">'
+                     f'<span class="vdot is-{key}" aria-hidden="true"></span>{esc(label)}</span>'
+                     f'<p>{esc(desc)}</p></div>')
+    tested = sum(1 for r in WRITING if (r.get("editorExperience") or {}).get("applied"))
+    return ('<section class="section alt desk-legend-sec"><div class="wrap">'
+            '<div class="section-head"><div><p class="eyebrow">How to read a row</p>'
+            '<h2>What the badges mean.</h2></div></div>'
+            '<div class="legend-grid">' + "".join(items) + '</div>'
+            '<div class="legend-notes">'
+            '<p><b>Verified (2026-08)</b> is the month a person last opened the '
+            'publication&rsquo;s own guideline and confirmed the row. Nothing on this desk is '
+            'carried over from a directory or an old blog post.</p>'
+            f'<p><b>Personally tested</b> marks the {tested} publications BRYME has actually '
+            'sent a pitch to. It is a claim about the desk&rsquo;s own experience, never about '
+            'yours: a tested publication is not a publication that will accept you.</p>'
+            '<p><b>Result counts change as you filter.</b> The number beside each option is '
+            'computed from the records, so any count you see is a real count.</p>'
+            '</div></div></section>')
+
+
 def writing_hub() -> None:
     n_open = sum(1 for r in WRITING if status_of(r)[2] == "open")
-    cards = "".join(pub_card(r, "h2") for r in WRITING)
+    # A-Z: the ledger is grouped into letter sections so the rail can reach
+    # them. Cards are still emitted once each, in the same order.
+    cards = ledger_sections(WRITING)
     body = f'''<div class="wrap"><nav class="breadcrumb"><a href="/">Home</a> / Writing opportunities</nav>
 <section class="page-hero"><p class="kicker"><span class="kicker-dot"></span>Publications that pay writers</p>
 <h1>Writing opportunities.</h1>
 <p>{len(WRITING)} publications researched by BRYME. Each permanent page shows the type of writing, the published pay, word count, who it's open to, the submission method, and the official guideline to confirm before you pitch. A listing is an invitation to pitch — not a job offer or a promise of payment.</p>
 <div class="source-line"><span><b>{len(WRITING)}</b> researched publications</span><span><b>{n_open}</b> currently accepting</span><span><b>{len([r for r in WRITING if (r.get("editorExperience") or {}).get("applied")])}</b> personally tested by BRYME</span></div></section>
+<section class="section opp-filter-sec">{writing_nav()}</section>
+<section class="section alt"><div class="wrap">{alpha_rail(WRITING)}<div class="opp-list" id="opp-list">{cards}</div></div></section>
+{desk_legend()}
 {country_band()}
-{writing_nav()}
 <section class="section"><div class="how-steps"><h2 class="section-sub">How make-money writing works with BRYME</h2><ol class="steps">
 <li><b>Pick an opportunity.</b> Each page names who it is open to — BRYME does not treat a missing country list as "open worldwide." Eligibility and diaspora rules are recorded where the publication states them.</li>
 <li><b>Check the docket before you pitch.</b> Every publication page opens with nine answers in one block — pay, length, who can submit, when they read, how long a reply takes, whether you may submit elsewhere at the same time, the AI policy, the rights, and what the guideline assumes about experience — and then names the ones the publication does not give. A missing answer is recorded as missing rather than filled in with a plausible one, because the gap is itself something you need to know before you spend an evening on the pitch.</li>
@@ -2701,7 +2819,7 @@ def writing_hub() -> None:
 <li><b>Pitch exactly as asked.</b> Send what the guideline requests through the official channel — a submission URL, form, or email.</li>
 <li><b>Track it honestly.</b> Where BRYME has personally tested an opportunity, the journey is shown as it happens — pitch sent, response, accepted, scheduled, published, paid — and payment is only marked confirmed once it actually lands.</li>
 </ol></div></section>
-<section class="section alt"><div class="wrap opp-list" id="opp-list">{cards}</div></section>
+
 <script src="/assets/country-picker.js" defer></script>
 <script src="/assets/opp-filter.js" defer></script></div>'''
     write("/writing/", page_wf(title="Writing opportunities for African and international writers | BRYME",
@@ -3087,6 +3205,17 @@ def _docket_row(label: str, value: str, note: str = "", state: str = "") -> str:
             f'<dd><b>{value}</b>{note_html}</dd></div>')
 
 
+def docket_gap_count(rec: dict) -> int:
+    """How many of the nine questions this record leaves unanswered.
+
+    Computed by the same docket() call that prints the figure at the foot of
+    the page, so the hero summary and the docket can never disagree. Kept as a
+    thin wrapper so the hero line cannot become a second source of truth.
+    """
+    block = docket(rec)
+    return block.count('class="docket-row gap"')
+
+
 def docket(rec: dict) -> str:
     """The nine answers, and the honest list of what is missing.
 
@@ -3406,7 +3535,7 @@ def _prose_list(label: str, text: str | None) -> str:
 def _timeline(rec: dict) -> str:
     ex = rec.get("editorExperience") or {}
     if not ex.get("applied"):
-        return ('<section class="section"><div class="notice"><strong>🟡 Research only.</strong> '
+        return ('<section class="section"><div class="notice"><strong>' + dot("soon") + 'Research only.</strong> '
                 'BRYME has researched this opportunity but has not yet submitted to it. Nothing here should be read as '
                 'a claim of acceptance, publication or payment.</div></section>')
     stages = ex.get("stages") or {}
@@ -3435,33 +3564,33 @@ def verification_legend_page() -> None:
     wherever they meet it, and colour must never be the only signal.
     """
     rows = [
-        ("🟢", "Currently accepting", "accepting",
+        (dot("open"), "Currently accepting", "accepting",
          "The publication's own guideline said submissions were open on the date shown in “Last verified”. It is a timestamp, not a promise — always confirm on the official page before you pitch."),
-        ("🟢", "Rolling submissions", "rolling",
+        (dot("open"), "Rolling submissions", "rolling",
          "The publication accepts work year-round rather than in windows. Still check the guideline: rolling markets close without notice."),
-        ("🟡", "Opens soon", "upcoming",
+        (dot("soon"), "Opens soon", "upcoming",
          "A future window has been announced. Note the date and prepare the pitch now."),
-        ("🟡", "Limited window", "limited",
+        (dot("soon"), "Limited window", "limited",
          "Submissions are open only for a stated period. Check the closing date on the official guideline."),
-        ("🟡", "Information needs verification", "needs-verification",
+        (dot("soon"), "Information needs verification", "needs-verification",
          "BRYME could not confirm the current state from the official guideline. Treat the details as unconfirmed until reverified."),
-        ("🔴", "Currently closed", "closed",
+        (dot("closed"), "Currently closed", "closed",
          "The guideline said submissions were closed when BRYME last checked. Many publications reopen — the record stays up so you can watch for it."),
     ]
     exp = [
-        ("🟡", "Research only", "board-listed",
+        (dot("soon"), "Research only", "board-listed",
          "BRYME researched the publication from its own guideline but has <b>not</b> submitted to it. Nothing on the page is a claim of acceptance, publication or payment."),
-        ("🔵", "Submitted", "verify",
+        (dot("unknown"), "Submitted", "verify",
          "BRYME personally sent a pitch or a piece to this publication and is waiting on the outcome."),
-        ("🟢", "Accepted", "verify",
+        (dot("open"), "Accepted", "verify",
          "BRYME pitched and the publication accepted. Payment is a separate step and is only shown once confirmed."),
-        ("📖", "Published", "verify",
+        (dot("open"), "Published", "verify",
          "BRYME's work appeared in the publication."),
-        ("💰", "Paid", "verify",
+        (dot("open"), "Paid", "verify",
          "Payment actually landed. BRYME never marks this from a promise — only from money received."),
-        ("🔴", "Rejected", "verify",
+        (dot("closed"), "Rejected", "verify",
          "BRYME submitted and was turned down. These stay published: a rejection is useful information about a market."),
-        ("⚪", "Closed", "verify",
+        (dot("unknown"), "Closed", "verify",
          "BRYME's own journey with this publication ended without a decision — usually because the market closed."),
     ]
 
@@ -3588,6 +3717,78 @@ def _meta_desc(text: str, limit: int = 158) -> str:
     return res if res.endswith((".", "!", "?", "…")) else res + "…"
 
 
+def _host(url: str) -> str:
+    try:
+        from urllib.parse import urlsplit
+        h = urlsplit(url).hostname or ""
+        return h[4:] if h.startswith("www.") else h
+    except Exception:
+        return ""
+
+
+def _pitch_channel(rec: dict) -> tuple:
+    """Where a pitch for THIS record actually goes, and the requirement most
+    likely to sink one. Both derived from the record only.
+
+    Replaces a nine-step pitch template that was byte-identical on all 304
+    records ("Where a pitch is required, this is the general pattern BRYME
+    recommends"), so every dossier read the same whether the publication wanted
+    a form, an email with clips, or nothing at all. Nothing here is invented:
+    where the record is silent the page says so instead of guessing.
+    """
+    from urllib.parse import urlsplit
+    method = rec.get("applyMethod") or ""
+    apply_url = rec.get("applyUrl") or ""
+    apply_email = rec.get("applyEmail") or ""
+    official = rec.get("officialUrl") or ""
+    pub = rec.get("publication") or "this publication"
+    email_ok = bool(apply_email) or "email" in method.lower()
+    if apply_url and not email_ok:
+        host = ""
+        try:
+            host = urlsplit(apply_url).hostname or ""
+        except Exception:
+            host = ""
+        if host.startswith("www."):
+            host = host[4:]
+        route = (f"<b>A form, not an email.</b> Submit through the publication's own form at "
+                 f"<a href=\"{esc(apply_url)}\">{esc(host or apply_url)}</a>. The record shows no "
+                 f"route that reads unsolicited email pitches, and a pitch sent down the wrong "
+                 f"channel is the cheapest way to be ignored.")
+    elif apply_email:
+        route = (f"<b>Email.</b> Send to <code>{esc(apply_email)}</code>. Put the idea in the "
+                 f"subject line, not just the word pitch: an editor working through a full inbox "
+                 f"reads the subject first.")
+    elif email_ok:
+        where = (f'<a href="{esc(official)}">the official page</a>' if official
+                 else "the official page")
+        route = (f"<b>Email.</b> The guideline asks for a pitch by email but the record does not "
+                 f"pin an address. {where} is where to confirm it.")
+    else:
+        route = (f"<b>Channel unrecorded.</b> The record does not say whether {esc(pub)} reads "
+                 f"email pitches or only accepts form submissions. Confirm on the official page "
+                 f"before sending anything. BRYME does not invent a route.")
+    # A "requirement" in the data is often an instruction ("Sign in or create an
+    # account"), which would be a lie under the heading "most likely to catch
+    # you". Only a CONSTRAINT earns that line: something with a limit, a length,
+    # a fee, an exclusion. If the record names none, the line is dropped rather
+    # than filled with the first item in the list.
+    CONSTRAINT = ("no more than", "not accept", "at a time", "word count", "words",
+                  "maximum", "minimum", "max ", "limit", "length", "fee",
+                  "deadline", "cannot", "can not", "single document",
+                  "one submission", "per submission", "per issue", "cap ")
+    keep = ""
+    for r in (rec.get("requirements") or []):
+        t = str(r).strip()
+        low = t.lower()
+        if len(t) > 12 and any(k in low for k in CONSTRAINT):
+            if not t.endswith((".", "!", "?")):
+                t += "."
+            keep = f"<b>The requirement most likely to catch you.</b> {esc(t)}"
+            break
+    return route, keep
+
+
 def pub_page(rec: dict) -> None:
 
     slug = rec["slug"]
@@ -3642,12 +3843,28 @@ def pub_page(rec: dict) -> None:
 {_list('What the guideline asks you to prepare', how) if how else ''}
 <div class="notice"><strong>Safety note.</strong> Never pay to submit your work. A legitimate publication does not ask writers to pay a fee or provide identity documents to be considered. If you are asked to, do not proceed.</div>'''
 
+    pitch_route, pitch_keep = _pitch_channel(rec)
+    # The most consequential fact about a record is how much of it is missing,
+    # and it was buried 1,100px down under the grid. Printed once at the hero,
+    # from the docket's own block, so the two can never disagree.
+    _gaps = docket_gap_count(rec)
+    if _gaps:
+        _tail = (f"all {_DOCKET_WORD} questions" if _gaps == N_DOCKET
+                 else f"{_gaps} of the {_DOCKET_WORD}")
+        hero_gap = (f'<p class="hero-gap"><b>Before you rely on this</b> '
+                    f'<span>This publication leaves {_tail} unanswered. '
+                    f'<a href="#docket">See which ones in the docket</a>.</span></p>')
+    else:
+        hero_gap = (f'<p class="hero-gap"><b>Complete record</b> <span>All {_DOCKET_WORD} '
+                    f'docket questions are answered for this publication. '
+                    f'<a href="#docket">Read the docket</a>.</span></p>')
     body = f'''<div class="wrap"><nav class="breadcrumb"><a href="/">Home</a> / <a href="/writing/">Writing opportunities</a> / {pub}</nav>
 <section class="page-hero"><p class="kicker"><span class="kicker-dot"></span>{esc(topic_display)}</p>
 <h1>{esc(rec['publication'])}</h1>
 <p>{esc(rec.get('excerpt') or rec.get('title') or '')}</p>
 <p class="source-line">{status_badge(rec)} <span class="verify-badge {cls}">Verified {esc((rec.get('lastVerified') or TODAY)[:7])}</span> <span class="byline">Researched by <a href="/author/ibrahim-sodiq/">BRYME Editorial Desk</a>.</span></p>
 {expiry_notice(rec)}
+{hero_gap}
 </section>
 {docket(rec)}
 <div class="wrap two-col"><div>{_facts(rec)}</div><div>{_timeline(rec)}</div></div>
@@ -3664,19 +3881,22 @@ def pub_page(rec: dict) -> None:
 <h2>How to write for them</h2>
 <p><b>Official requirement:</b> always follow the publication's own guideline exactly.</p>
 <p><b>BRYME's practical advice:</b> write for the publication's audience, use a clear structure, keep paragraphs short, lead with a specific angle, and confirm the word count before submitting. These are practical suggestions — they are <em>not</em> the publication's official rules.</p>
-<h2>How to pitch</h2>
-<p>Where a pitch is required, this is the general pattern BRYME recommends — always adapt it to the publication's guideline.</p>
+<h2>How to pitch this one</h2>
+<p class="pitch-lead">{pitch_route}</p>
+{f'<p class="pitch-lead">{pitch_keep}</p>' if pitch_keep else ''}
+<p>Where to send it, what to prepare and what the publication says it wants are in the docket
+and in <em>How to submit</em> above. What follows is BRYME's advice for a first pitch to <em>any</em>
+publication. It is not their rule, and their guideline overrides it line by line.</p>
 <ol class="steps">
-<li>Research the publication and read several recent pieces.</li>
-<li>Choose a specific idea that fits their beat and audience.</li>
-<li>Write a concise subject line naming your idea.</li>
-<li>Introduce yourself in one or two lines (who you are, where you publish).</li>
-<li>Explain the proposed piece in a short paragraph — angle, structure, length.</li>
-<li>Say why it fits this publication.</li>
-<li>Include 2–3 relevant clips or links.</li>
-<li>Close professionally and thank them for their time.</li>
-<li>Send through the official channel only.</li>
+<li>Read three pieces the publication ran this year and be able to say what your idea adds to them.</li>
+<li>Name the idea in the subject line, with its format: an essay, a review, a reported feature.</li>
+<li>One paragraph on the idea, one on why it belongs in <em>this</em> publication, one on who you are and where you have published.</li>
+<li>Give the word count, and the date you can deliver if timing matters.</li>
+<li>Send through the channel named above, not the one that is easiest.</li>
 </ol>
+<p class="pitch-next">Next: <a href="/writers/guides/how-to-write-a-pitch/">how to write the pitch itself</a> ·
+<a href="/writers/guides/when-to-follow-up-on-a-pitch/">when to follow up</a> ·
+<a href="/writers/learn/writing-for-publication/how-to-handle-a-rejection/">if it comes back a no</a>.</p>
 {submit_block}
 <h2>What happens after submission</h2>
 <p><b>Expected response:</b> {esc(resp.get('label') or 'Not stated — BRYME does not invent a response time.')}</p>
@@ -3897,8 +4117,8 @@ def tested_page() -> None:
         table = f'<table class="pub-table"><thead><tr><th>Publication</th><th>BRYME status</th><th>Payment</th><th>Page</th></tr></thead><tbody>{rows}</tbody></table>'
     else:
         table = '<p>BRYME has not yet submitted to any opportunity. When it does, this page will show the complete, honest record.</p>'
-    statuses = [("🟡", "Research only"), ("🔵", "Submitted"), ("🟢", "Accepted"),
-                ("📖", "Published"), ("💰", "Paid"), ("🔴", "Rejected"), ("⚪", "Closed")]
+    statuses = [(dot("soon"), "Research only"), (dot("unknown"), "Submitted"), (dot("open"), "Accepted"),
+                (dot("open"), "Published"), (dot("open"), "Paid"), (dot("closed"), "Rejected"), (dot("unknown"), "Closed")]
     legend = "".join(f'<div class="trust-item"><span class="trust-icon">{e}</span>{lab}</div>' for e, lab in statuses)
     body = f'''<div class="wrap"><nav class="breadcrumb"><a href="/">Home</a> / BRYME Tested</nav>
 <section class="page-hero"><p class="kicker"><span class="kicker-dot"></span>Firsthand verification</p>

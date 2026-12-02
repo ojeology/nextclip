@@ -45,6 +45,27 @@ The other two units are in flow and cannot intercept a tap:
   `z-index` is contained by the band;
 - the display banner renders in its own 300×250 iframe, also in flow.
 
+## Measured layout cost of a filling unit (2026-11-19)
+
+On `/writers/writing/the-republic/` at 1440px, with the ad hosts blocked so the
+band stays empty, the native slot measures 0px and `:has(.adband-slot:empty)`
+keeps the band `display:none`. When a creative arrives the band un-hides and
+everything below it - the docket - moves down **284px**, once.
+
+That is the price of the no-void rule, and it was checked rather than assumed:
+
+- reserving `min-height: 250px` in the slot does not help, because a
+  `display: none` element reserves no space at all;
+- reserving it unconditionally would show a labelled empty box to every reader
+  who blocks ads, which is the thing the rule exists to prevent;
+- the band cannot be revealed before the creative exists, because the loader has
+  no way to know whether the unit will fill.
+
+So the rule stands: nothing is drawn when nothing fills, and the shift is
+bounded to one event on pages where an ad actually loads. If the shift ever
+needs to go to zero, the change is to drop the `:empty` rule and hold 250px on
+every page - a product decision, not a styling one.
+
 ## Placement contract: the page names the spot
 
 Generic top-of-`<main>` placement put the unit **above the breadcrumb and the

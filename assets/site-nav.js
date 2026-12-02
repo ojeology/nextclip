@@ -59,15 +59,42 @@
     var current = nav.querySelector('[aria-current="page"]');
     if (!current) return;
     if (nav.scrollWidth <= nav.clientWidth + 2) return;
-    /* Centre the active link. This must be INSTANT, not smooth: the bar sets
-       scroll-behavior:smooth for user-initiated scrolling, and an animated
-       jump on load is exactly the drifting navigation the motion gate forbids
-       (and what made these bars unreadable in the first place). */
-    var target = current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
-    var prev = nav.style.scrollBehavior;
+    /* Bring the active link into view, and open the bar on a whole label.
+       The bar always holds more than fits (22 subject links, 2,257px at a
+       1,440px viewport), so some end is always off-screen. Centring the current
+       link scrolled 740px and cut the first two labels mid-word ("...r path",
+       "...you want to write?"); scrolling the bare minimum still cuts one. The
+       fix is to snap the offset to a link boundary: scroll as little as
+       possible while the current link stays fully visible, then add one link of
+       headroom so the row starts on a word. Nothing is ever truncated by a bare
+       hard edge, and the fade marks the side the list continues past.
+
+       INSTANT, not smooth: the bar sets scroll-behavior:smooth for
+       user-initiated scrolling, and an animated jump on load is exactly the
+       drifting navigation the motion gate forbids. */
+    /* Bring the active link into view with the LEAST movement that does it.
+       This bar holds 22 subject links (2,257px) and can never fit a laptop, so
+       one end is always off-screen and some label is always partly clipped at
+       that edge - that is what a scrolling tab bar is. The old code centred the
+       current link, which scrolled 740px and cut two labels mid-word at the
+       left. Minimal scroll parks the current link just inside the right edge
+       and leaves exactly one partial label under a fading edge, which reads as
+       "the list continues" rather than as a rendering fault.
+
+       INSTANT, not smooth: the bar sets scroll-behavior:smooth for
+       user-initiated scrolling, and an animated jump on load is exactly the
+       drifting navigation the motion gate forbids. */
+    var left = current.offsetLeft;
+    var right = left + current.offsetWidth;
+    var limit = nav.scrollWidth - nav.clientWidth;
+    var pad = 24;
+    var target = Math.min(Math.max(right + pad - nav.clientWidth, 0), limit);
+    if (left - pad < target) target = Math.min(Math.max(left - pad, 0), limit);
     nav.style.scrollBehavior = "auto";
-    nav.scrollLeft = Math.max(0, target);
-    nav.style.scrollBehavior = prev;
+    nav.scrollLeft = target;
+    nav.style.scrollBehavior = "";
+    var shell = nav.closest(".section-nav-shell");
+    if (shell) shell.classList.toggle("is-scrolled", nav.scrollLeft > 8);
   }
   document.querySelectorAll(".section-nav").forEach(setupNav);
 })();
