@@ -461,6 +461,26 @@ def guide_page(g: dict) -> None:
     prose = render_md(g["body"])
     _words = len(re.sub(r"<[^>]+>", " ", prose).split())
     read_min = max(1, round(_words / 220))
+    # The guide's own sections, given ids so a reader can jump them. Measured on
+    # how-to-handle-a-rejection: 777 words, six h2 headings, and no way to reach
+    # any of them except by scrolling. Ids come from the heading text, so a guide
+    # that renames a section keeps working, and duplicates get an index.
+    _toc, _seen = [], {}
+    def _slug_heading(match):
+        text = re.sub(r"<[^>]+>", "", match.group(1)).strip()
+        base = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
+        n = _seen.get(base, 0)
+        _seen[base] = n + 1
+        sid = base if not n else f"{base}-{n + 1}"
+        _toc.append((sid, text))
+        return f'<h2 id="{sid}">{match.group(1)}</h2>'
+    prose_with_ids = re.sub(r"<h2>(.*?)</h2>", _slug_heading, prose, flags=re.S)
+    # Three sections or more is worth a jump list; fewer is noise.
+    toc_html = ""
+    if len(_toc) >= 3:
+        links = "".join(f'<li><a href="#{esc(i)}">{esc(t)}</a></li>' for i, t in _toc)
+        toc_html = (f'<nav class="guide-toc" aria-label="On this page">'
+                    f'<p class="guide-toc-h">On this page</p><ol>{links}</ol></nav>')
     body = f'''{howto_nav(g['section'])}<div class="wrap">{breadcrumb(("Learn", "/learn/"), (section["title"], f"/learn/{section['id']}/"), (g["title"], ""))}
 <section class="page-hero"><p class="kicker"><span class="kicker-dot"></span>{esc(section['title'])}</p>
 <h1>{esc(g['title'])}</h1>
@@ -468,7 +488,7 @@ def guide_page(g: dict) -> None:
 <p class="level-line">{level_badge(g)} <span class="level-desc">{esc(LEVELS[level_of(g)][1])}</span></p>
 <p class="byline">Researched &amp; written by <a href="/author/ibrahim-sodiq/">BRYME Editorial Desk</a> &middot; {read_min} min read &middot; Updated {esc(g.get('updated') or TODAY)}</p>
 <a class="btn secondary" href="/learn/{esc(section['id'])}/">← All {esc(section['title'])} guides</a></section>
-<section class="section"><div class="prose">{prose}{regional_note(g)}</div></section></div>
+<section class="section guide-body"><div class="prose">{prose_with_ids}{regional_note(g)}</div>{toc_html}</section></div>
 {affiliate_note() if g.get('affiliate') else ''}{tool_links(tool_items)}{next_step(g)}{related_links(g.get('related', []))}'''
     write(f"/learn/{g['section']}/{g['slug']}/", page_wf(
         title=f"{g.get('seo_title') or g['title']} | BRYME writing guides",

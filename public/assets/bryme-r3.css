@@ -299,6 +299,69 @@ html[data-theme="dark"] .main-nav .home-link svg { stroke: var(--navy); }
 .verify-badge .vdot { margin-right: 6px; }
 .trust-icon .vdot { width: 11px; height: 11px; margin: 0; }
 
+/* ---------- 6c. Guide pages: opening, jump list, checklist ----------
+   Measured on how-to-handle-a-rejection at 1440px: the article body started
+   187px below the back-link, and the first thing in it was a paragraph with
+   no top margin while every following paragraph had 19px. So the guide
+   opened with a void, then a paragraph jammed against the next heading.
+
+   .guide-body drops the generic section padding (the hero above already
+   supplies the separation) and the prose keeps its own 28-56px top padding,
+   which is where the first line should breathe from. */
+
+.section.guide-body { padding-top: 8px; }
+.section.guide-body .prose { padding-top: clamp(14px, 2vw, 22px); }
+.section.guide-body .prose > :first-child { margin-top: 0; }
+
+/* The jump list. Absolute positioning kept colliding with the prose at some
+   widths (a -32px overlap at 1440, because the panel is anchored to the
+   section while the prose is a centred 720px measure inside it). A grid
+   cannot overlap its own columns, so the section becomes two columns on wide
+   screens and the panel needs no position at all. */
+.section.guide-body { display: grid; justify-content: center; align-items: start;
+  grid-template-columns: minmax(0, 720px) 214px; gap: 0 56px; }
+.section.guide-body .prose { margin: 0; }
+.section.guide-body > .guide-toc { grid-column: 2; grid-row: 1; margin-top: 26px; }
+.guide-toc {
+  padding: 16px 18px; border: 1px solid var(--line); background: var(--paper-2);
+  font-size: 13.5px; line-height: 1.45;
+}
+.guide-toc-h {
+  margin: 0 0 9px; font-family: var(--sans); font-size: 10.5px; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.guide-toc ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+.guide-toc li { counter-increment: toc; margin: 0; }
+.guide-toc li + li { margin-top: 7px; }
+.guide-toc a { color: var(--ink); text-decoration: none; }
+.guide-toc a::before { content: counter(toc) ". "; color: var(--brass); font-weight: 700; }
+.guide-toc a:hover { color: var(--brass); text-decoration: underline; }
+
+/* Below the wide breakpoint there is no second column to occupy, so the same
+   list folds flat above the article, two columns of links. */
+@media (max-width: 1160px) {
+  .section.guide-body { grid-template-columns: minmax(0, 720px); }
+  .section.guide-body > .guide-toc {
+    grid-column: 1; grid-row: 1; margin: 4px 0 22px;
+  }
+  .section.guide-body .prose { grid-row: 2; }
+  .guide-toc ol { columns: 2; column-gap: 24px; }
+  .guide-toc li + li { margin-top: 6px; }
+}
+@media (max-width: 560px) { .guide-toc ol { columns: 1; } }
+
+/* The checklist. 105 guides carry one and every item is distinct, but they
+   rendered as a wall of bullets inside prose. As a bordered list with the
+   open box drawn as a box, it reads as something to work through. */
+.prose ul.checklist { list-style: none; padding: 16px 20px; margin: 18px 0 22px;
+  border: 1px solid var(--line); background: var(--paper-2); }
+.prose ul.checklist li { position: relative; padding-left: 30px; font-size: 17px; line-height: 1.6; }
+.prose ul.checklist li + li { margin-top: 11px; }
+.prose ul.checklist li::before {
+  content: ""; position: absolute; left: 0; top: .42em; width: 15px; height: 15px;
+  border: 1.5px solid var(--muted); border-radius: 2px; background: var(--paper);
+}
+
 /* ---------- 7a. Dossier: the docket reads ---------------------------
    Measured on /writers/writing/the-republic/ at 1440px: the docket notes ran
    to 93 characters a line, because a 118px label column plus 44px of column
