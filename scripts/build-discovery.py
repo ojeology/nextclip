@@ -197,12 +197,37 @@ def build() -> None:
     # `pages`, so restrict membership to /writers/ routes; the writers-only
     # v24 allowlist is already exactly that set. Same feed in every build
     # context (ritual rebuild vs CI/Render checkout) - run 336 drift fix.
-    feed_pages = [page for page in pages if page["article"] and page["published"]
-                  and (not _routed_tree or page["route"].startswith("/writers/"))]
+    # The feed must publish the address a reader can actually open. Every writers
+    # route is served under /writers/ once routing finishes, whatever tree shape
+    # this run started from - so the /writers/ prefix is applied here rather than
+    # inherited from which allowlist happened to be picked at import time.
+    #
+    # Without this the feed alternated between two address spaces: a clean build
+    # (CI, or `rm -rf writers`) had no writers/learn on disk, so _routed_tree was
+    # False, ROUTES came from the unrouted allowlist, and the <link>s went out as
+    # thebryme.com/regional/. The very next incremental build saw the routed
+    # tree and emitted thebryme.com/writers/regional/. Same page, two addresses,
+    # flipping every build - which is what made the determinism gate fail while
+    # every individual run looked correct.
+    def served(route: str) -> str:
+        """The address a reader can open for this route, once routing finishes.
+
+        Idempotent on purpose: on a clean build the route is unrouted
+        ("/regional/") and needs the prefix; on an incremental build it has
+        already been routed ("/writers/regional/") and must not get a second one.
+        Getting this wrong is how /writers/writers/regional/ appeared in the feed.
+        """
+        if route == "/":
+            return "/writers/"
+        return route if route.startswith("/writers/") else "/writers" + route
+
+    for page in pages:
+        page["writers_url"] = SITE + served(page["route"])
+    feed_pages = [page for page in pages if page["article"] and page["published"]]
     # Total order (date, then url): without the url tiebreak, same-day
     # items sorted by input order, which differed between a full ritual
     # rebuild and CI's npm-build-only regeneration -> unstable feed.
-    feed_pages.sort(key=lambda page: (page["published"], page["url"]), reverse=True)
+    feed_pages.sort(key=lambda page: (page["published"], page["writers_url"]), reverse=True)
     rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n'
     rss += f"  <title>BRYME — writing opportunities, guides and verification</title><link>{SITE}/</link>"
     rss += "<description>Legitimate paid-writing opportunities, practical guides and BRYME's firsthand verification record.</description>"
@@ -210,7 +235,7 @@ def build() -> None:
     rss += f'<atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n'
     for page in feed_pages[:30]:
         rss += "  <item><title>{title}</title><link>{url}</link><guid isPermaLink=\"true\">{url}</guid>".format(
-            title=xml_escape(page["title"]), url=xml_escape(page["url"])
+            title=xml_escape(page["title"]), url=xml_escape(page["writers_url"])
         )
         rss += f"<pubDate>{rss_date(page['published'])}</pubDate><description>{xml_escape(page['description'])}</description></item>\n"
     rss += "</channel></rss>\n"

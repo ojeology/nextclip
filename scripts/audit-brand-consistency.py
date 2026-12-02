@@ -80,7 +80,19 @@ SECTION_SHEETS = {
 
 
 def pages() -> list[tuple[str, Path, str]]:
+    """Every published page, front door included.
+
+    rglob("index.html") only walks INTO subdirectories, so the single most
+    visited page on the site - public/index.html, which serves / - was never in
+    this list. 724 pages were audited and the front door was not one of them,
+    which is how thebryme.com/ stayed on the pre-rebuild palette through a
+    merge that changed every other page. Added explicitly, and the route is
+    normalised to "/" rather than the "" that f.parent.relative_to() gives.
+    """
     out = []
+    root = PUB / "index.html"
+    if root.is_file():
+        out.append(("/", root, root.read_text(encoding="utf-8", errors="replace")))
     for f in sorted(SECT.rglob("index.html")):
         h = f.read_text(encoding="utf-8", errors="replace")
         route = "/" + f.parent.relative_to(PUB).as_posix() + "/"
@@ -93,8 +105,17 @@ def is_noindex(h: str) -> bool:
     return bool(m and "noindex" in m.group(1).lower())
 
 
+# The front door is the house page for the whole BRYME brand (/), not a page of
+# the Writers desk: it carries its own sections, its own sheet additions and the
+# house masthead, and it sits above /writers/ rather than inside it. It IS held
+# to the universal brand layer - that is the check that matters, and the one
+# that was missing - but the Writers-specific rules (one menu, a /writers/
+# breadcrumb, an inbound desk link) do not describe it.
+HOUSE_ROUTE = "/"
+
+
 def is_stub(route: str, h: str) -> bool:
-    return is_noindex(h) or route == "/writers/"
+    return is_noindex(h) or route == "/writers/" or route == HOUSE_ROUTE
 
 
 def main() -> int:
@@ -105,6 +126,8 @@ def main() -> int:
     # 1. navigation -----------------------------------------------------------
     nav_norm: dict[str, str] = {}
     for route, _f, h in P:
+        if route == HOUSE_ROUTE:
+            continue  # house masthead, not the desk menu - see HOUSE_ROUTE
         m = NAV.search(h)
         if not m:
             findings.append(f"navigation: no main-nav on {route}")
@@ -144,9 +167,21 @@ def main() -> int:
     # the tree loads, or a page that skips the universal set.
     if not base:
         findings.append("typography: no stylesheet is universal")
+    # The brand layer by name. Every published page must load it, because it is
+    # the sheet that defines the paper/ink/brass tokens and the self-hosted type
+    # - a page without it renders in whatever the underlying sheet's defaults
+    # were. This is the assertion that was missing: the front door silently went
+    # without, and because the check also skipped / entirely, the audit reported
+    # "724 pages, 0 findings" while thebryme.com/ looked like the old site.
+    BRAND_LAYER = "/assets/bryme-r3.css"
+    if BRAND_LAYER not in base:
+        missing = [r for r, sheets in sheets_by_route.items() if BRAND_LAYER not in sheets]
+        findings.append(
+            f"typography: {BRAND_LAYER} is not on every page - missing on "
+            f"{len(missing)}: {missing[:6]}")
     for s, v in extras.items():
         own_section = SECTION_SHEETS.get(s)
-        stray = [r for r in v if r != "/writers/" and (r, s) not in EXTRA_SHEET_OK
+        stray = [r for r in v if r not in ("/writers/", HOUSE_ROUTE) and (r, s) not in EXTRA_SHEET_OK
                  and not (own_section and r.startswith(own_section))]
         if stray:
             findings.append(f"typography: supplementary {s} used outside the section hub: {stray[:4]}")

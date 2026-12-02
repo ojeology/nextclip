@@ -492,6 +492,11 @@ HOWTO_LINKS = [
     ("learn", "/learn/", "All how-tos"),
     ("examples", "/learn/examples/", "Examples"),
     ("dos-and-donts", "/learn/dos-and-donts/", "Dos & don'ts"),
+    # /problems/ shipped as a real page with zero inbound links anywhere on the
+    # site - reachable only by typing the URL, and invisible to the brand audit
+    # because the audit never looked at it as a linking target. It is the
+    # troubleshoot-the-draft counterpart to "Dos & don'ts", so it belongs here.
+    ("problems", "/problems/", "Problems"),
     ("types-of-writing", "/learn/types-of-writing/", "Writing types"),
     ("start-writing", "/learn/start-writing/", "Start writing"),
     ("writing-basics", "/learn/writing-basics/", "Basics"),
