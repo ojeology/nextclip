@@ -1,0 +1,343 @@
+/* ================================================================
+   BRYME — R3 · "Paper & Forest"
+   ----------------------------------------------------------------
+   A brand layer, not a second design system.
+
+   bryme-v2.css defines the architecture (tokens, shells, components,
+   stacking bands). This file changes what the architecture *is*:
+   the paper, the ink, the accent, the display face, the rules.
+
+   Rules this file keeps:
+   * Every colour is a token. No new hex belongs in a component.
+   * Every text/background pair clears WCAG AA on paper, sheet and
+     white, and on the forest footer. Brass is split in two:
+       --brass        text-safe brass (5.8:1 on paper)
+       --brass-deco   rules, marks, hairlines only (3.1:1, non-text)
+   * Typography is two families: Fraunces for display, Inter for
+     everything a reader has to work with. Long-form prose keeps the
+     text serif — Fraunces is a display face and is not asked to set
+     3,000-word essays at 17px.
+   * Nothing here removes or renames a class. The markup is unchanged,
+     so every route, nav and validator sees the site it already knew.
+
+   Fonts are self-hosted (assets/r3/fonts), latin + latin-ext, declared
+   with unicode-range so the naira sign and Yoruba diacritics load only
+   on the pages that actually print them.
+   ================================================================ */
+
+/* ---------- 1. Typefaces (self-hosted, OFL) ---------- */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/r3/fonts/fraunces-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/r3/fonts/fraunces-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/r3/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/r3/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- 2. Tokens ---------- */
+
+:root {
+  /* paper */
+  --paper: #f4efe5;
+  --paper-2: #eae3d5;
+  --sheet: #fbf8f1;
+
+  /* ink */
+  --ink: #252b29;
+  --muted: #4a544e;   /* 6.9:1 on paper */
+  --dim: #59645d;     /* 5.2:1 on paper, 4.7:1 on paper-2 */
+
+  /* structure — the name stays "navy" so every existing rule keeps working;
+     the colour it resolves to is forest. */
+  --navy: #26352f;
+  --navy-deep: #1b2621;
+  --forest: #26352f;
+  --forest-deep: #1b2621;
+
+  /* the accent: one brass, two jobs */
+  --brass: #7e5230;       /* text and small marks — 5.8:1 on paper */
+  --brass-bright: #8a5a33;
+  --brass-2: #8a5a33;
+  --brass-deco: #b47b50;  /* rules and ornament only — never text */
+
+  /* status — colour means something */
+  --green: #1f6b47;
+  --red: #9c3b2f;
+  --gold: #7e5230;
+  --blue: #26352f;
+  --accent: #7e5230;
+  --lime: #7e5230;
+  --lime-bright: #8a5a33;
+  --green-dark: #175236;
+
+  /* lines */
+  --line: rgba(37, 43, 41, .18);
+  --line-strong: rgba(37, 43, 41, .4);
+  --rule: rgba(37, 43, 41, .18);
+  --rule-2: rgba(37, 43, 41, .34);
+  --shadow: 0 1px 2px rgba(37, 43, 41, .05), 0 14px 34px rgba(37, 43, 41, .07);
+  --radius: 3px;
+
+  /* type */
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html[data-theme="dark"] {
+  --paper: #131917;
+  --paper-2: #0e1412;
+  --sheet: #1a211e;
+  --ink: #ede7da;
+  --muted: #a7b0a9;
+  --dim: #949e97;
+  --navy: #9dbba9;
+  --navy-deep: #0b100e;
+  --forest: #9dbba9;
+  --forest-deep: #0b100e;
+  --brass: #c08a5e;
+  --brass-2: #c08a5e;
+  --brass-bright: #d09a6c;
+  --brass-deco: #b47b50;
+  --green: #4fae85;
+  --red: #e07a6d;
+  --gold: #c08a5e;
+  --blue: #9dbba9;
+  --accent: #c08a5e;
+  --lime: #c08a5e;
+  --lime-bright: #d09a6c;
+  --green-dark: #6cc39a;
+  --line: rgba(237, 231, 218, .15);
+  --line-strong: rgba(237, 231, 218, .34);
+  --rule: rgba(237, 231, 218, .15);
+  --rule-2: rgba(237, 231, 218, .34);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 38px rgba(0, 0, 0, .35);
+}
+
+/* ---------- 3. Display face ---------- */
+
+h1, h2, h3, h4,
+.mast-brand,
+.page-hero h1,
+.page-hero h2,
+.hero h1,
+.card h3,
+.dossier h1,
+.mega-title {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 36, "SOFT" 0, "WONK" 0;
+  letter-spacing: -.014em;
+}
+
+h1, .mast-brand, .page-hero h1, .hero h1, .dossier h1 {
+  font-variation-settings: "opsz" 96, "SOFT" 0, "WONK" 0;
+  letter-spacing: -.022em;
+  font-weight: 600;
+}
+h2 { font-variation-settings: "opsz" 60, "SOFT" 0, "WONK" 0; font-weight: 600; }
+h3, .card h3 { font-variation-settings: "opsz" 32, "SOFT" 0, "WONK" 0; font-weight: 600; }
+h4 { font-variation-settings: "opsz" 24, "SOFT" 0, "WONK" 0; font-weight: 600; }
+
+/* Prose stays in the text serif: reading comfort beats novelty. */
+.prose, .prose p, .prose li, .legal-prose, .legal-prose p, .lede, .standfirst {
+  font-family: var(--serif);
+}
+
+/* ---------- 4. Masthead ---------- */
+
+.site-head { background: var(--paper); }
+.site-head::before { background: var(--forest); }
+.mast-brand {
+  font-weight: 600;
+  letter-spacing: .06em;
+  font-variation-settings: "opsz" 96, "SOFT" 0, "WONK" 0;
+}
+.mast-brand .mast-section {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: .26em;
+  color: var(--brass);
+  font-size: .34em;
+}
+.mast-tag { font-family: var(--display); font-style: normal; font-weight: 400; font-variation-settings: "opsz" 18, "SOFT" 0, "WONK" 0; color: var(--muted); }
+.mast-edition, .topline, .mast-tools { font-family: var(--sans); }
+
+/* ---------- 5. Navigation ---------- */
+
+.main-nav a,
+.main-nav .nav-desk,
+.nav-lbl {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.main-nav a:hover,
+.main-nav a:focus-visible { color: var(--forest); }
+.main-nav a[aria-current="page"] { color: var(--forest); }
+html[data-theme="dark"] .main-nav a[aria-current="page"] { color: var(--navy); }
+/* "Get paid" is both the current page and the filled CTA on the page it
+   points at, so the current-page colour must not repaint it: forest text on
+   the forest fill measures 1.00:1. The fill keeps its own colours in both
+   themes; only the underline mark is dropped. */
+.main-nav a.nav-cta,
+.main-nav a.nav-cta:hover,
+.main-nav a.nav-cta[aria-current="page"] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--paper);
+}
+html[data-theme="dark"] .main-nav a.nav-cta,
+html[data-theme="dark"] .main-nav a.nav-cta:hover,
+html[data-theme="dark"] .main-nav a.nav-cta[aria-current="page"] {
+  background: var(--brass);
+  color: #131917;
+}
+.main-nav a.nav-cta[aria-current="page"]::after { background: var(--brass-deco); }
+.main-nav a[aria-current="page"]::after { background: var(--brass-deco); }
+.main-nav .home-link svg { stroke: var(--forest); }
+html[data-theme="dark"] .main-nav .home-link svg { stroke: var(--navy); }
+.nav-articles-dot { background: var(--brass-deco); }
+
+/* ---------- 6. Buttons and links ---------- */
+
+.btn, .button, .cta, a.btn, button.btn, .btn-primary {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: .04em;
+  border-radius: 2px;
+  box-shadow: none;
+}
+.btn-primary, .btn--primary, .cta-primary {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--paper);
+}
+.btn-primary:hover, .btn--primary:hover { background: var(--forest-deep); border-color: var(--forest-deep); }
+.btn-ghost, .btn--ghost, .cta-secondary {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--forest);
+}
+
+/* ---------- 7. Cards, panels, borders ---------- */
+
+.card, .opp-card, .hub-card, .tool-card, .guide-card, .record-card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+.card:hover, .opp-card:hover, .hub-card:hover, .tool-card:hover, .guide-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+}
+.card h3 a, .opp-card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover, .opp-card h3 a:hover { color: var(--brass); }
+
+/* verification badges keep their meaning, gain the new palette */
+.verify-badge { border-radius: 2px; font-family: var(--sans); font-weight: 600; letter-spacing: .04em; }
+.verify-badge.accepting { color: var(--green); border-color: rgba(31, 107, 71, .35); }
+.verify-badge.closed { color: var(--red); border-color: rgba(156, 59, 47, .35); }
+
+/* eyebrow / kicker labels across the site */
+.eyebrow, .kicker, .label, .meta-label, .reg-k, .st-today-k {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+/* ---------- 7b. Status dots ----------
+   The verification status used to be a colour emoji (🟢 🔴 🟡). Emoji are a
+   different typeface on every operating system, they ignore the palette, and a
+   green circle is a colour-only signal for anyone who cannot separate it from
+   the red one. The dot is drawn in CSS next to the label that spells the status
+   out, so colour reinforces the words instead of carrying them alone. */
+.vdot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  margin-right: 7px; vertical-align: .08em;
+  background: var(--dim);
+}
+.vdot.is-open { background: var(--green); }
+.vdot.is-soon { background: var(--brass-deco); }
+.vdot.is-closed { background: var(--red); }
+.vdot.is-unknown { background: var(--dim); box-shadow: inset 0 0 0 1.5px var(--paper); }
+.verify-badge .vdot { margin-right: 6px; }
+.trust-icon .vdot { width: 11px; height: 11px; margin: 0; }
+
+/* ---------- 8. Rules as hierarchy ---------- */
+
+.section-head, .page-hero, .prose h2, .foot-bottom { border-color: var(--line); }
+.rule, hr { border-color: var(--line); }
+blockquote, .pullquote { border-left: 2px solid var(--brass-deco); }
+.prose blockquote p, .pullquote p { font-family: var(--display); font-variation-settings: "opsz" 40, "SOFT" 0, "WONK" 1; }
+
+/* ---------- 9. Footer ---------- */
+
+.site-foot {
+  background: var(--forest-deep);
+  color: var(--paper);
+  border-top: 1px solid var(--brass-deco);
+}
+.site-foot .logo, .site-foot b, .site-foot .foot-col b { color: var(--paper); font-family: var(--sans); letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }
+.site-foot a { color: rgba(244, 239, 229, .82); }
+.site-foot a:hover, .site-foot a:focus-visible { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+.site-foot p, .site-foot .foot-bottom { color: rgba(244, 239, 229, .74); font-family: var(--sans); }
+.site-foot .foot-bottom { border-color: rgba(244, 239, 229, .18); }
+.site-foot .logo-mark { background: var(--brass-deco); }
+html[data-theme="dark"] .site-foot { background: #0b100e; }
+
+/* ---------- 10. Forms and filters ---------- */
+
+input, select, textarea, .input {
+  font-family: var(--sans);
+  border-radius: 2px;
+  border-color: var(--line-strong);
+  background: var(--sheet);
+  color: var(--ink);
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* ---------- 11. Print ---------- */
+
+@media print {
+  .site-head, .main-nav, .site-foot, .float-nav, #site-drawer { display: none !important; }
+  :root { --paper: #fff; --ink: #000; }
+}

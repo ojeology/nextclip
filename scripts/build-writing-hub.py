@@ -45,6 +45,7 @@ _aspec = importlib.util.spec_from_file_location(
 _bart = importlib.util.module_from_spec(_aspec)
 _aspec.loader.exec_module(_bart)
 import articles_content as _articles_content  # noqa: E402
+import r3_home  # noqa: E402  (R3 house landing page)
 
 esc = _bwf.esc
 write = _bwf.write
@@ -1480,17 +1481,17 @@ def homepage() -> None:
         }
         for a in _art_live[:4]
     ]
-    body = ("<style>" + desk_hub_render.TECH_LOOK + "</style>"
-            + desk_hub_render.render(arts, tools, WR_CATS, _wr_cfg, "", "Snapshot " + TODAY,
-                                      ribbon_html=_bart.desk_ribbon(_art_cfg, _art_live))
-            + '<script src="/assets/articles.js" defer></script>'
-            + '<script src="/assets/tech-hub.js" defer></script>')
+    # R3: the house landing page is rendered by r3_home, not the Writers hub
+    # template. desk_hub_render is kept for the section hubs; the homepage gets
+    # an editorial body built from the same records. See scripts/r3_home.py.
+    body = ("<style>" + r3_home.STYLE + "</style>"
+            + r3_home.render(WRITING, GUIDES, TOOLS, _art_live))
     structured = [
         {"@context": "https://schema.org", "@type": "WebSite", "name": "BRYME Writers", "url": BASE + "/", "description": "Practical writing guides, browser-based tools, a submission tracker and researched publication-market records."},
         {"@context": "https://schema.org", "@type": "Organization", "name": "BRYME", "url": BASE + "/", "founder": {"@type": "Person", "name": "Ibrahim Sodiq", "url": BASE + "/author/ibrahim-sodiq/"}},
     ]
-    write("/", page_wf(title="BRYME Writers: writing guides, tools & opportunities",
-                       description=f"A writing desk with {len(WRITING)} researched markets, {len(GUIDES)} practical guides and {len(TOOLS)} free tools. Learn, pitch, submit and track your writing work with BRYME.",
+    write("/", page_wf(title="BRYME Writers: writing guides, tools and paying markets",
+                       description=f"A writing desk with {len(WRITING)} researched markets, {len(GUIDES)} practical guides and {len(TOOLS)} free tools. Find a publication, read what it pays, and send the right pitch.",
                        route="/", current="", body=body, schema_data=structured,
                        head_extra='<link rel="stylesheet" href="/assets/articles.css">'))
 

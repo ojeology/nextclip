@@ -433,12 +433,22 @@ def nav(current: str = "") -> str:
             ("/catalogue/#cat-markets", "Markets"), ("/catalogue/#cat-guides", "Guides"),
             ("/catalogue/#cat-tools", "Tools"), ("/catalogue/#cat-essays", "Essays"),
             ("/catalogue/#cat-articles", "Articles"), ("/catalogue/#cat-desk", "The desk itself")]),
+        # The house method belongs in the primary navigation, not only in the
+        # footer: a reader deciding whether to trust a rate should be able to
+        # reach the account of how the desk is put together from any page. It
+        # points at the existing /writers/about/ page (restyled in R3), not a
+        # new route and not an anchor on the landing page.
+        ("about", "/about/", "About BRYME", [
+            ("/about/", "About the desk"), ("/verification/", "What statuses mean"),
+            ("/editorial-policy/", "Editorial policy"), ("/corrections/", "Corrections"),
+            ("/contact/", "Contact")]),
     ]
     # Long labels read better on a laptop, short ones fit a phone. The long label
     # stays the only text in the DOM (so the accessible name and the navigation
     # audit both see one string); the short one is an attribute that CSS turns
     # into the visible label under 900px.
-    SHORT = {"Learn to write": "Learn", "Catalogue": "Index"}
+    SHORT = {"Learn to write": "Learn", "Catalogue": "Index", "About BRYME": "About",
+             "BRYME Articles": "Articles"}
     for key, href, label, children in MEGA:
         aria = ' aria-current="page"' if key == current else ""
         cls = ' class="nav-cta"' if key == "writing" else ""
@@ -925,7 +935,7 @@ def page_wf(*, title: str, description: str, route: str, current: str, body: str
 <html lang="en-NG"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f2e8">
+<meta name="theme-color" content="#f4efe5">
 <meta name="color-scheme" content="light dark">
 <script src="/assets/theme.js"></script>
 <title>{esc(title)}</title>
@@ -941,6 +951,7 @@ def page_wf(*, title: str, description: str, route: str, current: str, body: str
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any">
 {head_extra}
 <link rel="stylesheet" href="/assets/bryme-v2.css">
+<link rel="stylesheet" href="/assets/bryme-r3.css">
 {schema(site_graph)}
 {schema(structured)}{schema(schema_extra) if schema_extra else ""}
 </head><body>{nav(current)}<main id="main">{body}</main>{mobile_nav(current)}{drawer(current)}<script src="/assets/site-nav.js" defer></script><script src="/assets/level-filter.js" defer></script><script src="/assets/purpose-finder.js" defer></script>{body_scripts}{follow_strip()}{footer()}</body></html>'''
@@ -949,13 +960,19 @@ def page_wf(*, title: str, description: str, route: str, current: str, body: str
 # ---------------------------------------------------------------------------
 # Status helpers
 # ---------------------------------------------------------------------------
+def dot(state: str) -> str:
+    """The status dot, drawn in CSS. The label beside it spells the state out,
+    so colour reinforces the words instead of carrying them alone."""
+    return f'<span class="vdot is-{state}" aria-hidden="true"></span>'
+
+
 STATUS_ROBOTS = {
-    "open":   ("🟢 Currently accepting",            "accepting",  "open"),
-    "rolling":("🟢 Rolling submissions",            "rolling",    "open"),
-    "upcoming":("🟡 Opens soon",                    "upcoming",   "unknown"),
-    "deadline":("🟡 Limited window",                "limited",    "unknown"),
-    "closed": ("🔴 Currently closed",               "closed",     "closed"),
-    "unknown":("🟡 Information needs verification", "needs-verification", "unknown"),
+    "open":   (dot("open") + "Currently accepting", "accepting", "open"),
+    "rolling":(dot("open") + "Rolling submissions", "rolling", "open"),
+    "upcoming":(dot("soon") + "Opens soon", "upcoming", "unknown"),
+    "deadline":(dot("soon") + "Limited window", "limited", "unknown"),
+    "closed": (dot("closed") + "Currently closed", "closed", "closed"),
+    "unknown":(dot("unknown") + "Information needs verification", "needs-verification", "unknown"),
 }
 
 
@@ -1005,8 +1022,11 @@ def status_of(rec: dict) -> tuple[str, str, str]:
 
 
 def status_badge(rec: dict) -> str:
+    """The status pill. `label` already carries its own dot span, so it is not
+    escaped here (it would print as text); everything in it is a literal
+    written in this file, never a record field."""
     label, cls, _ = status_of(rec)
-    return f'<span class="verify-badge {cls}">{esc(label)}</span>'
+    return f'<span class="verify-badge {cls}">{label}</span>'
 
 
 def verify_badge(rec: dict) -> str:
@@ -1014,10 +1034,13 @@ def verify_badge(rec: dict) -> str:
     ex = rec.get("editorExperience") or {}
     st = ex.get("status")
     if not ex.get("applied"):
-        return '<span class="verify-badge board-listed">🟡 Research only</span>'
-    m = {"submitted": "🔵 Submitted", "accepted": "🟢 Accepted", "accepted-scheduled": "🟢 Accepted, scheduled",
-         "published": "📖 Published", "paid": "💰 Paid", "rejected": "🔴 Rejected", "closed": "⚪ Closed"}
-    return f'<span class="verify-badge verify">{m.get(st, st or "🔵 Submitted")}</span>'
+        return '<span class="verify-badge board-listed">' + dot("soon") + 'Research only</span>'
+    m = {"submitted": dot("unknown") + "Submitted", "accepted": dot("open") + "Accepted",
+         "accepted-scheduled": dot("open") + "Accepted, scheduled",
+         "published": dot("open") + "Published", "paid": dot("open") + "Paid",
+         "rejected": dot("closed") + "Rejected", "closed": dot("unknown") + "Closed"}
+    label = m.get(st) or dot("unknown") + "Submitted"
+    return f'<span class="verify-badge verify">{label}</span>'
 
 
 def pub_card(rec: dict, heading: str = "h2") -> str:
@@ -3406,7 +3429,7 @@ def _prose_list(label: str, text: str | None) -> str:
 def _timeline(rec: dict) -> str:
     ex = rec.get("editorExperience") or {}
     if not ex.get("applied"):
-        return ('<section class="section"><div class="notice"><strong>🟡 Research only.</strong> '
+        return ('<section class="section"><div class="notice"><strong>' + dot("soon") + 'Research only.</strong> '
                 'BRYME has researched this opportunity but has not yet submitted to it. Nothing here should be read as '
                 'a claim of acceptance, publication or payment.</div></section>')
     stages = ex.get("stages") or {}
@@ -3435,33 +3458,33 @@ def verification_legend_page() -> None:
     wherever they meet it, and colour must never be the only signal.
     """
     rows = [
-        ("🟢", "Currently accepting", "accepting",
+        (dot("open"), "Currently accepting", "accepting",
          "The publication's own guideline said submissions were open on the date shown in “Last verified”. It is a timestamp, not a promise — always confirm on the official page before you pitch."),
-        ("🟢", "Rolling submissions", "rolling",
+        (dot("open"), "Rolling submissions", "rolling",
          "The publication accepts work year-round rather than in windows. Still check the guideline: rolling markets close without notice."),
-        ("🟡", "Opens soon", "upcoming",
+        (dot("soon"), "Opens soon", "upcoming",
          "A future window has been announced. Note the date and prepare the pitch now."),
-        ("🟡", "Limited window", "limited",
+        (dot("soon"), "Limited window", "limited",
          "Submissions are open only for a stated period. Check the closing date on the official guideline."),
-        ("🟡", "Information needs verification", "needs-verification",
+        (dot("soon"), "Information needs verification", "needs-verification",
          "BRYME could not confirm the current state from the official guideline. Treat the details as unconfirmed until reverified."),
-        ("🔴", "Currently closed", "closed",
+        (dot("closed"), "Currently closed", "closed",
          "The guideline said submissions were closed when BRYME last checked. Many publications reopen — the record stays up so you can watch for it."),
     ]
     exp = [
-        ("🟡", "Research only", "board-listed",
+        (dot("soon"), "Research only", "board-listed",
          "BRYME researched the publication from its own guideline but has <b>not</b> submitted to it. Nothing on the page is a claim of acceptance, publication or payment."),
-        ("🔵", "Submitted", "verify",
+        (dot("unknown"), "Submitted", "verify",
          "BRYME personally sent a pitch or a piece to this publication and is waiting on the outcome."),
-        ("🟢", "Accepted", "verify",
+        (dot("open"), "Accepted", "verify",
          "BRYME pitched and the publication accepted. Payment is a separate step and is only shown once confirmed."),
-        ("📖", "Published", "verify",
+        (dot("open"), "Published", "verify",
          "BRYME's work appeared in the publication."),
-        ("💰", "Paid", "verify",
+        (dot("open"), "Paid", "verify",
          "Payment actually landed. BRYME never marks this from a promise — only from money received."),
-        ("🔴", "Rejected", "verify",
+        (dot("closed"), "Rejected", "verify",
          "BRYME submitted and was turned down. These stay published: a rejection is useful information about a market."),
-        ("⚪", "Closed", "verify",
+        (dot("unknown"), "Closed", "verify",
          "BRYME's own journey with this publication ended without a decision — usually because the market closed."),
     ]
 
@@ -3897,8 +3920,8 @@ def tested_page() -> None:
         table = f'<table class="pub-table"><thead><tr><th>Publication</th><th>BRYME status</th><th>Payment</th><th>Page</th></tr></thead><tbody>{rows}</tbody></table>'
     else:
         table = '<p>BRYME has not yet submitted to any opportunity. When it does, this page will show the complete, honest record.</p>'
-    statuses = [("🟡", "Research only"), ("🔵", "Submitted"), ("🟢", "Accepted"),
-                ("📖", "Published"), ("💰", "Paid"), ("🔴", "Rejected"), ("⚪", "Closed")]
+    statuses = [(dot("soon"), "Research only"), (dot("unknown"), "Submitted"), (dot("open"), "Accepted"),
+                (dot("open"), "Published"), (dot("open"), "Paid"), (dot("closed"), "Rejected"), (dot("unknown"), "Closed")]
     legend = "".join(f'<div class="trust-item"><span class="trust-icon">{e}</span>{lab}</div>' for e, lab in statuses)
     body = f'''<div class="wrap"><nav class="breadcrumb"><a href="/">Home</a> / BRYME Tested</nav>
 <section class="page-hero"><p class="kicker"><span class="kicker-dot"></span>Firsthand verification</p>

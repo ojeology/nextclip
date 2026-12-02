@@ -136,7 +136,16 @@ async function ready(url) {
 
       for (const route of ROUTES) {
         const label = `${theme} ${vp.name} ${route}`;
-        await page.goto(base + route, { waitUntil: "networkidle", timeout: 20000 });
+        /* The same empty-render flake validate-browser.js documents (it retries a
+           route when title/H1/text are missing). When it lands here every colour
+           sample is absent and the run reports a single unexplained failure, so
+           this retries once on the same signal before measuring anything. */
+        for (let attempt = 0; attempt < 2; attempt++) {
+          await page.goto(base + route, { waitUntil: "networkidle", timeout: 20000 });
+          const rendered = await page.evaluate(() =>
+            document.querySelector("h1") || (document.querySelector("main") || {}).innerText);
+          if (rendered) break;
+        }
         const painted = await page.evaluate(() =>
           document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
         check(painted === theme,
