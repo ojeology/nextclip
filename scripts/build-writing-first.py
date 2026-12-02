@@ -3110,6 +3110,17 @@ def _docket_row(label: str, value: str, note: str = "", state: str = "") -> str:
             f'<dd><b>{value}</b>{note_html}</dd></div>')
 
 
+def docket_gap_count(rec: dict) -> int:
+    """How many of the nine questions this record leaves unanswered.
+
+    Computed by the same docket() call that prints the figure at the foot of
+    the page, so the hero summary and the docket can never disagree. Kept as a
+    thin wrapper so the hero line cannot become a second source of truth.
+    """
+    block = docket(rec)
+    return block.count('class="docket-row gap"')
+
+
 def docket(rec: dict) -> str:
     """The nine answers, and the honest list of what is missing.
 
@@ -3738,12 +3749,27 @@ def pub_page(rec: dict) -> None:
 <div class="notice"><strong>Safety note.</strong> Never pay to submit your work. A legitimate publication does not ask writers to pay a fee or provide identity documents to be considered. If you are asked to, do not proceed.</div>'''
 
     pitch_route, pitch_keep = _pitch_channel(rec)
+    # The most consequential fact about a record is how much of it is missing,
+    # and it was buried 1,100px down under the grid. Printed once at the hero,
+    # from the docket's own block, so the two can never disagree.
+    _gaps = docket_gap_count(rec)
+    if _gaps:
+        _tail = (f"all {_DOCKET_WORD} questions" if _gaps == N_DOCKET
+                 else f"{_gaps} of the {_DOCKET_WORD}")
+        hero_gap = (f'<p class="hero-gap"><b>Before you rely on this</b> '
+                    f'<span>This publication leaves {_tail} unanswered. '
+                    f'<a href="#docket">See which ones in the docket</a>.</span></p>')
+    else:
+        hero_gap = (f'<p class="hero-gap"><b>Complete record</b> <span>All {_DOCKET_WORD} '
+                    f'docket questions are answered for this publication. '
+                    f'<a href="#docket">Read the docket</a>.</span></p>')
     body = f'''<div class="wrap"><nav class="breadcrumb"><a href="/">Home</a> / <a href="/writing/">Writing opportunities</a> / {pub}</nav>
 <section class="page-hero"><p class="kicker"><span class="kicker-dot"></span>{esc(topic_display)}</p>
 <h1>{esc(rec['publication'])}</h1>
 <p>{esc(rec.get('excerpt') or rec.get('title') or '')}</p>
 <p class="source-line">{status_badge(rec)} <span class="verify-badge {cls}">Verified {esc((rec.get('lastVerified') or TODAY)[:7])}</span> <span class="byline">Researched by <a href="/author/ibrahim-sodiq/">BRYME Editorial Desk</a>.</span></p>
 {expiry_notice(rec)}
+{hero_gap}
 </section>
 {docket(rec)}
 <div class="wrap two-col"><div>{_facts(rec)}</div><div>{_timeline(rec)}</div></div>

@@ -299,6 +299,41 @@ html[data-theme="dark"] .main-nav .home-link svg { stroke: var(--navy); }
 .verify-badge .vdot { margin-right: 6px; }
 .trust-icon .vdot { width: 11px; height: 11px; margin: 0; }
 
+/* ---------- 7a. Dossier: the docket reads ---------------------------
+   Measured on /writers/writing/the-republic/ at 1440px: the docket notes ran
+   to 93 characters a line, because a 118px label column plus 44px of column
+   gap inside a 1,200px panel left too little for 13.5px text. 66 is the
+   comfortable ceiling. Widening the label column and lifting the notes to
+   14.5px brings it to ~66 without touching the two-column grid the rows
+   depend on (the gate counts 9 rows and their order).
+   Line-height stays generous: this text is scanned for one answer, not read
+   through. */
+.docket-grid { gap: 0 30px; }
+.docket-row { grid-template-columns: 132px minmax(0, 1fr); gap: 0 16px; }
+.docket-row dt { font-size: 10px; letter-spacing: .07em; }
+.docket-note { font-size: 14.5px; line-height: 1.62; }
+.docket-lede { font-size: 15.5px; }
+.docket-gaps p { font-size: 14.5px; }
+.docket-gaps li { font-size: 14.5px; }
+
+/* The gap summary, where it belongs: a writer decides at the hero whether a
+   record is complete enough to act on, not 1,100px further down. This is the
+   same count the docket states at its foot, printed once more as a link - not
+   a second, independently computed figure that could drift from it. */
+.hero-gap {
+  margin: 18px 0 0; padding: 11px 15px; max-width: 760px;
+  border: 1px solid var(--line-strong, #cbbfa5); border-left: 3px solid var(--brass, #8a6a3b);
+  background: var(--paper-3, #efe9dc); font-size: 14.5px; line-height: 1.5;
+  color: var(--ink-soft, #5a5347);
+}
+/* The label leads the sentence rather than sitting over it: as a flex row the
+   two halves stacked into a three-line block at 1440px. */
+.hero-gap b { color: var(--ink, #1f1c17); font-weight: 700; }
+/* Source line: space-between was spreading three short items across 769px,
+   which read as three unrelated columns. They are one provenance line. */
+.source-line { justify-content: flex-start; flex-wrap: wrap; gap: 10px 16px; }
+.hero-gap a { color: inherit; text-underline-offset: 2px; }
+
 /* ---------- 7b. Dossier: how to pitch ----------
    The two lines that answer "where does this go" and "what will catch me"
    carry more weight than the generic advice under them, so they are set as
