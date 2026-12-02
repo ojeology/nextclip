@@ -299,6 +299,22 @@ html[data-theme="dark"] .main-nav .home-link svg { stroke: var(--navy); }
 .verify-badge .vdot { margin-right: 6px; }
 .trust-icon .vdot { width: 11px; height: 11px; margin: 0; }
 
+/* ---------- 7b. Dossier: how to pitch ----------
+   The two lines that answer "where does this go" and "what will catch me"
+   carry more weight than the generic advice under them, so they are set as
+   an answer rather than a paragraph: a rule down the left, room to breathe,
+   and a smaller voice for the next-step links so they read as exits. */
+.prose .pitch-lead {
+  margin: 0 0 14px; padding: 14px 18px; border-left: 3px solid var(--oak, #6b4f32);
+  background: var(--paper-3, #efe9dc); line-height: 1.55;
+}
+.prose .pitch-lead b { color: var(--ink, #1f1c17); }
+.prose .pitch-next {
+  margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line, #d9d0bd);
+  font-size: 15px; color: var(--ink-soft, #5a5347);
+}
+.prose .pitch-next a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
 /* ---------- 7c. Section navs ----------
    A subject bar wider than the screen has to lose an end: 22 links, 2,257px,
    on a 1,440px laptop. site-nav.js parks the current link just inside the

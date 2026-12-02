@@ -3611,6 +3611,78 @@ def _meta_desc(text: str, limit: int = 158) -> str:
     return res if res.endswith((".", "!", "?", "…")) else res + "…"
 
 
+def _host(url: str) -> str:
+    try:
+        from urllib.parse import urlsplit
+        h = urlsplit(url).hostname or ""
+        return h[4:] if h.startswith("www.") else h
+    except Exception:
+        return ""
+
+
+def _pitch_channel(rec: dict) -> tuple:
+    """Where a pitch for THIS record actually goes, and the requirement most
+    likely to sink one. Both derived from the record only.
+
+    Replaces a nine-step pitch template that was byte-identical on all 304
+    records ("Where a pitch is required, this is the general pattern BRYME
+    recommends"), so every dossier read the same whether the publication wanted
+    a form, an email with clips, or nothing at all. Nothing here is invented:
+    where the record is silent the page says so instead of guessing.
+    """
+    from urllib.parse import urlsplit
+    method = rec.get("applyMethod") or ""
+    apply_url = rec.get("applyUrl") or ""
+    apply_email = rec.get("applyEmail") or ""
+    official = rec.get("officialUrl") or ""
+    pub = rec.get("publication") or "this publication"
+    email_ok = bool(apply_email) or "email" in method.lower()
+    if apply_url and not email_ok:
+        host = ""
+        try:
+            host = urlsplit(apply_url).hostname or ""
+        except Exception:
+            host = ""
+        if host.startswith("www."):
+            host = host[4:]
+        route = (f"<b>A form, not an email.</b> Submit through the publication's own form at "
+                 f"<a href=\"{esc(apply_url)}\">{esc(host or apply_url)}</a>. The record shows no "
+                 f"route that reads unsolicited email pitches, and a pitch sent down the wrong "
+                 f"channel is the cheapest way to be ignored.")
+    elif apply_email:
+        route = (f"<b>Email.</b> Send to <code>{esc(apply_email)}</code>. Put the idea in the "
+                 f"subject line, not just the word pitch: an editor working through a full inbox "
+                 f"reads the subject first.")
+    elif email_ok:
+        where = (f'<a href="{esc(official)}">the official page</a>' if official
+                 else "the official page")
+        route = (f"<b>Email.</b> The guideline asks for a pitch by email but the record does not "
+                 f"pin an address. {where} is where to confirm it.")
+    else:
+        route = (f"<b>Channel unrecorded.</b> The record does not say whether {esc(pub)} reads "
+                 f"email pitches or only accepts form submissions. Confirm on the official page "
+                 f"before sending anything. BRYME does not invent a route.")
+    # A "requirement" in the data is often an instruction ("Sign in or create an
+    # account"), which would be a lie under the heading "most likely to catch
+    # you". Only a CONSTRAINT earns that line: something with a limit, a length,
+    # a fee, an exclusion. If the record names none, the line is dropped rather
+    # than filled with the first item in the list.
+    CONSTRAINT = ("no more than", "not accept", "at a time", "word count", "words",
+                  "maximum", "minimum", "max ", "limit", "length", "fee",
+                  "deadline", "cannot", "can not", "single document",
+                  "one submission", "per submission", "per issue", "cap ")
+    keep = ""
+    for r in (rec.get("requirements") or []):
+        t = str(r).strip()
+        low = t.lower()
+        if len(t) > 12 and any(k in low for k in CONSTRAINT):
+            if not t.endswith((".", "!", "?")):
+                t += "."
+            keep = f"<b>The requirement most likely to catch you.</b> {esc(t)}"
+            break
+    return route, keep
+
+
 def pub_page(rec: dict) -> None:
 
     slug = rec["slug"]
@@ -3665,6 +3737,7 @@ def pub_page(rec: dict) -> None:
 {_list('What the guideline asks you to prepare', how) if how else ''}
 <div class="notice"><strong>Safety note.</strong> Never pay to submit your work. A legitimate publication does not ask writers to pay a fee or provide identity documents to be considered. If you are asked to, do not proceed.</div>'''
 
+    pitch_route, pitch_keep = _pitch_channel(rec)
     body = f'''<div class="wrap"><nav class="breadcrumb"><a href="/">Home</a> / <a href="/writing/">Writing opportunities</a> / {pub}</nav>
 <section class="page-hero"><p class="kicker"><span class="kicker-dot"></span>{esc(topic_display)}</p>
 <h1>{esc(rec['publication'])}</h1>
@@ -3687,19 +3760,22 @@ def pub_page(rec: dict) -> None:
 <h2>How to write for them</h2>
 <p><b>Official requirement:</b> always follow the publication's own guideline exactly.</p>
 <p><b>BRYME's practical advice:</b> write for the publication's audience, use a clear structure, keep paragraphs short, lead with a specific angle, and confirm the word count before submitting. These are practical suggestions — they are <em>not</em> the publication's official rules.</p>
-<h2>How to pitch</h2>
-<p>Where a pitch is required, this is the general pattern BRYME recommends — always adapt it to the publication's guideline.</p>
+<h2>How to pitch this one</h2>
+<p class="pitch-lead">{pitch_route}</p>
+{f'<p class="pitch-lead">{pitch_keep}</p>' if pitch_keep else ''}
+<p>Where to send it, what to prepare and what the publication says it wants are in the docket
+and in <em>How to submit</em> above. What follows is BRYME's advice for a first pitch to <em>any</em>
+publication. It is not their rule, and their guideline overrides it line by line.</p>
 <ol class="steps">
-<li>Research the publication and read several recent pieces.</li>
-<li>Choose a specific idea that fits their beat and audience.</li>
-<li>Write a concise subject line naming your idea.</li>
-<li>Introduce yourself in one or two lines (who you are, where you publish).</li>
-<li>Explain the proposed piece in a short paragraph — angle, structure, length.</li>
-<li>Say why it fits this publication.</li>
-<li>Include 2–3 relevant clips or links.</li>
-<li>Close professionally and thank them for their time.</li>
-<li>Send through the official channel only.</li>
+<li>Read three pieces the publication ran this year and be able to say what your idea adds to them.</li>
+<li>Name the idea in the subject line, with its format: an essay, a review, a reported feature.</li>
+<li>One paragraph on the idea, one on why it belongs in <em>this</em> publication, one on who you are and where you have published.</li>
+<li>Give the word count, and the date you can deliver if timing matters.</li>
+<li>Send through the channel named above, not the one that is easiest.</li>
 </ol>
+<p class="pitch-next">Next: <a href="/writers/guides/how-to-write-a-pitch/">how to write the pitch itself</a> ·
+<a href="/writers/guides/when-to-follow-up-on-a-pitch/">when to follow up</a> ·
+<a href="/writers/learn/writing-for-publication/how-to-handle-a-rejection/">if it comes back a no</a>.</p>
 {submit_block}
 <h2>What happens after submission</h2>
 <p><b>Expected response:</b> {esc(resp.get('label') or 'Not stated — BRYME does not invent a response time.')}</p>
