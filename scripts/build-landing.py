@@ -650,6 +650,13 @@ html[data-theme=dark] .kicker{{background:#1a212c;color:#d0aa52;border-color:rgb
 </style>
 <link rel="stylesheet" href="/assets/articles-enter.css">
 <link rel="stylesheet" href="/assets/house-shelf.css">
+<!-- The brand layer. Every other page on the site links this (726 of 732); the
+     front door did not, so thebryme.com/ was the one address still rendering in
+     the pre-rebuild palette while /writers/ and all 724 pages under it showed
+     R3. That is precisely the page a first-time reader lands on. It defines the
+     paper/ink/brass tokens and the self-hosted type; the house page's own rules
+     here come after it and still win where they overlap. -->
+<link rel="stylesheet" href="/assets/bryme-r3.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
