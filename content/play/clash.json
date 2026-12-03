@@ -1,0 +1,548 @@
+[
+ {
+  "kind": "spelling",
+  "prompt": "Which spelling is correct in British usage?",
+  "options": [
+   "Colour",
+   "Coulor",
+   "Colur",
+   "Collor"
+  ],
+  "correct": 0,
+  "why": "British and Commonwealth English use 'colour'; American English uses 'color'. Both are correct - it depends on the audience, not on being right.",
+  "difficulty": 1,
+  "id": 0
+ },
+ {
+  "kind": "odd",
+  "prompt": "Which word does not belong?",
+  "options": [
+   "Metre",
+   "Kilogram",
+   "Litre",
+   "Meter"
+  ],
+  "correct": 0,
+  "why": "Metre and meter are the same unit (British and American spellings of length). Kilogram measures mass, litre measures volume. 'Meter' also means a measuring device or poetic rhythm.",
+  "difficulty": 3,
+  "id": 1
+ },
+ {
+  "kind": "spelling",
+  "prompt": "Which spelling is correct?",
+  "options": [
+   "Definitely",
+   "Definately",
+   "Definitly",
+   "Defenitely"
+  ],
+  "correct": 0,
+  "why": "Definitely comes from 'finite' - the word 'finite' is hiding inside it.",
+  "difficulty": 1,
+  "id": 2
+ },
+ {
+  "kind": "grammar",
+  "prompt": "Which sentence is grammatically correct?",
+  "options": [
+   "She and I went to the market.",
+   "Her and me went to the market.",
+   "She and me went to the market.",
+   "Her and I went to the market."
+  ],
+  "correct": 0,
+  "why": "The subject takes the subject pronouns: 'She and I'. Test by removing the other person - 'I went' works, 'me went' does not.",
+  "difficulty": 1,
+  "id": 3
+ },
+ {
+  "kind": "spelling",
+  "prompt": "Which spelling is correct?",
+  "options": [
+   "Separate",
+   "Seperate",
+   "Sperate",
+   "Seperete"
+  ],
+  "correct": 0,
+  "why": "Separate has 'a rat' in the middle: se-para-te. One of the most misspelled words in English.",
+  "difficulty": 1,
+  "id": 4
+ },
+ {
+  "kind": "meaning",
+  "prompt": "What does 'astute' mean?",
+  "options": [
+   "Quick to notice what matters",
+   "Physically strong",
+   "Well educated",
+   "Very wealthy"
+  ],
+  "correct": 0,
+  "why": "Astute means sharp in judgement. An astute reader notices what the writer tried to hide.",
+  "difficulty": 2,
+  "id": 5
+ },
+ {
+  "kind": "meaning",
+  "prompt": "What does 'ubiquitous' mean?",
+  "options": [
+   "Found everywhere",
+   "Very rare",
+   "Extremely old",
+   "Lightly built"
+  ],
+  "correct": 0,
+  "why": "Ubiquitous means present everywhere at once, from the Latin ubique, 'everywhere'.",
+  "difficulty": 1,
+  "id": 6
+ },
+ {
+  "kind": "spelling",
+  "prompt": "Which spelling is correct?",
+  "options": [
+   "Occurrence",
+   "Occurence",
+   "Ocurrence",
+   "Occurrance"
+  ],
+  "correct": 0,
+  "why": "Occurrence has two c's, two r's and two e's. Occur + ence doubles the r.",
+  "difficulty": 2,
+  "id": 7
+ },
+ {
+  "kind": "meaning",
+  "prompt": "What does 'laconic' mean?",
+  "options": [
+   "Using very few words",
+   "Speaking very loudly",
+   "Writing at great length",
+   "Refusing to answer"
+  ],
+  "correct": 0,
+  "why": "Laconic means brief, sometimes to the point of seeming cold. A laconic reply is short.",
+  "difficulty": 2,
+  "id": 8
+ },
+ {
+  "kind": "odd",
+  "prompt": "Which word does not belong?",
+  "options": [
+   "Candid",
+   "Frank",
+   "Sincere",
+   "Evasive"
+  ],
+  "correct": 0,
+  "why": "Evasive is the opposite of the other three, which all mean open and direct.",
+  "difficulty": 1,
+  "id": 9
+ },
+ {
+  "kind": "odd",
+  "prompt": "Which word does not belong?",
+  "options": [
+   "Colour",
+   "Triangle",
+   "Square",
+   "Circle"
+  ],
+  "correct": 0,
+  "why": "Colour is a property; the others are shapes.",
+  "difficulty": 1,
+  "id": 10
+ },
+ {
+  "kind": "meaning",
+  "prompt": "What does 'pragmatic' mean?",
+  "options": [
+   "Practical rather than idealistic",
+   "Doubtful",
+   "Overly emotional",
+   "Following rules strictly"
+  ],
+  "correct": 0,
+  "why": "Pragmatic means dealing with things sensibly as they are, not as you wish they were.",
+  "difficulty": 1,
+  "id": 11
+ },
+ {
+  "kind": "synonym",
+  "prompt": "Choose the ANTONYM of 'transparent'.",
+  "options": [
+   "Opaque",
+   "Clear",
+   "Visible",
+   "Honest"
+  ],
+  "correct": 0,
+  "why": "Opaque means not able to be seen through - the direct opposite of transparent.",
+  "difficulty": 1,
+  "id": 12
+ },
+ {
+  "kind": "strength",
+  "prompt": "Which word best replaces 'very big' in 'a ___ mountain'?",
+  "options": [
+   "Towering",
+   "Sizable",
+   "Middling",
+   "Noticeable"
+  ],
+  "correct": 0,
+  "why": "Towering carries height and scale; 'sizable' is neutral and vague.",
+  "difficulty": 2,
+  "id": 13
+ },
+ {
+  "kind": "spelling",
+  "prompt": "Which spelling is correct?",
+  "options": [
+   "Necessary",
+   "Neccessary",
+   "Necesary",
+   "Necessery"
+  ],
+  "correct": 0,
+  "why": "Necessary: one c, two s's. Mnemonic - a shirt has one collar and two sleeves.",
+  "difficulty": 1,
+  "id": 14
+ },
+ {
+  "kind": "synonym",
+  "prompt": "Choose the ANTONYM of 'concise'.",
+  "options": [
+   "Verbose",
+   "Brief",
+   "Succinct",
+   "Short"
+  ],
+  "correct": 0,
+  "why": "Verbose means using more words than needed - the opposite of concise.",
+  "difficulty": 2,
+  "id": 15
+ },
+ {
+  "kind": "grammar",
+  "prompt": "Which sentence is correct?",
+  "options": [
+   "I have drunk three cups of tea.",
+   "I have drank three cups of tea.",
+   "I have drink three cups of tea.",
+   "I has drunk three cups of tea."
+  ],
+  "correct": 0,
+  "why": "The past participle of drink is 'drunk' - 'I drank' is simple past, 'I have drunk' is perfect.",
+  "difficulty": 1,
+  "id": 16
+ },
+ {
+  "kind": "strength",
+  "prompt": "Which word is strongest for 'very, very hungry'?",
+  "options": [
+   "Famished",
+   "Hungry",
+   "Peckish",
+   "Uncomfortable"
+  ],
+  "correct": 0,
+  "why": "Famished means extremely hungry. 'Peckish' is the opposite end - slightly hungry.",
+  "difficulty": 1,
+  "id": 17
+ },
+ {
+  "kind": "meaning",
+  "prompt": "What does 'ambiguous' mean?",
+  "options": [
+   "Open to more than one meaning",
+   "Completely clear",
+   "Written in code",
+   "Factually wrong"
+  ],
+  "correct": 0,
+  "why": "Ambiguous means two or more readings are possible. It is about possibility, not error.",
+  "difficulty": 2,
+  "id": 18
+ },
+ {
+  "kind": "synonym",
+  "prompt": "Which word is closest in meaning to 'obstinate'?",
+  "options": [
+   "Stubborn",
+   "Flexible",
+   "Cheerful",
+   "Careless"
+  ],
+  "correct": 0,
+  "why": "Obstinate means stubbornly refusing to change course.",
+  "difficulty": 2,
+  "id": 19
+ },
+ {
+  "kind": "strength",
+  "prompt": "Which word is strongest for a 'very heavy' rain?",
+  "options": [
+   "Torrential",
+   "Steady",
+   "Persistent",
+   "Unwelcome"
+  ],
+  "correct": 0,
+  "why": "Torrential rain pours in torrents - it describes volume, not duration.",
+  "difficulty": 1,
+  "id": 20
+ },
+ {
+  "kind": "synonym",
+  "prompt": "Which word is closest in meaning to 'abundant'?",
+  "options": [
+   "Plentiful",
+   "Scarce",
+   "Precious",
+   "Fragile"
+  ],
+  "correct": 0,
+  "why": "Abundant means existing in large quantities - plentiful. Scarce is its antonym.",
+  "difficulty": 1,
+  "id": 21
+ },
+ {
+  "kind": "meaning",
+  "prompt": "What does 'ephemeral' mean?",
+  "options": [
+   "Lasting a very short time",
+   "Extremely valuable",
+   "Difficult to see",
+   "Written by hand"
+  ],
+  "correct": 0,
+  "why": "Ephemeral describes something short-lived: an ephemeral trend, or the ephemeral mayfly.",
+  "difficulty": 2,
+  "id": 22
+ },
+ {
+  "kind": "grammar",
+  "prompt": "Which sentence is correct?",
+  "options": [
+   "Between you and me, the plan is risky.",
+   "Between you and I, the plan is risky.",
+   "Between yourself and me, the plan is risky.",
+   "Between you and myself, the plan is risky."
+  ],
+  "correct": 0,
+  "why": "'Between' is a preposition, so it takes object pronouns: 'me', not 'I'.",
+  "difficulty": 1,
+  "id": 23
+ },
+ {
+  "kind": "spelling",
+  "prompt": "In American usage, which is correct?",
+  "options": [
+   "Organize",
+   "Organise",
+   "Organizee",
+   "Organisee"
+  ],
+  "correct": 0,
+  "why": "American English uses -ize (organize); British and Commonwealth English commonly use -ise (organise). Neither is a mistake.",
+  "difficulty": 2,
+  "id": 24
+ },
+ {
+  "kind": "synonym",
+  "prompt": "Which word is closest in meaning to 'prudent'?",
+  "options": [
+   "Cautious",
+   "Reckless",
+   "Bold",
+   "Impulsive"
+  ],
+  "correct": 0,
+  "why": "Prudent means acting with care for the future - cautious, but specifically about consequence.",
+  "difficulty": 2,
+  "id": 25
+ },
+ {
+  "kind": "meaning",
+  "prompt": "What does 'frugal' mean?",
+  "options": [
+   "Careful with money",
+   "Unable to save",
+   "Very wealthy",
+   "Reckless with money"
+  ],
+  "correct": 0,
+  "why": "Frugal means economical. A frugal meal is simple but sufficient - not stingy.",
+  "difficulty": 1,
+  "id": 26
+ },
+ {
+  "kind": "meaning",
+  "prompt": "What does 'reticent' mean?",
+  "options": [
+   "Unwilling to speak freely",
+   "Eager to argue",
+   "Easily confused",
+   "Very generous"
+  ],
+  "correct": 0,
+  "why": "Reticent means inclined to keep quiet. It is about willingness to speak, not shyness.",
+  "difficulty": 2,
+  "id": 27
+ },
+ {
+  "kind": "meaning",
+  "prompt": "What does 'candid' mean?",
+  "options": [
+   "Truthful and direct",
+   "Carefully hidden",
+   "Extremely formal",
+   "Uncertain"
+  ],
+  "correct": 0,
+  "why": "Candid means frank and open. A candid photograph is one taken without posing.",
+  "difficulty": 1,
+  "id": 28
+ },
+ {
+  "kind": "meaning",
+  "prompt": "What does 'conscientious' mean?",
+  "options": [
+   "Careful to do things properly",
+   "Always cheerful",
+   "Quick to judge",
+   "Easily distracted"
+  ],
+  "correct": 0,
+  "why": "Conscientious means governed by a sense of duty to do a job well.",
+  "difficulty": 1,
+  "id": 29
+ },
+ {
+  "kind": "synonym",
+  "prompt": "Which word is closest in meaning to 'diligent'?",
+  "options": [
+   "Industrious",
+   "Idle",
+   "Casual",
+   "Carefree"
+  ],
+  "correct": 0,
+  "why": "Diligent means showing persistent effort - industrious carries the same idea.",
+  "difficulty": 1,
+  "id": 30
+ },
+ {
+  "kind": "synonym",
+  "prompt": "Choose the ANTONYM of 'generous'.",
+  "options": [
+   "Miserly",
+   "Kind",
+   "Open",
+   "Liberal"
+  ],
+  "correct": 0,
+  "why": "Miserly means extremely unwilling to give or spend - the antonym of generous.",
+  "difficulty": 1,
+  "id": 31
+ },
+ {
+  "kind": "spelling",
+  "prompt": "Which spelling is correct?",
+  "options": [
+   "Accommodate",
+   "Acommodate",
+   "Accomodate",
+   "Accommadate"
+  ],
+  "correct": 0,
+  "why": "Accommodate has two c's and two m's - enough room for everyone, as the mnemonic goes.",
+  "difficulty": 2,
+  "id": 32
+ },
+ {
+  "kind": "strength",
+  "prompt": "Which is the strongest way to say 'he said it was unfair'?",
+  "options": [
+   "He protested that it was unfair.",
+   "He mentioned it was unfair.",
+   "He noted it was unfair.",
+   "He thought it was unfair."
+  ],
+  "correct": 0,
+  "why": "'Protested' conveys active objection; 'mentioned' and 'noted' are deliberately flat.",
+  "difficulty": 2,
+  "id": 33
+ },
+ {
+  "kind": "grammar",
+  "prompt": "Which sentence is correct?",
+  "options": [
+   "He explained it to my colleagues and me.",
+   "He explained it to my colleagues and I.",
+   "He explained it to I and my colleagues.",
+   "He explained it to me and my colleagues."
+  ],
+  "correct": 0,
+  "why": "After a preposition use 'me': 'to my colleagues and me'. Remove the others - 'to me', never 'to I'.",
+  "difficulty": 2,
+  "id": 34
+ },
+ {
+  "kind": "grammar",
+  "prompt": "Which sentence is correct?",
+  "options": [
+   "Neither of the drafts was ready.",
+   "Neither of the drafts were ready.",
+   "Neither of the draft were ready.",
+   "Neither of the drafts is was ready."
+  ],
+  "correct": 0,
+  "why": "'Neither' is singular, so it takes 'was'. This trips up native speakers constantly.",
+  "difficulty": 2,
+  "id": 35
+ },
+ {
+  "kind": "grammar",
+  "prompt": "Which sentence is correct?",
+  "options": [
+   "The team is publishing its report today.",
+   "The team are publishing its report today.",
+   "The team is publishing their report today.",
+   "The team were publishing its report today."
+  ],
+  "correct": 0,
+  "why": "In British English a collective noun can take a plural verb ('the team are'), but then it needs a plural pronoun ('their'). Mixing is the error.",
+  "difficulty": 3,
+  "id": 36
+ },
+ {
+  "kind": "odd",
+  "prompt": "Which word does not belong?",
+  "options": [
+   "Keyboard",
+   "Pencil",
+   "Notebook",
+   "Eraser"
+  ],
+  "correct": 0,
+  "why": "Keyboard is not something you write with by hand. The other three are manual writing tools.",
+  "difficulty": 1,
+  "id": 37
+ },
+ {
+  "kind": "odd",
+  "prompt": "Which word does not belong?",
+  "options": [
+   "Poem",
+   "Novel",
+   "Stanza",
+   "Essay"
+  ],
+  "correct": 0,
+  "why": "A stanza is a part of a poem; the others are whole forms of writing.",
+  "difficulty": 2,
+  "id": 38
+ }
+]

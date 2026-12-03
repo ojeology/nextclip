@@ -39,7 +39,15 @@ NEWS_POLICY = json.loads((ROOT / "content/news-allowlist.json").read_text(encodi
 NEWS_ROUTES = set(NEWS_POLICY["routes"])
 
 
+# Routes that are generated straight into public/ rather than into the routed
+# source tree: /play/ is its own property (build-play.py writes it after the
+# mirror step), so discovery has to look for it where it actually lives.
+PUBLIC_TREES = ("/play/",)
+
+
 def route_file(route: str) -> Path:
+    if route.startswith(PUBLIC_TREES):  # see PUBLIC_TREES above
+        return ROOT / "public" / (route.strip("/") + "/index.html")
     return ROOT / ("index.html" if route == "/" else route.strip("/") + "/index.html")
 
 

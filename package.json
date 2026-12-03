@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "start": "node server/server.js",
-    "build": "set -e; python3 scripts/check-py-compat.py; python3 scripts/build-og-images.py; python3 scripts/build-content-css.py; python3 scripts/expand-author-page.py; python3 scripts/build-writing-first.py; python3 scripts/build-writing-hub.py; python3 scripts/build-articles.py; python3 scripts/build-catalogue.py; python3 scripts/build-discovery.py; python3 scripts/build-landing.py; python3 scripts/build-routing.py; python3 scripts/build-public-dir.py; python3 scripts/fix-writers-lastmod.py; python3 scripts/purge-stale-publish.py; python3 scripts/inject-analytics.py; python3 scripts/inject-breadcrumbs.py; python3 scripts/inject-sources.py; python3 scripts/inject-consent.py; python3 scripts/inject-ads.py; python3 scripts/build-llms-txt.py; python3 scripts/trim-meta-descriptions.py --apply; python3 scripts/fix-stub-canonicals.py",
+    "build": "set -e; python3 scripts/check-py-compat.py; python3 scripts/build-og-images.py; python3 scripts/build-content-css.py; python3 scripts/expand-author-page.py; python3 scripts/build-writing-first.py; python3 scripts/build-writing-hub.py; python3 scripts/build-articles.py; python3 scripts/build-catalogue.py; python3 scripts/build-play.py --stage-only; python3 scripts/build-discovery.py; python3 scripts/build-landing.py; python3 scripts/build-routing.py; python3 scripts/build-public-dir.py; python3 scripts/build-play.py; python3 scripts/fix-writers-lastmod.py; python3 scripts/purge-stale-publish.py; python3 scripts/inject-analytics.py; python3 scripts/inject-breadcrumbs.py; python3 scripts/inject-sources.py; python3 scripts/inject-consent.py; python3 scripts/inject-ads.py; python3 scripts/build-llms-txt.py; python3 scripts/trim-meta-descriptions.py --apply; python3 scripts/fix-stub-canonicals.py",
     "submit:engines": "python3 scripts/ping-search-engines.py",
     "check:domain": "python3 scripts/check-canonical-domain.py",
     "validate": "node scripts/validate-site-quality.js && node scripts/validate-http.js",
@@ -14,7 +14,7 @@
     "validate:contrast": "node scripts/validate-contrast.js",
     "validate:quick": "node scripts/validate-site-quality.js --quick",
     "test:http": "node scripts/validate-http.js",
-    "test": "npm run verify:allowlist && npm run verify:titles && npm run verify:dockets && npm run validate && npm run validate:oppfilter && npm run validate:browser && npm run validate:contrast && npm run check:adsense && npm run check:brand && npm run check:links && npm run check:ai",
+    "test": "npm run verify:allowlist && npm run verify:titles && npm run verify:dockets && npm run validate && npm run validate:oppfilter && npm run validate:browser && npm run validate:contrast && npm run check:adsense && npm run check:brand && npm run check:links && npm run check:ai && npm run check:play",
     "verify:allowlist": "python3 scripts/sync-writing-allowlist.py --check",
     "verify:titles": "python3 scripts/audit_titles.py",
     "verify:dockets": "python3 scripts/audit_dockets.py",
@@ -22,7 +22,9 @@
     "test:ads": "node scripts/test-ad-consent.js",
     "check:brand": "python3 scripts/audit-brand-consistency.py",
     "check:adsense": "python3 scripts/audit-adsense-readiness.py",
-    "check:ai": "python3 scripts/check-ai-discovery.py"
+    "check:ai": "python3 scripts/check-ai-discovery.py",
+    "check:play": "python3 scripts/check-play.py",
+    "test:play": "bash scripts/play-tests/run.sh"
   },
   "engines": {
     "node": ">=20"

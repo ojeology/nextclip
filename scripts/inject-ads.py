@@ -79,6 +79,7 @@ from __future__ import annotations
 import html
 import json
 import os
+import pathlib
 import re
 import sys
 from html.parser import HTMLParser
@@ -403,6 +404,28 @@ def inject_monetag_verification(value: str) -> tuple[int, list[str]]:
     return changed, problems
 
 
+# GAME SCREENS ARE NEVER A PROSE PAGE.
+# /play/ is a game surface: a letter wheel, a timer, a row of answers. The
+# injector places native units by paragraph index inside prose, so on a game
+# page the "median paragraph" would land between the question and the answers,
+# inside the play area, exactly where a mistimed tap turns into an accidental
+# ad click. Nothing in this file may inject there. To be explicit rather than
+# relying on the prose heuristic: whole trees are excluded from the walk.
+#
+# Ads still run on /play/ - the Adsterra units loaded by adsterra-loader.js are
+# page furniture outside gameplay (and the top banner is a site-wide unit). This
+# only stops the in-body native placement, not Adsterra itself.
+GAME_TREES = ("play",)
+
+
+def _is_game_route(route: str) -> bool:
+    return route.startswith("/play/")
+
+
+def _is_game_tree(rel: str) -> bool:
+    return any(part in GAME_TREES for part in pathlib.PurePosixPath(rel).parts[:2])
+
+
 def targets() -> list[Path]:
     seen: set[Path] = set()
     for base in BASES:
@@ -421,6 +444,10 @@ def targets() -> list[Path]:
                        if d not in ("node_modules", "_recovered", ".git")]
             if "index.html" in files:
                 seen.add(Path(root) / "index.html")
+    # NOTE: play pages are intentionally IN this list. They skip the in-body
+    # bands (see apply_page's game exemption) but they still receive the
+    # Adsterra loader, because dropping them would remove a live unit from five
+    # indexable pages rather than relocate it.
     return sorted(seen)
 
 
@@ -505,6 +532,23 @@ def native_block(name: str, p: dict, gate: bool) -> str:
 
 
 def apply_page(t: str, state: dict, route: str = "") -> tuple[str, int]:
+    # THE GAME EXEMPTION.
+    # A game page is a control surface: a letter wheel, a timer, a row of answer
+    # buttons. An in-body native band is placed by paragraph index in prose, so
+    # on these pages it would land inside the play area - and a mistimed tap
+    # near a unit is the one ad impression nobody should be able to make by
+    # accident. So: no bands of any kind under /play/.
+    #
+    # Adsterra keeps running there. The loader and the shared top placement are
+    # page furniture outside the game, and dropping them would quietly remove a
+    # live unit from five indexable pages. The exemption is about placement, not
+    # about switching the network off.
+    if _is_game_route(route):
+        if LOADER_TAG.strip() and LOADER_TAG not in t and state.get("gate"):
+            t = t.replace("</body>", LOADER_TAG + "\n</body>", 1)
+            return t, 1
+        return t, 0
+
     """Insert every configured unit once; returns (new_text, bands_added).
 
     `route` is the page path. It exists for one rule: the desktop/mobile navigation
@@ -773,7 +817,15 @@ def main() -> int:
                 f.write_text(t, encoding="utf-8")
             problems += 1
             continue
-        route = "/" + f.relative_to(ROOT).as_posix().replace("/index.html", "/")
+        # Files can live in the routed source tree OR in the published mirror.
+        # Without stripping the "public/" segment, a play page's route resolves
+        # to "/public/play/" and every route-based policy - including the game
+        # exemption below - silently fails to match. That is how three in-body
+        # native units landed on the games in the first run.
+        rel = f.relative_to(ROOT).as_posix()
+        if rel.startswith("public/"):
+            rel = rel[len("public/"):]
+        route = "/" + rel.replace("/index.html", "/")
         new_t, bands = apply_page(t, state, route)
         if new_t == t:
             if had_band:

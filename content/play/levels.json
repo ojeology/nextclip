@@ -1,0 +1,499 @@
+[
+ {
+  "id": "w01",
+  "letters": [
+   "A",
+   "R",
+   "T"
+  ],
+  "answers": [
+   "art",
+   "rat",
+   "tar"
+  ],
+  "bonus": [],
+  "difficulty": 1,
+  "hints": 3,
+  "xp": 30
+ },
+ {
+  "id": "w02",
+  "letters": [
+   "E",
+   "A",
+   "T"
+  ],
+  "answers": [
+   "ate",
+   "eat",
+   "tea"
+  ],
+  "bonus": [],
+  "difficulty": 1,
+  "hints": 3,
+  "xp": 30
+ },
+ {
+  "id": "w03",
+  "letters": [
+   "O",
+   "W",
+   "L"
+  ],
+  "answers": [
+   "low",
+   "owl"
+  ],
+  "bonus": [],
+  "difficulty": 1,
+  "hints": 3,
+  "xp": 30
+ },
+ {
+  "id": "w04",
+  "letters": [
+   "S",
+   "T",
+   "A",
+   "R"
+  ],
+  "answers": [
+   "arts",
+   "star"
+  ],
+  "bonus": [
+   "art",
+   "rat",
+   "sat",
+   "tar"
+  ],
+  "difficulty": 2,
+  "hints": 3,
+  "xp": 45
+ },
+ {
+  "id": "w05",
+  "letters": [
+   "L",
+   "A",
+   "N",
+   "E"
+  ],
+  "answers": [
+   "lane",
+   "lean"
+  ],
+  "bonus": [
+   "ale"
+  ],
+  "difficulty": 2,
+  "hints": 3,
+  "xp": 45
+ },
+ {
+  "id": "w06",
+  "letters": [
+   "T",
+   "I",
+   "M",
+   "E"
+  ],
+  "answers": [
+   "emit",
+   "item",
+   "mite",
+   "time"
+  ],
+  "bonus": [
+   "met",
+   "tie"
+  ],
+  "difficulty": 2,
+  "hints": 3,
+  "xp": 45
+ },
+ {
+  "id": "w07",
+  "letters": [
+   "P",
+   "L",
+   "A",
+   "N"
+  ],
+  "answers": [
+   "alp",
+   "lap",
+   "plan"
+  ],
+  "bonus": [
+   "nap",
+   "pal",
+   "pan"
+  ],
+  "difficulty": 2,
+  "hints": 3,
+  "xp": 45
+ },
+ {
+  "id": "w08",
+  "letters": [
+   "C",
+   "O",
+   "A",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "cast",
+   "coast",
+   "coat"
+  ],
+  "bonus": [
+   "act",
+   "aso",
+   "cat",
+   "cost",
+   "cot",
+   "oat",
+   "sac",
+   "sat"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ },
+ {
+  "id": "w09",
+  "letters": [
+   "S",
+   "T",
+   "O",
+   "N",
+   "E"
+  ],
+  "answers": [
+   "onset",
+   "stone"
+  ],
+  "bonus": [
+   "nest",
+   "net",
+   "nose",
+   "not",
+   "note",
+   "one",
+   "ones",
+   "set",
+   "son",
+   "ten",
+   "toe",
+   "ton"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ },
+ {
+  "id": "w10",
+  "letters": [
+   "S",
+   "P",
+   "R",
+   "I",
+   "N",
+   "G"
+  ],
+  "answers": [
+   "grin",
+   "grip",
+   "sprig"
+  ],
+  "bonus": [
+   "gin",
+   "nip",
+   "pig",
+   "pin",
+   "rig",
+   "ring",
+   "rip",
+   "sign",
+   "sin",
+   "sing",
+   "sip",
+   "sir"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ },
+ {
+  "id": "w11",
+  "letters": [
+   "G",
+   "A",
+   "R",
+   "D",
+   "E",
+   "N"
+  ],
+  "answers": [
+   "anger",
+   "grade",
+   "grand",
+   "raged"
+  ],
+  "bonus": [
+   "age",
+   "aged",
+   "and",
+   "are",
+   "den",
+   "ear",
+   "end",
+   "era",
+   "nag",
+   "rag",
+   "ran",
+   "red"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ },
+ {
+  "id": "w12",
+  "letters": [
+   "B",
+   "R",
+   "E",
+   "A",
+   "D"
+  ],
+  "answers": [
+   "beard",
+   "bread"
+  ],
+  "bonus": [
+   "are",
+   "bad",
+   "bar",
+   "bard",
+   "bare",
+   "bead",
+   "bed",
+   "bra",
+   "dab",
+   "ear",
+   "era",
+   "red"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ },
+ {
+  "id": "w13",
+  "letters": [
+   "C",
+   "L",
+   "O",
+   "U",
+   "D"
+  ],
+  "answers": [
+   "cloud",
+   "could"
+  ],
+  "bonus": [
+   "clod",
+   "cod",
+   "cold",
+   "duo",
+   "loud",
+   "old"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ },
+ {
+  "id": "w14",
+  "letters": [
+   "W",
+   "A",
+   "T",
+   "E",
+   "R"
+  ],
+  "answers": [
+   "rate",
+   "tear",
+   "water"
+  ],
+  "bonus": [
+   "are",
+   "art",
+   "ate",
+   "awe",
+   "ear",
+   "eat",
+   "era",
+   "rat",
+   "raw",
+   "tar",
+   "tea",
+   "war"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ },
+ {
+  "id": "w15",
+  "letters": [
+   "L",
+   "I",
+   "G",
+   "H",
+   "T"
+  ],
+  "answers": [
+   "gilt",
+   "light"
+  ],
+  "bonus": [
+   "hit",
+   "lit"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ },
+ {
+  "id": "w16",
+  "letters": [
+   "H",
+   "O",
+   "U",
+   "S",
+   "E"
+  ],
+  "answers": [
+   "hose",
+   "house",
+   "shoe"
+  ],
+  "bonus": [
+   "hoe",
+   "hue",
+   "she",
+   "sue",
+   "use"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ },
+ {
+  "id": "w17",
+  "letters": [
+   "M",
+   "U",
+   "S",
+   "I",
+   "C"
+  ],
+  "answers": [
+   "music"
+  ],
+  "bonus": [
+   "sum"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ },
+ {
+  "id": "w18",
+  "letters": [
+   "H",
+   "O",
+   "R",
+   "S",
+   "E"
+  ],
+  "answers": [
+   "horse",
+   "shore"
+  ],
+  "bonus": [
+   "her",
+   "hero",
+   "hers",
+   "hoe",
+   "hose",
+   "ore",
+   "roe",
+   "rose",
+   "she",
+   "shoe",
+   "sore"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ },
+ {
+  "id": "w19",
+  "letters": [
+   "P",
+   "L",
+   "A",
+   "N",
+   "T"
+  ],
+  "answers": [
+   "pant",
+   "plan",
+   "plant"
+  ],
+  "bonus": [
+   "alp",
+   "ant",
+   "apt",
+   "lap",
+   "nap",
+   "pal",
+   "pan",
+   "pat",
+   "tan",
+   "tap"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ },
+ {
+  "id": "w20",
+  "letters": [
+   "M",
+   "O",
+   "N",
+   "E",
+   "Y"
+  ],
+  "answers": [
+   "money",
+   "omen"
+  ],
+  "bonus": [
+   "men",
+   "one",
+   "yen",
+   "yon"
+  ],
+  "difficulty": 3,
+  "hints": 3,
+  "xp": 60
+ }
+]

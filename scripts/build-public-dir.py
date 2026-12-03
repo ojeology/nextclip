@@ -27,6 +27,9 @@ PUBLIC_DIRS = [
     "verification", "find", "start", "compare", "regional", "intelligence", "tracker", "today", "writing-opportunities", "essays", "read",
     "newsletter", "site",  # site/sitemap.xml - the truthfully-named child the
                            # root index advertises (see build-routing.py)
+    # (play is intentionally NOT here: /play/ is written straight into public/
+    #  by build-play.py, which runs after this script. Listing it would claim a
+    #  ROOT/play source tree that does not exist.)
 ]
 _writers_children = (
     set(d.name for d in (ROOT / "writers").iterdir() if d.is_dir())

@@ -1,0 +1,492 @@
+#!/usr/bin/env python3
+"""Build BRYME Word Games (/play/ and the game pages).
+
+Runs AFTER build-routing.py, so it writes each page twice: once into the
+routed source tree (writers/...) is NOT what we want here - /play/ is a
+top-level property that sits beside /writers/, not inside it. So this writes
+straight into public/play/ and the routed allowlist carries the routes.
+
+Why a separate builder instead of build-writing-hub.py: the desk builder is
+already 2,300 lines and its `write()` targets the repo root for the routing
+step to partition. Play pages are neither writers pages nor partitioned - they
+are their own property. Keeping them in their own builder means the flagship
+build cannot break the games and vice versa.
+
+Page shell: the same tokens and type as the rest of the site (bryme-r3.css),
+plus assets/play.css. Scripts are external files because the CSP in
+server/server.js forbids inline script.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import shutil
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PUB = ROOT / "public"
+ORIGIN = "https://thebryme.com"
+
+sys.path.insert(0, str(ROOT / "scripts"))
+
+
+def cfg() -> dict:
+    return json.loads((ROOT / "site.config.json").read_text())
+
+
+def page(*, title: str, description: str, route: str, body: str,
+         scripts: list[str], schema: dict | None = None,
+         h1: str = "", noindex: bool = False) -> str:
+    """The play shell: brand masthead, the game surface, the lane links."""
+    # Analytics and the ad loader are injected by later build steps
+    # (inject-analytics.py, inject-ads.py) on every indexable, non-stub page.
+    # They find the play pages because they walk the tree; nothing needs to be
+    # hand-added here. The one thing this builder must NOT do is emit its own
+    # ad markup: the games are a play surface, so the in-body native placement
+    # is excluded for the whole /play/ tree in inject-ads.py (GAME_TREES).
+
+    js = "".join(f'<script src="{s}" defer></script>' for s in scripts)
+    # JSON-LD stays inline: it is a data block, not executable script, and CSP
+    # script-src does not apply to type="application/ld+json". check-play.py
+    # allows exactly this type and rejects every other inline <script>.
+    schema_tag = ""
+    if schema:
+        schema_tag = ('<script type="application/ld+json">'
+                      + json.dumps(schema, ensure_ascii=False, separators=(",", ":"))
+                      .replace("</", "<\\/") + "</script>")
+    robots = "noindex,follow" if noindex else "index,follow"
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<meta name="robots" content="{robots}">
+<meta name="theme-color" content="#f4efe5">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{ORIGIN}{route}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BRYME">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{ORIGIN}{route}">
+<meta property="og:image" content="{ORIGIN}/assets/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/bryme-r3.css">
+<link rel="stylesheet" href="/assets/play.css">
+{schema_tag}
+</head>
+<body class="pl-body">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="pl-wrap">
+  <header class="pl-mast">
+    <a class="pl-brand" href="/">THE BRYME<span>PLAY</span></a>
+    <div class="pl-hud" id="pl-hud"></div>
+  </header>
+  <main id="main">
+{body}
+  </main>
+</div>
+<div class="pl-toast" id="pl-toast" role="status" aria-live="polite"></div>
+<script src="/assets/play-data.js"></script>
+<script src="/assets/play-core.js"></script>
+{js}
+</body>
+</html>
+"""
+
+
+def hud_markup() -> str:
+    """The persistent XP / streak chips. Filled by play-core on every page."""
+    return ""
+
+
+LANES = """
+<div class="pl-lanes">
+  <a class="pl-lane" href="/writers/">
+    <span><b>BRYME Flagship</b><small>Publishing opportunities, guides and tools for writers.</small></span>
+    <span class="ar" aria-hidden="true">→</span>
+  </a>
+  <a class="pl-lane" href="/writers/articles/">
+    <span><b>BRYME Articles</b><small>Stories on people, money, culture and how the world actually works.</small></span>
+    <span class="ar" aria-hidden="true">→</span>
+  </a>
+</div>
+"""
+
+
+# ---------------------------------------------------------------- landing ---
+def landing() -> str:
+    levels = json.loads((ROOT / "content" / "play" / "levels.json").read_text())
+    total_levels = len(levels)
+
+    body = f"""
+<section class="pl-hero">
+  <span class="pl-kicker">BRYME Word Games</span>
+  <h1>Play with words.<br><em>Sharpen your mind.</em></h1>
+  <p>Word games, vocabulary challenges and daily puzzles that make English
+     worth playing with. Free, no account, and no pop-ups in the middle of a word.</p>
+</section>
+
+<section class="pl-daily" id="pl-daily" aria-labelledby="daily-h">
+  <div class="pl-daily-head">
+    <h2 id="daily-h">Today's Word Challenge</h2>
+    <time id="daily-date"></time>
+  </div>
+  <a class="pl-daily-row" href="/play/word-connect/?daily=1" id="daily-connect">
+    <span class="pl-daily-tick" aria-hidden="true">✓</span>
+    <b>Word Connect</b><small>today's set</small>
+  </a>
+  <a class="pl-daily-row" href="/play/word-detective/" id="daily-detective">
+    <span class="pl-daily-tick" aria-hidden="true">✓</span>
+    <b>Word Detective</b><small>one hidden word</small>
+  </a>
+  <a class="pl-daily-row" href="/play/vocabulary-clash/" id="daily-clash">
+    <span class="pl-daily-tick" aria-hidden="true">✓</span>
+    <b>Vocabulary Clash</b><small>ten questions</small>
+  </a>
+  <p class="pl-note" id="daily-summary"></p>
+</section>
+
+<h2 class="pl-section-h">Games</h2>
+<div class="pl-games">
+  <a class="pl-tile feature" href="/play/word-connect/">
+    <div class="pl-tile-icon" aria-hidden="true">Aa</div>
+    <h3>Word Connect</h3>
+    <p>Drag across the letters to spell every word hiding in the set. Find the
+       required words, then hunt the bonus ones nobody expects you to spot.</p>
+    <div class="pl-tile-meta">
+      <span>{total_levels} levels</span><span class="pl-dot"></span>
+      <span>new set daily</span>
+    </div>
+  </a>
+  <a class="pl-tile" href="/play/word-detective/">
+    <div class="pl-tile-icon" aria-hidden="true">?</div>
+    <h3>Word Detective</h3>
+    <p>One word. Three clues, revealed one at a time. The fewer clues you need,
+       the more you score.</p>
+    <div class="pl-tile-meta"><span>daily</span><span class="pl-dot"></span><span>4 attempts</span></div>
+  </a>
+  <a class="pl-tile" href="/play/vocabulary-clash/">
+    <div class="pl-tile-icon" aria-hidden="true">⚡</div>
+    <h3>Vocabulary Clash</h3>
+    <p>Ten fast questions on meaning, spelling, grammar and the right word for
+       the job. Every answer explains itself.</p>
+    <div class="pl-tile-meta"><span>timed</span><span class="pl-dot"></span><span>streak bonus</span></div>
+  </a>
+</div>
+
+<h2 class="pl-section-h">Your progress</h2>
+<div id="pl-profile"></div>
+{LANES}
+"""
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "BRYME Word Games",
+        "url": ORIGIN + "/play/",
+        "description": "Word games, vocabulary challenges and daily English puzzles from BRYME.",
+        "publisher": {"@type": "Organization", "name": "THE BRYME", "url": ORIGIN + "/"},
+        "inLanguage": "en",
+    }
+    return page(
+        title="BRYME Word Games | Play, Learn and Sharpen Your English",
+        description="Free word games and daily English challenges: Word Connect, Word Detective and Vocabulary Clash. Build vocabulary, spelling and grammar by playing.",
+        route="/play/",
+        body=body,
+        scripts=["/assets/play-landing.js"],
+        schema=schema,
+    )
+
+
+# ----------------------------------------------------------- word connect ---
+def word_connect() -> str:
+    body = """
+<section class="pl-stage" id="pl-connect">
+  <div class="pl-bar">
+    <a class="pl-back" href="/play/">← Word Games</a>
+  </div>
+  <h1 style="font:800 clamp(22px,5.6vw,30px)/1.05 var(--display,Georgia,serif);margin:0 0 2px;color:var(--ink)">Word Connect</h1>
+  <p class="pl-reason">Every word in the set is spelled from the letters in the
+     ring - each letter used at most as often as it appears. The slots are the
+     words you need; anything else you find is a bonus.</p>
+  <p class="pl-note" style="margin:2px 0 14px">
+    <span id="wc-level">Level</span> · <span id="wc-progress">0/0</span> found
+  </p>
+
+  <div class="pl-wc-targets" id="wc-targets" aria-label="Words to find"></div>
+
+  <div class="pl-wheel-hold" id="wc-wheel"></div>
+  <div class="pl-current" id="wc-current" aria-live="polite"></div>
+
+  <div class="pl-controls">
+    <button type="button" class="pl-btn" id="wc-shuffle">Shuffle</button>
+    <button type="button" class="pl-btn" id="wc-clear">Clear</button>
+    <button type="button" class="pl-btn primary" id="wc-hint">Hint</button>
+  </div>
+
+  <div class="pl-found" id="wc-found" aria-label="Bonus words found"></div>
+  <p class="pl-note">Drag across the letters, or tap them one at a time. Tap the
+     last letter again to submit.</p>
+</section>
+"""
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "BRYME Word Connect",
+        "url": ORIGIN + "/play/word-connect/",
+        "description": "Connect scrambled letters to spell every word in the set. A daily word-connection puzzle with bonus words and hints.",
+        "genre": ["Word game", "Puzzle", "Educational"],
+        "gamePlatform": "Web browser",
+        "playMode": "SinglePlayer",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+    return page(
+        title="Word Connect — a daily word puzzle | BRYME Word Games",
+        description="Spell every word hiding in the letter set. Drag or tap to connect letters, find bonus words, and use hints when you are stuck. Free, no sign-up.",
+        route="/play/word-connect/",
+        body=body,
+        scripts=["/assets/play-wordconnect.js"],
+        schema=schema,
+    )
+
+
+# --------------------------------------------------------- word detective ---
+def word_detective() -> str:
+    body = """
+<section class="pl-stage" id="pl-detective">
+  <div class="pl-bar">
+    <a class="pl-back" href="/play/">← Word Games</a>
+  </div>
+  <h1 style="font:800 clamp(22px,5.6vw,30px)/1.05 var(--display,Georgia,serif);margin:0 0 2px;color:var(--ink)">Word Detective</h1>
+  <p class="pl-reason">One word, hidden behind up to three clues. You have four
+     attempts. Use fewer clues and fewer guesses and the word is worth more.</p>
+
+  <div id="dt-body">
+    <div class="pl-clues" id="dt-clues"></div>
+    <div class="pl-attempts" id="dt-attempts" aria-label="Attempts remaining"></div>
+
+    <div class="pl-input-row">
+      <input class="pl-input" id="dt-input" type="text" inputmode="text"
+             autocomplete="off" autocorrect="off" autocapitalize="none"
+             spellcheck="false" placeholder="Your answer" aria-label="Your answer">
+      <button type="button" class="pl-btn primary" id="dt-submit">Guess</button>
+    </div>
+
+    <div class="pl-controls" style="margin-top:12px">
+      <button type="button" class="pl-btn" id="dt-clue">Next clue</button>
+    </div>
+
+    <p class="pl-note" id="dt-msg" role="status" aria-live="polite" style="min-height:20px"></p>
+  </div>
+</section>
+"""
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "BRYME Word Detective",
+        "url": ORIGIN + "/play/word-detective/",
+        "description": "A daily word-guessing puzzle. Three clues, four attempts, one hidden English word.",
+        "genre": ["Word game", "Puzzle", "Educational"],
+        "gamePlatform": "Web browser",
+        "playMode": "SinglePlayer",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+    return page(
+        title="Word Detective — a daily word puzzle | BRYME Word Games",
+        description="Guess the hidden word from up to three clues. Fewer clues means a higher score. A fresh English word puzzle every day, free.",
+        route="/play/word-detective/",
+        body=body,
+        scripts=["/assets/play-detective.js"],
+        schema=schema,
+    )
+
+
+# ------------------------------------------------------ vocabulary clash ---
+def vocabulary_clash() -> str:
+    body = """
+<section class="pl-stage" id="pl-clash">
+  <div class="pl-bar">
+    <a class="pl-back" href="/play/">← Word Games</a>
+    <span class="pl-chip" id="cl-score">0 pts</span>
+  </div>
+  <h1 style="font:800 clamp(22px,5.6vw,30px)/1.05 var(--display,Georgia,serif);margin:0 0 2px;color:var(--ink)">Vocabulary Clash</h1>
+
+  <div class="pl-clash-top">
+    <span class="pl-chip" id="cl-progress" style="min-width:52px;justify-content:center">1 / 10</span>
+    <div class="pl-timer" id="cl-timer" aria-hidden="true"><i id="cl-timerfill"></i></div>
+    <span class="pl-streak" id="cl-streak"></span>
+  </div>
+
+  <p class="pl-reason">Ten questions on meaning, spelling, grammar and the right
+     word for the job. Every answer explains itself, right or wrong - the point
+     is that you leave knowing something.</p>
+
+  <p class="pl-question" id="cl-question"></p>
+  <div class="pl-answers" id="cl-answers"></div>
+  <div class="pl-explain" id="cl-explain" style="display:none"></div>
+
+  <p class="pl-note">15 seconds a question. A correct answer in a row is worth
+     more than a correct answer alone.</p>
+</section>
+"""
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "BRYME Vocabulary Clash",
+        "url": ORIGIN + "/play/vocabulary-clash/",
+        "description": "A timed English quiz on vocabulary, spelling, grammar and word choice. Ten questions with an explanation after every answer.",
+        "genre": ["Quiz", "Educational", "Word game"],
+        "gamePlatform": "Web browser",
+        "playMode": "SinglePlayer",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+    return page(
+        title="Vocabulary Clash — a timed English quiz | BRYME Word Games",
+        description="Ten fast questions on meaning, spelling, grammar and the right word for the job. Every answer explains itself. Free, no sign-up.",
+        route="/play/vocabulary-clash/",
+        body=body,
+        scripts=["/assets/play-clash.js"],
+        schema=schema,
+    )
+
+
+# ------------------------------------------------------- daily challenge ---
+def daily_challenge() -> str:
+    body = """
+<section class="pl-hero">
+  <span class="pl-kicker">Today's Word Challenge</span>
+  <h1>The daily <em>three</em>.</h1>
+  <p>One Word Connect set, one Word Detective word and one Vocabulary Clash
+     round. Finish all three to keep your streak alive.</p>
+</section>
+<section class="pl-daily" id="pl-daily">
+  <div class="pl-daily-head">
+    <h2>Today</h2>
+    <time id="daily-date"></time>
+  </div>
+  <a class="pl-daily-row" href="/play/word-connect/?daily=1" id="daily-connect">
+    <span class="pl-daily-tick" aria-hidden="true">✓</span><b>Word Connect</b><small>today's set</small>
+  </a>
+  <a class="pl-daily-row" href="/play/word-detective/" id="daily-detective">
+    <span class="pl-daily-tick" aria-hidden="true">✓</span><b>Word Detective</b><small>one hidden word</small>
+  </a>
+  <a class="pl-daily-row" href="/play/vocabulary-clash/" id="daily-clash">
+    <span class="pl-daily-tick" aria-hidden="true">✓</span><b>Vocabulary Clash</b><small>ten questions</small>
+  </a>
+  <p class="pl-note" id="daily-summary"></p>
+</section>
+<div id="pl-profile"></div>
+""" + LANES
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Today's Word Challenge",
+        "url": ORIGIN + "/play/daily-challenge/",
+        "description": "The daily BRYME word challenge: Word Connect, Word Detective and Vocabulary Clash, refreshed every day.",
+        "isPartOf": {"@type": "WebSite", "name": "BRYME Word Games", "url": ORIGIN + "/play/"},
+    }
+    return page(
+        title="Today's Word Challenge | BRYME Word Games",
+        description="Three word challenges every day: a Word Connect set, a Word Detective puzzle and a Vocabulary Clash round. Free, no account, resets daily.",
+        route="/play/daily-challenge/",
+        body=body,
+        scripts=["/assets/play-landing.js"],
+        schema=schema,
+    )
+
+
+def emit_data() -> None:
+    """Regenerate assets/play-data.js from content/play/.
+
+    This belongs in the build, not in a human's shell history: the day someone
+    edits levels.json and forgets to re-run a one-liner, the site ships a word
+    list that disagrees with the content. Generated at build = no drift.
+    """
+    cdir = ROOT / "content" / "play"
+    words = (cdir / "words.txt").read_text().split()
+    payload = {}
+    for fn, key in (("levels.json", "levels"), ("definitions.json", "definitions"),
+                    ("detective.json", "detective"), ("clash.json", "clash")):
+        payload[key] = json.loads((cdir / fn).read_text())
+
+    lines = [
+        "/* BRYME Play data. Generated by scripts/build-play.py - do not edit.",
+        "   Word list: curated, screened, 3-9 letters, British+American+regional.",
+        "   Levels, definitions and puzzles are data; game logic lives in play-*.js. */",
+        "window.BRYME_PLAY_DATA = {",
+        # JSON.parse on one quoted string beats a 5,400-line array literal: it is
+        # smaller on the wire and the whole file gzips to a few KB.
+        "  words: JSON.parse('" + json.dumps(" ".join(words)) + "').trim().split(/\\s+/),",
+    ]
+    for key in ("levels", "definitions", "detective", "clash"):
+        lines.append(f"  {key}: " + json.dumps(payload[key], ensure_ascii=False,
+                                             separators=(",", ":")) + ",")
+    lines.append("};")
+    out = ROOT / "assets" / "play-data.js"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"  wrote assets/play-data.js ({out.stat().st_size:,} B; {len(words)} words)")
+
+
+PAGES = [
+    ("play/index.html", landing),
+    ("play/word-connect/index.html", word_connect),
+    ("play/word-detective/index.html", word_detective),
+    ("play/vocabulary-clash/index.html", vocabulary_clash),
+    ("play/daily-challenge/index.html", daily_challenge),
+]
+
+
+def stage_assets() -> None:
+    """Copy the play assets into public/assets/.
+
+    assets/ is the SOURCE tree; public/assets/ is what the server serves. The
+    build's mirror step (build-public-dir.py) only stages what it is told to,
+    and it runs BEFORE this script, so anything play needs must be staged here.
+    Adding a play asset to assets/ and forgetting this list is the failure mode
+    that produced five 404s on the first browser test.
+    """
+    names = ["play.css", "play-data.js", "play-core.js",
+             "play-wordconnect.js", "play-detective.js",
+             "play-clash.js", "play-landing.js"]
+    dest = PUB / "assets"
+    dest.mkdir(parents=True, exist_ok=True)
+    for n in names:
+        src = ROOT / "assets" / n
+        if not src.exists():
+            raise SystemExit(f"build-play: missing asset assets/{n}")
+        shutil.copyfile(src, dest / n)
+    print(f"  staged {len(names)} play assets into public/assets/")
+
+
+def render_pages(verbose: bool = True) -> int:
+    for rel, fn in PAGES:
+        out = PUB / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(fn(), encoding="utf-8")
+        if verbose:
+            print(f"  wrote public/{rel} ({out.stat().st_size:,} B)")
+    return len(PAGES)
+
+
+def main(stage_only: bool = False) -> int:
+    emit_data()
+    stage_assets()
+    # The chain runs this script twice. build-routing.py deletes public/ and
+    # rebuilds it from the routed source tree, so the first pass exists only so
+    # build-discovery.py can validate the five allowlisted routes before routing
+    # runs; the second pass writes the copy that actually ships. Rendering in
+    # both passes keeps this script's only side effects identical every time,
+    # which is what makes it safe to call in either position.
+    n = render_pages(verbose=not stage_only)
+    print(f"play: {n} pages" + (" (early pass)" if stage_only else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(stage_only="--stage-only" in sys.argv[1:]))

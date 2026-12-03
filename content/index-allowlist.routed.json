@@ -4,6 +4,11 @@
   "routes": [
     "/",
     "/about/",
+    "/play/",
+    "/play/daily-challenge/",
+    "/play/vocabulary-clash/",
+    "/play/word-connect/",
+    "/play/word-detective/",
     "/privacy/",
     "/writers/",
     "/writers/about/",
@@ -694,5 +699,5 @@
     "/writers/writing/yellow-arrow-journal/",
     "/writers/writing/zyzzyva/"
   ],
-  "reviewedAt": "2026-11-25"
+  "reviewedAt": "2026-12-03"
 }

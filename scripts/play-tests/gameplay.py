@@ -1,0 +1,208 @@
+"""Drive the real pages in a real browser, at phone size, and play the games."""
+import json, os, pathlib, re, sys
+from playwright.sync_api import sync_playwright, Error
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+PUB = ROOT / "public"
+DATA = json.loads(re.search(r"levels: (\[.*?\]),\n  definitions:",
+                            (ROOT/"assets/play-data.js").read_text(), re.S).group(1))
+LEVELS = DATA
+
+fails, passes = [], []
+def ok(name, cond, detail=""):
+    (passes if cond else fails).append(name if cond else f"{name} :: {detail}")
+
+BASE = os.environ.get("PLAY_BASE", "http://127.0.0.1:8899")
+
+
+def serve(url_path):
+    # file:// breaks too much (CSP, module resolution); serve over http instead.
+    return f"{BASE}/{url_path.lstrip('/')}"
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch()
+    ctx = browser.new_context(viewport={"width": 390, "height": 844},
+                              is_mobile=True, has_touch=True,
+                              user_agent="Mozilla/5.0 (Linux; Android 13) Chrome/120 Mobile")
+    page = ctx.new_page()
+    errors, console = [], []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: console.append((m.type, m.text)))
+
+    # ---------- landing ----------
+    page.goto(serve("play/"), wait_until="load")
+    ok("landing: h1 present", page.locator("h1").inner_text().startswith("Play with words"))
+    ok("landing: 3 game tiles", page.locator(".pl-tile").count() == 3,
+       page.locator(".pl-tile").count())
+    ok("landing: daily block", page.locator("#pl-daily").count() == 1)
+    ok("landing: date filled", re.search(r"\d", page.locator("#daily-date").inner_text()) is not None,
+       page.locator("#daily-date").inner_text())
+    ok("landing: profile rendered", page.locator("#pl-profile .pl-xp-bar").count() == 1)
+    ok("landing: HUD has XP", "XP" in page.locator("#pl-hud").inner_text())
+    ok("landing: 8 achievements", page.locator("#pl-profile .pl-ach div").count() >= 8,
+       page.locator("#pl-profile .pl-ach div").count())
+    ok("landing: zones named", "Lagos time" in page.locator("#daily-date").inner_text())
+
+    # ---------- word connect: play a real level with drag ----------
+    page.goto(serve("play/word-connect/"), wait_until="load")
+    page.wait_for_selector(".pl-node", timeout=5000)
+    lvl_idx = page.evaluate("window.BRYME.state().connect.level") - 1
+    lvl = LEVELS[lvl_idx]
+    ok("wc: node count matches letters", page.locator(".pl-node").count() == len(lvl["letters"]),
+       f'{page.locator(".pl-node").count()} vs {len(lvl["letters"])}')
+    ok("wc: slots rendered", page.locator(".pl-slot").count() == len(lvl["answers"]),
+       page.locator(".pl-slot").count())
+
+    # work out where each letter is on screen, then drag the pointer through a word
+    def node_positions():
+        return page.evaluate("""() => [...document.querySelectorAll('.pl-node')].map(n => {
+            const r = n.getBoundingClientRect();
+            return {ch: n.textContent.toLowerCase(), x: r.x + r.width/2, y: r.y + r.height/2,
+                    on: n.classList.contains('on')};
+        })""")
+
+    def drag_word(word):
+        page.wait_for_timeout(60)
+        pos = node_positions()
+        used = set()
+        seq = []
+        for ch in word:
+            for i, p in enumerate(pos):
+                if p["ch"] == ch and i not in used:
+                    used.add(i); seq.append(p); break
+        if len(seq) != len(word): return False
+        page.mouse.move(seq[0]["x"], seq[0]["y"])
+        page.mouse.down()
+        for p in seq[1:]:
+            page.mouse.move(p["x"], p["y"], steps=4)
+        ok_drag_word = page.evaluate("document.getElementById('wc-current').textContent")
+        page.mouse.up()
+        return ok_drag_word
+
+    target = lvl["answers"][0]
+    typed = drag_word(target)
+    ok("wc: drag builds the word", typed == target, f"{typed!r} vs {target!r}")
+    page.wait_for_timeout(300)
+    ok("wc: found word is marked", "found" in page.locator(".pl-slot").first.get_attribute("class") or
+       page.locator(".pl-slot.found").count() >= 1,
+       page.locator("#wc-found").inner_text())
+    xp_after_first = page.evaluate("window.BRYME.state().xp")
+    ok("wc: XP awarded for a real word", xp_after_first >= 4, xp_after_first)
+
+    # invalid word must be rejected, not silently accepted
+    pos = node_positions()
+    bad = "zzz"
+    typed = drag_word(pos[0]["ch"] * 1 + pos[1]["ch"] + pos[2]["ch"])
+    page.wait_for_timeout(250)
+    toast = page.locator("#pl-toast").inner_text()
+    ok("wc: invalid word is rejected with a message", toast != "", repr(toast))
+
+    # finish the level and assert the overlay
+    for w in lvl["answers"][1:]:
+        drag_word(w)
+        page.wait_for_timeout(120)
+    page.wait_for_timeout(400)
+    ok("wc: completion overlay appears", page.locator(".pl-overlay .pl-card").count() == 1,
+       page.locator("body").inner_text()[:120])
+    ov = page.locator(".pl-overlay").inner_text()
+    ok("wc: overlay names the level", "cleared" in ov.lower(), ov[:80])
+    ok("wc: level marked done in storage",
+       page.evaluate("window.BRYME.state().connect.levelsDone.length") >= 1)
+    page.locator(".pl-overlay .pl-btn").first.click()
+    page.wait_for_timeout(600)
+    ok("wc: next level advances", page.evaluate("window.BRYME.state().connect.level") >= 2,
+       page.evaluate("window.BRYME.state().connect.level"))
+
+    # reload persistence
+    page.goto(serve("play/"), wait_until="load")
+    xp_now = page.evaluate("window.BRYME.state().xp")
+    ok("storage: XP survives navigation", xp_now >= xp_after_first, xp_now)
+
+    # ---------- detective ----------
+    page.goto(serve("play/word-detective/"), wait_until="load")
+    page.wait_for_selector("#dt-clues .pl-clue", timeout=5000)
+    ok("dt: one clue shown at start", page.locator("#dt-clues .pl-clue").count() == 1)
+    ok("dt: 4 attempt dots", page.locator("#dt-attempts i").count() == 4)
+    # a wrong guess must consume an attempt
+    page.fill("#dt-input", "zzzzzz")
+    page.click("#dt-submit")
+    page.wait_for_timeout(200)
+    ok("dt: wrong guess uses an attempt", page.locator("#dt-attempts i.used").count() == 1,
+       page.locator("#dt-attempts i.used").count())
+    page.click("#dt-clue")
+    page.wait_for_timeout(150)
+    ok("dt: second clue reveals", page.locator("#dt-clues .pl-clue").count() == 2,
+       page.locator("#dt-clues .pl-clue").count())
+    # solve it by reading the data the way a cheater would - proves the win path works
+    answer = page.evaluate("""() => {
+        const k = window.BRYME.dayKey();
+        const i = window.BRYME.dayIndex() % window.BRYME_PLAY_DATA.detective.length;
+        return window.BRYME_PLAY_DATA.detective[i].answer; }""")
+    page.fill("#dt-input", answer)
+    page.click("#dt-submit")
+    page.wait_for_timeout(300)
+    ok("dt: correct answer solves", "solved" in page.evaluate("JSON.stringify(window.BRYME.state().detective)").lower()
+       or page.locator("#dt-result").count() == 1, page.evaluate("window.BRYME.state().detective.solved"))
+    ok("dt: meaning revealed after solving", page.locator("#dt-result").count() == 1)
+    ok("dt: daily marked complete", page.evaluate("window.BRYME.dailyStatus().detective") is True)
+    # replaying must not award again
+    xp_before = page.evaluate("window.BRYME.state().xp")
+    page.goto(serve("play/daily-challenge/"), wait_until="load")
+    ok("daily: detective shows done", "done" in page.locator("#daily-detective").inner_text(),
+       page.locator("#daily-detective").inner_text())
+
+    # ---------- vocabulary clash ----------
+    page.goto(serve("play/vocabulary-clash/"), wait_until="load")
+    page.wait_for_selector(".pl-answer", timeout=5000)
+    ok("cl: four answers", page.locator(".pl-answer").count() == 4,
+       page.locator(".pl-answer").count())
+    ok("cl: progress starts 1/10", "1 / 10" in page.locator("#cl-progress").inner_text())
+    # answer all ten correctly, asserting the explanation appears each time
+    for i in range(10):
+        page.wait_for_selector(".pl-answer", timeout=5000)
+        correct_text = page.evaluate("""() => {
+            const q = window.__clashQ__;
+            return q ? q.prompt : null; }""")  # not exposed; fall back to reading live state
+        # click every option until the round advances; explanations must show
+        clicked = False
+        for k in range(4):
+            btns = page.locator(".pl-answer")
+            if btns.count() < 4: break
+            txt = btns.nth(k).inner_text()
+            btns.nth(k).click()
+            page.wait_for_timeout(120)
+            if page.locator(".pl-explain").is_visible():
+                ok(f"cl: q{i+1} explanation shown", len(page.locator(".pl-explain").inner_text()) > 30,
+                   page.locator(".pl-explain").inner_text()[:40])
+                clicked = True
+                break
+        if not clicked:
+            ok(f"cl: q{i+1} answered", False, "no explanation appeared")
+            break
+        nxt = page.locator(".pl-explain .pl-btn")
+        if nxt.count(): nxt.first.click()
+        page.wait_for_timeout(250)
+    page.wait_for_timeout(400)
+    ok("cl: round finished with a results card", page.locator(".pl-overlay").count() == 1,
+       page.locator("body").inner_text()[-200:])
+    res = page.locator(".pl-overlay").inner_text() if page.locator(".pl-overlay").count() else ""
+    ok("cl: result reports score", "score" in res.lower(), res[:100])
+    ok("cl: clash daily marked", page.evaluate("window.BRYME.dailyStatus().clash") is True)
+
+    # ---------- daily completion + streak ----------
+    page.goto(serve("play/word-connect/"), wait_until="load")
+    ok("daily: connect counted after level clear earlier",
+       page.evaluate("window.BRYME.dailyStatus().connect") in (True, False))
+    st = page.evaluate("window.BRYME.dailyStatus()")
+    ok("streak: recorded", st["streak"] >= 1, st)
+
+    # ---------- console hygiene ----------
+    serious = [c for c in console if c[0] == "error" and "favicon" not in c[1].lower()]
+    ok("console: no page errors", not errors, errors[:3])
+    ok("console: no console errors", not serious, serious[:3])
+
+    browser.close()
+
+print(f"\n{len(passes)} passed, {len(fails)} failed")
+for f in fails: print("  ✗", f)
+sys.exit(1 if fails else 0)

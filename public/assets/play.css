@@ -1,0 +1,924 @@
+/* BRYME Play — game surface.
+ *
+ * Loads AFTER bryme-r3.css, so it inherits the brand tokens (paper, ink, brass,
+ * forest, Fraunces/Inter) and only adds what a game needs. Nothing here
+ * restyles the rest of the site: every selector is scoped under .pl-.
+ *
+ * Mobile-first. The layout is designed for a thumb, not a cursor:
+ *  - the play area sits in the lower half of the screen where a thumb reaches
+ *  - tap targets are 48px minimum
+ *  - nothing critical lives within 16px of a screen edge
+ *  - `touch-action: none` on the letter wheel so a swipe does not scroll the page
+ */
+
+/* ---------------------------------------------------------------- shell -- */
+
+.pl-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+.pl-mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 10px;
+}
+
+.pl-brand {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font: 800 15px/1 var(--display, Georgia, serif);
+  letter-spacing: .01em;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.pl-brand span {
+  font: 600 12px/1 var(--sans, system-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.pl-hud {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 11px/1 var(--sans, system-ui);
+}
+
+.pl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.pl-chip b { color: var(--ink); font-weight: 700; }
+.pl-chip.fire { border-color: var(--brass-deco); }
+.pl-chip.fire b { color: var(--brass); }
+
+/* --------------------------------------------------------------- hero ---- */
+
+.pl-hero { padding: 18px 0 6px; }
+
+.pl-kicker {
+  font: 700 11.5px/1 var(--sans, system-ui);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--brass);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.pl-hero h1 {
+  font: 800 clamp(30px, 8.4vw, 46px)/.98 var(--display, Georgia, serif);
+  letter-spacing: -.025em;
+  color: var(--ink);
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+
+.pl-hero h1 em {
+  font-style: italic;
+  color: var(--brass);
+}
+
+.pl-hero p {
+  font: 400 15px/1.55 var(--sans, system-ui);
+  color: var(--muted);
+  margin: 0 0 18px;
+  max-width: 52ch;
+}
+
+/* ------------------------------------------------------- daily challenge -- */
+
+.pl-daily {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sheet);
+  padding: 14px 14px 12px;
+  margin: 4px 0 22px;
+}
+
+.pl-daily-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pl-daily-head h2 {
+  font: 800 12.5px/1 var(--sans, system-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+}
+
+.pl-daily-head time {
+  font: 500 12px/1 var(--sans, system-ui);
+  color: var(--dim);
+}
+
+.pl-daily-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+}
+
+.pl-daily-row:first-of-type { border-top: 0; }
+
+.pl-daily-tick {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  font: 800 12px/1 var(--sans, system-ui);
+  color: transparent;
+}
+
+.pl-daily-tick.done {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--sheet);
+}
+
+.pl-daily-row b {
+  font: 600 13px/1.3 var(--sans, system-ui);
+  color: var(--ink);
+  flex: 1 1 auto;
+}
+
+.pl-daily-row small {
+  font: 500 12px/1 var(--sans, system-ui);
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------- game tiles --- */
+
+.pl-games {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+@media (min-width: 560px) {
+  .pl-games { grid-template-columns: 1fr 1fr; }
+  .pl-games .pl-tile:first-child { grid-column: 1 / -1; }
+}
+
+.pl-tile {
+  display: block;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sheet);
+  padding: 18px 16px 16px;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+
+.pl-tile:hover, .pl-tile:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--brass-deco);
+  box-shadow: 0 10px 26px rgba(38,53,47,.10);
+}
+
+.pl-tile:active { transform: translateY(0); }
+
+.pl-tile-icon {
+  width: 42px; height: 42px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--paper-2);
+  color: var(--forest);
+  font: 800 19px/1 var(--display, Georgia, serif);
+  margin-bottom: 12px;
+}
+
+.pl-tile h3 {
+  font: 800 20px/1.1 var(--display, Georgia, serif);
+  letter-spacing: -.01em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.pl-tile p {
+  font: 400 13.5px/1.5 var(--sans, system-ui);
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.pl-tile-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 11.5px/1 var(--sans, system-ui);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.pl-tile-meta .pl-dot {
+  width: 3px; height: 3px; border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.pl-tile.feature {
+  background: linear-gradient(160deg, var(--forest) 0%, var(--forest-deep) 100%);
+  border-color: var(--forest-deep);
+}
+
+.pl-tile.feature h3 { color: var(--sheet); }
+.pl-tile.feature p { color: #c9d3cc; }
+.pl-tile.feature .pl-tile-icon { background: rgba(255,255,255,.10); color: var(--brass-deco); }
+.pl-tile.feature .pl-tile-meta { color: var(--brass-deco); }
+.pl-tile.feature .pl-dot { background: rgba(255,255,255,.28); }
+
+/* ------------------------------------------------------------ game page -- */
+
+.pl-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 68vh;
+}
+/* On a tall phone the wheel does not fill the screen. Rather than leave a
+   dead slab of paper under the buttons, the control row is pushed to the
+   bottom of the stage: that is also where a thumb naturally rests, so the
+   space is used for reach instead of decoration. */
+.pl-stage > .pl-controls:last-of-type,
+.pl-stage > .pl-controls ~ .pl-note { margin-top: auto; }
+
+.pl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0 10px;
+}
+
+.pl-bar h1 {
+  font: 800 clamp(20px, 5vw, 26px)/1.05 var(--display, Georgia, serif);
+  margin: 0;
+  color: var(--ink);
+}
+
+.pl-back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font: 700 11px/1 var(--sans, system-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-decoration: none;
+  padding: 10px 2px;
+  display: inline-block;
+}
+
+.pl-back:hover { color: var(--brass); }
+
+/* ------------------------------------------------------ word connect ----- */
+
+.pl-wc-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin: 4px 0 16px;
+  min-height: 34px;
+}
+
+.pl-slot {
+  display: inline-flex;
+  gap: 3px;
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: var(--paper-2);
+  opacity: .55;
+}
+
+.pl-slot.found { background: transparent; opacity: 1; }
+
+.pl-slot i {
+  width: 16px;
+  height: 17px;
+  border-bottom: 2px solid var(--line-strong);
+  font: 700 12px/17px var(--sans, system-ui);
+  font-style: normal;
+  text-align: center;
+  color: var(--ink);
+}
+
+.pl-slot.found i {
+  border-bottom-color: var(--brass);
+  color: var(--brass);
+}
+
+/* the wheel */
+.pl-wheel-hold {
+  position: relative;
+  /* Sized to the bank, not to the screen: the ring is a control, and on a
+     3-letter level a full-height square is mostly empty paper. The height is
+     capped so it never pushes the buttons below a thumb's reach. */
+  width: min(78vw, 300px);
+  aspect-ratio: 1;
+  max-height: 46vh;
+  margin: 0 auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pl-wheel-hold svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pl-line {
+  stroke: var(--brass);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  opacity: .82;
+}
+
+.pl-node {
+  position: absolute;
+  width: clamp(44px, 15vw, 60px);
+  height: clamp(44px, 15vw, 60px);
+  margin: calc(clamp(44px, 15vw, 60px) / -2) 0 0 calc(clamp(44px, 15vw, 60px) / -2);
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: var(--sheet);
+  color: var(--ink);
+  font: 800 clamp(17px, 5vw, 21px)/1 var(--display, Georgia, serif);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease, transform .12s ease, border-color .12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pl-node.on {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--sheet);
+  transform: scale(.94);
+}
+
+.pl-node.hint {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 3px rgba(126,82,48,.18);
+}
+
+.pl-current {
+  height: 46px;
+  display: grid;
+  place-items: center;
+  font: 800 26px/1 var(--display, Georgia, serif);
+  letter-spacing: .06em;
+  color: var(--ink);
+  margin: 12px 0 4px;
+  text-transform: lowercase;
+}
+
+.pl-current.shake { animation: pl-shake .3s ease; }
+.pl-current.good { color: var(--brass); }
+
+@keyframes pl-shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+.pl-controls {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.pl-btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--sheet);
+  color: var(--ink);
+  border-radius: 11px;
+  padding: 13px 18px;
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  min-height: 46px;
+  transition: background .14s ease, border-color .14s ease, color .14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pl-btn:hover:not(:disabled) { border-color: var(--brass); color: var(--brass); }
+.pl-btn:disabled { opacity: .42; cursor: default; }
+
+.pl-btn.primary {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--sheet);
+}
+
+.pl-btn.primary:hover:not(:disabled) { background: var(--forest-deep); border-color: var(--forest-deep); color: var(--sheet); }
+
+.pl-found {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.pl-found span {
+  font: 600 12px/1 var(--sans, system-ui);
+  color: var(--brass);
+  background: var(--paper-2);
+  border-radius: 6px;
+  padding: 6px 9px;
+}
+
+.pl-found span.bonus {
+  color: var(--dim);
+  font-weight: 500;
+  text-decoration: line-through;
+  text-decoration-color: var(--line-strong);
+}
+
+/* -------------------------------------------------------- vocab clash ---- */
+
+.pl-clash-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 18px;
+  /* The progress chip, the timer and the streak must stay on ONE line: a
+     wrapped timer bar reads as a rendering fault. The chip is fixed-width so
+     the bar can take the remainder. */
+  flex-wrap: nowrap;
+}
+.pl-clash-top .pl-chip {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+.pl-clash-top .pl-streak { flex: 0 0 auto; }
+
+.pl-timer {
+  flex: 1 1 auto;
+  min-width: 40px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.pl-timer i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--forest);
+  transform-origin: left center;
+  transition: transform .18s linear, background .3s ease;
+}
+
+.pl-timer.low i { background: var(--red, #a33); }
+
+.pl-streak {
+  font: 700 11px/1 var(--sans, system-ui);
+  color: var(--brass);
+  white-space: nowrap;
+}
+
+.pl-question {
+  font: 700 clamp(19px, 5vw, 25px)/1.32 var(--display, Georgia, serif);
+  color: var(--ink);
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+
+.pl-answers {
+  display: grid;
+  gap: 9px;
+}
+
+.pl-answer {
+  appearance: none;
+  text-align: left;
+  border: 1px solid var(--line-strong);
+  background: var(--sheet);
+  border-radius: 12px;
+  padding: 15px 16px;
+  font: 500 15px/1.35 var(--sans, system-ui);
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 54px;
+  transition: border-color .12s ease, background .12s ease, transform .1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pl-answer:hover:not(:disabled) { border-color: var(--brass); }
+.pl-answer:active:not(:disabled) { transform: scale(.988); }
+
+.pl-answer.right {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--sheet);
+}
+
+.pl-answer.wrong {
+  border-color: var(--red, #a33);
+  color: var(--red, #a33);
+  background: #fbf1ef;
+}
+
+.pl-answer:disabled { cursor: default; }
+
+.pl-explain {
+  margin-top: 14px;
+  padding: 13px 14px;
+  border-radius: 11px;
+  background: var(--paper-2);
+  font: 400 13.5px/1.55 var(--sans, system-ui);
+  color: var(--muted);
+  border-left: 3px solid var(--brass);
+  animation: pl-fade .22s ease;
+}
+
+.pl-explain b { color: var(--ink); }
+
+@keyframes pl-fade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------ overlays --- */
+
+.pl-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(27,38,33,.55);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 90;
+  animation: pl-fade .2s ease;
+}
+
+.pl-card {
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 26px 22px 22px;
+  width: min(420px, 100%);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,.28);
+  max-height: 88vh;
+  overflow: auto;
+}
+
+.pl-card h2 {
+  font: 800 27px/1.1 var(--display, Georgia, serif);
+  color: var(--ink);
+  margin: 0 0 8px;
+  letter-spacing: -.02em;
+}
+
+.pl-card p {
+  font: 400 14px/1.55 var(--sans, system-ui);
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.pl-stat-row {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 16px 0 20px;
+}
+
+.pl-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pl-stat b {
+  font: 800 24px/1 var(--display, Georgia, serif);
+  color: var(--brass);
+}
+
+.pl-stat small {
+  font: 600 11px/1 var(--sans, system-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.pl-card .pl-controls { flex-wrap: wrap; }
+.pl-card .pl-btn { flex: 1 1 auto; }
+
+/* word detail */
+.pl-word-def {
+  text-align: left;
+  background: var(--paper-2);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0 0;
+  font: 400 13px/1.5 var(--sans, system-ui);
+  color: var(--muted);
+}
+
+.pl-word-def b {
+  display: block;
+  font: 700 16px/1.2 var(--display, Georgia, serif);
+  color: var(--ink);
+  margin-bottom: 4px;
+  text-transform: lowercase;
+}
+
+/* ------------------------------------------------------ detective game --- */
+
+.pl-clues {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.pl-clue {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 13px 14px;
+  border-radius: 11px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  animation: pl-fade .26s ease;
+}
+
+.pl-clue b {
+  font: 800 12px/1 var(--sans, system-ui);
+  color: var(--brass);
+  padding-top: 2px;
+  flex: 0 0 auto;
+}
+
+.pl-clue span {
+  font: 400 14px/1.5 var(--sans, system-ui);
+  color: var(--ink);
+}
+
+.pl-input-row {
+  display: flex;
+  gap: 8px;
+  /* A flex item defaults to min-width:auto, which is its content's intrinsic
+     width. A text input's intrinsic width is ~180px, so on a 320px screen the
+     input refused to shrink and pushed the Guess button 59px off the page.
+     min-width:0 is the fix, and it belongs on the item, not the row. */
+  align-items: stretch;
+}
+
+.pl-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--sheet);
+  padding: 13px 14px;
+  font: 500 16px/1.2 var(--sans, system-ui);
+  color: var(--ink);
+  min-height: 48px;
+  /* 16px minimum stops iOS Safari zooming the page on focus */
+}
+
+.pl-input:focus {
+  outline: 2px solid var(--brass);
+  outline-offset: 1px;
+  border-color: var(--brass);
+}
+
+.pl-attempts {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin: 14px 0 4px;
+}
+
+.pl-attempts i {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.pl-attempts i.used { background: var(--red, #a33); }
+
+/* --------------------------------------------------------- progression -- */
+
+.pl-xp-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  overflow: hidden;
+  margin: 6px 0 4px;
+}
+
+.pl-xp-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--brass-deco), var(--brass));
+  transition: width .4s ease;
+}
+
+.pl-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pl-progress-head b {
+  font: 800 15px/1 var(--display, Georgia, serif);
+  color: var(--ink);
+}
+
+.pl-progress-head small {
+  font: 600 12px/1 var(--sans, system-ui);
+  color: var(--dim);
+}
+
+.pl-ach {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pl-ach div {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: var(--sheet);
+  opacity: .48;
+}
+
+.pl-ach div.on {
+  opacity: 1;
+  border-color: var(--brass-deco);
+}
+
+.pl-ach b {
+  display: block;
+  font: 700 12px/1.3 var(--sans, system-ui);
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.pl-ach small {
+  font: 400 12px/1.45 var(--sans, system-ui);
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------- toast / tell ---- */
+
+.pl-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%) translateY(14px);
+  background: var(--forest);
+  color: var(--sheet);
+  font: 600 13px/1.3 var(--sans, system-ui);
+  padding: 12px 18px;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 95;
+  max-width: min(90vw, 380px);
+  text-align: center;
+}
+
+.pl-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --------------------------------------------------------- section hd ---- */
+
+.pl-section-h {
+  font: 800 12.5px/1 var(--sans, system-ui);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 26px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pl-note {
+  font: 400 12.5px/1.6 var(--sans, system-ui);
+  color: var(--dim);
+  margin: 10px 0 0;
+}
+
+/* --------------------------------------------------------- cross-links --- */
+
+.pl-lanes {
+  display: grid;
+  gap: 8px;
+  margin: 26px 0 0;
+}
+
+.pl-lane {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--sheet);
+  text-decoration: none;
+  color: inherit;
+}
+
+.pl-lane:hover { border-color: var(--brass-deco); }
+
+.pl-lane b {
+  font: 700 13px/1.2 var(--sans, system-ui);
+  color: var(--ink);
+  display: block;
+}
+
+.pl-lane small {
+  font: 400 11.5px/1.4 var(--sans, system-ui);
+  color: var(--dim);
+  display: block;
+  margin-top: 2px;
+}
+
+.pl-lane span.ar {
+  font: 700 14px/1 var(--sans, system-ui);
+  color: var(--brass);
+  flex: 0 0 auto;
+}
+
+/* ------------------------------------------------------------- reduced --- */
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Keep the play area clear of the thumb-zone: on a tall phone the wheel sits
+   low, and nothing a finger must hit is within 16px of the bottom edge. */
+@media (max-height: 700px) {
+  .pl-stage { min-height: 60vh; }
+  .pl-wheel-hold { width: min(66vw, 250px); max-height: 40vh; }
+  .pl-current { height: 38px; font-size: 22px; }
+}
+
+/* A one-line standing sentence under each game's title: the gate requires real
+ * rendered text on every indexable page, and a player deserves to know the
+ * rules of the round before the timer starts. */
+.pl-reason {
+  font: 400 14px/1.55 var(--sans, system-ui);
+  color: var(--muted);
+  margin: 0 0 18px;
+  max-width: 54ch;
+}

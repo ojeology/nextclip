@@ -27,8 +27,12 @@ import bryme_config as cfg  # batch 15: canonical origin single source
 ROOT = Path(__file__).resolve().parents[1]
 PROPS = []  # money relaunch 2026-10-03 (owner decision): desk republished after the AdSense pivot to Adsterra
 SITEMAP_PROPS = []  # live, indexable properties only
+# "play" is BRYME's third destination and lives at the domain root beside
+# /writers/, not inside it - it is its own property, generated straight into
+# public/play/ by build-play.py. It is kept at root so the partitioner does not
+# sweep it into writers/.
 KEEP_AT_ROOT_DIRS = {".git", ".github", "assets", "scripts", "content", "docs", "server", "reports",
-                     "node_modules", "public", "ecosystem", "pinterest", ".git"} | set(PROPS) | {"writers"}
+                     "node_modules", "public", "ecosystem", "pinterest", ".git"} | set(PROPS) | {"writers", "play"}
 KEEP_AT_ROOT_FILES = {"robots.txt", "_redirects", "favicon.ico", "package.json",
                       "package-lock.json", "render.yaml", "site.config.json",
                       "seo-pilot-matrix.csv"}
@@ -219,14 +223,21 @@ def main() -> int:
         f"Sitemap: {ORIGIN}/site/sitemap.xml\n" +
         "".join(f"Sitemap: {ORIGIN}/{x}/sitemap.xml\n" for x in SITEMAP_PROPS), encoding="utf-8")
 
-    # 5. allowlist v25: writers prefixed + hub + property routes
+    # 5. allowlist: writers prefixed + hub + property routes
     al = json.loads((ROOT / "content" / "index-allowlist.json").read_text())
     routes = set()
     if any(r.startswith("/writers/") for r in al["routes"]):
         routes.update(al["routes"])  # already routed; idempotent re-run
     else:
         for r in al["routes"]:
-            routes.add("/writers/" + r[1:] if r != "/" else "/writers/")
+            if r.startswith("/play/"):
+                # /play/ is NOT under /writers/. It is its own property and its
+                # routes are already absolute, so the writers prefix must skip
+                # them or every game page becomes /writers/play/... and the
+                # sitemap advertises five pages that 404.
+                routes.add(r)
+            else:
+                routes.add("/writers/" + r[1:] if r != "/" else "/writers/")
     routes.add("/")  # the hub
     routes.add("/about/")  # family about page (b36)
     routes.add("/privacy/")  # house policy: indexable trust page (all 7 desk policies already are)
@@ -333,7 +344,13 @@ small{display:block;margin-top:30px;color:#8a94a6}
     (ROOT / "sitemap.xml").write_text(_sidx, encoding="utf-8")
     (ROOT / "public" / "sitemap.xml").write_text(_sidx, encoding="utf-8")
     (ROOT / "public" / "sitemap_index.xml").write_text(_sidx, encoding="utf-8")
-    _wurls = sorted({r for r in _rts if str(r).startswith("/writers/") or r in ("/", "/about/", "/privacy/")})
+    # /play/ is a page the site wants indexed, so it belongs in the urlset.
+    # It is not under /writers/, so it needs its own clause rather than riding
+    # the prefix match.
+    _wurls = sorted({r for r in _rts
+                     if str(r).startswith("/writers/")
+                     or str(r).startswith("/play/")
+                     or r in ("/", "/about/", "/privacy/")})
     _date_re = _re.compile(r'"date(?:Modified|Published)": ?"(\d{4}-\d{2}-\d{2})"')
     _wsm = ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

@@ -92,7 +92,7 @@ const NON_PUB_WRITING=new Set(["by-country"]);
 const verification=new Set(["google2ec8f794263d784f.html","yandex_78fdd841f95fa2e1.html","1740cdb82c02b9af13911b38c853e85d2f708322fa0c2c55.txt"]);
 function walk(dir,out=[]){for(const e of fs.readdirSync(dir,{withFileTypes:true})){if([".git","node_modules","reports","public","ecosystem","content"].includes(e.name))continue;const p=path.join(dir,e.name);e.isDirectory()?walk(p,out):out.push(p)}return out}
 const rel=p=>path.relative(ROOT,p).replace(/\\/g,"/");
-function routeFor(p){const r=rel(p);return r==="index.html"?"/":r.endsWith("/index.html")?"/"+r.slice(0,-10):"/"+r}
+function routeFor(p){const r=rel(p).replace(/^public\/play\//,"play/");return r==="index.html"?"/":r.endsWith("/index.html")?"/"+r.slice(0,-10):"/"+r}
 function attrs(tag){const o={};let m,r=/([:\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;while((m=r.exec(tag)))o[m[1].toLowerCase()]=m[2]??m[3]??m[4]??"";return o}
 function meta(s,n){for(const t of s.match(/<meta\b[^>]*>/gi)||[]){const a=attrs(t);if((a.name||"").toLowerCase()===n)return a.content||""}return ""}
 function canonical(s){for(const t of s.match(/<link\b[^>]*>/gi)||[]){const a=attrs(t);if((a.rel||"").split(/\s+/).includes("canonical"))return a.href||""}return ""}
@@ -100,7 +100,12 @@ function norm(v){if(v&&typeof v==="object")v=v["@id"]||v.url||"";try{let p=new U
 function visible(s){return s.replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<style\b[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&amp;/gi,"&").replace(/&#39;|&apos;/gi,"'").replace(/&quot;/gi,'"').replace(/\s+/g," ").trim()}
 function schema(s,route){const out=[];let m,r=/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;while((m=r.exec(s))){try{const x=JSON.parse(m[1]);out.push(...(Array.isArray(x)?x:[x]))}catch(e){fail(`${route}: invalid JSON-LD (${e.message})`)}}return out}
 function flatten(x,out=[]){if(Array.isArray(x))x.forEach(v=>flatten(v,out));else if(x&&typeof x==="object"){if(x["@type"])out.push(x);Object.values(x).forEach(v=>{if(v&&typeof v==="object")flatten(v,out)})}return out}
-const routeFile=r=>path.join(ROOT,r==="/"?"index.html":r.replace(/^\//,"")+"index.html");
+// /play/ is generated straight into public/ (build-play.py), not into the routed
+// source tree, so a route under /play/ resolves against the published mirror.
+const PUBLIC_ONLY=/^\/play\//;
+const routeFile=r=>PUBLIC_ONLY.test(r)
+ ?path.join(ROOT,"public",r.replace(/^\//,"")+"index.html")
+ :path.join(ROOT,r==="/"?"index.html":r.replace(/^\//,"")+"index.html");
 if(PINTEREST_VERIFICATION){
  for(const f of ["ecosystem/hub/index.html","index.html","public/index.html"]){
   if(!fs.existsSync(path.join(ROOT,f))){fail(`${f}: homepage artifact missing for Pinterest verification check`);continue;}
@@ -182,7 +187,11 @@ for(const family of ["movie","movies","series","anime","genre","genres","year","
 if("monetag" in json("site.config.json"))fail("site.config.json: monetag must be removed entirely");
 for(const old of ["assets/site.css","assets/site-app.js","assets/sports-engine.js","content/competitions.json","content/catalogue.json","assets/monetag-loader.js","public/assets/monetag-loader.js"]){if(fs.existsSync(path.join(ROOT,old)))fail(`legacy media artifact still present: ${old}`)}
 const redirectSources=new Set(read("_redirects").split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith("#")).map(x=>norm(x.split(/\s+/)[0])));
-const htmlFiles=walk(ROOT).filter(p=>p.endsWith(".html"));
+// public/ is skipped by walk() because it is a mirror of the routed tree -
+// but /play/ is generated ONLY into public/, so the published game pages
+// have to be counted or the indexable total can never match the allowlist.
+const htmlFiles=walk(ROOT).filter(p=>p.endsWith(".html"))
+ .concat(walkIndex(path.join(ROOT,"public","play")).filter(p=>p.endsWith(".html")));
 let indexed=0,noindexed=0;let pubRecords=0;
 for(const file of htmlFiles){
  const r=routeFor(file), f=rel(file), s=fs.readFileSync(file,"utf8"), robots=meta(s,"robots").toLowerCase();
@@ -249,7 +258,7 @@ if(/n6wxm\.com|nap5k\.com|propellerads|monetag\.com|profitableratecpmnetwork|hig
   if(wm){ if(PUB_SLUGS.has(wm[1]))pubRecords++;
           else if(!NON_PUB_WRITING.has(wm[1]))fail(`unexpected page under /writing/: ${r}`); }}
  if(wanted&&!QUICK){
-  let m,ar=/\b(?:href|src)=["']([^"']+)["']/gi;while((m=ar.exec(s))){const v=m[1];if(!v||/^(?:#|mailto:|tel:|javascript:|data:|https?:\/\/)/i.test(v))continue;let p;try{p=new URL(v,site+r).pathname}catch{fail(`${r}: malformed local reference ${v}`);continue}let t=path.join(ROOT,p.replace(/^\//,"")),exists=fs.existsSync(t);if(exists&&fs.statSync(t).isDirectory())exists=fs.existsSync(path.join(t,"index.html"));if(!exists&&!path.extname(p))exists=fs.existsSync(path.join(t,"index.html"));if(!exists&&!redirectSources.has(norm(p)))fail(`${r}: missing local target ${v}`)}
+  let m,ar=/\b(?:href|src)=["']([^"']+)["']/gi;while((m=ar.exec(s))){const v=m[1];if(!v||/^(?:#|mailto:|tel:|javascript:|data:|https?:\/\/)/i.test(v))continue;let p;try{p=new URL(v,site+r).pathname}catch{fail(`${r}: malformed local reference ${v}`);continue}let t=path.join(ROOT,p.replace(/^\//,"")),exists=fs.existsSync(t);if(exists&&fs.statSync(t).isDirectory())exists=fs.existsSync(path.join(t,"index.html"));if(!exists&&!path.extname(p)){const tj=path.join(t,"index.html");if(fs.existsSync(tj)){t=tj;exists=true}}if(!exists&&PUBLIC_ONLY.test(p)&&p.indexOf("/play/")===0){const tp=path.join(ROOT,"public",p.replace(/^\/+/,""),"index.html");if(fs.existsSync(tp)){t=tp;exists=true}}if(!exists&&!redirectSources.has(norm(p)))fail(`${r}: missing local target ${v}`)}
  }
 }
 if(indexed!==allow.size)fail(`indexable count ${indexed} does not equal allowlist ${allow.size}`);

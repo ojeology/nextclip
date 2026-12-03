@@ -46,9 +46,21 @@ SWEEP = max(_dates) if _dates else ""
 SWEEP_OLDEST = min(_dates) if _dates else ""
 GSC = "2026-09-20→29"
 
-ALLOWLIST = set(json.loads(
-    (ROOT / "content" / "index-allowlist.routed.json").read_text(encoding="utf-8")
-)["routes"])
+# The routed allowlist on disk is the PREVIOUS build's output - this script runs
+# before build-routing.py. So a route added to the source allowlist in the same
+# commit is legitimately absent here, and H() must not call it a 404 risk. The
+# source allowlist is mapped through the same /writers/ prefix that routing
+# applies, so both agree on what the final URL looks like.
+_R = json.loads((ROOT / "content" / "index-allowlist.routed.json").read_text(encoding="utf-8"))
+_S = json.loads((ROOT / "content" / "index-allowlist.json").read_text(encoding="utf-8"))
+ALLOWLIST = set(_R["routes"])
+for _r in _S["routes"]:
+    if _r.startswith("/play/"):
+        ALLOWLIST.add(_r)          # its own property, no prefix
+    elif _r != "/":
+        ALLOWLIST.add("/writers/" + _r[1:])
+    else:
+        ALLOWLIST.add("/writers/")
 
 _links: list[str] = []
 def H(route: str) -> str:
@@ -670,12 +682,15 @@ html[data-theme=dark] .kicker{{background:#1a212c;color:#d0aa52;border-color:rgb
       <form class="nav-search-form" action="/writers/search/" method="get" role="search"><input type="search" name="q" placeholder="Search 828 routes…" aria-label="Search" autocomplete="off"></form>
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme"><span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span></button>
       <button type="button" class="nav-toggle" data-drawer-open aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a href="{H("/play/")}" class="mast-play">Play</a>
       <a href="{H("/writers/")}" style="font:800 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brass);border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--sheet)">Flagship →</a>
     </span>
   </div></div>
   <nav class="main-nav" aria-label="Primary"><div class="wrap mast-nav">
     <a href="{H("/")}" class="home-link" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-5H9v5H4a1 1 0 0 1-1-1z"/></svg></a>
     <a href="{H("/writers/")}" style="color:var(--brass)">Flagship</a>
+    <a href="{H("/writers/articles/")}">Articles</a>
+    <a href="{H("/play/")}">Word Games</a>
     <a href="{H("/writers/writing/")}">{N_MARKETS} markets</a>
     <a href="{H("/writers/tools/")}">{N_TOOLS} tools</a>
     <a href="{H("/writers/learn/")}">{N_GUIDES} guides</a>
@@ -684,6 +699,7 @@ html[data-theme=dark] .kicker{{background:#1a212c;color:#d0aa52;border-color:rgb
 </header>
 <div id="drawer-backdrop"></div>
 <aside id="site-drawer" aria-hidden="true"><div class="drawer-head"><span class="logo"><span class="logo-mark" aria-hidden="true"></span> THE BRYME</span><button type="button" class="drawer-close" data-drawer-close aria-label="Close">✕</button></div>
+  <div class="drawer-group"><b>Destinations</b><a href="{H("/writers/")}">BRYME Flagship</a><a href="{H("/writers/articles/")}">BRYME Articles</a><a href="{H("/play/")}">BRYME Word Games</a><a href="{H("/play/daily-challenge/")}">Today's Word Challenge</a></div>
   <div class="drawer-group"><b>BRYME Writers</b><a href="{H("/")}">Home</a><a href="{H("/writers/")}">Writers desk</a><a href="{H("/writers/writing/")}">{N_MARKETS} markets</a><a href="{H("/writers/learn/")}">{N_GUIDES} guides</a><a href="{H("/writers/tools/")}">{N_TOOLS} tools</a><a href="{H("/writers/articles/")}">BRYME Articles</a></div>
   <div class="drawer-group"><b>Flagship pathways — 7 jobs</b>{"".join(f'<a href="{H(route)}"><span style="display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--line);border-radius:4px;font:700 10px/1 ui-monospace,monospace;margin-right:6px">{kbd}</span>{title} · {count}</a>' for _,title,route,_,count,kbd in PATHWAYS)}</div>
   <div class="drawer-group"><b>Keys</b><span class="drawer-note">/ focus search · Ctrl+K palette (828 routes) · 1–7 pathways · 0 clear · ? help · theme toggle remembers choice · saved in localStorage only</span></div>
@@ -760,9 +776,31 @@ html[data-theme=dark] .kicker{{background:#1a212c;color:#d0aa52;border-color:rgb
   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px"><a class="btn" href="{H("/writers/start/")}">Beginner path →</a><a class="btn secondary" href="{H("/writers/writing/")}">Browse markets</a><a class="btn secondary" href="{H("/writers/tools/")}">Free tools</a></div>
 
 </section>
+
+<section class="wrap dest-band" aria-label="BRYME destinations">
+  <a class="dest-card dest-flagship" href="{H("/writers/")}">
+    <span class="dest-k">BRYME Flagship</span>
+    <b>Learn the trade. Get paid for the words.</b>
+    <small>{N_MARKETS} paying markets checked by hand, {N_GUIDES} craft guides, {N_TOOLS} browser tools.</small>
+    <span class="dest-go">Enter the desk →</span>
+  </a>
+  <a class="dest-card dest-articles" href="{H("/writers/articles/")}">
+    <span class="dest-k">BRYME Articles</span>
+    <b>Reporting on the world of work and money.</b>
+    <small>Longer reads on people, pricing and how the industry actually runs.</small>
+    <span class="dest-go">Read the articles →</span>
+  </a>
+  <a class="dest-card dest-play" href="{H("/play/")}">
+    <span class="dest-k">BRYME Word Games</span>
+    <b>Play with words. Sharpen your mind.</b>
+    <small>Three games and a daily challenge. Free, no account.</small>
+    <span class="dest-go">Play now →</span>
+  </a>
+</section>
+
 </div></main>
 
-<nav class="bottom-nav bottom-nav--home" aria-label="Mobile"><a href="{H("/writers/")}"><span aria-hidden="true">✍️</span>Flagship</a><a href="{H("/writers/tools/")}"><span aria-hidden="true">🛠</span>Tools</a><a href="{H("/writers/writing/")}"><span aria-hidden="true">💰</span>Publish</a><a href="{H("/writers/search/")}"><span aria-hidden="true">🔍</span>Search</a></nav>
+<nav class="bottom-nav bottom-nav--home" aria-label="Mobile"><a href="{H("/writers/")}"><span aria-hidden="true">✍️</span>Flagship</a><a href="{H("/writers/tools/")}"><span aria-hidden="true">🛠</span>Tools</a><a href="{H("/writers/writing/")}"><span aria-hidden="true">💰</span>Publish</a><a href="{H("/play/")}"><span aria-hidden="true">🎯</span>Play</a></nav>
 
 <div id="house-pal" class="house-pal" data-house-palette hidden>
   <div class="house-pal-box" role="dialog" aria-modal="true" aria-label="Search the house">
