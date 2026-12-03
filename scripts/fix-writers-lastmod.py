@@ -50,13 +50,22 @@ def main() -> int:
     lms = re.findall(r"<lastmod>(.*?)</lastmod>", text)
     if lms:
         mx = max(lms)
-        child = f"{ORIGIN}/writers/sitemap.xml"
+        # Keep writers/sitemap.xml's copy in step with the published one, and
+        # refresh whichever child the ROOT INDEX actually declares (now
+        # site/sitemap.xml). Matching on the declared <sitemap> entries rather
+        # than a hard-coded name means this cannot silently stop working the
+        # next time the index naming changes - which is exactly how the old
+        # hard-coded "writers/sitemap.xml" would have gone stale here.
+        (ROOT / "site" / "sitemap.xml").parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / "site" / "sitemap.xml").write_text(text, encoding="utf-8")
+        (PUB / "site" / "sitemap.xml").parent.mkdir(parents=True, exist_ok=True)
+        (PUB / "site" / "sitemap.xml").write_text(text, encoding="utf-8")
         for idxp in (ROOT / "sitemap.xml", PUB / "sitemap.xml", PUB / "sitemap_index.xml"):
             if not idxp.is_file():
                 continue
             t2 = idxp.read_text(encoding="utf-8")
             t2, n = re.subn(
-                r"(<loc>" + re.escape(child) + r"</loc><lastmod>)[^<]+(</lastmod>)",
+                r"(<sitemap><loc>https://thebryme\.com/[^<]*\.xml</loc><lastmod>)[^<]+(</lastmod></sitemap>)",
                 lambda m: m.group(1) + mx + m.group(2),
                 t2,
             )

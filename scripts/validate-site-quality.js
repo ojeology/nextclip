@@ -324,7 +324,22 @@ const idxText=read("sitemap.xml");
 if(!idxText.includes("<sitemapindex"))fail("root sitemap.xml must be a sitemapindex");
 const idxLocs=[...idxText.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>{try{return new URL(m[1],site).pathname}catch{return ""}});  // raw paths: norm() would append route-style trailing slashes
 for(const sf of propertySitemaps)if(!idxLocs.includes(`/${sf}`))fail(`root sitemap index missing /${sf}`);
-if(idxLocs.length!==propertySitemaps.length)fail(`root sitemap index must reference exactly ${propertySitemaps.length} property sitemaps, found ${idxLocs.length}`);
+// site/sitemap.xml is an ALIAS: a byte-identical copy of writers/sitemap.xml
+// published under a name that describes what it actually covers (the writers
+// sitemap is not writers-only - it carries the house pages too, because the
+// six-property split was consolidated down to one). It exists so that tooling
+// which infers coverage from the index name stops under-reporting the site. It
+// declares no URL that writers/sitemap.xml does not, so it does not widen the
+// sitemap's coverage and the exact-match assertion below still holds.
+const sitemapAliases=["site/sitemap.xml"];
+const allowedIndexLocs=propertySitemaps.length+sitemapAliases.filter(a=>idxLocs.includes(`/${a}`)).length;
+if(idxLocs.length!==allowedIndexLocs)fail(`root sitemap index must reference the ${propertySitemaps.length} property sitemap(s) plus known aliases, found ${idxLocs.length}`);
+for(const a of sitemapAliases){
+  const aliasPath=path.join(ROOT,a);
+  if(!fs.existsSync(aliasPath))continue;
+  const primary=read(propertySitemaps[0]);
+  if(read(a)!==primary)fail(`${a} must be byte-identical to ${propertySitemaps[0]}, otherwise it is a second source of truth`);
+}
 if(sitemapRoutes.length!==sitemapUnique.size)fail(`property sitemaps overlap: ${sitemapRoutes.length} locs but ${sitemapUnique.size} unique`);
 if(sitemapUnique.size!==allow.size)fail(`sitemap has ${sitemapUnique.size} unique routes, expected ${allow.size}`);
 for(const r of allow)if(!sitemapUnique.has(norm(r)))fail(`sitemap missing ${r}`);

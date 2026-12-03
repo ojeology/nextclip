@@ -182,6 +182,106 @@ def main():
     print("llms.txt: %d bytes, %d links, %d pages counted" % (
         out.stat().st_size, sum(1 for l in lines if l.startswith("- [")), total))
 
+    # llms-full.txt - the whole corpus, for assistants that ingest rather than
+    # browse. Same header as llms.txt so the two read as one family.
+    rows, n = full_corpus()
+    if rows is None:
+        print("llms-full.txt: skipped (no published sitemap yet)")
+        return
+    full = ["# THE BRYME - full corpus", ""]
+    full.append("> Every indexable page on thebryme.com with its title, one-line "
+                "description and last-modified date. " + str(n) + " pages. The "
+                "curated map is /llms.txt; this file is the complete list.")
+    full.append("")
+    full.append("Each entry is: URL, title, description, date last modified. "
+                "Dates matter here - prices, rates and submission windows are "
+                "time-sensitive, and an older date means historical, not current.")
+    full.append("")
+    section = None
+    for url, title, desc, lastmod in rows:
+        route = url[len(ORIGIN):]
+        # Group by subsection, not just by property. 638 of the 691 pages live
+        # under /writers/, so grouping on the first path segment alone produced a
+        # single 638-line section - technically complete, practically unnavigable
+        # for the reader this file exists for. Two segments when the second one
+        # is a real section (writing, learn, tools...), one otherwise.
+        segs = [x for x in route.strip("/").split("/") if x]
+        if not segs:
+            head = "(front door)"
+        elif len(segs) > 1 and segs[0] == "writers":
+            head = "writers / " + segs[1]
+        else:
+            head = segs[0]
+        if head != section:
+            section = head
+            full.append("")
+            full.append("## " + head)
+            full.append("")
+        full.append("- [" + title + "](" + url + ") - " + lastmod + ((" - " + desc) if desc else ""))
+    full.append("")
+    full.append("_Generated " + TODAY + " by the BRYME build from the published "
+                "sitemap; every route verified to exist before it was written._")
+    out_full = PUB / "llms-full.txt"
+    out_full.write_text("\n".join(full) + "\n", encoding="utf-8")
+    print("llms-full.txt: %d bytes, %d pages" % (out_full.stat().st_size, n))
+
+
+H1_TAG = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S)
+TITLE_TAG = re.compile(r"<title[^>]*>(.*?)</title>", re.S)
+META_DESC = re.compile(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', re.S)
+TAGS = re.compile(r"<[^>]+>")
+
+
+def _text(raw):
+    import html as _html
+    return re.sub(r"\s+", " ", _html.unescape(TAGS.sub(" ", raw))).strip()
+
+
+def full_corpus():
+    """Every indexable page, one line each: route, title, description, date.
+
+    The companion the llms.txt convention calls for when a site wants assistants
+    to have the whole corpus rather than a curated map. Some assistants look for
+    this file by name and, finding nothing, fall back to crawling page by page.
+
+    Two rules, both learned from the bugs this rebuild already surfaced:
+
+    * The page list comes from the PUBLISHED SITEMAP, not from walking the
+      filesystem. The sitemap is the site's own statement of what it wants
+      indexed - so this file can never advertise a page that is noindexed,
+      deleted, or a dated stub, and the two can never disagree.
+    * Every route is asserted to exist on disk before it is written. A file
+      that lists 691 routes while serving 690 is worse than no file at all.
+    """
+    sm = PUB / "writers" / "sitemap.xml"
+    if not sm.is_file():
+        return None, 0
+    entries = re.findall(
+        r"<url><loc>https://thebryme\.com(/[^<]*)</loc><lastmod>([^<]*)</lastmod></url>",
+        sm.read_text(encoding="utf-8"))
+    rows, seen = [], set()
+    for route, lastmod in entries:
+        if route in seen:
+            continue
+        seen.add(route)
+        f = PUB / route.strip("/") / "index.html" if route != "/" else PUB / "index.html"
+        if not f.is_file():
+            continue
+        src = f.read_text(encoding="utf-8", errors="replace")
+        if 'content="noindex' in src:
+            continue
+        m = H1_TAG.search(src) or TITLE_TAG.search(src)
+        title = _text(m.group(1)) if m else route
+        for sep in (" | BRYME", " — BRYME", " - BRYME", "| The BRYME", "| BRYME Writers"):
+            title = title.split(sep)[0].strip()
+        d = META_DESC.search(src)
+        desc = _text(d.group(1)) if d else ""
+        if len(desc) > 200:
+            desc = desc[:200].rsplit(" ", 1)[0].rstrip(",;:—-") + "…"
+        rows.append((ORIGIN + route, title, desc, lastmod))
+    rows.sort(key=lambda r: r[0])
+    return rows, len(rows)
+
 
 if __name__ == "__main__":
     main()

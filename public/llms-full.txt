@@ -1,0 +1,825 @@
+# THE BRYME - full corpus
+
+> Every indexable page on thebryme.com with its title, one-line description and last-modified date. 691 pages. The curated map is /llms.txt; this file is the complete list.
+
+Each entry is: URL, title, description, date last modified. Dates matter here - prices, rates and submission windows are time-sensitive, and an older date means historical, not current.
+
+
+## (front door)
+
+- [We read the fine print so you don't have to.](https://thebryme.com/) - 2026-11-25 - BRYME Writers: 304 paying markets checked by hand against official guidelines, 197 writing guides, and 49 private browser tools. Dated, sourced, no pop-up windows.
+
+## about
+
+- [THE BRYME](https://thebryme.com/about/) - 2026-11-19 - THE BRYME publishes BRYME Writers — 304 paying markets checked by hand against official guidelines, 197 craft and pitching guides, and 49 private browser tools.
+
+## privacy
+
+- [Privacy policy for BRYME Writers.](https://thebryme.com/privacy/) - 2026-10-22 - The house privacy policy for BRYME Writers — covering local-only browser writing tools, Google Analytics 4, AdSense, Adsterra, and cookies.
+
+## writers
+
+- [Your next publication could be closer than you think.](https://thebryme.com/writers/) - 2026-11-25 - A writing desk with 304 researched markets, 197 practical guides and 49 free tools. Find a publication, read what it pays, and send the right pitch.
+
+## writers / about
+
+- [BRYME helps writers get published and paid.](https://thebryme.com/writers/about/) - 2026-11-25 - BRYME is an independent platform for writers — it researches legitimate paid writing opportunities and gives practical guides for getting published.
+
+## writers / articles
+
+- [BRYME Articles](https://thebryme.com/writers/articles/) - 2026-11-25 - BRYME Articles: reported stories about people, life, society, money and ambition — edited, dated and fact-checked by the BRYME Writers desk.
+- [Ghana Must Go: The Real Story Behind the Bag](https://thebryme.com/writers/articles/ghana-must-go-real-story-behind-the-bag/) - 2026-11-19 - Named during a fortnight in 1983 when Nigeria ordered a million people out. Four decades later the same bag carries people out of South Africa.
+- [Human Behaviour](https://thebryme.com/writers/articles/human-behaviour/) - 2026-11-25 - Why we do the things we do: decisions, habits, risk, luck and the stories we tell ourselves to keep going. 1 story on BRYME Articles.
+- [Living in Africa](https://thebryme.com/writers/articles/living-in-africa/) - 2026-11-25 - Cities, money, family, work and the texture of ordinary days across the continent — reported from where people actually live. 3 stories on BRYME Articles.
+- [Nigeria Celebrated Abacha's Death. Are We Better Off?](https://thebryme.com/writers/articles/nigeria-celebrated-abacha-death-30-years-later/) - 2026-11-19 - In June 1998 Nigerians poured into the streets when the dictator died. Almost three decades of democracy later, the questions those streets were asking have not been answered — and some of them have…
+- [The Buses That Run Africa](https://thebryme.com/writers/articles/the-buses-that-run-africa/) - 2026-11-19 - Lagos calls them danfo, Nairobi matatu, Accra trotro, Dakar car rapide. They carry most of the continent's commuters and get almost no subsidy.
+- [The Life of an Addicted Gambler: The Wins Everyone Sees, the Losses Nobody Counts](https://thebryme.com/writers/articles/the-life-of-an-addicted-gambler/) - 2026-11-20 - Behind every celebrated jackpot is a story that rarely makes it to the betting screen. There are the small deposits, the borrowed money, the sleepless nights, the broken promises and the relentless…
+
+## writers / author
+
+- [Ibrahim Sodiq.](https://thebryme.com/writers/author/ibrahim-sodiq/) - 2026-11-25 - About Ibrahim Sodiq, founder and editor of BRYME's writing opportunities and guides platform.
+
+## writers / catalogue
+
+- [Everything on the desk, in one place.](https://thebryme.com/writers/catalogue/) - 2026-11-25 - Every market, guide, tool, essay and article on the BRYME writers' desk, listed and filterable in one place — 687 pages, no account needed.
+
+## writers / checklists
+
+- [Writing checklists.](https://thebryme.com/writers/checklists/) - 2026-11-25 - Practical writing checklists to run before, during and after you write: research, article, essay, email, editing, proofreading, submission and publication.
+
+## writers / compare
+
+- [Which format do you actually need?](https://thebryme.com/writers/compare/) - 2026-11-25 - 12 side-by-side comparisons of writing formats beginners confuse — essay vs article vs blog post, CV vs résumé, report vs essay, and more.
+- [ChatGPT alternatives for writers](https://thebryme.com/writers/compare/chatgpt-alternatives-for-writers/) - 2026-11-25 - Which AI assistants suit which writing tasks, what they all get wrong, and the disclosure rules that decide whether you can use one at all.
+- [Cover letter vs personal statement vs motivation letter](https://thebryme.com/writers/compare/cover-letter-vs-personal-statement/) - 2026-11-25 - Three documents about yourself, sent to three different kinds of reader, doing three different jobs.
+- [CV vs résumé](https://thebryme.com/writers/compare/cv-vs-resume/) - 2026-11-25 - The same word means different documents in different countries. What each one is, and which to send where.
+- [Essay vs article vs blog post](https://thebryme.com/writers/compare/essay-vs-article-vs-blog-post/) - 2026-11-25 - Three formats that look similar on the page and behave completely differently. How to tell which one you actually need to write.
+- [Google Docs alternatives for writers](https://thebryme.com/writers/compare/google-docs-alternatives/) - 2026-11-25 - Where Google Docs stops working for long-form and collaborative writing, and what writers actually move to.
+- [Grammarly alternatives](https://thebryme.com/writers/compare/grammarly-alternatives/) - 2026-11-25 - What Grammarly actually does well, where it is weak, and the free and paid tools worth using instead or alongside it.
+- [Hemingway Editor alternatives](https://thebryme.com/writers/compare/hemingway-editor-alternatives/) - 2026-11-25 - Readability tools compared — what a grade-level score actually measures, and why chasing it can make your writing worse.
+- [Memoir vs autobiography vs biography](https://thebryme.com/writers/compare/memoir-vs-autobiography-vs-biography/) - 2026-11-25 - Three ways to write a life. One is a story, one is a record, one is research.
+- [Press release vs news article](https://thebryme.com/writers/compare/press-release-vs-news-article/) - 2026-11-25 - They look almost identical on the page. One is advocacy and one is journalism, and confusing them is how a release gets deleted.
+- [Proposal vs pitch vs query letter](https://thebryme.com/writers/compare/proposal-vs-pitch/) - 2026-11-25 - Three ways of asking for a yes. They differ in length, in what they promise, and in how much of the work you do before you send.
+- [Report vs essay](https://thebryme.com/writers/compare/report-vs-essay/) - 2026-11-25 - Both are long, formal, and assessed. They are built on opposite principles.
+- [Summary vs abstract vs executive summary](https://thebryme.com/writers/compare/summary-vs-abstract-vs-executive-summary/) - 2026-11-25 - Three short pieces that all sit at the front of a longer document — and do three different jobs.
+
+## writers / contact
+
+- [Contact BRYME.](https://thebryme.com/writers/contact/) - 2026-11-25 - Report a correction, a broken source link, or a rights concern with evidence.
+
+## writers / copyright
+
+- [Copyright and source use.](https://thebryme.com/writers/copyright/) - 2026-11-25 - Copyright, attribution and rights-contact information for BRYME.
+
+## writers / corrections
+
+- [Corrections.](https://thebryme.com/writers/corrections/) - 2026-11-25 - BRYME's public record of material corrections to publications, sources and statuses.
+
+## writers / disclaimer
+
+- [Disclaimer.](https://thebryme.com/writers/disclaimer/) - 2026-11-25 - BRYME's limits: no guarantee of acceptance, publication or payment; verify independently.
+
+## writers / disclosure
+
+- [How BRYME makes money.](https://thebryme.com/writers/disclosure/) - 2026-11-25 - BRYME currently carries no ads, no affiliate links and no paid placements. How the site is funded, and the rules that apply before that ever changes.
+
+## writers / editorial-policy
+
+- [Editorial policy.](https://thebryme.com/writers/editorial-policy/) - 2026-11-25 - BRYME's rules for sources, authorship, dates, verification, automation, opinion, advertising and corrections.
+
+## writers / essays
+
+- [Essays on writing and getting published](https://thebryme.com/writers/essays/) - 2026-11-25 - BRYME's essays on the business of writing — what publications pay, what editors want, and how the market is changing.
+- [Can a Nigerian writer actually get paid by Substack, Medium or Vocal?](https://thebryme.com/writers/essays/can-nigerian-writers-get-paid-by-substack-medium-vocal/) - 2026-09-06 - All three platforms pay through Stripe, and Stripe does not pay out to Nigerian bank accounts. Here is what that actually blocks, what it doesn't, and which door is still open.
+- [Most magazines won't tell you what they pay](https://thebryme.com/writers/essays/most-magazines-wont-tell-you-what-they-pay/) - 2026-09-05 - I checked 285 publication websites across the UK, Canada and Australia. Only 33 survived verification, and the reason why says something uncomfortable about the market.
+- [Onchain publishing for writers is quietly over](https://thebryme.com/writers/essays/onchain-publishing-for-writers-is-over/) - 2026-09-06 - Mirror pioneered essays as NFTs. Paragraph bought it, shut it down, and has now pivoted to selling AI marketing content to startups. The whole category emptied out in eighteen months.
+- [Polymemo review — the 49% nobody mentions](https://thebryme.com/writers/essays/polymemo-review-the-49-percent/) - 2026-09-06 - A new Japanese platform pays writers 70% of what readers spend, and readers fund translation into 200+ languages. Read the terms closely and the real cash figure is about 49 cents on the dollar.
+- [Ream Stories review — the clearest fees in publishing, and a country list that got fixed](https://thebryme.com/writers/essays/ream-stories-review/) - 2026-09-06 - Ream publishes every fee it charges, which almost nobody does. Its misleading payout page — flagged in our first review — was fixed within two weeks. The numbers since.
+- [Stacker News review — getting paid in bitcoin for writing](https://thebryme.com/writers/essays/stacker-news-review/) - 2026-09-06 - A platform where readers pay you directly in bitcoin, no bank or Stripe involved, the take rate is published, and the earnings are almost certainly tiny.
+- [Substack now translates your posts into 18 languages, by default](https://thebryme.com/writers/essays/substack-now-translates-your-posts-by-default/) - 2026-09-04 - Auto-translation is on unless you turn it off. Your English post is already being read in Turkish, Japanese and Brazilian Portuguese — and most writers have not noticed.
+- [The magazine AI ban is spreading faster than writers realise](https://thebryme.com/writers/essays/the-ai-ban-is-spreading/) - 2026-09-06 - Seven of the 33 publications BRYME verified in September 2026 now prohibit AI-written submissions outright — and the wording is getting stricter, not softer.
+- [What writing platforms actually pay — the numbers, not the pitches](https://thebryme.com/writers/essays/what-writing-platforms-actually-pay/) - 2026-09-06 - Ream pays creators $1.3M a year across 20,000 authors. That is about $65 each. Here is the real arithmetic behind seven platforms that pay writers. Here is the real arithmetic behind seven platforms…
+
+## writers / find
+
+- [What are you trying to write?](https://thebryme.com/writers/find/) - 2026-11-25 - Say what you are trying to write — an email, an essay, a speech, a pitch — and BRYME routes you to the right guide, template and tool. 96 starting points.
+
+## writers / glossary
+
+- [Writing glossary.](https://thebryme.com/writers/glossary/) - 2026-11-25 - A plain-language glossary of writing terms: pitch, thesis, tone, voice, draft, paraphrase and more, with simple examples.
+
+## writers / guides
+
+- [Writing guides.](https://thebryme.com/writers/guides/) - 2026-11-25 - Practical BRYME writing guides on pitching publications, submitting articles, building samples and getting paid for freelance work.
+- [How African writers find paid publications](https://thebryme.com/writers/guides/how-african-writers-can-find-paid-publications/) - 2026-11-25 - Find paid, legitimate markets that welcome African and diaspora writers.
+- [How long should you wait for an editor?](https://thebryme.com/writers/guides/how-long-should-you-wait-for-an-editor/) - 2026-11-25 - A realistic approach to editor response times, follow-ups and what silence usually means.
+- [How much to charge for an article](https://thebryme.com/writers/guides/how-much-to-charge-for-an-article/) - 2026-11-25 - Per-word, per-hour or flat fee: how to land on a number you can say out loud.
+- [How to build writing samples](https://thebryme.com/writers/guides/how-to-build-writing-samples/) - 2026-11-25 - Create a small portfolio that gets editors to say yes: pick, write, match and publish your strongest clips.
+- [How to check a freelance writing contract](https://thebryme.com/writers/guides/how-to-check-a-freelance-writing-contract/) - 2026-11-25 - Rights, payment terms, revisions and kill fees - what to read before you sign.
+- [How to find international writing opportunities](https://thebryme.com/writers/guides/how-to-find-international-writing-opportunities/) - 2026-11-25 - Find paid markets beyond your home country without falling for scams.
+- [How to find publications that pay writers](https://thebryme.com/writers/guides/how-to-find-paid-writing-opportunities/) - 2026-11-25 - Where to look, how to judge legitimacy, and how to read a guidelines page.
+- [How to find remote writing work](https://thebryme.com/writers/guides/how-to-find-remote-writing-work/) - 2026-11-25 - Legitimate remote and freelance writing opportunities you can do from anywhere.
+- [How to follow up on a writing pitch](https://thebryme.com/writers/guides/how-to-follow-up-on-a-writing-pitch/) - 2026-11-25 - When to wait, what to say in a follow-up, and how to treat silence without burning bridges.
+- [Your first paid writing gig: a five-step starting path](https://thebryme.com/writers/guides/how-to-get-your-first-paid-writing-gig/) - 2026-11-25 - Five concrete steps from your first sample to a pitch an editor will actually read.
+- [How to pitch an essay](https://thebryme.com/writers/guides/how-to-pitch-an-essay/) - 2026-11-25 - Adapt your pitch for personal essay and nonfiction markets: voice, the universal, and word counts.
+- [How to price ghostwriting jobs](https://thebryme.com/writers/guides/how-to-price-ghostwriting-jobs/) - 2026-11-25 - Ghost rates sit above bylined rates: the invisibility premium, per-project quoting, and the three clauses that protect you.
+- [How to submit a freelance article](https://thebryme.com/writers/guides/how-to-submit-a-freelance-article/) - 2026-11-25 - From reading the guidelines to sending the finished piece the right way.
+- [How to write a magazine pitch](https://thebryme.com/writers/guides/how-to-write-a-pitch/) - 2026-11-25 - The structure, subject line and clips that get a publication to say yes.
+- [How to write a strong query letter](https://thebryme.com/writers/guides/how-to-write-a-strong-query-letter/) - 2026-11-25 - A concise query that gets attention for nonfiction and journalism.
+- [How retainers work for freelance writers](https://thebryme.com/writers/guides/how-writing-retainers-work/) - 2026-11-25 - Monthly client agreements: what to include, how to price them, and the traps.
+- [Screenplay format basics: the rules that make a script readable](https://thebryme.com/writers/guides/screenplay-format-basics/) - 2026-11-25 - Sluglines, action, dialogue, parentheticals: industry format explained in one pass - and why every rule exists.
+- [The tax set-aside habit for freelance writers](https://thebryme.com/writers/guides/the-tax-set-aside-habit/) - 2026-11-25 - Freelance income arrives gross. This is the simple habit that keeps tax money out of your spending.
+- [Track your writing income like a business](https://thebryme.com/writers/guides/track-your-writing-income/) - 2026-11-25 - What to log, why the pending column matters, and the client-concentration warning.
+- [When to follow up on a pitch (and when to stop)](https://thebryme.com/writers/guides/when-to-follow-up-on-a-pitch/) - 2026-11-25 - Timing rules for the follow-up: how long to wait, what to send, how many times, and when to walk.
+- [Where the money is in writing: an honest map of the pay](https://thebryme.com/writers/guides/where-the-money-is-in-writing/) - 2026-11-25 - Articles, copy, technical docs, ghostwriting, staff jobs, screenwriting: how the work differs and where the pay actually sits.
+- [Where to start with a screenplay: the beat sheet, explained honestly](https://thebryme.com/writers/guides/where-to-start-with-a-screenplay/) - 2026-11-25 - The fifteen beats behind most produced films, credited to Blake Snyder - how to use the map without letting it use you.
+
+## writers / intelligence
+
+- [Everything BRYME knows, in four parts.](https://thebryme.com/writers/intelligence/) - 2026-11-25 - All 197 BRYME guides organised into four practical tracks — writing skills, getting paid, pitching editors, and using AI responsibly.
+
+## writers / learn
+
+- [How to write.](https://thebryme.com/writers/learn/) - 2026-11-25 - BRYME's Writing Hub: beginner-friendly guides on starting to write, writing basics, types of writing, grammar, editing, research, and getting published and paid.
+- [Academic writing.](https://thebryme.com/writers/learn/academic-writing/) - 2026-11-25 - Essays, research papers, literature reviews, abstracts, citations and academic tone — always your own work.
+- [Academic writing basics](https://thebryme.com/writers/learn/academic-writing/academic-writing-basics/) - 2026-11-25 - How to write your own academic work — the structure, the tone, and how to use sources honestly.
+- [How to cite sources](https://thebryme.com/writers/learn/academic-writing/how-to-cite-sources/) - 2026-11-25 - Cite sources honestly and consistently — in-text citations, reference lists, and the common styles.
+- [How to structure a research paper](https://thebryme.com/writers/learn/academic-writing/how-to-structure-a-research-paper/) - 2026-11-25 - The standard sections of a research paper and what each one does.
+- [How to write a lab report](https://thebryme.com/writers/learn/academic-writing/how-to-write-a-lab-report/) - 2026-11-25 - The standard scientific report structure, what belongs in each section, and the tense and voice conventions that get marks.
+- [How to write a literature review](https://thebryme.com/writers/learn/academic-writing/how-to-write-a-literature-review/) - 2026-11-25 - A synthesis of what is known, organised by argument rather than by source — and the difference between reviewing and listing.
+- [How to write a peer review](https://thebryme.com/writers/learn/academic-writing/how-to-write-a-peer-review/) - 2026-11-25 - Reviewing someone else's work — a paper, a manuscript, a colleague's draft — so that it is useful rather than discouraging or vague.
+- [How to write a personal statement for university](https://thebryme.com/writers/learn/academic-writing/how-to-write-a-personal-statement/) - 2026-11-25 - What admissions tutors are actually reading for, how to open without a cliché, and how to fit it into the character limit.
+- [How to write a thesis](https://thebryme.com/writers/learn/academic-writing/how-to-write-a-thesis/) - 2026-11-25 - Plan and write a long research project one clear, manageable stage at a time.
+- [How to write an annotated bibliography](https://thebryme.com/writers/learn/academic-writing/how-to-write-an-annotated-bibliography/) - 2026-11-25 - A source list where each entry is summarised and assessed — and how it differs from a reference list or a literature review.
+- [How to write an essay in an exam](https://thebryme.com/writers/learn/academic-writing/how-to-write-an-exam-essay/) - 2026-11-25 - Planning, timing and structure when you have forty minutes, no notes, and no chance to redraft.
+- [Common writing problems.](https://thebryme.com/writers/learn/common-problems/) - 2026-11-25 - 'I don't know what to write', 'I can't start', 'my intro is weak', 'I repeat myself' — practical fixes for real problems.
+- [How plagiarism checkers and AI checkers are made](https://thebryme.com/writers/learn/common-problems/how-plagiarism-and-ai-checkers-are-made/) - 2026-11-25 - What actually goes on behind the scenes of a plagiarism or AI detector — and why no tool can be fully trusted.
+- [How to tell if your writing is good](https://thebryme.com/writers/learn/common-problems/how-to-tell-if-your-writing-is-good/) - 2026-11-25 - Move past vague self-doubt with concrete, checkable criteria that show whether a piece works.
+- [My introduction is weak](https://thebryme.com/writers/learn/common-problems/my-introduction-is-weak/) - 2026-11-25 - Open strong with a specific hook, clear subject and a promise worth reading.
+- [My writing sounds too formal](https://thebryme.com/writers/learn/common-problems/my-writing-sounds-too-formal/) - 2026-11-25 - Loosen stiff writing so it sounds like a clear person, not a corporate document.
+- [Creative writing.](https://thebryme.com/writers/learn/creative-writing/) - 2026-11-25 - Story ideas, character, setting, plot, dialogue, point of view, short stories, poetry, creative nonfiction and memoir.
+- [How to develop characters](https://thebryme.com/writers/learn/creative-writing/how-to-develop-characters/) - 2026-11-25 - Build characters readers care about — their wants, flaws, and the change they make through the story.
+- [How to plan a novel](https://thebryme.com/writers/learn/creative-writing/how-to-plan-a-novel/) - 2026-11-25 - Structure for something long enough to get lost in — outlining, the middle, and how to keep going for the year it takes.
+- [How to write a memoir](https://thebryme.com/writers/learn/creative-writing/how-to-write-a-memoir/) - 2026-11-25 - Turn your own life into a true story with a theme, scenes and a shape.
+- [How to write a short story](https://thebryme.com/writers/learn/creative-writing/how-to-write-a-short-story/) - 2026-11-25 - Find a story, build characters and conflict, and shape a short piece that hits a single effect.
+- [How to write dialogue](https://thebryme.com/writers/learn/creative-writing/how-to-write-dialogue/) - 2026-11-25 - Write dialogue that reveals character, moves the story, and does not waste a line.
+- [How to write flash fiction](https://thebryme.com/writers/learn/creative-writing/how-to-write-flash-fiction/) - 2026-11-25 - A complete story in under a thousand words — what to cut, what a very short story can carry, and where to send it.
+- [How to write travel writing](https://thebryme.com/writers/learn/creative-writing/how-to-write-travel-writing/) - 2026-11-25 - Take a reader to a place through vivid detail, people and a sense of meaning.
+- [Dos and don'ts.](https://thebryme.com/writers/learn/dos-and-donts/) - 2026-11-25 - For every key form of writing, the quick dos and don'ts — what to do, what to avoid, and why. Skimmable, practical rules you can apply immediately.
+- [Dos and don'ts of a cover letter](https://thebryme.com/writers/learn/dos-and-donts/dos-and-donts-of-a-cover-letter/) - 2026-11-25 - The rules that make a cover letter get read, and get you a response.
+- [Dos and don'ts of academic writing](https://thebryme.com/writers/learn/dos-and-donts/dos-and-donts-of-academic-writing/) - 2026-11-25 - The conventions that make academic writing acceptable — and the mistakes that fail it.
+- [Dos and don'ts of an essay](https://thebryme.com/writers/learn/dos-and-donts/dos-and-donts-of-an-essay/) - 2026-11-25 - The quick rules that separate a clear, strong essay from a confusing one.
+- [Dos and don'ts of blogging](https://thebryme.com/writers/learn/dos-and-donts/dos-and-donts-of-blogging/) - 2026-11-25 - The rules that make a blog post readable, useful, and likely to be shared.
+- [Dos and don'ts of creative writing](https://thebryme.com/writers/learn/dos-and-donts/dos-and-donts-of-creative-writing/) - 2026-11-25 - The craft rules that make fiction and poetry come alive on the page.
+- [Dos and don'ts of pitching editors](https://thebryme.com/writers/learn/dos-and-donts/dos-and-donts-of-pitching-editors/) - 2026-11-25 - The rules that get a pitch read, considered, and maybe accepted.
+- [Dos and don'ts of professional emails](https://thebryme.com/writers/learn/dos-and-donts/dos-and-donts-of-professional-emails/) - 2026-11-25 - The short rules that make a work email clear, professional and likely to get a reply.
+- [Dos and don'ts of report writing](https://thebryme.com/writers/learn/dos-and-donts/dos-and-donts-of-report-writing/) - 2026-11-25 - The rules that make a report clear, credible and easy to act on.
+- [Dos and don'ts of writing](https://thebryme.com/writers/learn/dos-and-donts/dos-and-donts-of-writing/) - 2026-11-25 - The universal rules that improve almost every kind of writing.
+- [Editing & proofreading.](https://thebryme.com/writers/learn/editing-proofreading/) - 2026-11-25 - How to edit, how to proofread, how to find grammar errors, remove repetition, tighten sentences and do a final review.
+- [How to build a personal style guide](https://thebryme.com/writers/learn/editing-proofreading/how-to-build-a-personal-style-guide/) - 2026-11-25 - A one-page record of your own conventions, so your writing is consistent across a project, a site or a career.
+- [How to edit for clarity](https://thebryme.com/writers/learn/editing-proofreading/how-to-edit-for-clarity/) - 2026-11-25 - Rewrite dense, confusing prose into sentences a reader understands on the first pass.
+- [How to edit your own writing](https://thebryme.com/writers/learn/editing-proofreading/how-to-edit-your-own-writing/) - 2026-11-25 - A clear, non-daunting method to edit your own work — in the right order, so you do not waste effort.
+- [How to make writing more concise](https://thebryme.com/writers/learn/editing-proofreading/how-to-make-writing-more-concise/) - 2026-11-25 - Cut filler and tighten sentences so your writing says more in fewer, stronger words.
+- [How to proofread](https://thebryme.com/writers/learn/editing-proofreading/how-to-proofread/) - 2026-11-25 - A step-by-step method to catch typos, punctuation errors and inconsistencies before you submit or publish.
+- [How to write in plain language](https://thebryme.com/writers/learn/editing-proofreading/how-to-write-in-plain-language/) - 2026-11-25 - Writing that more people can read — including readers with dyslexia, low literacy, or English as a second language. Not dumbing down.
+- [Examples of writing.](https://thebryme.com/writers/learn/examples/) - 2026-11-25 - Full worked examples — an essay, a cover letter, a query letter, a blog post and more — each with a line-by-line breakdown of what makes it work. The fastest way to learn is to see a good piece whole.
+- [Example of a blog post](https://thebryme.com/writers/learn/examples/example-blog-post/) - 2026-11-25 - A complete, scannable blog post with the structure explained.
+- [Example of a book review](https://thebryme.com/writers/learn/examples/example-of-a-book-review/) - 2026-11-25 - A complete book review with the structure that helps a reader decide.
+- [Example of a cover letter](https://thebryme.com/writers/learn/examples/example-of-a-cover-letter/) - 2026-11-25 - A complete, job-ready cover letter with the reasoning behind each section.
+- [Example of a newsletter](https://thebryme.com/writers/learn/examples/example-of-a-newsletter/) - 2026-11-25 - A complete newsletter with the structure that gets read to the end.
+- [Example of a press release](https://thebryme.com/writers/learn/examples/example-of-a-press-release/) - 2026-11-25 - A complete press release with a breakdown of the inverted-pyramid structure.
+- [Example of a product description](https://thebryme.com/writers/learn/examples/example-of-a-product-description/) - 2026-11-25 - A complete product description with the structure that sells without over-claiming.
+- [Example of a professional email](https://thebryme.com/writers/learn/examples/example-of-a-professional-email/) - 2026-11-25 - A complete professional email — good and bad versions — with the reasoning explained.
+- [Example of a report](https://thebryme.com/writers/learn/examples/example-of-a-report/) - 2026-11-25 - A complete business report with the structure that helps a reader decide.
+- [Example of a short story](https://thebryme.com/writers/learn/examples/example-of-a-short-story/) - 2026-11-25 - A complete short story with a breakdown of the craft behind it.
+- [Example of a speech](https://thebryme.com/writers/learn/examples/example-of-a-speech/) - 2026-11-25 - A complete short speech with a breakdown of the structure and rhythm that make it land.
+- [Example of an essay](https://thebryme.com/writers/learn/examples/example-of-an-essay/) - 2026-11-25 - A complete argumentative essay with a breakdown of the structure behind every paragraph.
+- [Example of a personal essay](https://thebryme.com/writers/learn/examples/example-personal-essay/) - 2026-11-25 - A complete short personal essay with a breakdown of what makes it work.
+- [Example of a query letter](https://thebryme.com/writers/learn/examples/example-query-letter/) - 2026-11-25 - A full, ready-to-adapt query letter with the reasoning behind every line.
+- [How to use these examples](https://thebryme.com/writers/learn/examples/how-to-use-the-examples/) - 2026-11-25 - Read a full finished piece, then reverse-engineer it — the fastest way to learn a form.
+- [Freelance & paid writing.](https://thebryme.com/writers/learn/freelance-paid-writing/) - 2026-11-25 - Publications accepting submissions, paying markets, freelancing platforms, eligibility, pay, word counts and how to pitch.
+- [Accounting software for writers — and the multi-currency trap](https://thebryme.com/writers/learn/freelance-paid-writing/accounting-software-for-writers/) - 2026-11-25 - Verified Xero and Zoho Books pricing, why the headline price is a six-month promo, and the one feature international writers need that sits behind the most expensive tier.
+- [African writers accessing international markets — the barrier is the rail, not the byline](https://thebryme.com/writers/learn/freelance-paid-writing/african-writers-international-markets/) - 2026-11-25 - The work is good enough and the editors know it. What actually separates African writers from international income is payment infrastructure, rate positioning, and picking doors that are genuinely…
+- [Australian tax for freelance writers — the $18,200 threshold, the $75,000 GST line, and the super gap nobody fills for you](https://thebryme.com/writers/learn/freelance-paid-writing/australia-tax-for-freelance-writers/) - 2026-11-25 - You must lodge even below the tax-free threshold, GST triggers on turnover not profit, and no employer pays your super. Rates, dates, PAYG instalments and the writer-specific parts.
+- [B2B content writing — how to specialise and raise your rate](https://thebryme.com/writers/learn/freelance-paid-writing/b2b-content-writing/) - 2026-11-25 - EFA puts business and marketing writing at 32¢–87.5¢ a word against 25¢–45¢ for blog posts. The spread inside "B2B" is wider than the gap to any other niche.
+- [Do freelance writers need a business bank account?](https://thebryme.com/writers/learn/freelance-paid-writing/business-bank-account-for-writers/) - 2026-11-25 - In the US, if you are a sole proprietor, probably not legally. Here is what actually matters, and the one eligibility rule that rules out the most-recommended account.
+- [What freelance writers can claim as expenses](https://thebryme.com/writers/learn/freelance-paid-writing/business-expenses-for-writers/) - 2026-11-25 - The categories that apply to writing specifically, across the US, UK, Canada and Australia — and the three writers most often get wrong.
+- [Canadian tax for freelance writers — file by June 15, pay by April 30](https://thebryme.com/writers/learn/freelance-paid-writing/canada-tax-for-freelance-writers/) - 2026-11-25 - The two deadlines are six weeks apart, and the interest clock starts at the earlier one. CPP at 11.9%, the $30,000 GST/HST trigger measured on revenue, and the writer-specific parts.
+- [How to choose a grammar checker (and why "best" is the wrong question)](https://thebryme.com/writers/learn/freelance-paid-writing/choosing-a-grammar-checker/) - 2026-11-25 - A grammar checker that does not know your publication's house style will confidently make your work wrong. What to test before you trust one.
+- [Using AI tools as a writer without losing markets](https://thebryme.com/writers/learn/freelance-paid-writing/choosing-ai-writing-tools/) - 2026-11-25 - 138 of 304 verified publications prohibit AI-assisted work, one of them contractually and including grammar tools. Read the policy before you choose the tool.
+- [Choosing software for long-form writing](https://thebryme.com/writers/learn/freelance-paid-writing/choosing-long-form-writing-software/) - 2026-11-25 - Scrivener, Ulysses, Obsidian and plain Markdown solve different problems. The question is not which is best but whether your project actually needs any of them.
+- [How to choose a note-taking app — the ownership question comes first](https://thebryme.com/writers/learn/freelance-paid-writing/choosing-note-taking-apps/) - 2026-11-25 - The note app you choose matters less than whether you can leave it. Plain files versus cloud databases, capture versus thinking, and what writers actually pay for.
+- [PDF and document tools for freelance writers — most writers need three, not thirteen](https://thebryme.com/writers/learn/freelance-paid-writing/choosing-pdf-and-document-tools/) - 2026-11-25 - Marking up edits, signing contracts, and converting formats are the only PDF jobs a writing business actually has. The honest tool list, the privacy rule for unpublished manuscripts, and what…
+- [Research tools for non-fiction writers — the citation manager is the load-bearing one](https://thebryme.com/writers/learn/freelance-paid-writing/choosing-research-tools/) - 2026-11-25 - Note apps come and go; the source database is what survives. What a citation manager does for working writers, where AI research assistants fit, and the three tests to run before adopting anything.
+- [Cross-border freelance writing — the contract clauses, the currency decision, and the form that stops a 30% haircut](https://thebryme.com/writers/learn/freelance-paid-writing/cross-border-writing-business/) - 2026-11-25 - Working for clients in other countries changes three things: who the contract answers to, where the money leaks, and whose tax office is watching. All three are manageable with a checklist.
+- [Do freelance writers need business insurance?](https://thebryme.com/writers/learn/freelance-paid-writing/do-writers-need-business-insurance/) - 2026-11-25 - Of the 304 publications BRYME has verified, just two mentions indemnification. That number tells you almost everything about when writers actually need cover.
+- [Emerging writing platforms — Polymemo, and how to judge the next one before it wastes your year](https://thebryme.com/writers/learn/freelance-paid-writing/emerging-writing-platforms-polymemo/) - 2026-11-25 - A new platform pays writers through reader-funded translation. Some of that is verifiable, some is only a claim, and the parts that matter most are unknown. Here is what can be checked today — and…
+- [Finance and insurance copywriting — the best-paid copy niche](https://thebryme.com/writers/learn/freelance-paid-writing/finance-and-insurance-copywriting/) - 2026-11-25 - Why regulated financial copy pays £600–£850 a day in the UK, what the work involves, and how to enter it without a finance background.
+- [Freelance writing rates in Australia — the ASA rate card vs reality](https://thebryme.com/writers/learn/freelance-paid-writing/freelance-writing-rates-australia/) - 2026-11-25 - The Australian Society of Authors recommends $1.12 a word and $1,197 a day. BRYME's 10 verified Australian publications have a median of $190 a piece. Both numbers are real.
+- [Freelance writing rates in Canada — the dollar-a-word that never moved](https://thebryme.com/writers/learn/freelance-paid-writing/freelance-writing-rates-canada/) - 2026-11-25 - PWAC's guidelines say $1–$2 a word for consumer magazines. Writers report 35c to 99c. And rates have barely moved since the 1980s. Here is the full picture.
+- [Freelance writing rates in Ghana — the market with almost no published numbers](https://thebryme.com/writers/learn/freelance-paid-writing/freelance-writing-rates-ghana/) - 2026-11-25 - Ghana has almost no verifiable rate data, and that fact shapes the whole strategy. What can be verified — the rails, the buyers, the positioning — and how to price without a rate card to lean on.
+- [Freelance writing rates in India — the ₹2-to-₹15 word, and the dollar ceiling](https://thebryme.com/writers/learn/freelance-paid-writing/freelance-writing-rates-india/) - 2026-11-25 - India's market spans ₹0.50 word mills to ₹15+ specialists, with international clients paying $20–50 an hour. The tiers, the domestic-vs-international split, and how Indian writers change tiers.
+- [Freelance writing rates in Kenya — from the shilling mills to the dollar tier](https://thebryme.com/writers/learn/freelance-paid-writing/freelance-writing-rates-kenya/) - 2026-11-25 - Kenya has the widest rate spread of any English-language market — sub-shilling word mills and $200 white papers coexist. The tiers, the rails (M-Pesa to Payoneer), and how to move between them.
+- [Freelance writing rates in Nigeria — the two-currency market](https://thebryme.com/writers/learn/freelance-paid-writing/freelance-writing-rates-nigeria/) - 2026-11-25 - The same Lagos freelance market pays ₦0.5 a word for mill work and $300 an article for international clients. The tiers in naira and dollars, the rails, and how to change tiers.
+- [Freelance writing rates in South Africa — the SAFREA rate card vs reality](https://thebryme.com/writers/learn/freelance-paid-writing/freelance-writing-rates-south-africa/) - 2026-11-25 - South Africa is one of the few markets with a published freelance rate card. What SAFREA's figures say, what publications and clients actually pay, and how to price between the two.
+- [Freelance writing rates in the UK — day rates, per-1,000 words, and 21 real markets](https://thebryme.com/writers/learn/freelance-paid-writing/freelance-writing-rates-uk/) - 2026-11-25 - ProCopywriters puts the average UK day rate at £480. BRYME's 21 verified UK publications have a median of £35 a piece. Both numbers are true, and the gap is the whole story.
+- [Freelance writing rates in the US — survey data and 97 real markets](https://thebryme.com/writers/learn/freelance-paid-writing/freelance-writing-rates-us/) - 2026-11-25 - What EFA's 1,100-respondent survey says writers charge, set against the actual published rates of 97 US publications BRYME has verified.
+- [Healthcare writing — the regulated, patient-facing cousin of medical writing](https://thebryme.com/writers/learn/freelance-paid-writing/healthcare-writing/) - 2026-11-25 - Different audience, different review chain, different rates than medical writing. The claims discipline, the review cycle that pays your fee, and where healthcare writers actually find the work.
+- [The highest-paying writing niches, with real survey data](https://thebryme.com/writers/learn/freelance-paid-writing/high-paying-writing-niches/) - 2026-11-25 - What medical, technical, financial and SaaS writing actually pay, according to the EFA, EMWA and ProCopywriters rate surveys.
+- [How much to charge for an article](https://thebryme.com/writers/learn/freelance-paid-writing/how-much-to-charge-for-an-article/) - 2026-11-25 - Per-word, per-hour or flat fee — how to land on a number you can say out loud, with the 2026 bands and the maths that protects you.
+- [How to become a financial writer](https://thebryme.com/writers/learn/freelance-paid-writing/how-to-become-a-financial-writer/) - 2026-11-25 - The best-paid copywriting specialism in the UK at £600–£850 a day, and the least crowded — because most writers will not learn the compliance rules.
+- [How to become a medical writer without a science PhD](https://thebryme.com/writers/learn/freelance-paid-writing/how-to-become-a-medical-writer/) - 2026-11-25 - The realistic routes into medical writing, which sub-specialisms accept generalists, and what to build first.
+- [How to become a SaaS writer (and the budget trap nobody warns you about)](https://thebryme.com/writers/learn/freelance-paid-writing/how-to-become-a-saas-writer/) - 2026-11-25 - SaaS writing has a reputation as an easy high-paying niche. The survey data says it pays less than financial services, and the reason is structural.
+- [How to become a technical writer — the portfolio is the credential](https://thebryme.com/writers/learn/freelance-paid-writing/how-to-become-a-technical-writer/) - 2026-11-25 - No required certificate exists, which is bad news for certificate-sellers and good news for you. The skills that matter, the docs-as-code stack, and a portfolio plan that survives hiring managers.
+- [How to find paying publications](https://thebryme.com/writers/learn/freelance-paid-writing/how-to-find-paying-publications/) - 2026-11-25 - Find legitimate markets that pay contributors, and judge whether one is right — without falling for scams.
+- [How to get your first paid writing gig](https://thebryme.com/writers/learn/freelance-paid-writing/how-to-get-your-first-paid-writer-gig/) - 2026-11-25 - A realistic starting path from writing samples to your first accepted, paid piece.
+- [How to invoice a publication (which is not like invoicing a client)](https://thebryme.com/writers/learn/freelance-paid-writing/how-to-invoice-as-a-writer/) - 2026-11-25 - A magazine invoice needs different things from a business invoice, gets paid on a different schedule, and is often not an invoice at all. What to send, and when to chase.
+- [How to price ghostwriting jobs](https://thebryme.com/writers/learn/freelance-paid-writing/how-to-price-ghostwriting-jobs/) - 2026-11-25 - Pricing ghostwriting when your name goes nowhere - why the rate sits above your bylined rate, how to quote per project, and the contract clauses that protect you.
+- [How to price your freelance writing](https://thebryme.com/writers/learn/freelance-paid-writing/how-to-price-your-freelance-writing/) - 2026-11-25 - Understand per-word and per-piece rates, what affects them, and how to set a rate you can defend.
+- [How to raise your freelance writing rates](https://thebryme.com/writers/learn/freelance-paid-writing/how-to-raise-your-freelance-rates/) - 2026-11-25 - Using published survey data as leverage, what to say to an existing client, and when a rate rise is the wrong fix.
+- [How retainers work for freelance writers](https://thebryme.com/writers/learn/freelance-paid-writing/how-writing-retainers-work/) - 2026-11-25 - Monthly client agreements explained — what to include, how to price the capacity, and the traps that turn a retainer into a discount.
+- [What invoicing software actually costs a freelance writer](https://thebryme.com/writers/learn/freelance-paid-writing/invoicing-software-for-writers/) - 2026-11-25 - Verified current pricing for Wave, Zoho Invoice and FreshBooks, plus the reason most "best invoicing software" articles quote a price you will never see.
+- [Legal writing for freelancers — you don't need a JD, but you are writing inside the bar rules](https://thebryme.com/writers/learn/freelance-paid-writing/legal-writing-for-freelancers/) - 2026-11-25 - Law firm content is governed by advertising rules written for lawyers, and the writer who knows them gets rehired. The two markets, the compliance traps, and what the work actually pays.
+- [What medical writing actually pays](https://thebryme.com/writers/learn/freelance-paid-writing/medical-writing-rates/) - 2026-11-25 - Medical writing rates from the EFA, EMWA and AMWA surveys — per word, per hour, and per project, with what each figure covers.
+- [How Nigerian writers can access US and UK publishing markets — the routes, the rails, and the 30% form](https://thebryme.com/writers/learn/freelance-paid-writing/nigerian-writers-us-uk-markets/) - 2026-11-25 - What actually works from Lagos — the doors that are open, the payout setup that survives it, the W-8BEN fact nobody tells Nigerian authors, and the 2026 home-front tax law.
+- [Getting paid across borders — payment platforms for writers](https://thebryme.com/writers/learn/freelance-paid-writing/payment-platforms-for-writers/) - 2026-11-25 - Stripe covers 46 countries. PayPal personal accounts in Nigeria cannot receive. Here is what actually reaches a writer's bank account, and where each rail stops.
+- [Per word, day rate, or project fee — which to charge](https://thebryme.com/writers/learn/freelance-paid-writing/per-word-day-rate-or-project-fee/) - 2026-11-25 - How the three freelance pricing models actually behave, which one each type of work suits, and when per-word pricing costs you money.
+- [Project and client management tools for writers — what you actually need](https://thebryme.com/writers/learn/freelance-paid-writing/project-and-client-tools-for-writers/) - 2026-11-25 - A solo writer with six clients does not have a project management problem. Here is how to tell whether you need a tool at all, and what to check if you do.
+- [Reader-supported writing — what each platform actually takes](https://thebryme.com/writers/learn/freelance-paid-writing/reader-supported-writing/) - 2026-11-25 - Patreon takes 10%, Substack 10%, Ko-fi 0% on tips, Buy Me a Coffee 5%. Here is the real arithmetic, and the number that matters more than any of them.
+- [Real estate writing — the same niche contains $0.08 listing blurbs and £5,000 white papers](https://thebryme.com/writers/learn/freelance-paid-writing/real-estate-writing/) - 2026-11-25 - One market, two economies. The commodity tier AI is eating, the B2B tier it can't, the fair-housing wording that gets writers rehired, and where the money actually sits.
+- [SaaS and technology writing rates](https://thebryme.com/writers/learn/freelance-paid-writing/saas-and-technology-writing-rates/) - 2026-11-25 - What B2B SaaS and technology content pays, why the range is so wide, and how to price against a startup budget.
+- [Should a freelance writer form an LLC?](https://thebryme.com/writers/learn/freelance-paid-writing/should-writers-form-an-llc/) - 2026-11-25 - For most US writers the honest answer is not yet. Here is what an LLC actually does, what it does not do, and the one situation where it clearly earns its cost.
+- [What technical writing pays](https://thebryme.com/writers/learn/freelance-paid-writing/technical-writing-rates/) - 2026-11-25 - Technical writing rates from the EFA 2026 survey, plus how API, SaaS and compliance documentation differ in pay.
+- [The tax set-aside habit for freelance writers](https://thebryme.com/writers/learn/freelance-paid-writing/the-tax-set-aside-habit/) - 2026-11-25 - Freelance income arrives gross. A fixed percentage moved on payment day keeps the tax bill from ever being a surprise.
+- [Track your writing income like a business](https://thebryme.com/writers/learn/freelance-paid-writing/track-your-writing-income/) - 2026-11-25 - What to log, why the pending column matters, and the client-concentration warning that changes careers.
+- [UK business bank accounts for writers — and the rule that catches sole traders](https://thebryme.com/writers/learn/freelance-paid-writing/uk-business-bank-account-for-writers/) - 2026-11-25 - A UK sole trader has no legal duty to hold a business account. But most personal-account terms prohibit business use, which is the part nobody mentions.
+- [UK tax for freelance writers — the dates and thresholds that actually apply](https://thebryme.com/writers/learn/freelance-paid-writing/uk-tax-for-freelance-writers/) - 2026-11-25 - The £1,000 trading allowance is measured on gross income, not profit. That single detail catches more writers than anything else. Dates, thresholds and the writer-specific parts.
+- [US tax for freelance writers — the 2026 1099 changes, the 15.3% bill, and the $400 line that starts it all](https://thebryme.com/writers/learn/freelance-paid-writing/us-tax-for-freelance-writers/) - 2026-11-25 - Two 1099 thresholds changed for 2026, and neither one changes what is taxable. Self-employment tax dates and rates, the QBI deduction, and the writer-specific parts.
+- [UX writing — what it pays and how to move into it](https://thebryme.com/writers/learn/freelance-paid-writing/ux-writing-for-writers/) - 2026-11-25 - UK content writers average £345 a day. UX sits at £456–£550. The gap is not writing skill; it is proximity to product decisions.
+- [When to follow up on a pitch (and when to stop)](https://thebryme.com/writers/learn/freelance-paid-writing/when-to-follow-up-on-a-pitch/) - 2026-11-25 - The timing rules for following up on a pitch to an editor - how long to wait, what to send, how many times, and the signals that say move on.
+- [What rights are you actually signing away? Real terms from 162 publications](https://thebryme.com/writers/learn/freelance-paid-writing/writing-contracts-what-to-check/) - 2026-11-25 - Only 162 of 304 verified publications state their rights terms at all. Here is what those 162 actually ask for, and the five clauses worth reading twice.
+- [Grammar & language.](https://thebryme.com/writers/learn/grammar-language/) - 2026-11-25 - Nouns, verbs, punctuation, tenses, subject-verb agreement, commonly confused words, British vs American English and more.
+- [Australian and Canadian English for writers](https://thebryme.com/writers/learn/grammar-language/australian-and-canadian-english-for-writers/) - 2026-11-25 - The two varieties that sit between British and American convention — what each borrows from which, and what editors in Sydney and Toronto expect.
+- [British vs American English](https://thebryme.com/writers/learn/grammar-language/british-vs-american-english/) - 2026-11-25 - The main spelling, word and punctuation differences, and how to be consistent in whichever one you use.
+- [Comma rules](https://thebryme.com/writers/learn/grammar-language/comma-rules/) - 2026-11-25 - The main uses of the comma, and the four comma mistakes that most often confuse readers.
+- [Common grammar mistakes](https://thebryme.com/writers/learn/grammar-language/common-grammar-mistakes/) - 2026-11-25 - The grammar errors writers make most often — and the simple fixes for each one.
+- [How to use apostrophes](https://thebryme.com/writers/learn/grammar-language/how-to-use-apostrophes/) - 2026-11-25 - The two jobs of an apostrophe — contractions and possessives — and the common mistakes that trip writers up.
+- [How to use semicolons and colons](https://thebryme.com/writers/learn/grammar-language/how-to-use-semicolons-and-colons/) - 2026-11-25 - The two marks that scare writers most — and the simple rules for using them correctly.
+- [Punctuation, dates and numbers across English markets](https://thebryme.com/writers/learn/grammar-language/punctuation-and-date-conventions-by-country/) - 2026-11-25 - Quotation marks, the serial comma, date order and currency conventions in the UK, US, Canada and Australia — and which ones editors actually notice.
+- [Words that change meaning between UK and US English](https://thebryme.com/writers/learn/grammar-language/words-that-change-meaning-across-english/) - 2026-11-25 - The words that do not just look different but mean something else entirely — and which ones can quietly sink a pitch.
+- [Writing in English as a second language](https://thebryme.com/writers/learn/grammar-language/writing-in-english-as-a-second-language/) - 2026-11-25 - The structural patterns that mark non-native writing, why they happen, and what to check before you send.
+- [Journaling & personal writing.](https://thebryme.com/writers/learn/journaling-personal/) - 2026-11-25 - Journaling, reflection, gratitude, travel journals, personal essays and life stories — writing as a practice.
+- [Daily journal prompts](https://thebryme.com/writers/learn/journaling-personal/daily-journal-prompts/) - 2026-11-25 - A bank of prompts to start a journaling habit and keep it going when you have nothing to say.
+- [How to start journaling](https://thebryme.com/writers/learn/journaling-personal/how-to-start-journaling/) - 2026-11-25 - A low-pressure way to build a journaling habit — with prompts and ideas to keep you going.
+- [How to write a gratitude journal entry](https://thebryme.com/writers/learn/journaling-personal/how-to-write-a-gratitude-journal-entry/) - 2026-11-25 - A simple, specific way to practise gratitude writing — with examples you can adapt.
+- [Online & content writing.](https://thebryme.com/writers/learn/online-writing/) - 2026-11-25 - Blog posts, articles, SEO writing, landing pages, product descriptions, newsletters, headlines and calls to action.
+- [How to write a LinkedIn post](https://thebryme.com/writers/learn/online-writing/how-to-write-a-linkedin-post/) - 2026-11-25 - What actually gets read on LinkedIn, why the platform rewards certain shapes, and how to write one without sounding like everyone else.
+- [How to write a newsletter](https://thebryme.com/writers/learn/online-writing/how-to-write-a-newsletter/) - 2026-11-25 - A clear, useful newsletter that people actually open and read — with a structure you can reuse.
+- [How to write a thread](https://thebryme.com/writers/learn/online-writing/how-to-write-a-thread/) - 2026-11-25 - Long-form posting on X, Threads, Bluesky or LinkedIn — structure, pacing, and why most threads should have been one post or an article.
+- [How to write a video script](https://thebryme.com/writers/learn/online-writing/how-to-write-a-video-script/) - 2026-11-25 - Scripting a YouTube video or explainer so it holds attention — including the two-column format and why the first fifteen seconds decide everything.
+- [How to write an FAQ page](https://thebryme.com/writers/learn/online-writing/how-to-write-an-faq-page/) - 2026-11-25 - Real questions in the customer's words, answered properly — not a marketing page disguised as questions.
+- [How to write search-friendly content](https://thebryme.com/writers/learn/online-writing/how-to-write-search-friendly-content/) - 2026-11-25 - Write for readers first and search engines second, without straying into keyword stuffing.
+- [How to write social media copy](https://thebryme.com/writers/learn/online-writing/how-to-write-social-media-copy/) - 2026-11-25 - Short, shareable posts that stop the scroll and say something in seconds.
+- [Professional & work writing.](https://thebryme.com/writers/learn/professional-writing/) - 2026-11-25 - Professional emails, reports, proposals, memos, meeting notes, job applications and a clear professional tone.
+- [How to write a business letter](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-business-letter/) - 2026-11-25 - A formal letter that is clear, respectful and easy to act on.
+- [How to write a cover letter](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-cover-letter/) - 2026-11-25 - A short, targeted cover letter that connects your experience to the specific role and gets you considered.
+- [How to write a CV or resume](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-cv-resume/) - 2026-11-25 - A clear, results-driven CV that gets read and gets you an interview.
+- [How to write a formal appeal](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-formal-appeal/) - 2026-11-25 - Appealing a decision — a grade, a rejection, a penalty, a refused claim — on the grounds the process actually allows.
+- [How to write a formal complaint](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-formal-complaint/) - 2026-11-25 - A calm, dated, factual complaint that gets acted on — to a company, a landlord, a school or a public body.
+- [How to write a grant application](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-grant-application/) - 2026-11-25 - Make a clear, honest case for funding that shows you need it and will use it well.
+- [How to write a memo](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-memo/) - 2026-11-25 - A short, direct internal message that states its point and its ask in one glance.
+- [How to write a performance review](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-performance-review/) - 2026-11-25 - Writing a review of someone's work — and writing your own self-assessment — with evidence instead of adjectives.
+- [How to write a professional email](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-professional-email/) - 2026-11-25 - A clear, polite, high-functioning email that gets a response and reflects well on you.
+- [How to write a proposal](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-proposal/) - 2026-11-25 - A proposal that wins approval by stating the problem, the plan and the value clearly.
+- [How to write a reference letter for someone else](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-reference-letter/) - 2026-11-25 - How to write a recommendation that actually helps — including what to do when you cannot honestly be enthusiastic.
+- [How to write a standard operating procedure](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-standard-operating-procedure/) - 2026-11-25 - Instructions someone can follow correctly the first time, without asking you — for a process that must be done the same way every time.
+- [How to write a work report](https://thebryme.com/writers/learn/professional-writing/how-to-write-a-work-report/) - 2026-11-25 - Write a clear business or workplace report that helps a reader decide, in plain language.
+- [How to write about yourself](https://thebryme.com/writers/learn/professional-writing/how-to-write-about-yourself/) - 2026-11-25 - An honest, useful bio and personal introduction — the ones people actually read.
+- [How to write an apology](https://thebryme.com/writers/learn/professional-writing/how-to-write-an-apology/) - 2026-11-25 - A real apology — personal or organisational — and the six things that make one work instead of making it worse.
+- [How to write meeting minutes](https://thebryme.com/writers/learn/professional-writing/how-to-write-meeting-minutes/) - 2026-11-25 - A record of what was decided and who owes what — not a transcript of who said what.
+- [Research & sources.](https://thebryme.com/writers/learn/research-sources/) - 2026-11-25 - Research methods, evaluating sources, primary vs secondary, notes, quoting, paraphrasing, citation and avoiding plagiarism.
+- [How to avoid plagiarism](https://thebryme.com/writers/learn/research-sources/how-to-avoid-plagiarism/) - 2026-11-25 - Use sources honestly — quote, paraphrase and cite — and keep your work your own.
+- [How to find reliable sources](https://thebryme.com/writers/learn/research-sources/how-to-find-reliable-sources/) - 2026-11-25 - Search effectively and evaluate a source's credibility before you rely on it.
+- [Start writing.](https://thebryme.com/writers/learn/start-writing/) - 2026-11-25 - The very first steps: how to start, what to write about, how to find ideas, and how to get past staring at a blank page.
+- [How to overcome writer's block](https://thebryme.com/writers/learn/start-writing/how-to-overcome-writers-block/) - 2026-11-25 - Practical, non-mystical ways to get unstuck when the words will not come.
+- [How to start writing](https://thebryme.com/writers/learn/start-writing/how-to-start-writing/) - 2026-11-25 - A beginner-friendly, step-by-step way to go from a blank page to a first finished piece — without waiting for inspiration.
+- [How to turn an idea into an outline](https://thebryme.com/writers/learn/start-writing/how-to-turn-an-idea-into-an-outline/) - 2026-11-25 - Convert a vague topic into a structured outline you can write a full piece from.
+- [Structure & formatting.](https://thebryme.com/writers/learn/structure-formatting/) - 2026-11-25 - Outlines, headings, paragraph length, lists, intro and conclusion, readability and long-form structure.
+- [How to use headings effectively](https://thebryme.com/writers/learn/structure-formatting/how-to-use-headings-effectively/) - 2026-11-25 - Use headings to structure and guide a reader through long pieces and scannable online content.
+- [How to write a conclusion](https://thebryme.com/writers/learn/structure-formatting/how-to-write-a-conclusion/) - 2026-11-25 - End a piece so it lands — restate the point, give it meaning, and avoid new arguments.
+- [How to write an introduction](https://thebryme.com/writers/learn/structure-formatting/how-to-write-an-introduction/) - 2026-11-25 - Open a piece so the reader knows what it is about and wants to keep reading.
+- [Types of writing.](https://thebryme.com/writers/learn/types-of-writing/) - 2026-11-25 - Essays, articles, blog posts, reports, stories, emails, scripts and more — what each is, who uses it, and how it's structured.
+- [All types of writing](https://thebryme.com/writers/learn/types-of-writing/all-types-of-writing/) - 2026-11-25 - A plain-language map of every common type of writing, so you can tell them apart and pick the right one.
+- [How to write a blog post](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-blog-post/) - 2026-11-25 - A practical structure for blog posts people actually read — scannable, useful, and individual.
+- [How to write a book review](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-book-review/) - 2026-11-25 - A review that tells a reader whether a book is worth their time, without spoiling it.
+- [How to write a condolence message](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-condolence-message/) - 2026-11-25 - What to say to someone who is grieving, when everything you think of sounds wrong — and what not to say.
+- [How to write a eulogy](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-eulogy/) - 2026-11-25 - What to say about someone who has died, when you have very little time and are not in a state to write.
+- [How to write a feature](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-feature/) - 2026-11-25 - A longer, story-driven article that explores a subject in depth with human voices.
+- [How to write a personal essay](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-personal-essay/) - 2026-11-25 - Turn a true experience into a personal essay with a voice, an idea, and a payoff the reader can feel.
+- [How to write a poem](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-poem/) - 2026-11-25 - Find an image or feeling, shape it with language, and revise a poem into something that lands.
+- [How to write a press release](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-press-release/) - 2026-11-25 - Announce something to the media in a clear, newsworthy format journalists can actually use.
+- [How to write a product description](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-product-description/) - 2026-11-25 - Write copy that sells one product clearly, with features and benefits that help a buyer decide.
+- [How to write a report](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-report/) - 2026-11-25 - Structure a clear, factual report that tells a reader what happened, what it means, and what to do next.
+- [How to write a review](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-review/) - 2026-11-25 - Write an honest, useful review that balances what worked, what did not, and who it is for.
+- [How to write a screenplay](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-screenplay/) - 2026-11-25 - Write a script that a reader can follow — scene by scene, in standard format, with the visual and spoken told.
+- [How to write a speech](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-speech/) - 2026-11-25 - Write spoken words that sound natural, land on one message, and hold an audience.
+- [How to write a thank-you note](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-thank-you-note/) - 2026-11-25 - Four sentences, sent quickly, that do more than a long one sent late. For gifts, interviews, help and hospitality.
+- [How to write a tutorial](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-tutorial/) - 2026-11-25 - Teach someone to finish a task, step by step, in a way they can follow without getting lost.
+- [How to write a wedding speech](https://thebryme.com/writers/learn/types-of-writing/how-to-write-a-wedding-speech/) - 2026-11-25 - A short, warm, well-timed speech that sounds like you — with the structure that makes one work and the jokes that sink one.
+- [How to write an article](https://thebryme.com/writers/learn/types-of-writing/how-to-write-an-article/) - 2026-11-25 - Write a news or feature article with a lede, a structure, and reporting that holds up.
+- [How to write an essay](https://thebryme.com/writers/learn/types-of-writing/how-to-write-an-essay/) - 2026-11-25 - The classic essay structure — introduction, body, conclusion — explained step by step with an example.
+- [How to write copywriting](https://thebryme.com/writers/learn/types-of-writing/how-to-write-copywriting/) - 2026-11-25 - Persuasive copy that moves a reader to act — on a page, an email or an ad.
+- [Writing basics.](https://thebryme.com/writers/learn/writing-basics/) - 2026-11-25 - What writing is, why it matters, and the fundamentals of sentences, paragraphs, tone, voice, audience, clarity and conciseness.
+- [Active vs passive voice](https://thebryme.com/writers/learn/writing-basics/active-vs-passive-voice/) - 2026-11-25 - What each voice is, and when to use one over the other for clearer, stronger writing.
+- [How to read like a writer](https://thebryme.com/writers/learn/writing-basics/how-to-read-like-a-writer/) - 2026-11-25 - Learn craft by noticing how good writing is built, not just what it says.
+- [Paragraph basics](https://thebryme.com/writers/learn/writing-basics/paragraph-basics/) - 2026-11-25 - The one-idea-per-paragraph rule, how to build a strong paragraph, and the mistakes that make writing feel disjointed.
+- [Sentence basics](https://thebryme.com/writers/learn/writing-basics/sentence-basics/) - 2026-11-25 - What a sentence needs, the four main sentence types, and the two common mistakes that break them.
+- [Tone, voice and audience](https://thebryme.com/writers/learn/writing-basics/tone-voice-audience/) - 2026-11-25 - How to match your writing to the person reading it, and why tone and voice are not the same thing.
+- [What is writing?](https://thebryme.com/writers/learn/writing-basics/what-is-writing/) - 2026-11-25 - A clear way to understand what writing actually is — and why it is a skill you can learn.
+- [Writing checklists.](https://thebryme.com/writers/learn/writing-checklists/) - 2026-11-25 - Research, article, essay, email, editing, proofreading, submission and final publication checklists.
+- [Writing for publication.](https://thebryme.com/writers/learn/writing-for-publication/) - 2026-11-25 - Finding publications, submission guidelines, queries, pitching, rights, revisions, rejections and building a portfolio.
+- [A rejected pitch is not wasted](https://thebryme.com/writers/learn/writing-for-publication/a-rejected-pitch-is-not-wasted/) - 2026-11-25 - How to turn a rejection into research, a better pitch, and a published piece.
+- [How to build a writing portfolio](https://thebryme.com/writers/learn/writing-for-publication/how-to-build-a-writing-portfolio/) - 2026-11-25 - Create a small, relevant set of samples that makes editors want to say yes.
+- [How to handle a rejection](https://thebryme.com/writers/learn/writing-for-publication/how-to-handle-a-rejection/) - 2026-11-25 - Treat rejection as data — respond well, learn from it, and keep pitching without losing momentum.
+- [How to pitch an editor](https://thebryme.com/writers/learn/writing-for-publication/how-to-pitch-an-editor/) - 2026-11-25 - Approach editors well, pitch the right idea, and follow up without burning bridges.
+- [How to pitch Australian editors](https://thebryme.com/writers/learn/writing-for-publication/how-to-pitch-australian-editors/) - 2026-11-25 - Reading periods, superannuation on freelance fees, and the eligibility rules that decide whether an Australian market is even open to you.
+- [How to pitch Canadian editors](https://thebryme.com/writers/learn/writing-for-publication/how-to-pitch-canadian-editors/) - 2026-11-25 - Why Canadian markets often prioritise Canadian writers, how the funding model shapes what gets commissioned, and what to check before you pitch.
+- [How to pitch UK commissioning editors](https://thebryme.com/writers/learn/writing-for-publication/how-to-pitch-uk-editors/) - 2026-11-25 - How British commissioning works, why rates are quoted per thousand words, and the conventions that differ from the US.
+- [How to pitch US editors](https://thebryme.com/writers/learn/writing-for-publication/how-to-pitch-us-editors/) - 2026-11-25 - What American commissioning editors expect in a pitch, how rates and payment terms work, and the conventions that mark you as an outsider.
+- [How to write a query letter](https://thebryme.com/writers/learn/writing-for-publication/how-to-write-a-query-letter/) - 2026-11-25 - A concise query that sells a nonfiction idea to an editor before you write it.
+- [Why your first pitch may be rejected](https://thebryme.com/writers/learn/writing-for-publication/why-your-first-pitch-may-be-rejected/) - 2026-11-25 - The most common reasons editors say no to a first pitch — and what to do about each.
+- [Writing glossary.](https://thebryme.com/writers/learn/writing-glossary/) - 2026-11-25 - A searchable glossary of writing terminology with plain-language definitions and examples.
+- [Writing process.](https://thebryme.com/writers/learn/writing-process/) - 2026-11-25 - The full pipeline: idea, research, planning, outline, first draft, revision, editing, proofreading and final check.
+- [How to brainstorm and find ideas](https://thebryme.com/writers/learn/writing-process/how-to-brainstorm-and-find-ideas/) - 2026-11-25 - A practical way to generate, capture and choose writing ideas so you are never stuck for a topic.
+- [How to build a writing routine](https://thebryme.com/writers/learn/writing-process/how-to-build-a-writing-routine/) - 2026-11-25 - Make writing a habit you can keep — small, regular, and low-commitment.
+- [How to get and use feedback on your writing](https://thebryme.com/writers/learn/writing-process/how-to-get-and-use-feedback/) - 2026-11-25 - How to ask for useful criticism, how to hear it without collapsing, and how to decide which notes to act on.
+- [How to manage a long writing project](https://thebryme.com/writers/learn/writing-process/how-to-manage-a-long-writing-project/) - 2026-11-25 - Finishing a thesis, a book or a multi-part series — the systems that get you to the end when the deadline is a year away.
+- [How to revise a draft](https://thebryme.com/writers/learn/writing-process/how-to-revise-a-draft/) - 2026-11-25 - Turn a rough first draft into a sharper, clearer piece by revising big to small.
+- [How to write under deadline pressure](https://thebryme.com/writers/learn/writing-process/how-to-write-under-deadline-pressure/) - 2026-11-25 - What to do when the deadline is real, the draft is not, and you cannot afford to wait for the right mood.
+- [How to write with AI without losing your voice](https://thebryme.com/writers/learn/writing-process/how-to-write-with-ai/) - 2026-11-25 - Where AI tools genuinely help, where they quietly damage your writing, and how to stay inside a publication's disclosure rules.
+- [The writing process](https://thebryme.com/writers/learn/writing-process/the-writing-process/) - 2026-11-25 - The repeatable ten-stage workflow that takes an idea to a published, finished piece.
+- [Writing templates.](https://thebryme.com/writers/learn/writing-templates/) - 2026-11-25 - Frames for articles, essays, emails, cover letters, reports, stories and more.
+- [Writing tools.](https://thebryme.com/writers/learn/writing-tools/) - 2026-11-25 - Word count, character count, reading time, case converter, text cleaner, duplicate line remover and more.
+
+## writers / newsletter
+
+- [The BRYME weekly digest.](https://thebryme.com/writers/newsletter/) - 2026-11-25 - One email a week: newly verified paying writing opportunities, what closed or changed, and one practical guide. Free, no spam, unsubscribe anytime.
+
+## writers / privacy
+
+- [Privacy.](https://thebryme.com/writers/privacy/) - 2026-11-25 - How BRYME handles personal information, analytics and third-party services.
+
+## writers / problems
+
+- [Common writing problems.](https://thebryme.com/writers/problems/) - 2026-11-25 - Fix the writing problems that trip up most writers: can't start, weak intro, boring, repeating yourself, confusing sentences, and more.
+
+## writers / read
+
+- [Everything BRYME has published](https://thebryme.com/writers/read/) - 2026-11-25 - Every guide and essay BRYME has published — 206 articles on writing, rates, markets and getting paid.
+
+## writers / regional
+
+- [What changes when you cross a border.](https://thebryme.com/writers/regional/) - 2026-11-25 - US, UK and Commonwealth writing conventions compared — spelling, date formats, letter salutations, punctuation, CV expectations and pitching across cultures.
+
+## writers / start
+
+- [The complete beginner path.](https://thebryme.com/writers/start/) - 2026-11-25 - A guided track through the 20 most essential BRYME writing guides, in order, for complete beginners. Free, no account needed.
+
+## writers / state-of-paid-writing-2026
+
+- [The State of Paid Writing, 2026 edition.](https://thebryme.com/writers/state-of-paid-writing-2026/) - 2026-09-26 - A data report computed from 304 human-verified publication records: pay ranges by currency, AI-policy counts, rights and response-time transparency, and what markets actually request. Every figure…
+
+## writers / studio
+
+- [Draft here. Nothing leaves this browser.](https://thebryme.com/writers/studio/) - 2026-11-25 - A free, local-first drafting room for writers: autosaved drafts, live word counts, a session goal, focus mode and one-click export. Nothing leaves your browser.
+
+## writers / submit-today
+
+- [New Lines Magazine](https://thebryme.com/writers/submit-today/) - 2026-11-25 - New Lines Magazine is open now. What it pays, what it wants, how to send it, and a forty-minute plan for sending it today. Verified 2026-09-05.
+
+## writers / templates
+
+- [Writing templates.](https://thebryme.com/writers/templates/) - 2026-11-25 - Reusable writing templates for articles, essays, emails, cover letters, reports, stories and more — each teaches the structure, not just copy.
+
+## writers / terms
+
+- [Terms of use.](https://thebryme.com/writers/terms/) - 2026-11-25 - Terms for using BRYME's editorial information and original content.
+
+## writers / tested
+
+- [BRYME Tested.](https://thebryme.com/writers/tested/) - 2026-11-25 - Writing opportunities BRYME has personally submitted to, been accepted by, published with, or been paid by — shown as a staggered, honest record.
+
+## writers / today
+
+- [Today’s opportunities.](https://thebryme.com/writers/today/) - 2026-11-25 - Writing opportunities re-verified this week, windows closing within 90 days, and the highest-paying open markets — recomputed from 304 researched publications.
+
+## writers / tools
+
+- [Writing tools.](https://thebryme.com/writers/tools/) - 2026-11-25 - 49 free in-browser writing tools: word counter, character counter, reading time, readability score, case converter, text cleaner, outline generator and more. No account needed.
+- [Adverb finder.](https://thebryme.com/writers/tools/adverb-finder/) - 2026-11-25 - Free adverb finder from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [AI-likeness checker.](https://thebryme.com/writers/tools/ai-writing-checker/) - 2026-11-25 - Spot formulaic, AI-favoured phrasing in your text. A free, honest rule-based AI-likeness checker that helps you sound more natural.
+- [Article outline generator.](https://thebryme.com/writers/tools/article-outline-generator/) - 2026-11-25 - Free article outline generator from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Case converter.](https://thebryme.com/writers/tools/case-converter/) - 2026-11-25 - Free case converter from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Character counter (no spaces).](https://thebryme.com/writers/tools/character-counter-no-spaces/) - 2026-11-25 - Free character counter (no spaces) from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Character counter.](https://thebryme.com/writers/tools/character-counter/) - 2026-11-25 - Free character counter from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Citation formatter.](https://thebryme.com/writers/tools/citation-formatter/) - 2026-11-25 - Free citation formatter from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Cliché detector.](https://thebryme.com/writers/tools/cliche-detector/) - 2026-11-25 - Free cliché detector from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Deadline tracker.](https://thebryme.com/writers/tools/deadline-tracker/) - 2026-11-25 - Free deadline tracker from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Duplicate line remover.](https://thebryme.com/writers/tools/duplicate-line-remover/) - 2026-11-25 - Free duplicate line remover from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Filler word finder.](https://thebryme.com/writers/tools/filler-word-finder/) - 2026-11-25 - Free filler word finder from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Freelance agreement builder.](https://thebryme.com/writers/tools/freelance-agreement-builder/) - 2026-11-25 - Free freelance agreement builder from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Freelance rate calculator.](https://thebryme.com/writers/tools/freelance-rate-calculator/) - 2026-11-25 - Free freelance rate calculator from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Images to PDF.](https://thebryme.com/writers/tools/images-to-pdf/) - 2026-11-25 - Combine JPG or PNG images into a single PDF, one on each page. Free images to PDF converter in your browser — private and no account.
+- [Freelance income tracker.](https://thebryme.com/writers/tools/income-tracker/) - 2026-11-25 - Free freelance income tracker from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Invoice generator.](https://thebryme.com/writers/tools/invoice-generator/) - 2026-11-25 - Free invoice generator from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Late payment letter builder.](https://thebryme.com/writers/tools/late-payment-letter-builder/) - 2026-11-25 - Free late payment letter builder from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Line break cleaner.](https://thebryme.com/writers/tools/line-break-cleaner/) - 2026-11-25 - Free line break cleaner from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Meta description generator.](https://thebryme.com/writers/tools/meta-description-generator/) - 2026-11-25 - Free meta description generator from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Outline builder.](https://thebryme.com/writers/tools/outline-builder/) - 2026-11-25 - Free outline builder from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Paragraph counter.](https://thebryme.com/writers/tools/paragraph-counter/) - 2026-11-25 - Free paragraph counter from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Passive voice detector.](https://thebryme.com/writers/tools/passive-voice-detector/) - 2026-11-25 - Free passive voice detector from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [PDF editor.](https://thebryme.com/writers/tools/pdf-editor/) - 2026-11-25 - Edit a PDF right in your browser: rotate, delete, reorder or merge pages and export a new PDF. Free, private, no upload and no account.
+- [PDF to text.](https://thebryme.com/writers/tools/pdf-to-text/) - 2026-11-25 - Extract the text from any PDF so you can copy and reuse it. Free in-browser PDF to text converter — private, no upload, no account.
+- [Pitch checker.](https://thebryme.com/writers/tools/pitch-checker/) - 2026-11-25 - Free pitch checker from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Writing portfolio builder.](https://thebryme.com/writers/tools/portfolio-builder/) - 2026-11-25 - Build a writing portfolio from your bio, focus areas and clips. Preview it and download a standalone HTML file; nothing is uploaded.
+- [Random writing prompt.](https://thebryme.com/writers/tools/random-writing-prompt/) - 2026-11-25 - Free random writing prompt from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Readability score.](https://thebryme.com/writers/tools/readability-score/) - 2026-11-25 - Free readability score from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Reading time calculator.](https://thebryme.com/writers/tools/reading-time/) - 2026-11-25 - Free reading time calculator from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Remove extra spaces.](https://thebryme.com/writers/tools/remove-extra-spaces/) - 2026-11-25 - Free remove extra spaces from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Repetition & self-plagiarism checker.](https://thebryme.com/writers/tools/self-plagiarism-checker/) - 2026-11-25 - Check your writing for repeated or near-identical sentences within itself. A free client-side self-plagiarism and duplication checker.
+- [Sentence counter.](https://thebryme.com/writers/tools/sentence-counter/) - 2026-11-25 - Free sentence counter from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Sentence length checker.](https://thebryme.com/writers/tools/sentence-length-checker/) - 2026-11-25 - Free sentence length checker from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Writing structure quiz.](https://thebryme.com/writers/tools/structure-quiz/) - 2026-11-25 - Free writing structure quiz from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Syllable counter.](https://thebryme.com/writers/tools/syllable-counter/) - 2026-11-25 - Free syllable counter from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Freelance tax set-aside estimator.](https://thebryme.com/writers/tools/tax-estimator/) - 2026-11-25 - Free freelance tax set-aside estimator from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Text cleaner.](https://thebryme.com/writers/tools/text-cleaner/) - 2026-11-25 - Free text cleaner from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Text sorter.](https://thebryme.com/writers/tools/text-sorter/) - 2026-11-25 - Free text sorter from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Text to PDF.](https://thebryme.com/writers/tools/text-to-pdf/) - 2026-11-25 - Turn plain text into a clean, downloadable PDF. Free text to PDF converter that runs in your browser — no upload, no account.
+- [Title / headline generator.](https://thebryme.com/writers/tools/title-generator/) - 2026-11-25 - Free title / headline generator from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Tone checker.](https://thebryme.com/writers/tools/tone-checker/) - 2026-11-25 - Free tone checker from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Word alternatives.](https://thebryme.com/writers/tools/word-alternatives/) - 2026-11-25 - Free word alternatives from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Word count to pages.](https://thebryme.com/writers/tools/word-count-to-pages/) - 2026-11-25 - Free word count to pages from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Word counter.](https://thebryme.com/writers/tools/word-counter/) - 2026-11-25 - Free word counter from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Word density calculator.](https://thebryme.com/writers/tools/word-density/) - 2026-11-25 - Free word density calculator from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Word document converter.](https://thebryme.com/writers/tools/word-document-converter/) - 2026-11-25 - Free word document converter from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Word repetition checker.](https://thebryme.com/writers/tools/word-repetition-checker/) - 2026-11-25 - Free word repetition checker from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Writing checklist generator.](https://thebryme.com/writers/tools/writing-checklist-generator/) - 2026-11-25 - Free writing checklist generator from BRYME. It works instantly in your browser — no account, no upload, no download.
+- [Writing timer.](https://thebryme.com/writers/tools/writing-timer/) - 2026-11-25 - Free writing timer from BRYME. It works instantly in your browser — no account, no upload, no download.
+
+## writers / tracker
+
+- [Submission tracker.](https://thebryme.com/writers/tracker/) - 2026-11-25 - Track every pitch you send — publication, date, status, follow-up date and fee. Free, private, stored in your browser with no account. Export any time.
+
+## writers / verification
+
+- [What BRYME's statuses mean.](https://thebryme.com/writers/verification/) - 2026-11-25 - A plain explanation of every BRYME badge: submission status, BRYME's own firsthand record, what “last verified” means, and what BRYME will never claim.
+
+## writers / what-changed
+
+- [What changed on the desk.](https://thebryme.com/writers/what-changed/) - 2026-11-25 - The newest human re-checks across the paid-writing database: status, pay and last-verified dates, newest first. Never scraped, never sold.
+
+## writers / writing-calendar
+
+- [Submission windows, in date order.](https://thebryme.com/writers/writing-calendar/) - 2026-11-25 - Dated submission windows from 304 human-verified publication records, sorted by close/open date and recomputed on every build. Open-and-closing, opening-soon and recurring markets, each linked to its…
+
+## writers / writing-opportunities
+
+- [Writing opportunities by country and genre.](https://thebryme.com/writers/writing-opportunities/) - 2026-11-25 - Browse 304 researched paid-writing publications by country (USA, Nigeria, UK, Canada, Australia) and by genre (essays, fiction, poetry, journalism and more).
+- [Publications that pay for analysis](https://thebryme.com/writers/writing-opportunities/analysis/) - 2026-11-25 - 29 researched publications — Markets currently recorded as publishing analysis, with the pay and word count each one states.
+- [Publications that pay for articles & explainers](https://thebryme.com/writers/writing-opportunities/articles/) - 2026-11-25 - 32 researched publications — Markets currently recorded as publishing articles & explainers, with the pay and word count each one states.
+- [Writing opportunities in Australia](https://thebryme.com/writers/writing-opportunities/australia/) - 2026-11-25 - 11 publications based in Australia that pay writers, plus 100 open to writers from Australia — with stated pay, eligibility and house-style conventions.
+- [Writing opportunities in Canada](https://thebryme.com/writers/writing-opportunities/canada/) - 2026-11-25 - 18 publications based in Canada that pay writers, plus 105 open to writers from Canada — with stated pay, eligibility and house-style conventions.
+- [Publications that pay for creative nonfiction](https://thebryme.com/writers/writing-opportunities/creative-nonfiction/) - 2026-11-25 - 118 researched publications — Markets currently recorded as publishing creative nonfiction, with the pay and word count each one states.
+- [Publications that pay for essays](https://thebryme.com/writers/writing-opportunities/essays/) - 2026-11-25 - 115 researched publications — Markets currently recorded as publishing essays, with the pay and word count each one states.
+- [Publications that pay for fiction](https://thebryme.com/writers/writing-opportunities/fiction/) - 2026-11-25 - 195 researched publications — Markets currently recorded as publishing fiction, with the pay and word count each one states.
+- [Publications that welcome writers with no publication history](https://thebryme.com/writers/writing-opportunities/first-publication/) - 2026-11-25 - 13 researched publications — From having written something to having published something, via markets that say unpublished writers are welcome.
+- [Writing opportunities in Germany](https://thebryme.com/writers/writing-opportunities/germany/) - 2026-11-25 - 1 publications based in Germany that pay writers, plus 94 open to writers from Germany — with stated pay, eligibility and house-style conventions.
+- [Writing opportunities in India](https://thebryme.com/writers/writing-opportunities/india/) - 2026-11-25 - 5 publications based in India that pay writers, plus 97 open to writers from India — with stated pay, eligibility and house-style conventions.
+- [Publications that pay for interviews](https://thebryme.com/writers/writing-opportunities/interviews/) - 2026-11-25 - 24 researched publications — Markets currently recorded as publishing interviews, with the pay and word count each one states.
+- [Writing opportunities in Ireland](https://thebryme.com/writers/writing-opportunities/ireland/) - 2026-11-25 - 2 publications based in Ireland that pay writers, plus 96 open to writers from Ireland — with stated pay, eligibility and house-style conventions.
+- [Publications that pay for journalism & reporting](https://thebryme.com/writers/writing-opportunities/journalism/) - 2026-11-25 - 41 researched publications — Markets currently recorded as publishing journalism & reporting, with the pay and word count each one states.
+- [Writing opportunities in Kenya](https://thebryme.com/writers/writing-opportunities/kenya/) - 2026-11-25 - 2 publications based in Kenya that pay writers, plus 99 open to writers from Kenya — with stated pay, eligibility and house-style conventions.
+- [Writing opportunities in Namibia](https://thebryme.com/writers/writing-opportunities/namibia/) - 2026-11-25 - 1 publications based in Namibia that pay writers, plus 99 open to writers from Namibia — with stated pay, eligibility and house-style conventions.
+- [Writing opportunities in Nepal](https://thebryme.com/writers/writing-opportunities/nepal/) - 2026-11-25 - 1 publications based in Nepal that pay writers, plus 93 open to writers from Nepal — with stated pay, eligibility and house-style conventions.
+- [Publications that state what stage they publish](https://thebryme.com/writers/writing-opportunities/new-and-emerging/) - 2026-11-25 - 47 researched publications — Every market whose own guideline says something about who may submit — first-timers to those with a track record.
+- [Writing opportunities in Nigeria](https://thebryme.com/writers/writing-opportunities/nigeria/) - 2026-11-25 - 5 publications based in Nigeria that pay writers, plus 98 open to writers from Nigeria — with stated pay, eligibility and house-style conventions.
+- [Publications that pay for opinion](https://thebryme.com/writers/writing-opportunities/opinion/) - 2026-11-25 - 21 researched publications — Markets currently recorded as publishing opinion, with the pay and word count each one states.
+- [Publications that pay for personal essays](https://thebryme.com/writers/writing-opportunities/personal-essays/) - 2026-11-25 - 23 researched publications — Markets currently recorded as publishing personal essays, with the pay and word count each one states.
+- [Publications that pay for poetry](https://thebryme.com/writers/writing-opportunities/poetry/) - 2026-11-25 - 164 researched publications — Markets currently recorded as publishing poetry, with the pay and word count each one states.
+- [Writing opportunities in Portugal](https://thebryme.com/writers/writing-opportunities/portugal/) - 2026-11-25 - 1 publications based in Portugal that pay writers, plus 93 open to writers from Portugal — with stated pay, eligibility and house-style conventions.
+- [Writing opportunities open to writers anywhere](https://thebryme.com/writers/writing-opportunities/remote/) - 2026-11-25 - 93 researched publications — Publications whose own guideline places no geographic restriction on who may submit.
+- [Publications that pay for reviews & criticism](https://thebryme.com/writers/writing-opportunities/reviews/) - 2026-11-25 - 46 researched publications — Markets currently recorded as publishing reviews & criticism, with the pay and word count each one states.
+- [Writing opportunities in South Africa](https://thebryme.com/writers/writing-opportunities/south-africa/) - 2026-11-25 - 1 publications based in South Africa that pay writers, plus 98 open to writers from South Africa — with stated pay, eligibility and house-style conventions.
+- [Publications that pay for translation](https://thebryme.com/writers/writing-opportunities/translation/) - 2026-11-25 - 18 researched publications — Markets currently recorded as publishing translation, with the pay and word count each one states.
+- [Writing opportunities in United Kingdom](https://thebryme.com/writers/writing-opportunities/united-kingdom/) - 2026-11-25 - 22 publications based in United Kingdom that pay writers, plus 100 open to writers from United Kingdom — with stated pay, eligibility and house-style conventions.
+- [Writing opportunities in United States](https://thebryme.com/writers/writing-opportunities/usa/) - 2026-11-25 - 97 publications based in United States that pay writers, plus 143 open to writers from United States — with stated pay, eligibility and house-style conventions.
+
+## writers / writing
+
+- [Writing opportunities.](https://thebryme.com/writers/writing/) - 2026-11-25 - 304 paid writing publications researched by BRYME — with published pay, word count, eligibility, submission method and the official guideline to confirm before pitching.
+- [100 Word Story](https://thebryme.com/writers/writing/100-word-story/) - 2026-09-30 - 100 Word Story publishes stories of exactly 100 words — no more and no less, counted by Microsoft Word's tally, with the title not included in the count.
+- [32 Poems](https://thebryme.com/writers/writing/32-poems/) - 2026-09-30 - 32 Poems pays $25 per poem and two copies of the issue. Electronic submissions cost $3, waived for current subscribers.
+- [A Velvet Giant](https://thebryme.com/writers/writing/a-velvet-giant/) - 2026-09-30 - A Velvet Giant is a genreless literary journal that pays $20 per author on publication from donated funds.
+- [AARP](https://thebryme.com/writers/writing/aarp-magazine/) - 2026-09-05 - AARP pays up to $1 per word for magazine features, essays and service content.
+- [Adi Magazine](https://thebryme.com/writers/writing/adi-again/) - 2026-08-19 - Adi Magazine is paying $300 for Again columns of up to 1,500 words — a pitch about a book you return to.
+- [Adi Magazine](https://thebryme.com/writers/writing/adi-essays/) - 2026-08-19 - Adi Magazine essays are closed until 1 October 2026. Other Adi categories (interviews, translations) reopen the same date.
+- [Aeon](https://thebryme.com/writers/writing/aeon-essays/) - 2026-08-19 - Aeon’s official Write for Aeon page says the magazine is currently closed for pitches. When open they want 2,500–5,000 word essays.
+- [Africa Is a Country](https://thebryme.com/writers/writing/africa-is-a-country/) - 2026-09-30 - Africa Is a Country usually takes posts of 700 to 800 words, occasionally up to 900 or a little more when the content warrants it.
+- [African Arguments](https://thebryme.com/writers/writing/african-arguments/) - 2026-08-19 - African Arguments relaunched in April 2026. Official write-for-us: they prioritise writers of African descent based on the continent.
+- [Afrolicious](https://thebryme.com/writers/writing/afrolicious/) - 2026-08-19 - Afrolicious pays $75 for stories, essays, thinkpieces and rants of 600–800 words. Official eligibility is Black Africans and Black African diasporas.
+- [After Dinner Conversation](https://thebryme.com/writers/writing/after-dinner-conversation/) - 2026-10-01 - After Dinner Conversation pays $75 one-time for accepted unsolicited short stories, with no future royalties. Adult stories run 1,500-7,000 words.
+- [Agbowó](https://thebryme.com/writers/writing/agbowo-essays/) - 2026-08-19 - Agbowó’s official submissions page says submissions are closed at the moment. Official essay/nonfiction fee is ₦50,000 (non-Nigerians paid the equivalent).
+- [AGNI](https://thebryme.com/writers/writing/agni/) - 2026-09-05 - AGNI pays $10 per printed page for accepted prose and $20 per page for poetry, up to $150.
+- [American Poetry Journal](https://thebryme.com/writers/writing/american-poetry-journal/) - 2026-10-01 - American Poetry Journal pays a $25 honorarium to each poet and artist it publishes.
+- [American Short Fiction](https://thebryme.com/writers/writing/american-short-fiction/) - 2026-10-01 - American Short Fiction pays for accepted stories, though it publishes no figure, and buys first serial rights with all rights reverting to the author on…
+- [Americas Quarterly](https://thebryme.com/writers/writing/americas-quarterly/) - 2026-08-19 - Americas Quarterly occasionally accepts proposals from new authors.
+- [Analog Science Fiction and Fact](https://thebryme.com/writers/writing/analog-fact/) - 2026-08-19 - Analog pays 9 US cents a word for fact articles of about 4,000 words on present research frontiers whose likely future developments have wide interest.
+- [Analog Science Fiction and Fact](https://thebryme.com/writers/writing/analog-fiction/) - 2026-08-19 - Analog pays 8–10 US cents a word for short fiction up to about 20,000 words. Official: any writer, solely on merit.
+- [Asimov’s Science Fiction](https://thebryme.com/writers/writing/asimovs-fiction/) - 2026-08-19 - Asimov’s pays 8–10 US cents a word for short stories up to 7,500 words, then 8 cents a word after that.
+- [Augur Magazine](https://thebryme.com/writers/writing/augur-magazine/) - 2026-09-06 - Augur Magazine pays CAD $0.14 per word for short fiction over 800 words, a flat $112 for flash fiction, and $100 CAD per poem.
+- [Aurealis](https://thebryme.com/writers/writing/aurealis/) - 2026-09-06 - Aurealis, Australia's long-running science fiction and fantasy magazine, pays AUD 2–6 cents a word for stories of 2,000–8,000 words.
+- [Australian Book Review](https://thebryme.com/writers/writing/australian-book-review/) - 2026-09-06 - Australian Book Review welcomes pitches for commentary essays on topics of political and cultural moment.
+- [Balkan Insight / Reporting Democracy](https://thebryme.com/writers/writing/balkan-insight/) - 2026-09-30 - Balkan Insight's Reporting Democracy pays a standard rate of 100 euros for a commentary piece and competitive rates for features, news analysis, interviews.
+- [Bayou Magazine](https://thebryme.com/writers/writing/bayou-magazine/) - 2026-10-01 - Bayou Magazine pays $150 for fiction of 3,000 words or more and $100 for shorter stories, and pays other genres in contributor copies.
+- [Bellevue Literary Review](https://thebryme.com/writers/writing/bellevue-literary-review/) - 2026-09-30 - Bellevue Literary Review pays published authors $150 for prose and $75 for poetry, against a $5 general submission fee that is waived for current subscribers.
+- [Beneath Ceaseless Skies](https://thebryme.com/writers/writing/beneath-ceaseless-skies/) - 2026-08-19 - Beneath Ceaseless Skies pays 8 US cents a word for original literary adventure fantasy in a secondary-world or historical setting.
+- [Bennington Review](https://thebryme.com/writers/writing/bennington-review/) - 2026-10-01 - Bennington Review pays $120 for prose up to six typeset pages and $250 beyond that, plus $25 per poem, along with copies of the issue.
+- [Berkeley Fiction Review](https://thebryme.com/writers/writing/berkeley-fiction-review/) - 2026-10-01 - Berkeley Fiction Review pays $25 for each accepted story and sends a complimentary copy of the issue, and states that it does not charge submission fees.
+- [Black Fox Literary Magazine](https://thebryme.com/writers/writing/black-fox-literary-magazine/) - 2026-09-05 - Black Fox pays each contributor $20. It also runs a biannual writing prize with a $325 cash award.
+- [Black Warrior Review](https://thebryme.com/writers/writing/black-warrior-review/) - 2026-10-01 - Black Warrior Review states plainly that it pays contributors, and equally plainly that the amount depends on how many contributors an issue carries and the…
+- [Blackbird](https://thebryme.com/writers/writing/blackbird/) - 2026-10-01 - Blackbird pays $40 per poem, $200 per story or essay, and $100 for book reviews, craft essays and interviews.
+- [Blank Spaces](https://thebryme.com/writers/writing/blank-spaces/) - 2026-09-30 - Blank Spaces takes flash fiction of any topic and genre under 1,000 words, and fiction features up to 3,500 words.
+- [Blood Tree Literature](https://thebryme.com/writers/writing/blood-tree-literature/) - 2026-09-30 - Blood Tree Literature pays $10 for poetry, $15 for fiction and nonfiction and $20 for hybrid pieces, all in USD through PayPal, against a $3 submission fee.
+- [The Blue Bell Review](https://thebryme.com/writers/writing/blue-bell-review/) - 2026-09-30 - The Blue Bell Review is a quarterly magazine that takes a maximum of two prose pieces of under 2,500 words each.
+- [Blue Marble Review](https://thebryme.com/writers/writing/blue-marble-review/) - 2026-10-01 - Blue Marble Review pays $30 for each piece published online and $75 for cover art, and is open to students aged 13 to 22 - an age limit, not a country one.
+- [Blue Mesa Review](https://thebryme.com/writers/writing/blue-mesa-review/) - 2026-09-30 - Blue Mesa Review pays $25 per poem, essay, short story or artwork published during its general reading period.
+- [The Bombay Literary Magazine](https://thebryme.com/writers/writing/bombay-literary-magazine/) - 2026-09-05 - The Bombay Literary Magazine pays ₹10,000 (about $104) per published contribution - doubled from the ₹5,000 the desk previously recorded - and takes…
+- [Booth](https://thebryme.com/writers/writing/booth/) - 2026-10-01 - Booth pays $50 for every piece it publishes, whatever the length, sent by PayPal after online publication.
+- [Boston Review](https://thebryme.com/writers/writing/boston-review/) - 2026-09-30 - Boston Review publishes long-form essays on politics and ideas, book review essays, interviews, in-depth analysis of current affairs and occasional reporting.
+- [Boulevard](https://thebryme.com/writers/writing/boulevard/) - 2026-09-30 - Boulevard accepts poetry, fiction and nonfiction of up to 8,000 words through Submittable for a $3 fee.
+- [Bracken](https://thebryme.com/writers/writing/bracken/) - 2026-09-30 - Bracken pays $30 for each previously unpublished piece of writing and $30 per art feature, with a negotiated rate for cover art.
+- [Braided Way: Faces & Voices of Spiritual Practice](https://thebryme.com/writers/writing/braided-way/) - 2026-09-30 - Braided Way states it is not yet a paying publication and invites contributors to promote their own publications, workshops or website in their bio instead.
+- [Brevity](https://thebryme.com/writers/writing/brevity-essays/) - 2026-08-19 - Brevity pays a $45 honorarium via PayPal for featured flash essays of 750 words or fewer.
+- [Briarpatch Magazine](https://thebryme.com/writers/writing/briarpatch/) - 2026-09-06 - Briarpatch pays $150 for profiles, short essays and reviews, $250 for features and photo essays, and $350 for research-based and investigative reporting.
+- [Brick](https://thebryme.com/writers/writing/brick-a-literary-journal/) - 2026-09-30 - Brick pays $65 to $720 depending on the length of accepted work, on publication, plus two copies of the issue and a one-year subscription.
+- [Brilliant Flash Fiction](https://thebryme.com/writers/writing/brilliant-flash-fiction/) - 2026-09-30 - Brilliant Flash Fiction is run by an editorial board and board of directors who receive no payment for their services, and it does not pay contributors.
+- [Brittle Paper](https://thebryme.com/writers/writing/brittle-paper/) - 2026-09-30 - Brittle Paper, the magazine of African literature, takes fiction of no more than 2,500 words and book reviews, literary commentary.
+- [Broadview](https://thebryme.com/writers/writing/broadview/) - 2026-09-06 - Broadview, an award-winning Canadian magazine on faith, ethics and justice, pays 40 cents a word for opinion pieces and 65 cents a word for reported ones.
+- [Business Insider](https://thebryme.com/writers/writing/business-insider/) - 2026-09-05 - Business Insider's strategy-style sections pay roughly $0.40 per word for career and money essays.
+- [carte blanche](https://thebryme.com/writers/writing/carte-blanche/) - 2026-09-06 - carte blanche, published by the Quebec Writers' Federation, pays a modest honorarium per submission.
+- [Cast of Wonders](https://thebryme.com/writers/writing/cast-of-wonders/) - 2026-09-30 - Cast of Wonders is a young adult speculative short fiction market publishing stories up to 6,000 words as audio.
+- [Chestnut Review](https://thebryme.com/writers/writing/chestnut-review/) - 2026-09-04 - Chestnut Review accepts poetry, flash and short fiction, creative nonfiction, essays and visual media, paying $120 for accepted pieces.
+- [Chicago Review of Books](https://thebryme.com/writers/writing/chicago-review-of-books/) - 2026-10-01 - The Chicago Review of Books pays $25 for reviews and interviews and $75 for features, taking pitches by email two to three months ahead of a book's…
+- [Chicken Soup for the Soul](https://thebryme.com/writers/writing/chicken-soup/) - 2026-08-19 - Chicken Soup for the Soul pays $250 plus 10 free copies if they publish your true first-person story in a book — not for submitting.
+- [Cholla Needles](https://thebryme.com/writers/writing/cholla-needles/) - 2026-09-30 - Cholla Needles pays two copies of the printed magazine to US authors. Poets send six to twelve original poems by email, in the body or as an attachment.
+- [The Cincinnati Review](https://thebryme.com/writers/writing/cincinnati-review/) - 2026-09-05 - The Cincinnati Review pays $25 per page for prose, $30 per page for poetry, and $25 for miCRo posts. Opens the first of the month and closes on cap.
+- [Clarkesworld Magazine](https://thebryme.com/writers/writing/clarkesworld-fiction/) - 2026-08-19 - Clarkesworld is open for original science fiction and fantasy of 1,000–22,000 words. Official rate is 14 US cents a word via PayPal, cheque or wire.
+- [Clarkesworld Magazine](https://thebryme.com/writers/writing/clarkesworld-nonfiction/) - 2026-08-19 - Clarkesworld pays 10 US cents a word, up to 2,500 words, for original articles of interest to science-fiction and fantasy readers.
+- [Claudine: A Literary Magazine](https://thebryme.com/writers/writing/claudine-a-literary-magazine/) - 2026-10-02 - Claudine pays $25 on publication for microfiction and micro creative nonfiction of up to 400 words, a firm limit, and never charges a submission fee.
+- [Claudine](https://thebryme.com/writers/writing/claudine/) - 2026-10-01 - Claudine pays $25 on publication for microfiction and micro creative nonfiction of up to 400 words, and submissions are always free.
+- [Climate Home News](https://thebryme.com/writers/writing/climate-home-news/) - 2026-08-19 - Climate Home News commissions freelance reporting from around the world. Official: rates start at £0.35 a word (GBP).
+- [Collider](https://thebryme.com/writers/writing/collider/) - 2026-09-30 - Collider, the Valnet-owned entertainment site, recruits experienced freelance contributors for news and features on film, television, video games, comics.
+- [Colorado Review](https://thebryme.com/writers/writing/colorado-review/) - 2026-10-01 - Colorado Review pays $300 for short stories and nonfiction, a flat $100 to each poet featured, and $100 for cover photography.
+- [Communiqué](https://thebryme.com/writers/writing/communique/) - 2026-09-04 - Communiqué pays ₦150,000 or $100 for writers outside Nigeria, per accepted reported story. You must be subscribed before pitching.
+- [Condé Nast Traveler](https://thebryme.com/writers/writing/conde-nast-traveler/) - 2026-08-19 - Condé Nast Traveler’s official pitch page (updated 24 March 2026) pays from $300 for 500–600 words. Pitch only — no spec drafts.
+- [Conjunctions](https://thebryme.com/writers/writing/conjunctions/) - 2026-09-30 - Conjunctions accepts submissions electronically via Submittable twice a year, during its fall and winter reading periods.
+- [Consequence](https://thebryme.com/writers/writing/consequence/) - 2026-10-01 - Consequence pays for everything it prints: $20 a poem, $30-$50 a prose piece by length, $150 for an eight-page art spread in print.
+- [Copper Nickel](https://thebryme.com/writers/writing/copper-nickel/) - 2026-09-30 - Copper Nickel pays $30 per printed page for poetry and prose, with poetry payments between $50 and $150 and prose payments between $50 and $250.
+- [Cracked](https://thebryme.com/writers/writing/cracked/) - 2026-09-04 - Cracked pays $100–150 for your first four articles and $200–250 for later ones, plus a $100 bonus for a top-10 hit.
+- [Decolonial Passage Literary Magazine](https://thebryme.com/writers/writing/decolonial-passage/) - 2026-09-30 - Decolonial Passage describes itself as a platform for human creative works and does not accept submissions containing AI processes.
+- [Diabolical Plots](https://thebryme.com/writers/writing/diabolical-plots/) - 2026-09-05 - Diabolical Plots pays $0.10 per word for science fiction, fantasy and horror up to 3,500 words.
+- [Dialogue Earth (China Dialogue)](https://thebryme.com/writers/writing/dialogue-earth/) - 2026-09-30 - Dialogue Earth, the independent non-profit behind China Dialogue, welcomes pitches for articles of 1,000 to 1,500 words from journalists and experts.
+- [Doek! Literary Magazine](https://thebryme.com/writers/writing/doek-literary-magazine/) - 2026-09-04 - Doek! is a free, independent Pan-African online literary magazine from Windhoek, Namibia. It seeks poetry, fiction and nonfiction.
+- [The Dublin Review](https://thebryme.com/writers/writing/dublin-review/) - 2026-10-03 - The Dublin Review welcomes unpublished fiction and nonfiction in English, with fees from €300 for pieces up to 2,500 words. Submit online.
+- [Earth Island Journal](https://thebryme.com/writers/writing/earth-island-journal/) - 2026-09-04 - Earth Island Journal pays $500 for short pieces under 1,000 words, $750–$1,500 for longer reports/essays (1,500–3,000 words).
+- [East Asia Forum](https://thebryme.com/writers/writing/east-asia-forum/) - 2026-09-30 - East Asia Forum invites original analytic op-eds of around 800 words, accessible to a general audience and written in crisp, clear language.
+- [Eater](https://thebryme.com/writers/writing/eater/) - 2026-09-05 - Eater commissions strong essays and reported food-culture stories with narrative angles and pays contributors per assignment.
+- [Ecotone](https://thebryme.com/writers/writing/ecotone/) - 2026-09-06 - Ecotone, published at UNC Wilmington, pays an honorarium with a $100 minimum plus two copies and a year's subscription.
+- [Efiko Magazine](https://thebryme.com/writers/writing/efiko/) - 2026-08-19 - Efiko is accepting poetry, short stories and essays for its 8th edition until 30 August 2026.
+- [Electric Literature](https://thebryme.com/writers/writing/electric-literature-essays/) - 2026-08-19 - Electric Literature pays $100 for personal-narrative essays of 2,000–6,500 words.
+- [Epiphany](https://thebryme.com/writers/writing/epiphany-magazine/) - 2026-09-30 - Epiphany pays $75 per poem and $175 per essay or story in print, and $50 per poem and $150 per essay or story for online-only publication.
+- [EVENT](https://thebryme.com/writers/writing/event-magazine/) - 2026-09-06 - EVENT pays $40 per page for poetry and book reviews and $35 per page for prose, up to a maximum of $500, plus two copies.
+- [Exposition Review](https://thebryme.com/writers/writing/exposition-review/) - 2026-10-02 - Exposition Review pays $50.00 USD for accepted work and leaves copyright with the author, asking only that a later reprint cites the magazine.
+- [Extra Teeth](https://thebryme.com/writers/writing/extra-teeth/) - 2026-09-06 - Extra Teeth is a Scottish magazine paying £200 for each piece selected for the print magazine and £150 for its Substack. Pieces run 800–4,000 words.
+- [Eye to the Telescope](https://thebryme.com/writers/writing/eye-to-the-telescope/) - 2026-09-30 - Eye to the Telescope, published by the Science Fiction & Fantasy Poetry Association, pays 7 cents a word rounded up to the nearest dollar.
+- [Fahmidan Journal](https://thebryme.com/writers/writing/fahmidan-journal/) - 2026-10-01 - Fahmidan Journal pays $35 for every piece it publishes, delivered on publication, and has paid that since Issue 24 in September 2025.
+- [The Fairy Tale Magazine](https://thebryme.com/writers/writing/fairy-tale-magazine/) - 2026-10-01 - The Fairy Tale Magazine pays $25 USD for each poem and prose piece it publishes, and its fall call is free to enter.
+- [Fairy Tale Review](https://thebryme.com/writers/writing/fairy-tale-review/) - 2026-10-01 - Fairy Tale Review pays a $50 honorarium and sends two copies of the issue to each contributor.
+- [Fantastic Other](https://thebryme.com/writers/writing/fantastic-other/) - 2026-09-30 - Fantastic Other offers a token payment of $5 USD for each accepted piece, paid through PayPal, and says it hopes to improve that in future.
+- [Farmer-ish](https://thebryme.com/writers/writing/farmer-ish/) - 2026-09-30 - Farmer-ish offers a $25 honorarium or a copy of the book for its print annuals. General and how-to essays run to approximately 800 to 1,200 words.
+- [The First Line](https://thebryme.com/writers/writing/first-line/) - 2026-10-01 - The First Line pays $10 for a poem, $25 for a nonfiction essay and $25 to $50 for a story, plus a copy of the issue.
+- [Five on the Fifth](https://thebryme.com/writers/writing/five-on-the-fifth/) - 2026-09-30 - Five on the Fifth asks for First North American Rights to publish.
+- [Foglifter](https://thebryme.com/writers/writing/foglifter/) - 2026-09-30 - Foglifter pays a $100 honorarium by PayPal plus two copies of the issue, and where a translation is published both author and translator receive an…
+- [Foreign Affairs](https://thebryme.com/writers/writing/foreign-affairs/) - 2026-09-30 - Foreign Affairs welcomes pitches and unsolicited manuscripts and considers them on a rolling basis rather than to a fixed editorial calendar.
+- [Four Way Review](https://thebryme.com/writers/writing/four-way-review/) - 2026-09-30 - Four Way Review charges a $3 submission fee for part of the year specifically so it can offer its writers a small honorarium, though it publishes no figure.
+- [fourteen poems](https://thebryme.com/writers/writing/fourteen-poems/) - 2026-09-06 - fourteen poems publishes an anthology of LGBTQ+ poetry around three times a year and pays £30 for each poem published. Submissions are open for Issue 21.
+- [Free the Verse](https://thebryme.com/writers/writing/free-the-verse/) - 2026-10-01 - Free the Verse pays $10 for a poem in its themed quarterly issue and $20 for a Marginalia piece that annotates a poem's first and final drafts.
+- [FreeFall Magazine](https://thebryme.com/writers/writing/freefall-magazine/) - 2026-09-06 - FreeFall Magazine, based in Calgary, pays $10 per published page for prose to a maximum of $100, $25 per poem, and $50 for interviews and book reviews.
+- [F(r)iction](https://thebryme.com/writers/writing/friction/) - 2026-10-01 - F(r)iction pays $25 per final printed page and sends two free contributor copies, with a $2.50 charge per submission that the magazine says goes toward…
+- [Frontier Poetry](https://thebryme.com/writers/writing/frontier-poetry/) - 2026-10-01 - Frontier Poetry pays $50 for every poem selected on its New Voices route, which is always open and always free to enter.
+- [Gavialidae](https://thebryme.com/writers/writing/gavialidae/) - 2026-10-01 - Gavialidae pays $150 per poem or flash fiction piece and $500 per short story or essay, reading unpublished work year-round through Duosuma.
+- [Geist](https://thebryme.com/writers/writing/geist/) - 2026-09-06 - Geist, a Canadian magazine of ideas and culture, pays up to $650 for longform essays, fiction and comics, $100 per page for poetry.
+- [The Goya Journal](https://thebryme.com/writers/writing/goya-journal/) - 2026-09-30 - The Goya Journal publishes Indian food journalism - ingredient-led essays, home kitchens, food businesses and the places food meets politics or history.
+- [Granta](https://thebryme.com/writers/writing/granta/) - 2026-09-06 - Granta is open to unsolicited fiction and non-fiction during four month-long windows a year — the current one closes 30 September 2026.
+- [Griffith Review](https://thebryme.com/writers/writing/griffith-review-bodies/) - 2026-08-19 - Griffith Review’s Bodies of Work edition is open for fiction and non-fiction up to 4,000 words until 23 August 2026 (AEST).
+- [Griffith Review](https://thebryme.com/writers/writing/griffith-review/) - 2026-09-04 - Griffith Review pays AUD $0.75/word for accepted essays and fiction, on a Submittable submission manager.
+- [Grist: A Journal of the Literary Arts](https://thebryme.com/writers/writing/grist-journal/) - 2026-09-30 - Grist pays $10 per poem and 1 cent per word for prose up to $50, plus a contributor copy, for a $4 submission fee that is waived for subscribers.
+- [Guernica](https://thebryme.com/writers/writing/guernica/) - 2026-09-05 - Guernica offers a $100 honorarium for accepted work, payable upon publication. Accepts fiction, nonfiction, poetry, translation and visual art.
+- [Gulf Coast](https://thebryme.com/writers/writing/gulf-coast/) - 2026-09-30 - Gulf Coast, the literary journal housed in the University of Houston English Department, pays $50 per .doc or PDF page for poetry.
+- [Gulf Stream Magazine](https://thebryme.com/writers/writing/gulf-stream-magazine/) - 2026-09-30 - Gulf Stream Magazine publishes fiction, poetry, creative nonfiction, hybrid works, translations, book reviews and visual art.
+- [Gutter](https://thebryme.com/writers/writing/gutter-magazine/) - 2026-09-06 - Gutter is a magazine of new Scottish and international writing paying a flat £50 per published piece regardless of length or style.
+- [Half Mystic Journal](https://thebryme.com/writers/writing/half-mystic-journal/) - 2026-10-01 - Half Mystic Journal pays US$20 for each piece it accepts into its Fioritura issue, with submissions closing in April 2027.
+- [Hanging Loose](https://thebryme.com/writers/writing/hanging-loose/) - 2026-09-30 - Hanging Loose asks high school age writers to send up to six poems, or flash fiction, or short fiction of up to 1,000 words, as an email attachment.
+- [Haven Speculative](https://thebryme.com/writers/writing/haven-speculative/) - 2026-09-05 - Haven Speculative pays 8¢ per word for fiction and $20 for poetry.
+- [Hayden's Ferry Review](https://thebryme.com/writers/writing/haydens-ferry-review/) - 2026-09-30 - Hayden's Ferry Review pays each print contributor a modest honorarium from its contributor fund from fall 2026.
+- [HEART](https://thebryme.com/writers/writing/heart/) - 2026-10-01 - HEART pays $25 on publication, whether the work appears on the site or in the digital issue, and runs a separate annual HEART Poetry Award of $500.
+- [The Hemlock Journal](https://thebryme.com/writers/writing/hemlock-journal/) - 2026-09-30 - The Hemlock Journal pays $15 for each piece selected for print and refunds the submission fee to contributors published digitally.
+- [High Country News](https://thebryme.com/writers/writing/high-country-news/) - 2026-09-06 - High Country News pays $1 per word for reported content and 50 cents per word for essays and reviews, at the same rate whether the work runs in print.
+- [Himal Southasian](https://thebryme.com/writers/writing/himal-southasian/) - 2026-08-19 - Himal Southasian is open to pitches from writers across Southasia and the world.
+- [Hinterland](https://thebryme.com/writers/writing/hinterland/) - 2026-09-06 - Hinterland publishes creative non-fiction of 500–5,000 words and pays for all the work it publishes, though it does not state a rate.
+- [Hobart](https://thebryme.com/writers/writing/hobart/) - 2026-09-05 - Hobart publishes short prose, essays and fiction and pays contributors per accepted piece.
+- [Home Planet News](https://thebryme.com/writers/writing/home-planet-news/) - 2026-09-30 - Home Planet News has no submission fees, no ads and no paywalls, and says plainly that while it cannot pay contributors in gratuities it is generous with…
+- [The Idaho Review](https://thebryme.com/writers/writing/idaho-review/) - 2026-10-01 - The Idaho Review pays $300 for a short story and $75 for each accepted poem, sends two copies of the print issue, and charges no entry fee.
+- [IHRAM Literary Magazine](https://thebryme.com/writers/writing/ihram-literary-magazine/) - 2026-09-30 - IHRAM Literary Magazine, published by the Human Rights Art Movement, pays $50 per accepted written piece and $25 per accepted artist.
+- [In Short: A Journal of Flash Nonfiction](https://thebryme.com/writers/writing/in-short-journal/) - 2026-09-30 - In Short publishes flash nonfiction of 1,000 words or fewer, including memoir, lyric essays, experimental pieces and straightforward narrative.
+- [Income Diary](https://thebryme.com/writers/writing/income-diary/) - 2026-09-04 - Income Diary pays up to $200 for high-quality articles ('worthy articles of the highest standard') and recommends you read the site before pitching.
+- [Infrarrealista Review](https://thebryme.com/writers/writing/infrarrealista-review/) - 2026-10-01 - Infrarrealista Review pays $100 per book review or cultural-criticism essay and $50 per interview.
+- [Ink In Thirds](https://thebryme.com/writers/writing/ink-in-thirds/) - 2026-10-01 - Ink In Thirds pays $5 per contributor, with a floor of $3 should donations fall, and charges no fees.
+- [Inscape Journal](https://thebryme.com/writers/writing/inscape-journal/) - 2026-09-30 - Inscape Journal awards $20 for each piece accepted into its general issues.
+- [InterrobangLit](https://thebryme.com/writers/writing/interrobanglit/) - 2026-10-01 - InterrobangLit pays a $3 token payment by PayPal for each accepted prose piece, and its submission windows are free.
+- [Invisible City](https://thebryme.com/writers/writing/invisible-city/) - 2026-10-01 - Invisible City pays a $20 honorarium for every published piece, with international contributors paid by wire transfer.
+- [Island](https://thebryme.com/writers/writing/island-magazine/) - 2026-09-06 - Island, a Tasmanian literary and arts magazine, closed its 18 September 2026 windows: print poetry (Island 180), print fiction and nonfiction.
+- [Jabberwock Review](https://thebryme.com/writers/writing/jabberwock-review/) - 2026-09-30 - Jabberwock Review charges a small $3 submission fee, citing publication costs.
+- [The Kenyon Review](https://thebryme.com/writers/writing/kenyon-review/) - 2026-09-05 - The Kenyon Review pays $0.08 per published word of prose (min $80, max $450) and $0.16 per published word of poetry (min $40, max $200).
+- [khōréō](https://thebryme.com/writers/writing/khoreo-fiction/) - 2026-08-19 - khōréō pays SFWA pro rates of 10 US cents a word for speculative fiction under 5,000 words. Official next fiction window: 1–30 November 2026.
+- [khōréō](https://thebryme.com/writers/writing/khoreo/) - 2026-10-03 - khōréō pays $0.10 per word for speculative fiction by immigrant and diaspora writers. Its next fiction window is November 1–30, 2026.
+- [Kill Your Darlings](https://thebryme.com/writers/writing/kill-your-darlings/) - 2026-09-06 - Kill Your Darlings pays a minimum of $1,000 for short fiction of 2,000–5,000 words, and reads year-round from established and emerging writers.
+- [KUDU](https://thebryme.com/writers/writing/kudu/) - 2026-09-30 - KUDU states plainly that it is not a paying market. It takes one to three poems of no more than 40 lines each.
+- [Kweli Journal](https://thebryme.com/writers/writing/kweli-journal/) - 2026-10-02 - Kweli Journal states that payment for published work is made after publication, but does not publish an amount.
+- [Lady Churchill's Rosebud Wristlet](https://thebryme.com/writers/writing/lady-churchills-rosebud-wristlet/) - 2026-09-30 - Lady Churchill's Rosebud Wristlet, published by Small Beer Press, pays 3 cents a word for fiction with a $25 minimum.
+- [The Lemonwood Quarterly](https://thebryme.com/writers/writing/lemonwood-quarterly/) - 2026-10-02 - The Lemonwood Quarterly pays $200 for each story or play it selects for publication, ten per quarterly issue.
+- [Let me tell you a story](https://thebryme.com/writers/writing/let-me-tell-you-a-story/) - 2026-10-02 - Let me tell you a story pays $10 CAD for each accepted flash fiction piece and states that it never charges fees.
+- [The Lisbon Literary Review](https://thebryme.com/writers/writing/lisbon-literary-review/) - 2026-09-30 - The Lisbon Literary Review is a new bilingual journal emphasising Portuguese- and English-language poetry and translations between the two.
+- [Listverse](https://thebryme.com/writers/writing/listverse/) - 2026-08-19 - Listverse pays $100 USD (minus PayPal fees) for accepted 10-item lists of 1,500–2,000 words.
+- [Litbop: Art and Literature in the Groove](https://thebryme.com/writers/writing/litbop/) - 2026-09-30 - Litbop states there is currently no money to pay contributors, and charges no submission fee, though tips toward production costs are accepted through…
+- [The Literary Fantasy Magazine](https://thebryme.com/writers/writing/literary-fantasy-magazine/) - 2026-10-01 - The Literary Fantasy Magazine pays a $10 token payment for fiction accepted for Arcanist Online, its web publication, and says its print magazines pay more.
+- [Literary Hub](https://thebryme.com/writers/writing/literary-hub/) - 2026-08-19 - Pitch Literary Hub in 2–3 paragraphs or send a finished essay. Check accepted topics, exclusions, the submission email and its unpublished pay rate.
+- [Literary Veganism: An Online Journal](https://thebryme.com/writers/writing/literary-veganism/) - 2026-09-30 - Literary Veganism is an online journal looking for original, not AI-generated poetry, fiction and perhaps creative nonfiction.
+- [LitMag Online](https://thebryme.com/writers/writing/litmag-online/) - 2026-09-05 - LitMag Online pays $100 upon acceptance for short fiction. See the verified pay, guidelines, eligibility and how to submit on BRYME.
+- [Litmosphere: Journal of Charlotte Lit](https://thebryme.com/writers/writing/litmosphere-charlotte-lit/) - 2026-09-30 - Litmosphere, the journal of Charlotte Lit, pays $25 for each accepted poem or flash piece and $50 for each accepted short fiction or nonfiction piece.
+- [Long River Review](https://thebryme.com/writers/writing/long-river-review/) - 2026-09-30 - Long River Review states it is not in a position to offer payment to its writers.
+- [Longreads](https://thebryme.com/writers/writing/longreads-personal-essay/) - 2026-08-19 - Longreads pays $500 for personal essays. They do not commission personal essays from a pitch — send a full, polished draft.
+- [Longreads](https://thebryme.com/writers/writing/longreads-reading-list/) - 2026-08-19 - Longreads pays $350 per reading list: an essay-style introduction plus links to freely available longform pieces on one theme.
+- [Longreads](https://thebryme.com/writers/writing/longreads-reported-feature/) - 2026-08-19 - Longreads accepts pitches for reported features. Official rate starts at 50 cents per word and depends on reporting. Worldwide. Generative AI is not accepted.
+- [Longreads](https://thebryme.com/writers/writing/longreads/) - 2026-09-04 - Longreads pays $500 for an accepted personal essay and commissions reported essays and reading lists. Personal essays are full drafts, not pitches.
+- [Lowestoft Chronicle](https://thebryme.com/writers/writing/lowestoft-chronicle/) - 2026-09-30 - Lowestoft Chronicle states plainly that it cannot pay contributors at present.
+- [The Maine Review](https://thebryme.com/writers/writing/maine-review/) - 2026-10-01 - The Maine Review pays a $25 honorarium per published flash piece and per poem, and $50 for prose of 1,001 words or more; artwork is paid $50 on publication.
+- [The Markaz Review](https://thebryme.com/writers/writing/markaz-review/) - 2026-08-19 - The Markaz Review wants essays, features, fiction, memoir, poetry and reviews that amplify the Middle East, North Africa and Southwest Asia.
+- [McSweeney’s Internet Tendency](https://thebryme.com/writers/writing/mcsweeneys/) - 2026-08-19 - McSweeney’s Internet Tendency accepts finished humour pieces, not pitches.
+- [Men Matters Online Journal](https://thebryme.com/writers/writing/men-matters-online-journal/) - 2026-09-30 - Men Matters Online Journal takes a single work of fiction or creative nonfiction to a maximum of 5,000 words.
+- [Menagerie](https://thebryme.com/writers/writing/menagerie-magazine/) - 2026-10-01 - Menagerie pays $50 per acceptance - one piece of prose or one to three poems - and acquires first serial rights.
+- [Metachrosis Literary](https://thebryme.com/writers/writing/metachrosis-literary/) - 2026-09-30 - Metachrosis Literary takes a maximum of three poems under 40 lines each, or one piece of up to 1,000 words, and reads only during its stated reading periods.
+- [Metphrastics](https://thebryme.com/writers/writing/metphrastics/) - 2026-09-30 - Metphrastics pays $10 per poem and charges no submission fee.
+- [Midway Journal](https://thebryme.com/writers/writing/midway-journal/) - 2026-09-30 - Midway Journal pays $40 for two works of flash fiction or nonfiction, or for one story or essay of up to eight double-spaced pages or 2,000 words.
+- [Milk Press](https://thebryme.com/writers/writing/milk-press/) - 2026-09-30 - Milk Press, run by the Poetry Society of New York, will not consider AI-generated work, or work that has been derived from or partially composed by AI.
+- [The Missouri Review](https://thebryme.com/writers/writing/missouri-review/) - 2026-10-01 - The Missouri Review pays $25 per printed page for poetry, fiction and nonfiction, and $100 per story or essay accepted for BLAST.
+- [Mithila Review](https://thebryme.com/writers/writing/mithila-review/) - 2026-09-30 - Mithila Review publishes speculative fiction, poetry and criticism from around the world and says explicitly that it wants voices from Dalit, Bahujan.
+- [MockingHeart Review](https://thebryme.com/writers/writing/mockingheart-review/) - 2026-09-30 - MockingHeart Review states plainly that it cannot pay contributors at this time, and equally that it charges no submission fee.
+- [Modern Haiku](https://thebryme.com/writers/writing/modern-haiku/) - 2026-09-30 - Modern Haiku pays a standard rate of $5 per printed page for prose, paid upon acceptance.
+- [Modern Poetry in Translation](https://thebryme.com/writers/writing/modern-poetry-in-translation/) - 2026-09-06 - Modern Poetry in Translation is the only UK magazine dedicated solely to poetry in translation.
+- [Mslexia](https://thebryme.com/writers/writing/mslexia/) - 2026-09-06 - Mslexia is a magazine for women's writing that pays for every piece it publishes.
+- [Mudroom](https://thebryme.com/writers/writing/mudroom/) - 2026-09-05 - Mudroom pays $15 per accepted contribution and publishes poetry, fiction and essays.
+- [Mulberry Literary](https://thebryme.com/writers/writing/mulberry-literary/) - 2026-10-02 - Mulberry Literary pays a flat $25 USD for each piece accepted, through PayPal, and sends contributors the issue their work appears in.
+- [Nachtljocht](https://thebryme.com/writers/writing/nachtljocht/) - 2026-09-30 - Nachtljocht accepts previously unpublished fiction and short plays between 3,000 and 12,000 words.
+- [NACLA](https://thebryme.com/writers/writing/nacla/) - 2026-08-19 - NACLA wants short pitches — not drafts — on Latin America, the Caribbean, US Latinx communities and US hemispheric policy.
+- [Narratively (The Personals)](https://thebryme.com/writers/writing/narratively/) - 2026-09-04 - Narratively's Personals pays $300 for short, cinematic first-person stories focused on one moment, one day or one week.
+- [New England Review](https://thebryme.com/writers/writing/new-england-review/) - 2026-09-30 - New England Review pays $20 per page with a $50 minimum, plus two copies of the issue and a one-year subscription.
+- [The New Humanitarian](https://thebryme.com/writers/writing/new-humanitarian/) - 2026-08-19 - The New Humanitarian’s official pitch page pays 40 cents per published word ($40 per image). First-person essays are 1,000–1,200 words.
+- [New Letters](https://thebryme.com/writers/writing/new-letters/) - 2026-09-30 - New Letters pays $25 for book reviews, typically, and states that payment is not guaranteed but made as resources allow.
+- [New Lines Magazine](https://thebryme.com/writers/writing/new-lines-magazine/) - 2026-09-05 - New Lines pays $800 for most regular essays and $600 for spotlight pieces.
+- [New Lines Magazine](https://thebryme.com/writers/writing/new-lines/) - 2026-08-19 - New Lines considers essays and reportage from anywhere in the world. Official pitch page: email submissions@newlinesmag.com. A dollar fee is not on that page.
+- [New World Writing Quarterly](https://thebryme.com/writers/writing/new-world-writing-quarterly/) - 2026-09-30 - New World Writing Quarterly prefers work of 500 to 2,500 words for online reading.
+- [Nimrod International Journal](https://thebryme.com/writers/writing/nimrod-international-journal/) - 2026-10-02 - Nimrod pays $20 per poem and per page of prose, with a $300 maximum, and its general submission window is open this October, 1-31, free online or by post.
+- [Ninth Letter](https://thebryme.com/writers/writing/ninth-letter/) - 2026-09-30 - Ninth Letter pays $25 per poem and $100 for prose in its print issues, plus two complimentary copies.
+- [Noema Magazine](https://thebryme.com/writers/writing/noema/) - 2026-08-19 - How to pitch Noema: a full draft or 500-word minimum pitch, required AI disclosure, word-count guidance and what its official pages say about pay.
+- [NonBinary Review](https://thebryme.com/writers/writing/nonbinary-review/) - 2026-09-30 - NonBinary Review, published by Zoetic Press, pays $15 per accepted piece for both prose and poetry, and charges no reading fee.
+- [Old Pal](https://thebryme.com/writers/writing/old-pal/) - 2026-10-02 - Old Pal compensates contributors $50 upon publication for poetry, fiction, criticism, excerpts, audio, mixed media and art.
+- [Omenana](https://thebryme.com/writers/writing/omenana/) - 2026-08-19 - Omenana’s official submissions page still says the window closed 15 March 2026. That date has passed. Official pay is $20 per published story.
+- [One Story](https://thebryme.com/writers/writing/one-story/) - 2026-09-06 - One Story publishes exactly one story per issue and pays $500 plus 25 contributor copies. It takes literary fiction of 3,000–8,000 words.
+- [Oriire](https://thebryme.com/writers/writing/oriire/) - 2026-08-19 - Oriire pays ₦10,000 per accepted article (₦5,000 per codex entry).
+- [Orion Magazine](https://thebryme.com/writers/writing/orion-magazine/) - 2026-09-06 - Orion pays $200 for poems accepted into its Spring 2027 Memory and Place issue, with the call open 10–15 September 2026 or until 800 submissions arrive.
+- [Overland](https://thebryme.com/writers/writing/overland-fiction/) - 2026-08-19 - Overland’s official fiction page currently accepts stories only from writers living and/or working in or around Australia and Aotearoa New Zealand.
+- [Overland](https://thebryme.com/writers/writing/overland-online/) - 2026-08-19 - Overland’s online magazine wants short, punchy, topical literary, political and cultural analysis. Official current rate is $180 plus 12% super.
+- [Overtime (Workers Write!)](https://thebryme.com/writers/writing/overtime/) - 2026-10-02 - Overtime, the one-story chapbook series from Workers Write!, pays $40 to $60 per story, depending on length and rights available.
+- [Oyster River Pages](https://thebryme.com/writers/writing/oyster-river-pages/) - 2026-09-30 - Oyster River Pages takes one story of up to 7,500 words and one creative nonfiction essay of no more than 6,000 words.
+- [Pacifica Literary Review](https://thebryme.com/writers/writing/pacifica-literary-review/) - 2026-10-02 - Pacifica Literary Review pays $25 per piece published and reads poetry, fiction, creative nonfiction, flash and folios year-round.
+- [Palette Poetry](https://thebryme.com/writers/writing/palette-poetry/) - 2026-10-02 - Palette Poetry pays $50 per poem, up to $150, for Featured Poetry, which is free to submit and open year-round to poets at any stage.
+- [Pangyrus](https://thebryme.com/writers/writing/pangyrus/) - 2026-10-02 - Pangyrus pays all its authors, at a current rate of $30 per accepted piece, by PayPal, and is reading now through 15 November as part of its 15 September to…
+- [Peach](https://thebryme.com/writers/writing/peach-gcsu/) - 2026-09-30 - Peach, the literary journal of Georgia College, pays $10 per printed page for prose capped at $150 and $50 per poem for up to four poems.
+- [Pellicle](https://thebryme.com/writers/writing/pellicle/) - 2026-09-06 - Pellicle is a UK drinks magazine paying fixed commission fees — £375 for a 1,500–2,000 word feature, £525 for a long read, £675 for a photo essay.
+- [Pennsylvania Literary Journal](https://thebryme.com/writers/writing/pennsylvania-literary-journal/) - 2026-09-30 - Pennsylvania Literary Journal states there is no payment for publication, but equally that there are no reading fees or publication fees for contributors.
+- [Pinhole Poetry](https://thebryme.com/writers/writing/pinhole-poetry/) - 2026-09-30 - Pinhole Poetry pays each contributor a $5 CAD honorarium, and welcomes contributors who would rather reinvest it into the upkeep of its website and…
+- [Ploughshares](https://thebryme.com/writers/writing/ploughshares/) - 2026-09-05 - Ploughshares pays contributors for accepted poetry, fiction and nonfiction, with seasonal reading periods.
+- [Poetry London](https://thebryme.com/writers/writing/poetry-london/) - 2026-09-06 - Poetry London pays £35 per poem, with review and interview fees benchmarked at £50 per 1,000 words.
+- [Poetry Pacific](https://thebryme.com/writers/writing/poetry-pacific/) - 2026-09-30 - Poetry Pacific says openly that it is not a paying market but a literary project presented as a labour of love for lovers of words and wisdom.
+- [Poetry South](https://thebryme.com/writers/writing/poetry-south/) - 2026-09-30 - Poetry South, published at Mississippi University for Women, does not consider AI-generated or AI-assisted poetry as the writer's original work.
+- [Poetry Super Highway](https://thebryme.com/writers/writing/poetry-super-highway/) - 2026-09-30 - Poetry Super Highway states that all poems are copyright and owned by the author.
+- [Poetry Wales](https://thebryme.com/writers/writing/poetry-wales-features/) - 2026-09-06 - Poetry Wales has a rolling submissions window for features, articles and interviews, paid at £150 per 3,000 words or in that proportion.
+- [Poetry Wales](https://thebryme.com/writers/writing/poetry-wales-poetry/) - 2026-09-06 - Poetry Wales pays £20 per poem. The poetry window opens 2–3 times a year and is capped at 550 submissions per issue.
+- [Points in Case](https://thebryme.com/writers/writing/points-in-case/) - 2026-09-30 - Points in Case pays $35 for accepted articles of a preferred 600 to 1,000 words and $10 for accepted lists of 200 to 600 words.
+- [Prairie Fire](https://thebryme.com/writers/writing/prairie-fire/) - 2026-09-06 - Prairie Fire, a Winnipeg quarterly, pays 10 cents per word for prose to a maximum of $250 per piece, and $40 per poem, plus a contributor's copy.
+- [PRISM international](https://thebryme.com/writers/writing/prism-international/) - 2026-09-06 - PRISM international, run out of UBC, pays $40 CAD per printed page for prose and $45 CAD per printed page for poetry, plus two contributor copies.
+- [Propel Magazine](https://thebryme.com/writers/writing/propel-magazine/) - 2026-09-06 - Propel Magazine publishes poets based in the UK or Ireland who have not yet published a first full-length collection, paying a £20 honorarium.
+- [Pseudopod](https://thebryme.com/writers/writing/pseudopod/) - 2026-09-30 - Pseudopod, the Escape Artists horror podcast, pays the professional rate of 8 cents a word for original fiction.
+- [Psyche](https://thebryme.com/writers/writing/psyche-first-person/) - 2026-08-19 - Psyche’s official Write for Psyche page is currently closed for pitches. When open, Turning Points: First Person essays are 1,200–1,800 words on change.
+- [Pulp Literature Magazine](https://thebryme.com/writers/writing/pulp-literature/) - 2026-09-05 - Pulp Literature pays $0.05-$0.08 per word for short stories up to 5,000 words, $0.03-$0.06 between 5,000 and 10,000 words, $0.02-$0.04 over 10,000 words.
+- [Pure in Heart Stories](https://thebryme.com/writers/writing/pure-in-heart-stories/) - 2026-09-30 - Pure in Heart States it does not offer payment because it does not have the funds, and gives every contributor a free digital copy of the issue they appear…
+- [Raising Mothers](https://thebryme.com/writers/writing/raising-mothers/) - 2026-09-30 - Raising Mothers exclusively seeks work from self-identified mothers and parents — biological, non-biological, step, foster, grand or adoptive.
+- [Raleigh Review](https://thebryme.com/writers/writing/raleigh-review/) - 2026-09-30 - Raleigh Review offers optional payment of $15 per work used plus one copy of the magazine, and pays in extra copies for contributors without a bank account…
+- [Rawhead](https://thebryme.com/writers/writing/rawhead/) - 2026-09-30 - Rawhead takes poetry of up to seven poems across fifteen pages and fiction or nonfiction of up to 3,000 words.
+- [Red River Review](https://thebryme.com/writers/writing/red-river-review/) - 2026-09-30 - Red River Review states plainly that it does not currently offer contributor payment, and charges a $10 non-refundable submission fee that does not…
+- [Redivider](https://thebryme.com/writers/writing/redivider/) - 2026-09-30 - Redivider, published at Emerson College, takes prose of 1,200 to 6,000 words and routes anything shorter to its Flash Fiction category.
+- [Rest of World](https://thebryme.com/writers/writing/rest-of-world-2/) - 2026-09-05 - Rest of World pays $1 per word for tech reporting from non-Western countries, and it welcomes pitches from regional writers.
+- [Rest of World](https://thebryme.com/writers/writing/rest-of-world/) - 2026-08-19 - Rest of World wants pre-reported pitches of 300 words or less on tech outside the West, including Africa. Official pitch page does not state a fee.
+- [River Styx Magazine](https://thebryme.com/writers/writing/river-styx-magazine/) - 2026-09-30 - River Styx Magazine pays contributors but states no rate, and is explicit that it pays only by PayPal or Venmo.
+- [River Teeth: A Journal of Nonfiction Narrative](https://thebryme.com/writers/writing/river-teeth/) - 2026-09-30 - River Teeth pays $100 for published work, plus two complimentary issues, a one-year subscription.
+- [Shō Poetry Journal](https://thebryme.com/writers/writing/sho-poetry-journal/) - 2026-09-30 - Shō Poetry Journal pays one contributor's copy and charges a $3 reading fee that funds print issues for all contributors, including international ones.
+- [Shoreline of Infinity](https://thebryme.com/writers/writing/shoreline-of-infinity/) - 2026-09-06 - Shoreline of Infinity is a Scottish science fiction magazine paying £20 per 1,000 words for stories up to 6,000 words.
+- [Slate](https://thebryme.com/writers/writing/slate/) - 2026-09-05 - Slate pays for essays, news analysis and criticism; rates vary by assignment and section.
+- [Smashing Magazine](https://thebryme.com/writers/writing/smashing-magazine/) - 2026-09-05 - Smashing Magazine pays roughly $200–$250 for technical articles on web design and development, and it links directly to a submission guideline.
+- [SmokeLong Quarterly](https://thebryme.com/writers/writing/smokelong-quarterly/) - 2026-10-03 - SmokeLong publishes flash up to 1,000 words and pays $100, or $150 if you grant audio rights. See reading windows and anonymous-submission rules.
+- [SoFloPoJo — South Florida Poetry Journal](https://thebryme.com/writers/writing/soflopojo/) - 2026-09-30 - SoFloPoJo describes itself as a no fee, no pay, no paywall, self-funded publication. Its contest carries a $500 prize.
+- [Solarpunk Magazine](https://thebryme.com/writers/writing/solarpunk-magazine/) - 2026-09-05 - Solarpunk Magazine pays $0.08/word for fiction, $40 per poem and $75 per essay.
+- [Space and Time](https://thebryme.com/writers/writing/space-and-time/) - 2026-09-05 - Space and Time pays $0.01 per word for prose and $5 for poetry, accepting work in multiple languages.
+- [Spellbinder Magazine](https://thebryme.com/writers/writing/spellbinder-magazine/) - 2026-09-30 - Spellbinder Magazine takes short stories of up to 3,000 words and acquires first publication rights only.
+- [Split Lip Magazine](https://thebryme.com/writers/writing/split-lip-magazine/) - 2026-09-05 - Split Lip pays $75 for poems, memoirs, flash, fiction and art; $50 for interviews/reviews; $25 for mini-reviews.
+- [Star*Line](https://thebryme.com/writers/writing/star-line-sfpa/) - 2026-09-30 - Star*Line, the journal of the Science Fiction & Fantasy Poetry Association, pays 7 cents a word for poems with a $7 minimum and $30 maximum.
+- [STATEMENT Africa](https://thebryme.com/writers/writing/statement-africa/) - 2026-09-04 - STATEMENT Africa pays up to $1/word for reported features on African creators, entertainment and culture.
+- [StoryQuarterly](https://thebryme.com/writers/writing/story-quarterly/) - 2026-09-30 - StoryQuarterly, published at Rutgers University–Camden, offers a small honorarium of $25 and is interested in previously unpublished literary fiction.
+- [Strange Horizons](https://thebryme.com/writers/writing/strange-horizons-fiction/) - 2026-08-19 - Strange Horizons pays 10 US cents a word (minimum $60) for original speculative fiction up to 10,000 words.
+- [Stygian Lepus](https://thebryme.com/writers/writing/stygian-lepus/) - 2026-09-30 - Stygian Lepus offers a token payment of $5 USD for each accepted submission and takes work up to 5,000 words.
+- [Teach. Write.: A Literary Journal for Writing Teachers](https://thebryme.com/writers/writing/teach-write/) - 2026-09-30 - Teach. Write. is a literary journal for writing teachers, run as a one-woman operation on a retirement income.
+- [The Aurora Journal](https://thebryme.com/writers/writing/the-aurora-journal/) - 2026-09-30 - The Aurora Journal pays $12 per piece and takes up to two prose pieces at a time of a maximum 1,000 words each.
+- [The Baltimore Review](https://thebryme.com/writers/writing/the-baltimore-review/) - 2026-09-30 - The Baltimore Review pays $75 for non-contest work — as an Amazon gift certificate, or through PayPal if preferred.
+- [The Caravan](https://thebryme.com/writers/writing/the-caravan/) - 2026-09-30 - The Caravan, India's long-form narrative journalism magazine, takes story pitches of no more than 400 words alongside a résumé and publication list - and…
+- [The Dark Magazine](https://thebryme.com/writers/writing/the-dark-magazine/) - 2026-10-03 - The Dark pays 5¢ per word for original horror and dark fantasy up to 6,000 words. Submit by email; no simultaneous or AI-assisted work.
+- [The Dolomite Review](https://thebryme.com/writers/writing/the-dolomite-review/) - 2026-09-30 - The Dolomite Review awards $50 each to one featured poem, one featured short story and one featured essay per issue from its Fall 2026 issue.
+- [The Drift](https://thebryme.com/writers/writing/the-drift/) - 2026-09-05 - The Drift pays $2,000 for essays. Compare its pitch, fiction, poetry and Mentions requirements, payment rates and official submission inboxes.
+- [The Elephant](https://thebryme.com/writers/writing/the-elephant/) - 2026-09-30 - The Elephant, the Kenyan platform for politics, society and long-form analysis, takes pitches of no more than 500 words for features running between 1,500…
+- [The Ex-Puritan](https://thebryme.com/writers/writing/the-ex-puritan/) - 2026-09-05 - The Ex-Puritan pays CAD$50–$150 depending on the type of writing and is especially interested in experimental and hybrid work.
+- [The Fiction Desk](https://thebryme.com/writers/writing/the-fiction-desk/) - 2026-09-06 - The Fiction Desk pays £25 per thousand words for short stories of 1,000–15,000 words in its print anthologies — £150 for a 6,000 word story.
+- [The Fictional Café](https://thebryme.com/writers/writing/the-fictional-cafe/) - 2026-09-30 - The Fictional Café describes itself as a non-profit labour of love and states it is unable to provide an honorarium for accepted submissions.
+- [The Forge Literary Magazine](https://thebryme.com/writers/writing/the-forge-literary-magazine/) - 2026-09-05 - The Forge pays $100 for accepted prose, preferring stories under 3,000 words (up to 5,000 considered). Free submissions open each month.
+- [The Forge Literary Magazine](https://thebryme.com/writers/writing/the-forge/) - 2026-09-05 - The Forge Literary Magazine pays $100 per published piece regardless of length.
+- [The Journal](https://thebryme.com/writers/writing/the-journal/) - 2026-09-30 - The Journal, based in the Department of English at The Ohio State University, states it is unable to offer monetary payment to its contributors at this time.
+- [The Kitchn](https://thebryme.com/writers/writing/the-kitchn/) - 2026-09-05 - The Kitchn pays around $150 per assignment for food-budget diaries and other food/home essays.
+- [The Lagos Review](https://thebryme.com/writers/writing/the-lagos-review/) - 2026-08-19 - The Lagos Review is paying $250 per published essay (up to 1,500 words) on loss and grief. Rolling submissions June–December 2026.
+- [The London Magazine](https://thebryme.com/writers/writing/the-london-magazine/) - 2026-09-06 - The London Magazine, the UK's oldest literary magazine, pays a fee for everything it publishes in print but cannot currently pay for pieces published on the…
+- [The Malahat Review](https://thebryme.com/writers/writing/the-malahat-review/) - 2026-09-06 - The Malahat Review, based at the University of Victoria, pays CAD$70 per published page plus a one-year subscription and two copies.
+- [The New Quarterly](https://thebryme.com/writers/writing/the-new-quarterly/) - 2026-09-06 - The New Quarterly pays $400 for fiction and non-fiction pieces and $100 per poem.
+- [The New Verse News](https://thebryme.com/writers/writing/the-new-verse-news/) - 2026-09-30 - The New Verse News takes one to three unpublished poems pasted into the body of an email — no attachments — and its editors try to respond within a fortnight.
+- [The Offing](https://thebryme.com/writers/writing/the-offing-wit-tea/) - 2026-08-19 - The Offing’s Wit Tea window ended October 1, 2026. Its next opening is unconfirmed; check the official manager for currently open sections.
+- [The Offing](https://thebryme.com/writers/writing/the-offing/) - 2026-09-04 - The Offing pays $25–$100 per accepted piece (by department and length). For 2026 submissions are fee-free, and simultaneous/hybrid work is welcome.
+- [The Pasticheur](https://thebryme.com/writers/writing/the-pasticheur/) - 2026-09-30 - The Pasticheur takes one piece of short fiction or creative nonfiction of up to 3,000 words, and film writing with a 150 to 200 word synopsis plus one still.
+- [The Republic](https://thebryme.com/writers/writing/the-republic/) - 2026-08-19 - The Republic pays ₦100,000 for Personal Essays of 2,001–3,000 words. Submit through the official account form.
+- [The Rialto](https://thebryme.com/writers/writing/the-rialto/) - 2026-09-06 - The Rialto, a Norwich-based poetry magazine, pays £20 per poem on publication.
+- [The Rumpus](https://thebryme.com/writers/writing/the-rumpus-el-alboroto/) - 2026-08-19 - El Alboroto is The Rumpus’s Spanish-language section. Official Submittable: same pay as the English magazine — $500 for prose and comics, $200 for poetry.
+- [The Rumpus](https://thebryme.com/writers/writing/the-rumpus-essays/) - 2026-08-19 - The Rumpus pays $500 for prose and comics and $200 for poetry for work accepted on or after 1 April 2026.
+- [The Stinging Fly](https://thebryme.com/writers/writing/the-stinging-fly/) - 2026-09-05 - The Stinging Fly pays €45 per magazine page (min €300, max €1,200) for fiction and nonfiction, €150 for flash/shorter essays, and €40 per page for poetry.
+- [The Sun Magazine](https://thebryme.com/writers/writing/the-sun-magazine/) - 2026-09-05 - The Sun pays $200 and up (based on page length) for emotionally honest personal essays, fiction and poetry. Submissions open year-round.
+- [The /tEmz/ Review](https://thebryme.com/writers/writing/the-temz-review/) - 2026-09-06 - The /tEmz/ Review pays $20 per prose piece and $20 per batch of poems.
+- [The Threepenny Review](https://thebryme.com/writers/writing/the-threepenny-review/) - 2026-09-05 - The Threepenny Review pays contributors for accepted poetry and essays, with a short early-year submission window.
+- [The Twin Bill](https://thebryme.com/writers/writing/the-twin-bill/) - 2026-09-30 - The Twin Bill is a baseball literary magazine that pays a $25 honorarium per accepted story, $15 per accepted piece and $10 per accepted poem.
+- [The Tyee](https://thebryme.com/writers/writing/the-tyee/) - 2026-08-19 - The Tyee pays freelancers a day rate of $300 and usually assigns one- to three-day stories. Official focus is British Columbia, Cascadia and beyond.
+- [ThePrint](https://thebryme.com/writers/writing/theprint/) - 2026-09-30 - ThePrint, the Indian news platform founded by Shekhar Gupta, takes freelance story ideas at a dedicated address and states plainly that it pays for…
+- [Thriller Magazine](https://thebryme.com/writers/writing/thriller-magazine/) - 2026-09-30 - Thriller Magazine pays $15 for accepted short stories of 1,000 to 7,000 words.
+- [Torch Literary Arts](https://thebryme.com/writers/writing/torch-literary-arts/) - 2026-09-04 - Torch Literary Arts seeks original creative work by Black women writers and pays $150 for accepted Friday Features.
+- [Transition Magazine](https://thebryme.com/writers/writing/transition-magazine/) - 2026-09-05 - Transition centers Africa and the African diaspora, reviews submissions on a rolling basis and pays contributors for essays, fiction and cultural criticism.
+- [Tusculum Review](https://thebryme.com/writers/writing/tusculum-review/) - 2026-09-30 - Tusculum Review would pay in money but says its current budget only allows payment in two copies.
+- [Ubwali Literary Magazine](https://thebryme.com/writers/writing/ubwali-literary-magazine/) - 2026-09-30 - Ubwali Literary Magazine offers a one-off $10 payment to each contributor whose work is accepted, paid per artist rather than per piece.
+- [Uncanny Magazine](https://thebryme.com/writers/writing/uncanny-fiction/) - 2026-08-19 - Uncanny’s official submissions page: original speculative fiction of 750–10,000 words pays 10 US cents a word including audio rights.
+- [Uncanny Magazine](https://thebryme.com/writers/writing/uncanny-poetry/) - 2026-08-19 - Uncanny is open to original unpublished speculative poetry of any length from 17 to 31 August 2026. Official pay is $40 per poem.
+- [Undark Magazine](https://thebryme.com/writers/writing/undark/) - 2026-08-19 - Undark wants reported features, essays and op-eds where science collides with politics, economics and culture.
+- [Unwashed](https://thebryme.com/writers/writing/unwashed/) - 2026-09-30 - Unwashed takes creative writing including fiction, flash fiction, experimental fiction and creative nonfiction to a 1,500-word maximum.
+- [Variety Pack](https://thebryme.com/writers/writing/variety-pack/) - 2026-09-30 - Variety Pack is a paying market at $23 for prose and $13 for poetry and visual art, against a $3 DuoSuma fee that carries a financial hardship waiver.
+- [Vestal Review](https://thebryme.com/writers/writing/vestal-review/) - 2026-09-30 - Vestal Review is a magazine for flash fiction and pays contributors $75, sent via PayPal, against a $3 reading fee for general submissions.
+- [Vox](https://thebryme.com/writers/writing/vox-climate/) - 2026-08-19 - Vox’s official How to pitch page currently accepts Climate freelance pitches of 800–2,500 words. Email climate@vox.com.
+- [Vox](https://thebryme.com/writers/writing/vox-first-person/) - 2026-08-19 - Vox’s current pitch guide does not list First Person as a freelance section. Its old firstperson@vox.com address may be outdated; verify before pitching.
+- [Vox](https://thebryme.com/writers/writing/vox-future-perfect/) - 2026-08-19 - Vox’s official How to pitch page currently accepts Future Perfect freelance pitches. Most stories run 1,500–2,500 words. Email futureperfectfreelance@vox.com.
+- [Wallstrait](https://thebryme.com/writers/writing/wallstrait/) - 2026-09-30 - Wallstrait pays $100 upon publication, by PayPal only, against a $3 submission fee that is waived between 1 and 8 October.
+- [The Walrus](https://thebryme.com/writers/writing/walrus-essays/) - 2026-08-19 - The Walrus official submissions page: short essays of around 1,000 words start at $500; long-form reported features pay up to $1 per word.
+- [Wasafiri](https://thebryme.com/writers/writing/wasafiri-interviews/) - 2026-08-19 - Wasafiri is open year-round for interviews via its Taylor & Francis portal.
+- [West Branch](https://thebryme.com/writers/writing/west-branch/) - 2026-09-05 - West Branch pays $100 per poetry submission and $0.10/word for prose up to a maximum of $200, plus two contributor copies and a one-year subscription.
+- [West Trade Review](https://thebryme.com/writers/writing/west-trade-review/) - 2026-09-30 - West Trade Review takes one prose piece of up to 5,000 words for a $3 general submission fee, with paid expedited options at $10 for a quick decision and…
+- [Westerly](https://thebryme.com/writers/writing/westerly/) - 2026-09-06 - Westerly, published twice a year out of the University of Western Australia, pays $250 for one poem, $300 for a poetic sequence, $500 for prose.
+- [WhatCulture](https://thebryme.com/writers/writing/whatculture/) - 2026-09-04 - WhatCulture pays £40 per published list article (typical) and more for certain content. No limit on articles; unpaid out in the month after publication.
+- [The Wire Science](https://thebryme.com/writers/writing/wire-science/) - 2026-09-30 - The Wire Science, the science desk of India's The Wire, pays per piece rather than per word and publishes its full 18-point house style publicly.
+- [WIRED](https://thebryme.com/writers/writing/wired/) - 2026-09-05 - WIRED pays $2,500+ for deeply reported features, pitched before writing.
+- [WondersList](https://thebryme.com/writers/writing/wonderslist/) - 2026-09-04 - WondersList pays $5 per published list article (1,500+ words, by PayPal) and credits you as the author. They retain the copyright after publication.
+- [Words Without Borders](https://thebryme.com/writers/writing/words-without-borders-reviews/) - 2026-08-19 - Words Without Borders closed general submissions on 10 August 2026. Official exception: book-review pitches for titles at least four months from publication.
+- [WordSwell Journal](https://thebryme.com/writers/writing/wordswell-journal/) - 2026-09-30 - WordSwell Journal takes up to three poems totalling nine pages or less, or one piece of prose between 500 and 2,500 words with the word count noted at the…
+- [Writer's Digest](https://thebryme.com/writers/writing/writers-digest/) - 2026-09-05 - Writer's Digest pays roughly $0.30–$0.50 per word for writing-craft articles in the print magazine.
+- [Yellow Arrow Journal](https://thebryme.com/writers/writing/yellow-arrow-journal/) - 2026-09-30 - Yellow Arrow Journal pays $10 USD and a PDF of the issue to selected contributors, by PayPal.
+- [Zyzzyva](https://thebryme.com/writers/writing/zyzzyva/) - 2026-09-05 - Zyzzyva pays contributors for accepted poetry, fiction and nonfiction and stays open throughout the year.
+
+_Generated 2026-11-25 by the BRYME build from the published sitemap; every route verified to exist before it was written._

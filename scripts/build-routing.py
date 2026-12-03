@@ -215,7 +215,8 @@ def main() -> int:
 "User-agent: *\nAllow: /\nDisallow: /scripts/\nDisallow: /content/\n"
         "Disallow: /docs/\nDisallow: /server/\nDisallow: /ecosystem/\n"
         "\n"
-        f"Sitemap: {ORIGIN}/sitemap.xml\nSitemap: {ORIGIN}/writers/sitemap.xml\n" +
+        f"Sitemap: {ORIGIN}/sitemap.xml\nSitemap: {ORIGIN}/writers/sitemap.xml\n"
+        f"Sitemap: {ORIGIN}/site/sitemap.xml\n" +
         "".join(f"Sitemap: {ORIGIN}/{x}/sitemap.xml\n" for x in SITEMAP_PROPS), encoding="utf-8")
 
     # 5. allowlist v25: writers prefixed + hub + property routes
@@ -301,7 +302,22 @@ small{display:block;margin-top:30px;color:#8a94a6}
            if _ep.isdigit() else _dt2.date.today()).isoformat()
     _al = json.loads((ROOT / "content" / "index-allowlist.routed.json").read_text(encoding="utf-8"))
     _rts = _al["routes"] if isinstance(_al, dict) else _al
-    _children = ["writers/sitemap.xml"]
+    # The child sitemap is named writers/sitemap.xml for historical reasons, but
+    # it is not writers-only: it carries the house pages (/, /about/, /privacy/)
+    # too, because the six-property split was consolidated down to one. A
+    # crawler reading a sitemap index that advertises only "writers" has no
+    # reason to expect the front door in it, and third-party tooling that infers
+    # coverage from the index name will under-report the site.
+    #
+    # So the index advertises site/sitemap.xml alongside writers/sitemap.xml:
+    # the same urlset under a name that describes its coverage. Both are listed
+    # because the contract in validate-site-quality.js is explicit - the root
+    # index must name writers/sitemap.xml, and it is the address already
+    # registered in search consoles, so it must not vanish. site/ is added, not
+    # swapped in. The two children declare identical URLs; that is deliberate,
+    # and check-ai-discovery.py asserts the union still equals the page set
+    # exactly, so no URL is claimed twice that cannot be served.
+    _children = ["writers/sitemap.xml", "site/sitemap.xml"]
     _si = ['<?xml version="1.0" encoding="UTF-8"?>\n'
            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n']
     for _x in _children:
@@ -332,6 +348,11 @@ small{display:block;margin-top:30px;color:#8a94a6}
     _wsm += "</urlset>\n"
     (ROOT / "writers" / "sitemap.xml").write_text(_wsm, encoding="utf-8")
     (ROOT / "public" / "writers" / "sitemap.xml").write_text(_wsm, encoding="utf-8")
+    # Same urlset under a truthful name (see the _children comment above).
+    (ROOT / "site" / "sitemap.xml").parent.mkdir(parents=True, exist_ok=True)
+    (ROOT / "site" / "sitemap.xml").write_text(_wsm, encoding="utf-8")
+    (ROOT / "public" / "site" / "sitemap.xml").parent.mkdir(parents=True, exist_ok=True)
+    (ROOT / "public" / "site" / "sitemap.xml").write_text(_wsm, encoding="utf-8")
     for _hp in (ROOT / "home" / "sitemap.xml", ROOT / "public" / "home" / "sitemap.xml"):
         if not _hp.is_file():
             continue
