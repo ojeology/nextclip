@@ -1,9 +1,29 @@
 /* BRYME Play — Vocabulary Clash.
  *
- * Ten questions, 15 seconds each, difficulty ramps from 1 to 3. Correct answers
- * build a streak; the streak multiplies the points. Every answer shows a short
- * explanation, right or wrong - the point is that a player leaves knowing
- * something, not that they were scored.
+ * TWO MODES:
+ *
+ *   LEVELS  an ordered progression of 70 rounds in four tiers. Each level has a
+ *           fixed question set drawn from the 228-question bank, so it plays
+ *           the same way twice - which is what makes a best score meaningful.
+ *           ?level=N opens one; the level map links them all.
+ *
+ *   DAILY   ?daily=1 or no parameter: a shuffled ten-question round from the
+ *           whole bank. This is the shared daily challenge and is unaffected by
+ *           progress through the levels.
+ *
+ * THE CLOCK DEPENDS ON THE DIFFICULTY. The shipped game gave every question 15
+ * seconds, which is too tight for a beginner meeting "which sentence is
+ * grammatically correct" and too generous for an expert on a single definition.
+ * Per the brief:
+ *
+ *      Beginner 30s   Intermediate 25s   Advanced 20s   Expert 15s
+ *
+ * and the time is stated on screen BEFORE the round starts, so nobody is
+ * ambushed by a clock they did not expect.
+ *
+ * Correct answers build a streak; the streak multiplies the points. Every
+ * answer shows a short explanation, right or wrong - the point is that a player
+ * leaves knowing something, not that they were scored.
  *
  * Timer note: the bar is driven by requestAnimationFrame against a real
  * deadline timestamp, not by a setInterval that counts ticks. Background tabs
@@ -20,12 +40,41 @@
   var mount = document.getElementById('pl-clash');
   if (!mount) return;
 
-  var ROUND = 10;
-  var SECONDS = 15;
+  // ---------------------------------------------------------------- mode ---
+  var params = new URLSearchParams(location.search);
+  var LEVELS = D.clashLevels || [];
+  var BANK = D.clashBank || D.clash || [];
 
-  // Build a round: easiest three first, hardest last, so it ramps.
+  var levelParam = parseInt(params.get('level'), 10);
+  var dailyParam = params.get('daily') === '1';
+  var LEVEL_MODE = !!LEVELS.length && levelParam > 0 && !dailyParam;
+  var levelIndex = LEVEL_MODE ? Math.max(1, Math.min(LEVELS.length, levelParam)) - 1 : -1;
+  var level = LEVEL_MODE ? LEVELS[levelIndex] : null;
+
+  // The clock. In level mode it comes from the level's tier; in daily mode it
+  // is the intermediate allowance, because the daily round mixes difficulties
+  // and there is no single tier to take it from.
+  var SECONDS = LEVEL_MODE ? level.seconds : 25;
+  var ROUND = LEVEL_MODE ? level.questions.length : 10;
+
+  function bankById() {
+    var byId = {};
+    BANK.forEach(function (q) { byId[q.id] = q; });
+    return byId;
+  }
+
+  // In level mode the questions are fixed and known. In daily mode a round is
+  // built fresh: easiest first, hardest last, so it ramps.
   function pickRound() {
-    var pool = D.clash.slice();
+    if (LEVEL_MODE) {
+      var byId = bankById();
+      return level.questions.map(function (id) { return byId[id]; }).filter(Boolean);
+    }
+    return pickDailyRound();
+  }
+
+  function pickDailyRound() {
+    var pool = BANK.slice();
     var byD = { 1: [], 2: [], 3: [] };
     pool.forEach(function (q) { (byD[q.difficulty] || byD[1]).push(q); });
     function take(arr, n) {
@@ -41,7 +90,7 @@
     if (round.length < ROUND) {
       var have = {};
       round.forEach(function (q) { have[q.id] = 1; });
-      var rest = D.clash.filter(function (q) { return !have[q.id]; });
+      var rest = BANK.filter(function (q) { return !have[q.id]; });
       while (round.length < ROUND && rest.length) {
         round.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);
       }
@@ -55,6 +104,8 @@
   var streak = 0;
   var bestStreak = 0;
   var correct = 0;
+  var incorrect = 0;
+  var timeUsed = 0;      // seconds spent answering, across the round
   var answered = false;
   var deadline = 0;
   var rafId = 0;
@@ -121,7 +172,10 @@
     btns.forEach(function (b) {
       if (b.textContent === q.options[q.correct]) b.classList.add('right');
     });
+    btns.forEach(function (b) { b.disabled = true; });
     streak = 0;
+    incorrect++;
+    timeUsed += SECONDS;
     showExplanation(q, false, true);
   }
 
@@ -129,6 +183,7 @@
     if (answered) return;
     answered = true;
     cancelAnimationFrame(rafId);
+    timeUsed += SECONDS - Math.max(0, (deadline - Date.now()) / 1000);
 
     var q = round[idx];
     var btns = answersEl.querySelectorAll('.pl-answer');
@@ -148,6 +203,7 @@
       streakEl.textContent = '🔥 ' + streak + ' streak';
     } else {
       streak = 0;
+      incorrect++;
       streakEl.textContent = '';
       btn.classList.add('wrong');
       btns.forEach(function (b) {
@@ -198,21 +254,40 @@
 
   function finish() {
     var st = B.state();
+    var total = ROUND;
+    var accuracy = total ? Math.round((correct / total) * 100) : 0;
+    var perfect = correct === total;
+
     st.clash.rounds += 1;
     st.clash.correct += correct;
-    st.clash.asked += ROUND;
-    var pb = score > st.clash.best;
-    if (pb) st.clash.best = score;
-    B.save();
+    st.clash.asked += total;
 
-    B.addXP(Math.round(score / 2), 'clash round');
-    var perfect = correct === ROUND;
+    var result;
+    if (LEVEL_MODE) {
+      // Level XP pays by performance, on a first clear. completeLevel applies
+      // the replay rule, so a level cannot be farmed.
+      var perf = total ? correct / total : 0;
+      var fullXP = Math.round(level.xp * perf);
+      result = B.completeLevel('clash', level.id, fullXP);
+      B.recordBest('clash', level.id, score, 'bestByLevel');
+      // the level record only counts as a daily completion in daily mode
+    } else {
+      var globalBest = score > st.clash.best;
+      if (globalBest) st.clash.best = score;
+      B.save();
+      B.addXP(Math.round(score / 2), 'clash round');
+      result = { xp: Math.round(score / 2), first: true };
+    }
+
     if (perfect) B.setFlag('_perfect', 1);
     B.checkAchievements();
 
-    B.markDaily('clash', 25);
+    if (!LEVEL_MODE) B.markDaily('clash', 25);
 
-    // overlay
+    var bestForThis = LEVEL_MODE
+      ? ((st.clash.bestByLevel && st.clash.bestByLevel[level.id]) || score)
+      : st.clash.best;
+
     var wrap = document.createElement('div');
     wrap.className = 'pl-overlay';
     var card = document.createElement('div');
@@ -223,29 +298,86 @@
     card.appendChild(h);
 
     var p = document.createElement('p');
-    p.textContent = correct + ' of ' + ROUND + ' right' + (bestStreak > 1 ? ', best streak ' + bestStreak : '') + '.';
+    p.textContent = LEVEL_MODE
+      ? (level.tier + ' · Level ' + (levelIndex + 1) + ' of ' + LEVELS.length)
+      : "Today's clash";
     card.appendChild(p);
 
+    // The brief lists what the end of a round must report: correct, incorrect,
+    // accuracy, total score, XP, time used, best score, and a way to the next
+    // level. The shipped screen had score, a personal best and the day streak.
     var row = document.createElement('div');
     row.className = 'pl-stat-row';
-    [['' + score, 'score'], [pb ? 'New' : '' + st.clash.best, 'personal best'], ['' + st.daily.streak, 'day streak']]
-      .forEach(function (s) {
-        var d = document.createElement('div'); d.className = 'pl-stat';
-        var b = document.createElement('b'); b.textContent = s[0];
-        var sm = document.createElement('small'); sm.textContent = s[1];
-        d.appendChild(b); d.appendChild(sm); row.appendChild(d);
-      });
+    [
+      ['' + correct, 'correct'],
+      ['' + incorrect, 'incorrect'],
+      [accuracy + '%', 'accuracy'],
+      ['' + score, 'score'],
+    ].forEach(function (s2) {
+      var d = document.createElement('div'); d.className = 'pl-stat';
+      var b = document.createElement('b'); b.textContent = s2[0];
+      var sm = document.createElement('small'); sm.textContent = s2[1];
+      d.appendChild(b); d.appendChild(sm); row.appendChild(d);
+    });
     card.appendChild(row);
+
+    var row2 = document.createElement('div');
+    row2.className = 'pl-stat-row';
+    row2.style.marginTop = '-6px';
+    [
+      ['+' + result.xp, result.first ? 'xp' : 'replay xp'],
+      [Math.round(timeUsed) + 's', 'time used'],
+      ['' + bestForThis, 'best'],
+      [SECONDS + 's', 'per question'],
+    ].forEach(function (s2) {
+      var d = document.createElement('div'); d.className = 'pl-stat';
+      var b = document.createElement('b'); b.textContent = s2[0];
+      var sm = document.createElement('small'); sm.textContent = s2[1];
+      d.appendChild(b); d.appendChild(sm); row2.appendChild(d);
+    });
+    card.appendChild(row2);
+
+    if (LEVEL_MODE && !result.first) {
+      var note = document.createElement('p');
+      note.style.margin = '0 0 12px';
+      note.style.fontSize = '12px';
+      note.textContent = result.xp
+        ? 'Replay — reduced XP (' + result.xp + ').'
+        : 'Replay — this level no longer pays XP.';
+      card.appendChild(note);
+    }
 
     var ctl = document.createElement('div');
     ctl.className = 'pl-controls';
 
+    if (LEVEL_MODE && levelIndex + 1 < LEVELS.length) {
+      var nl = document.createElement('button');
+      nl.type = 'button';
+      nl.className = 'pl-btn primary';
+      nl.textContent = 'Next level';
+      nl.addEventListener('click', function () {
+        location.href = '/play/vocabulary-clash/?level=' + (levelIndex + 2);
+      });
+      ctl.appendChild(nl);
+    }
+
     var again = document.createElement('button');
     again.type = 'button';
-    again.className = 'pl-btn primary';
-    again.textContent = 'Play again';
+    again.className = 'pl-btn' + (LEVEL_MODE && levelIndex + 1 < LEVELS.length ? '' : ' primary');
+    again.textContent = LEVEL_MODE ? 'Replay' : 'Play again';
     again.addEventListener('click', function () { location.reload(); });
     ctl.appendChild(again);
+
+    if (LEVEL_MODE) {
+      var all = document.createElement('button');
+      all.type = 'button';
+      all.className = 'pl-btn';
+      all.textContent = 'All levels';
+      all.addEventListener('click', function () {
+        location.href = '/play/vocabulary-clash/#levels';
+      });
+      ctl.appendChild(all);
+    }
 
     var share = document.createElement('button');
     share.type = 'button';
@@ -254,12 +386,12 @@
     share.addEventListener('click', function () {
       B.share({
         lines: [
-          'BRYME Vocabulary Clash',
-          score + ' points · ' + correct + '/' + ROUND + ' correct',
+          LEVEL_MODE
+            ? 'BRYME Vocabulary Clash \u2014 ' + level.tier + ' level ' + (levelIndex + 1)
+            : 'BRYME Vocabulary Clash',
+          correct + '/' + total + ' correct \u00b7 ' + score + ' points',
           bestStreak > 1 ? 'Best streak: ' + bestStreak : '',
           'Streak: ' + B.state().daily.streak + ' day(s)',
-          '',
-          'Can you beat my score?',
         ].filter(Boolean),
       });
     });
@@ -270,5 +402,68 @@
     document.body.appendChild(wrap);
   }
 
-  render();
+  /* The clock is announced BEFORE the round. A player should never discover a
+   * 15-second limit on the first question - that is the difference between a
+   * challenge and an ambush. The panel states the tier, the number of
+   * questions, the seconds each, and what happens on a replay. */
+  function intro() {
+    var wrap = document.createElement('div');
+    wrap.className = 'pl-overlay';
+    var card = document.createElement('div');
+    card.className = 'pl-card';
+
+    var h = document.createElement('h2');
+    h.textContent = LEVEL_MODE ? (level.tier + ' level ' + (levelIndex + 1)) : "Today's clash";
+    card.appendChild(h);
+
+    var p = document.createElement('p');
+    p.textContent = LEVEL_MODE
+      ? 'A fixed set of ' + ROUND + ' questions, so you can beat your own score next time.'
+      : 'A fresh ten-question round from the whole bank.';
+    card.appendChild(p);
+
+    var row = document.createElement('div');
+    row.className = 'pl-stat-row';
+    [
+      ['' + ROUND, 'questions'],
+      [SECONDS + 's', 'each'],
+      [Math.round(ROUND * SECONDS / 60 * 10) / 10 + ' min', 'max'],
+    ].forEach(function (s2) {
+      var d = document.createElement('div'); d.className = 'pl-stat';
+      var b = document.createElement('b'); b.textContent = s2[0];
+      var sm = document.createElement('small'); sm.textContent = s2[1];
+      d.appendChild(b); d.appendChild(sm); row.appendChild(d);
+    });
+    card.appendChild(row);
+
+    var ctl = document.createElement('div');
+    ctl.className = 'pl-controls';
+
+    var go = document.createElement('button');
+    go.type = 'button';
+    go.className = 'pl-btn primary';
+    go.textContent = 'Start';
+    go.addEventListener('click', function () {
+      wrap.remove();
+      render();
+    });
+    ctl.appendChild(go);
+
+    if (LEVEL_MODE) {
+      var all = document.createElement('button');
+      all.type = 'button';
+      all.className = 'pl-btn';
+      all.textContent = 'All levels';
+      all.addEventListener('click', function () {
+        location.href = '/play/vocabulary-clash/#levels';
+      });
+      ctl.appendChild(all);
+    }
+
+    card.appendChild(ctl);
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+  }
+
+  intro();
 })();

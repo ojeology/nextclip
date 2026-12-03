@@ -1,0 +1,1583 @@
+[
+ {
+  "id": "d01",
+  "tier": "Beginner",
+  "position": 1,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "honest",
+  "clues": [
+   "The quality of a person you never have to double-check.",
+   "Saying the unflattering thing rather than the easy thing.",
+   "It has 6 letters and begins with H."
+  ],
+  "meaning": "Truthful and free of deceit.",
+  "example": "An honest answer saved them a month of confusion.",
+  "synonym": "truthful",
+  "difficulty": 4
+ },
+ {
+  "id": "d02",
+  "tier": "Beginner",
+  "position": 2,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "patient",
+  "clues": [
+   "The virtue of the person teaching someone to drive.",
+   "What a slow queue demands and a fast one never teaches.",
+   "It has 7 letters and begins with P."
+  ],
+  "meaning": "Able to wait or endure without becoming annoyed.",
+  "example": "Patient teachers explain the same idea three different ways.",
+  "synonym": "tolerant",
+  "difficulty": 4
+ },
+ {
+  "id": "d03",
+  "tier": "Beginner",
+  "position": 3,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "brave",
+  "clues": [
+   "What you have to be to speak up when your voice shakes.",
+   "Not fearless - afraid and going anyway.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "Ready to face danger or pain without showing fear.",
+  "example": "She was brave enough to admit the mistake in the meeting.",
+  "synonym": "courageous",
+  "difficulty": 5
+ },
+ {
+  "id": "d04",
+  "tier": "Beginner",
+  "position": 4,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "steady",
+  "clues": [
+   "The hand a surgeon wishes they had.",
+   "Dependable in a way that is boring on purpose.",
+   "It has 6 letters and begins with S."
+  ],
+  "meaning": "Firm and reliable; not likely to change or fail.",
+  "example": "Steady rain all week finally filled the tank.",
+  "synonym": "stable",
+  "difficulty": 5
+ },
+ {
+  "id": "d05",
+  "tier": "Beginner",
+  "position": 5,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "curious",
+  "clues": [
+   "The habit that turns a boring afternoon into a project.",
+   "Asking one more question than is polite.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "Eager to know or learn something.",
+  "example": "A curious child takes the radio apart to see inside.",
+  "synonym": "inquisitive",
+  "difficulty": 5
+ },
+ {
+  "id": "d06",
+  "tier": "Beginner",
+  "position": 6,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "eager",
+  "clues": [
+   "Leaning forward before the question is finished.",
+   "The opposite of reluctant, and harder to hide.",
+   "It has 5 letters and begins with E."
+  ],
+  "meaning": "Wanting to do or have something very much.",
+  "example": "The eager volunteer raised a hand before the ask was complete.",
+  "synonym": "keen",
+  "difficulty": 6
+ },
+ {
+  "id": "d07",
+  "tier": "Beginner",
+  "position": 7,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "loyal",
+  "clues": [
+   "Stay through the season the team loses every match.",
+   "The friend who is still there when the news is bad.",
+   "It has 5 letters and begins with L."
+  ],
+  "meaning": "Giving firm and constant support to someone or something.",
+  "example": "Loyal readers renew the subscription before it lapses.",
+  "synonym": "faithful",
+  "difficulty": 6
+ },
+ {
+  "id": "d08",
+  "tier": "Beginner",
+  "position": 8,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "clever",
+  "clues": [
+   "A joke that arrives one second before you expect it.",
+   "Bright in a practical way, not a bookish one.",
+   "It has 6 letters and begins with C."
+  ],
+  "meaning": "Quick to understand, learn, and devise ideas.",
+  "example": "A clever shortcut is only obvious after someone finds it.",
+  "synonym": "smart",
+  "difficulty": 6
+ },
+ {
+  "id": "d09",
+  "tier": "Beginner",
+  "position": 9,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "gentle",
+  "clues": [
+   "How a good vet handles a nervous animal.",
+   "Strong enough to be careful, quiet enough to be trusted.",
+   "It has 6 letters and begins with G."
+  ],
+  "meaning": "Mild and kind in manner or effect.",
+  "example": "A gentle correction lands where a sharp one bounces off.",
+  "synonym": "kind",
+  "difficulty": 6
+ },
+ {
+  "id": "d10",
+  "tier": "Beginner",
+  "position": 10,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "modest",
+  "clues": [
+   "A person and a pay rise can both be this.",
+   "Quiet about the work, loud about the credit going elsewhere.",
+   "It has 6 letters and begins with M."
+  ],
+  "meaning": "Not boastful about your abilities; also, not large.",
+  "example": "She was modest about the win and precise about the method.",
+  "synonym": "humble",
+  "difficulty": 6
+ },
+ {
+  "id": "d11",
+  "tier": "Beginner",
+  "position": 11,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "polite",
+  "clues": [
+   "The habit of saying the small words that cost nothing.",
+   "Good manners as a daily practice rather than a special occasion.",
+   "It has 6 letters and begins with P."
+  ],
+  "meaning": "Respectful and considerate in behaviour.",
+  "example": "He was polite to the waiter and rude to the manager.",
+  "synonym": "courteous",
+  "difficulty": 6
+ },
+ {
+  "id": "d12",
+  "tier": "Beginner",
+  "position": 12,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "wary",
+  "clues": [
+   "How you approach an offer that is too good.",
+   "Careful without being afraid.",
+   "It has 4 letters and begins with W."
+  ],
+  "meaning": "Feeling or showing caution about possible dangers.",
+  "example": "Wary of free trials, she read the cancellation terms first.",
+  "synonym": "cautious",
+  "difficulty": 7
+ },
+ {
+  "id": "d13",
+  "tier": "Beginner",
+  "position": 13,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "vivid",
+  "clues": [
+   "A description so good you almost smell it.",
+   "What a dream feels like thirty seconds after waking.",
+   "It has 5 letters and begins with V."
+  ],
+  "meaning": "Producing powerful feelings or strong, clear images in the mind.",
+  "example": "Her vivid account of the market made the room go quiet.",
+  "synonym": "striking",
+  "difficulty": 7
+ },
+ {
+  "id": "d14",
+  "tier": "Beginner",
+  "position": 14,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "stubborn",
+  "clues": [
+   "A strength in a builder and a fault in a negotiator.",
+   "The trait that wins long games and loses good friends.",
+   "It has 8 letters and begins with S."
+  ],
+  "meaning": "Refusing to change your mind or course.",
+  "example": "He was too stubborn to read the second page of the manual.",
+  "synonym": "obstinate",
+  "difficulty": 7
+ },
+ {
+  "id": "d15",
+  "tier": "Beginner",
+  "position": 15,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "abrupt",
+  "clues": [
+   "How a good conversation can end badly.",
+   "Short, in both senses.",
+   "It has 6 letters and begins with A."
+  ],
+  "meaning": "Sudden and unexpected; also, rude in a brief way.",
+  "example": "His abrupt exit left the apology unsaid.",
+  "synonym": "sudden",
+  "difficulty": 8
+ },
+ {
+  "id": "d16",
+  "tier": "Beginner",
+  "position": 16,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "candid",
+  "clues": [
+   "The answer you get when the person has nothing to lose.",
+   "Honesty without the cushioning, and without the cruelty.",
+   "It has 6 letters and begins with C."
+  ],
+  "meaning": "Truthful and straightforward; frank.",
+  "example": "A candid review of the draft saved it from a worse fate.",
+  "synonym": "frank",
+  "difficulty": 8
+ },
+ {
+  "id": "d17",
+  "tier": "Beginner",
+  "position": 17,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "frugal",
+  "clues": [
+   "Careful spending that is not the same as being stingy.",
+   "What a good cook does with a whole chicken.",
+   "It has 6 letters and begins with F."
+  ],
+  "meaning": "Sparing with money and resources; not wasteful.",
+  "example": "A frugal kitchen wastes food the way a leaky pipe wastes water.",
+  "synonym": "thrifty",
+  "difficulty": 8
+ },
+ {
+  "id": "d18",
+  "tier": "Beginner",
+  "position": 18,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "sturdy",
+  "clues": [
+   "What a good chair and a good argument both are.",
+   "Built for the second owner, not the first.",
+   "It has 6 letters and begins with S."
+  ],
+  "meaning": "Strongly built and unlikely to break.",
+  "example": "The sturdy bench survived twenty years of schoolboys.",
+  "synonym": "robust",
+  "difficulty": 8
+ },
+ {
+  "id": "d19",
+  "tier": "Beginner",
+  "position": 19,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "tedious",
+  "clues": [
+   "The third hour of a meeting that had decided everything in the first.",
+   "Long, and without the mercy of being difficult.",
+   "It has 7 letters and begins with T."
+  ],
+  "meaning": "Too long, slow, or dull; tiresome and boring.",
+  "example": "Entering two hundred receipts is tedious but not hard.",
+  "synonym": "boring",
+  "difficulty": 8
+ },
+ {
+  "id": "d20",
+  "tier": "Beginner",
+  "position": 20,
+  "attempts": 4,
+  "xp": 40,
+  "answer": "versatile",
+  "clues": [
+   "One tool that does the work of five badly held jobs.",
+   "Valued in kitchens, footballers and arguments.",
+   "It has 9 letters and begins with V."
+  ],
+  "meaning": "Able to adapt to many different functions or activities.",
+  "example": "A versatile midfielder plays three positions in one match.",
+  "synonym": "adaptable",
+  "difficulty": 8
+ },
+ {
+  "id": "d21",
+  "tier": "Intermediate",
+  "position": 21,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "harsh",
+  "clues": [
+   "What a desert midday is, and some feedback.",
+   "The truth delivered without any of the kindness.",
+   "It has 5 letters and begins with H."
+  ],
+  "meaning": "Unpleasantly rough, severe, or cruel.",
+  "example": "The harsh light made everyone look tired.",
+  "synonym": "severe",
+  "difficulty": 6
+ },
+ {
+  "id": "d22",
+  "tier": "Intermediate",
+  "position": 22,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "humble",
+  "clues": [
+   "The opposite of the person who accepts all the credit.",
+   "A trait that is easy to claim and hard to have.",
+   "It has 6 letters and begins with H."
+  ],
+  "meaning": "Having a low view of your own importance; modest.",
+  "example": "He was humble about the goal and honest about the luck.",
+  "synonym": "modest",
+  "difficulty": 6
+ },
+ {
+  "id": "d23",
+  "tier": "Intermediate",
+  "position": 23,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "weary",
+  "clues": [
+   "The feeling at the end of a good harvest.",
+   "Tired in a way that sleep alone does not fix.",
+   "It has 5 letters and begins with W."
+  ],
+  "meaning": "Very tired, especially from effort or endurance.",
+  "example": "Weary travellers slept through the whole of the border.",
+  "synonym": "tired",
+  "difficulty": 7
+ },
+ {
+  "id": "d24",
+  "tier": "Intermediate",
+  "position": 24,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "earnest",
+  "clues": [
+   "How a first letter reads before the writer learns to hide.",
+   "Sincere to the point of being slightly funny.",
+   "It has 7 letters and begins with E."
+  ],
+  "meaning": "Serious and sincere in intention.",
+  "example": "An earnest apology is worth three polished ones.",
+  "synonym": "sincere",
+  "difficulty": 7
+ },
+ {
+  "id": "d25",
+  "tier": "Intermediate",
+  "position": 25,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "obscure",
+  "clues": [
+   "A reference that needs another reference.",
+   "Famous only among twelve people.",
+   "It has 7 letters and begins with O."
+  ],
+  "meaning": "Not well known; difficult to understand.",
+  "example": "The obscure journal had published the key paper in 1974.",
+  "synonym": "unknown",
+  "difficulty": 7
+ },
+ {
+  "id": "d26",
+  "tier": "Intermediate",
+  "position": 26,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "sincere",
+  "clues": [
+   "A thank-you that is not waiting for something.",
+   "The quality that makes a small gift worth more than a big one.",
+   "It has 7 letters and begins with S."
+  ],
+  "meaning": "Free from pretence or deceit; genuine.",
+  "example": "Her sincere thanks were short and completely believable.",
+  "synonym": "genuine",
+  "difficulty": 7
+ },
+ {
+  "id": "d27",
+  "tier": "Intermediate",
+  "position": 27,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "arbitrary",
+  "clues": [
+   "A rule that cannot explain itself.",
+   "How a deadline can feel when nobody says why.",
+   "It has 9 letters and begins with A."
+  ],
+  "meaning": "Based on random choice rather than reason or system.",
+  "example": "The arbitrary cut-off excluded the two best entries.",
+  "synonym": "random",
+  "difficulty": 7
+ },
+ {
+  "id": "d28",
+  "tier": "Intermediate",
+  "position": 28,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "astute",
+  "clues": [
+   "Reading a room and getting the details right.",
+   "Smart about people rather than books.",
+   "It has 6 letters and begins with A."
+  ],
+  "meaning": "Having or showing sharp judgement.",
+  "example": "An astute trader bought when everyone else sold.",
+  "synonym": "shrewd",
+  "difficulty": 8
+ },
+ {
+  "id": "d29",
+  "tier": "Intermediate",
+  "position": 29,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "elusive",
+  "clues": [
+   "What a good night's sleep becomes in a busy season.",
+   "Always one step ahead of the search.",
+   "It has 7 letters and begins with E."
+  ],
+  "meaning": "Difficult to find, catch, or achieve.",
+  "example": "The elusive answer came at four in the morning.",
+  "synonym": "slippery",
+  "difficulty": 8
+ },
+ {
+  "id": "d30",
+  "tier": "Intermediate",
+  "position": 30,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "mundane",
+  "clues": [
+   "The part of the job the job description leaves out.",
+   "Everyday to the point of being invisible.",
+   "It has 7 letters and begins with M."
+  ],
+  "meaning": "Ordinary, dull, and lacking interest.",
+  "example": "Mundane record-keeping kept the whole department honest.",
+  "synonym": "ordinary",
+  "difficulty": 8
+ },
+ {
+  "id": "d31",
+  "tier": "Intermediate",
+  "position": 31,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "prudent",
+  "clues": [
+   "What saving for a broken fridge is.",
+   "Wise in a way that is dull until the day it is not.",
+   "It has 7 letters and begins with P."
+  ],
+  "meaning": "Acting with care and thought for the future.",
+  "example": "A prudent buyer prices three shops and buys from one.",
+  "synonym": "wise",
+  "difficulty": 8
+ },
+ {
+  "id": "d32",
+  "tier": "Intermediate",
+  "position": 32,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "ambiguous",
+  "clues": [
+   "A promise with two exits.",
+   "Clear in grammar and unclear in meaning.",
+   "It has 9 letters and begins with A."
+  ],
+  "meaning": "Open to more than one interpretation.",
+  "example": "The ambiguous contract clause caused the whole dispute.",
+  "synonym": "unclear",
+  "difficulty": 8
+ },
+ {
+  "id": "d33",
+  "tier": "Intermediate",
+  "position": 33,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "plausible",
+  "clues": [
+   "The story that could be true, which is why it is dangerous.",
+   "Believable rather than proven.",
+   "It has 9 letters and begins with P."
+  ],
+  "meaning": "Seeming reasonable or probable.",
+  "example": "The plausible excuse fell apart under a second question.",
+  "synonym": "believable",
+  "difficulty": 8
+ },
+ {
+  "id": "d34",
+  "tier": "Intermediate",
+  "position": 34,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "resilient",
+  "clues": [
+   "What a good reed is, and most good people.",
+   "Bent, not broken, and back up before anyone noticed.",
+   "It has 9 letters and begins with R."
+  ],
+  "meaning": "Able to recover quickly from difficulty.",
+  "example": "A resilient business keeps paying the small bills first.",
+  "synonym": "tough",
+  "difficulty": 8
+ },
+ {
+  "id": "d35",
+  "tier": "Intermediate",
+  "position": 35,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "austere",
+  "clues": [
+   "A room with one chair and no opinions about it.",
+   "Simple to the point of discomfort.",
+   "It has 7 letters and begins with A."
+  ],
+  "meaning": "Severe or plain in appearance or manner.",
+  "example": "The austere office had a desk, a lamp and nothing else.",
+  "synonym": "plain",
+  "difficulty": 9
+ },
+ {
+  "id": "d36",
+  "tier": "Intermediate",
+  "position": 36,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "cordial",
+  "clues": [
+   "How two rivals behave before the cameras.",
+   "Polite, and genuinely warm with it.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "Warm and friendly.",
+  "example": "They reached a cordial agreement over a long lunch.",
+  "synonym": "friendly",
+  "difficulty": 9
+ },
+ {
+  "id": "d37",
+  "tier": "Intermediate",
+  "position": 37,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "cursory",
+  "clues": [
+   "The glance that counts as reading a contract.",
+   "Fast, and visibly so.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "Hasty and therefore not thorough or detailed.",
+  "example": "A cursory look at the figures hid the missing column.",
+  "synonym": "quick",
+  "difficulty": 9
+ },
+ {
+  "id": "d38",
+  "tier": "Intermediate",
+  "position": 38,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "diligent",
+  "clues": [
+   "Steady, unglamorous effort that compounds.",
+   "The trait that beats talent when the deadline is long.",
+   "It has 8 letters and begins with D."
+  ],
+  "meaning": "Showing care and effort in your work or duties.",
+  "example": "A diligent student returns to the same chapter twice.",
+  "synonym": "hard-working",
+  "difficulty": 9
+ },
+ {
+  "id": "d39",
+  "tier": "Intermediate",
+  "position": 39,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "meticulous",
+  "clues": [
+   "The habit that notices the apostrophe on a street sign.",
+   "Careful to a degree that looks slow and reads as respect.",
+   "It has 10 letters and begins with M."
+  ],
+  "meaning": "Showing great attention to detail; very careful and precise.",
+  "example": "A meticulous ledger has no unexplained rows.",
+  "synonym": "thorough",
+  "difficulty": 9
+ },
+ {
+  "id": "d40",
+  "tier": "Intermediate",
+  "position": 40,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "reticent",
+  "clues": [
+   "Someone who answers questions with better questions.",
+   "Quiet by choice rather than by shyness.",
+   "It has 8 letters and begins with R."
+  ],
+  "meaning": "Not revealing your thoughts readily; reserved.",
+  "example": "He was reticent about the figures until the room emptied.",
+  "synonym": "reserved",
+  "difficulty": 10
+ },
+ {
+  "id": "d41",
+  "tier": "Intermediate",
+  "position": 41,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "vehement",
+  "clues": [
+   "The intensity of a denial that is not entirely true.",
+   "Loud in the sense of belief, not volume.",
+   "It has 8 letters and begins with V."
+  ],
+  "meaning": "Showing strong feeling; forceful or passionate.",
+  "example": "Her vehement objection ended the proposal in one sentence.",
+  "synonym": "fierce",
+  "difficulty": 10
+ },
+ {
+  "id": "d42",
+  "tier": "Intermediate",
+  "position": 42,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "obstinate",
+  "clues": [
+   "The mule of the personality traits.",
+   "Wrong, and loudly settled about it.",
+   "It has 9 letters and begins with O."
+  ],
+  "meaning": "Stubbornly refusing to change your opinion or course.",
+  "example": "She was obstinate about the route long after the map disagreed.",
+  "synonym": "stubborn",
+  "difficulty": 10
+ },
+ {
+  "id": "d43",
+  "tier": "Intermediate",
+  "position": 43,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "tenacious",
+  "clues": [
+   "The grip of a child on a toy, applied to a career.",
+   "Losing and continuing to play the same way.",
+   "It has 9 letters and begins with T."
+  ],
+  "meaning": "Holding firmly to something; persistent.",
+  "example": "A tenacious reporter kept calling until the line was answered.",
+  "synonym": "persistent",
+  "difficulty": 10
+ },
+ {
+  "id": "d44",
+  "tier": "Intermediate",
+  "position": 44,
+  "attempts": 3,
+  "xp": 60,
+  "answer": "perfunctory",
+  "clues": [
+   "A nod where a conversation was needed.",
+   "Completed, technically, and nothing more.",
+   "It has 11 letters and begins with P."
+  ],
+  "meaning": "Done with a minimum of effort or reflection.",
+  "example": "His perfunctory apology fooled nobody in the room.",
+  "synonym": "careless",
+  "difficulty": 10
+ },
+ {
+  "id": "d45",
+  "tier": "Advanced",
+  "position": 45,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "inherent",
+  "clues": [
+   "The risk that comes with the activity itself.",
+   "Not added on - built into the thing.",
+   "It has 8 letters and begins with I."
+  ],
+  "meaning": "Existing in something as a permanent, essential quality.",
+  "example": "Inherent in any auction is the risk of overpaying.",
+  "synonym": "built-in",
+  "difficulty": 7
+ },
+ {
+  "id": "d46",
+  "tier": "Advanced",
+  "position": 46,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "lucid",
+  "clues": [
+   "Writing that makes a hard idea look simple without lying.",
+   "Clear-headed, often when it is hardest to be.",
+   "It has 5 letters and begins with L."
+  ],
+  "meaning": "Expressed clearly and easy to understand.",
+  "example": "Her lucid summary replaced forty pages of notes.",
+  "synonym": "clear",
+  "difficulty": 8
+ },
+ {
+  "id": "d47",
+  "tier": "Advanced",
+  "position": 47,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "cryptic",
+  "clues": [
+   "A message that is all cipher and no key.",
+   "Deliberately unclear, often enjoyably so.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "Mysterious or obscure in meaning.",
+  "example": "His cryptic note sent the whole office guessing.",
+  "synonym": "mysterious",
+  "difficulty": 8
+ },
+ {
+  "id": "d48",
+  "tier": "Advanced",
+  "position": 48,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "pragmatic",
+  "clues": [
+   "Choosing the working option over the beautiful one.",
+   "Interested in what works, not in what should.",
+   "It has 9 letters and begins with P."
+  ],
+  "meaning": "Dealing with things sensibly and realistically.",
+  "example": "A pragmatic compromise got the road built in one season.",
+  "synonym": "practical",
+  "difficulty": 8
+ },
+ {
+  "id": "d49",
+  "tier": "Advanced",
+  "position": 49,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "redundant",
+  "clues": [
+   "The job that the new machine quietly took.",
+   "Said twice, in two ways, once too many.",
+   "It has 9 letters and begins with R."
+  ],
+  "meaning": "No longer needed or useful; superfluous.",
+  "example": "The second warning was redundant and slightly insulting.",
+  "synonym": "spare",
+  "difficulty": 8
+ },
+ {
+  "id": "d50",
+  "tier": "Advanced",
+  "position": 50,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "arduous",
+  "clues": [
+   "The climb that is hard and also long.",
+   "Demanding in a way that is measured in days.",
+   "It has 7 letters and begins with A."
+  ],
+  "meaning": "Involving strenuous effort; difficult and tiring.",
+  "example": "The arduous crossing took eleven days and two mules.",
+  "synonym": "gruelling",
+  "difficulty": 9
+ },
+ {
+  "id": "d51",
+  "tier": "Advanced",
+  "position": 51,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "tenuous",
+  "clues": [
+   "A connection made of a shared surname.",
+   "Thin enough to break under one question.",
+   "It has 7 letters and begins with T."
+  ],
+  "meaning": "Very weak or slight.",
+  "example": "The tenuous link between the two events was never proved.",
+  "synonym": "flimsy",
+  "difficulty": 9
+ },
+ {
+  "id": "d52",
+  "tier": "Advanced",
+  "position": 52,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "esoteric",
+  "clues": [
+   "A joke that needs a second degree.",
+   "True, useful, and useless to explain at dinner.",
+   "It has 8 letters and begins with E."
+  ],
+  "meaning": "Intended for or understood by only a small group.",
+  "example": "The esoteric debate consumed three conferences and no readers.",
+  "synonym": "obscure",
+  "difficulty": 9
+ },
+ {
+  "id": "d53",
+  "tier": "Advanced",
+  "position": 53,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "sporadic",
+  "clues": [
+   "Rain that cannot be planned around.",
+   "Every so often, with no pattern to learn.",
+   "It has 8 letters and begins with S."
+  ],
+  "meaning": "Occurring at irregular intervals; scattered.",
+  "example": "Sporadic power cuts made the schedule meaningless.",
+  "synonym": "patchy",
+  "difficulty": 9
+ },
+ {
+  "id": "d54",
+  "tier": "Advanced",
+  "position": 54,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "impartial",
+  "clues": [
+   "What a referee has to be and a fan never is.",
+   "With no horse in the race and no reason to lie.",
+   "It has 9 letters and begins with I."
+  ],
+  "meaning": "Treating all rivals or disputants equally; unbiased.",
+  "example": "An impartial review found the process sound.",
+  "synonym": "neutral",
+  "difficulty": 9
+ },
+ {
+  "id": "d55",
+  "tier": "Advanced",
+  "position": 55,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "innocuous",
+  "clues": [
+   "A question that looks harmless and is not.",
+   "Harmless on the surface, which is exactly the point.",
+   "It has 9 letters and begins with I."
+  ],
+  "meaning": "Not harmful or offensive.",
+  "example": "An innocuous request for records started the whole inquiry.",
+  "synonym": "harmless",
+  "difficulty": 9
+ },
+ {
+  "id": "d56",
+  "tier": "Advanced",
+  "position": 56,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "insidious",
+  "clues": [
+   "The damage that arrives so slowly nobody objects.",
+   "Harmful and patient.",
+   "It has 9 letters and begins with I."
+  ],
+  "meaning": "Proceeding in a gradual, subtle way, but with harmful effect.",
+  "example": "Insidious corrosion had eaten the bridge from the inside.",
+  "synonym": "creeping",
+  "difficulty": 9
+ },
+ {
+  "id": "d57",
+  "tier": "Advanced",
+  "position": 57,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "transient",
+  "clues": [
+   "A guest, not a resident.",
+   "Here today, with no forwarding address.",
+   "It has 9 letters and begins with T."
+  ],
+  "meaning": "Lasting only for a short time.",
+  "example": "The improvement was transient and the real problem returned.",
+  "synonym": "brief",
+  "difficulty": 9
+ },
+ {
+  "id": "d58",
+  "tier": "Advanced",
+  "position": 58,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "indifferent",
+  "clues": [
+   "The reaction that is worse than dislike.",
+   "Neither for nor against, and not bothered either way.",
+   "It has 11 letters and begins with I."
+  ],
+  "meaning": "Having no interest or sympathy; unconcerned.",
+  "example": "The crowd was indifferent to the second half entirely.",
+  "synonym": "uninterested",
+  "difficulty": 9
+ },
+ {
+  "id": "d59",
+  "tier": "Advanced",
+  "position": 59,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "taciturn",
+  "clues": [
+   "A host who is generous with everything except words.",
+   "Quiet as a settled habit, not a mood.",
+   "It has 8 letters and begins with T."
+  ],
+  "meaning": "Reserved or uncommunicative in speech.",
+  "example": "The taciturn caretaker knew every pipe in the building.",
+  "synonym": "silent",
+  "difficulty": 10
+ },
+ {
+  "id": "d60",
+  "tier": "Advanced",
+  "position": 60,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "assiduous",
+  "clues": [
+   "Attendance that is its own argument.",
+   "Present, prepared, and there again tomorrow.",
+   "It has 9 letters and begins with A."
+  ],
+  "meaning": "Showing great care and perseverance.",
+  "example": "Assiduous note-taking kept the project honest for a year.",
+  "synonym": "diligent",
+  "difficulty": 10
+ },
+ {
+  "id": "d61",
+  "tier": "Advanced",
+  "position": 61,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "impetuous",
+  "clues": [
+   "Buying the first house you see.",
+   "Fast, and regretting it by the weekend.",
+   "It has 9 letters and begins with I."
+  ],
+  "meaning": "Acting quickly without thought or care.",
+  "example": "An impetuous decision to travel cost him the deposit.",
+  "synonym": "rash",
+  "difficulty": 10
+ },
+ {
+  "id": "d62",
+  "tier": "Advanced",
+  "position": 62,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "reticence",
+  "clues": [
+   "Silence used as a form of manners.",
+   "Reserve that reads as politeness in one culture and coldness in another.",
+   "It has 9 letters and begins with R."
+  ],
+  "meaning": "The quality of not revealing your thoughts readily.",
+  "example": "Her reticence about the offer worried the board more than a refusal.",
+  "synonym": "reserve",
+  "difficulty": 10
+ },
+ {
+  "id": "d63",
+  "tier": "Advanced",
+  "position": 63,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "vociferous",
+  "clues": [
+   "The loudest voice in a meeting that has already ended.",
+   "Not just loud - organised and constant.",
+   "It has 10 letters and begins with V."
+  ],
+  "meaning": "Expressing opinions or feelings forcefully.",
+  "example": "The vociferous opposition forced a second vote.",
+  "synonym": "vocal",
+  "difficulty": 10
+ },
+ {
+  "id": "d64",
+  "tier": "Advanced",
+  "position": 64,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "painstaking",
+  "clues": [
+   "Work that shows its hours in the finish.",
+   "Slow on purpose, and worth it.",
+   "It has 11 letters and begins with P."
+  ],
+  "meaning": "Done with great care and thoroughness.",
+  "example": "Painstaking restoration brought the old map back to colour.",
+  "synonym": "careful",
+  "difficulty": 10
+ },
+ {
+  "id": "d65",
+  "tier": "Advanced",
+  "position": 65,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "superfluous",
+  "clues": [
+   "The fifth wheel nobody asks about.",
+   "There to be decorative, and getting in the way.",
+   "It has 11 letters and begins with S."
+  ],
+  "meaning": "More than is needed or wanted.",
+  "example": "The superfluous second appendix was cut in editing.",
+  "synonym": "unnecessary",
+  "difficulty": 10
+ },
+ {
+  "id": "d66",
+  "tier": "Advanced",
+  "position": 66,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "recalcitrant",
+  "clues": [
+   "The student who is not confused, only unwilling.",
+   "Resisting the instruction, not misunderstanding it.",
+   "It has 12 letters and begins with R."
+  ],
+  "meaning": "Stubbornly uncooperative.",
+  "example": "The recalcitrant engine started only for the owner.",
+  "synonym": "defiant",
+  "difficulty": 10
+ },
+ {
+  "id": "d67",
+  "tier": "Advanced",
+  "position": 67,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "conscientious",
+  "clues": [
+   "The colleague who reads the whole procedure.",
+   "Careful because it matters, not because someone is watching.",
+   "It has 13 letters and begins with C."
+  ],
+  "meaning": "Wishing to do what is right, especially carefully.",
+  "example": "A conscientious driver checks the tyres before the journey.",
+  "synonym": "careful",
+  "difficulty": 10
+ },
+ {
+  "id": "d68",
+  "tier": "Advanced",
+  "position": 68,
+  "attempts": 3,
+  "xp": 80,
+  "answer": "meticulousness",
+  "clues": [
+   "It is the habit behind every reliable institution.",
+   "The trait that makes a thing worth trusting.",
+   "It has 14 letters and begins with M."
+  ],
+  "meaning": "The quality of being extremely careful about detail.",
+  "example": "The meticulousness of the archive is why the history survived.",
+  "synonym": "care",
+  "difficulty": 10
+ },
+ {
+  "id": "d69",
+  "tier": "Expert",
+  "position": 69,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "nominal",
+  "clues": [
+   "A fee that is a formality.",
+   "Real enough to matter to paperwork and nobody else.",
+   "It has 7 letters and begins with N."
+  ],
+  "meaning": "Existing in name only; also, very small.",
+  "example": "The nominal rent kept the lease alive for forty years.",
+  "synonym": "token",
+  "difficulty": 7
+ },
+ {
+  "id": "d70",
+  "tier": "Expert",
+  "position": 70,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "futile",
+  "clues": [
+   "Bailing water out of a boat with a fork.",
+   "Effortful, and useless from the beginning.",
+   "It has 6 letters and begins with F."
+  ],
+  "meaning": "Incapable of producing any useful result; pointless.",
+  "example": "Arguing with the referee proved entirely futile.",
+  "synonym": "pointless",
+  "difficulty": 8
+ },
+ {
+  "id": "d71",
+  "tier": "Expert",
+  "position": 71,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "lament",
+  "clues": [
+   "The formal version of wishing it had gone otherwise.",
+   "Grieving something already lost.",
+   "It has 6 letters and begins with L."
+  ],
+  "meaning": "To express deep grief or regret about something.",
+  "example": "Colleagues lament the loss of the old reading room.",
+  "synonym": "mourn",
+  "difficulty": 8
+ },
+ {
+  "id": "d72",
+  "tier": "Expert",
+  "position": 72,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "discern",
+  "clues": [
+   "To see the difference that others walk past.",
+   "Looking with attention rather than eyes.",
+   "It has 7 letters and begins with D."
+  ],
+  "meaning": "To perceive or recognise something.",
+  "example": "Few could discern the forgery under the varnish.",
+  "synonym": "detect",
+  "difficulty": 8
+ },
+ {
+  "id": "d73",
+  "tier": "Expert",
+  "position": 73,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "emulate",
+  "clues": [
+   "Copying the technique, then going further.",
+   "The compliment that is also a competition.",
+   "It has 7 letters and begins with E."
+  ],
+  "meaning": "To match or surpass by imitation.",
+  "example": "The young striker tried to emulate his hero's first touch.",
+  "synonym": "imitate",
+  "difficulty": 8
+ },
+ {
+  "id": "d74",
+  "tier": "Expert",
+  "position": 74,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "mitigate",
+  "clues": [
+   "What a good drainage plan does to a bad rainy season.",
+   "Less, rather than none.",
+   "It has 8 letters and begins with M."
+  ],
+  "meaning": "To make less severe or painful.",
+  "example": "Planting banks of grass mitigated the flooding downstream.",
+  "synonym": "ease",
+  "difficulty": 8
+ },
+ {
+  "id": "d75",
+  "tier": "Expert",
+  "position": 75,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "prolific",
+  "clues": [
+   "A writer with more books than shelves.",
+   "Busy, and productively so.",
+   "It has 8 letters and begins with P."
+  ],
+  "meaning": "Producing much fruit or many results.",
+  "example": "The prolific author published four novels in six years.",
+  "synonym": "productive",
+  "difficulty": 8
+ },
+ {
+  "id": "d76",
+  "tier": "Expert",
+  "position": 76,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "perennial",
+  "clues": [
+   "The problem that returns every budget cycle.",
+   "Old, and back again on schedule.",
+   "It has 9 letters and begins with P."
+  ],
+  "meaning": "Lasting or existing for a long time; recurring.",
+  "example": "The perennial complaint about parking survived three mayors.",
+  "synonym": "enduring",
+  "difficulty": 8
+ },
+ {
+  "id": "d77",
+  "tier": "Expert",
+  "position": 77,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "cogent",
+  "clues": [
+   "An argument that ends with the room nodding.",
+   "Tight enough that there is nothing to pull at.",
+   "It has 6 letters and begins with C."
+  ],
+  "meaning": "Clear, logical, and convincing.",
+  "example": "A cogent case for the bridge won over the council.",
+  "synonym": "convincing",
+  "difficulty": 9
+ },
+ {
+  "id": "d78",
+  "tier": "Expert",
+  "position": 78,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "hapless",
+  "clues": [
+   "The driver who finds every pothole.",
+   "Doing nothing wrong and suffering anyway.",
+   "It has 7 letters and begins with H."
+  ],
+  "meaning": "Unlucky, unfortunate.",
+  "example": "The hapless clerk was blamed for the system's error.",
+  "synonym": "unlucky",
+  "difficulty": 9
+ },
+ {
+  "id": "d79",
+  "tier": "Expert",
+  "position": 79,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "opulent",
+  "clues": [
+   "A room designed to be photographed.",
+   "Wealth worn on the outside.",
+   "It has 7 letters and begins with O."
+  ],
+  "meaning": "Ostentatiously rich and luxurious.",
+  "example": "The opulent lobby had more marble than the palace.",
+  "synonym": "lavish",
+  "difficulty": 9
+ },
+ {
+  "id": "d80",
+  "tier": "Expert",
+  "position": 80,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "zealous",
+  "clues": [
+   "A volunteer who arrives before the organisers.",
+   "Enthusiastic to a degree that worries the neighbours.",
+   "It has 7 letters and begins with Z."
+  ],
+  "meaning": "Showing great energy and enthusiasm for a cause.",
+  "example": "The zealous campaign ran for eighteen months without a break.",
+  "synonym": "fervent",
+  "difficulty": 9
+ },
+ {
+  "id": "d81",
+  "tier": "Expert",
+  "position": 81,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "spurious",
+  "clues": [
+   "A pattern that exists only in the noise.",
+   "Looks like a finding until it is checked.",
+   "It has 8 letters and begins with S."
+  ],
+  "meaning": "Not what it claims to be; false.",
+  "example": "The spurious correlation fooled two newspapers.",
+  "synonym": "false",
+  "difficulty": 9
+ },
+ {
+  "id": "d82",
+  "tier": "Expert",
+  "position": 82,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "tenacity",
+  "clues": [
+   "What a good lawyer and a bad cold share.",
+   "Holding on past the point of comfort.",
+   "It has 8 letters and begins with T."
+  ],
+  "meaning": "The quality of gripping something firmly; persistence.",
+  "example": "Her tenacity turned a rejected idea into policy.",
+  "synonym": "persistence",
+  "difficulty": 9
+ },
+ {
+  "id": "d83",
+  "tier": "Expert",
+  "position": 83,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "pertinent",
+  "clues": [
+   "The question that saves the meeting an hour.",
+   "On topic when the room has drifted.",
+   "It has 9 letters and begins with P."
+  ],
+  "meaning": "Relevant to the matter at hand.",
+  "example": "One pertinent question exposed the missing budget line.",
+  "synonym": "relevant",
+  "difficulty": 9
+ },
+ {
+  "id": "d84",
+  "tier": "Expert",
+  "position": 84,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "benevolent",
+  "clues": [
+   "Power used gently.",
+   "A dictator with good manners and better intentions.",
+   "It has 10 letters and begins with B."
+  ],
+  "meaning": "Kind and generous.",
+  "example": "A benevolent fund paid for the funerals nobody budgeted for.",
+  "synonym": "kindly",
+  "difficulty": 9
+ },
+ {
+  "id": "d85",
+  "tier": "Expert",
+  "position": 85,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "ubiquitous",
+  "clues": [
+   "A phone charger, in a house with four people.",
+   "Everywhere at once, and impossible to notice.",
+   "It has 10 letters and begins with U."
+  ],
+  "meaning": "Present or found everywhere.",
+  "example": "The ubiquitous plastic bag outlived every campaign against it.",
+  "synonym": "everywhere",
+  "difficulty": 9
+ },
+ {
+  "id": "d86",
+  "tier": "Expert",
+  "position": 86,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "laconic",
+  "clues": [
+   "An answer that is a whole sentence short.",
+   "Brief in a way that is almost a joke.",
+   "It has 7 letters and begins with L."
+  ],
+  "meaning": "Using very few words.",
+  "example": "His laconic reply - 'fine' - closed the discussion.",
+  "synonym": "terse",
+  "difficulty": 10
+ },
+ {
+  "id": "d87",
+  "tier": "Expert",
+  "position": 87,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "obdurate",
+  "clues": [
+   "A wall with opinions.",
+   "Wrong, informed of it, and unmoved.",
+   "It has 8 letters and begins with O."
+  ],
+  "meaning": "Stubbornly refusing to change your opinion.",
+  "example": "The obdurate official demanded the original form.",
+  "synonym": "unmoving",
+  "difficulty": 10
+ },
+ {
+  "id": "d88",
+  "tier": "Expert",
+  "position": 88,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "indignant",
+  "clues": [
+   "The feeling that arrives with a wrong bill.",
+   "Angry, with a sense of principle attached.",
+   "It has 9 letters and begins with I."
+  ],
+  "meaning": "Feeling or showing anger at unfair treatment.",
+  "example": "She was indignant at being asked to prove her own work.",
+  "synonym": "angry",
+  "difficulty": 10
+ },
+ {
+  "id": "d89",
+  "tier": "Expert",
+  "position": 89,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "vindicate",
+  "clues": [
+   "The feeling of being proved right years later.",
+   "To be shown correct after being doubted.",
+   "It has 9 letters and begins with V."
+  ],
+  "meaning": "To clear of blame or suspicion; to justify.",
+  "example": "The new evidence vindicated the first report entirely.",
+  "synonym": "clear",
+  "difficulty": 10
+ },
+ {
+  "id": "d90",
+  "tier": "Expert",
+  "position": 90,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "fastidious",
+  "clues": [
+   "A guest who notices the wrong fork.",
+   "Careful about things most people never see.",
+   "It has 10 letters and begins with F."
+  ],
+  "meaning": "Very attentive to accuracy and detail; hard to please.",
+  "example": "A fastidious editor caught the error in the caption.",
+  "synonym": "particular",
+  "difficulty": 10
+ },
+ {
+  "id": "d91",
+  "tier": "Expert",
+  "position": 91,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "gregarious",
+  "clues": [
+   "The person who is uncomfortable in an empty room.",
+   "Friendly by default rather than by effort.",
+   "It has 10 letters and begins with G."
+  ],
+  "meaning": "Fond of company; sociable.",
+  "example": "The gregarious host knew every guest's name by dessert.",
+  "synonym": "sociable",
+  "difficulty": 10
+ },
+ {
+  "id": "d92",
+  "tier": "Expert",
+  "position": 92,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "magnanimous",
+  "clues": [
+   "Winning and then saying something kind about the loser.",
+   "Big in the way that costs something.",
+   "It has 11 letters and begins with M."
+  ],
+  "meaning": "Generous or forgiving, especially to a rival.",
+  "example": "A magnanimous winner thanked the team that lost.",
+  "synonym": "generous",
+  "difficulty": 10
+ },
+ {
+  "id": "d93",
+  "tier": "Expert",
+  "position": 93,
+  "attempts": 2,
+  "xp": 100,
+  "answer": "unequivocal",
+  "clues": [
+   "An answer with no second reading.",
+   "Plain enough to end the argument.",
+   "It has 11 letters and begins with U."
+  ],
+  "meaning": "Leaving no doubt; unambiguous.",
+  "example": "The board gave an unequivocal no to the merger.",
+  "synonym": "definite",
+  "difficulty": 10
+ }
+]

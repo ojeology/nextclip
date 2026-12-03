@@ -29,7 +29,7 @@
   'use strict';
 
   var KEY = 'bryme.play.v1';
-  var VERSION = 1;
+  var VERSION = 2;
 
   /* ---------------------------------------------------------------- time -- */
 
@@ -63,13 +63,20 @@
       xp: 0,
       created: dayKey(),
       // per-game
-      connect: { level: 1, bestLevel: 1, wordsFound: 0, levelsDone: [] },
-      detective: { played: {}, solved: 0, attemptsTotal: 0 },
-      clash: { best: 0, rounds: 0, correct: 0, asked: 0 },
+      connect: { level: 1, bestLevel: 1, wordsFound: 0, levelsDone: [],
+                 best: {},           // levelId -> best score achieved
+                 played: 0 },        // levels finished, replays included
+      detective: { played: {}, solved: 0, attemptsTotal: 0,
+                   levelsDone: [], best: {}, played_count: 0 },
+      clash: { best: 0, rounds: 0, correct: 0, asked: 0,
+               levelsDone: [], bestByLevel: {}, timeUsedBest: {} },
       // daily + retention
       daily: { done: {}, streak: 0, longest: 0, lastDay: null },
       achievements: {},
-      totals: { games: 0, daysPlayed: 0 },
+      totals: { games: 0, daysPlayed: 0, xpEarned: 0, xpFromReplay: 0 },
+      // words the player has found at least once, across every game - the
+      // "vocabulary discovered" counter the brief asks for. Capped on save.
+      vocab: {},
     };
   }
 
@@ -77,6 +84,18 @@
     var n = typeof v === 'number' ? v : parseInt(v, 10);
     if (!isFinite(n)) return dflt;
     return Math.max(lo, Math.min(hi, n));
+  }
+
+  // A {stringKey: number} map, bounded in both directions: how many keys, and
+  // what the values can be. Used for per-level best scores, where a hand-edited
+  // store must not be able to write an impossible score.
+  function strNumMap(obj, lo, hi, maxKeys) {
+    var out = {};
+    if (!obj || typeof obj !== 'object') return out;
+    Object.keys(obj).slice(0, maxKeys || 400).forEach(function (k) {
+      if (/^[a-z0-9_-]{1,16}$/i.test(k)) out[k] = num(obj[k], lo, hi, 0);
+    });
+    return out;
   }
 
   // Every read goes through this. Anything unrecognised is replaced, not trusted.
@@ -93,10 +112,17 @@
     b.connect.levelsDone = Array.isArray(c.levelsDone)
       ? c.levelsDone.filter(function (x) { return typeof x === 'string' && x.length < 12; }).slice(0, 999)
       : [];
+    b.connect.played = num(c.played, 0, 1000000, b.connect.levelsDone.length);
+    b.connect.best = strNumMap(c.best, 0, 100000, 400);
 
     var d = raw.detective || {};
     b.detective.solved = num(d.solved, 0, 100000, 0);
     b.detective.attemptsTotal = num(d.attemptsTotal, 0, 1000000, 0);
+    b.detective.played_count = num(d.played_count, 0, 1000000, 0);
+    b.detective.levelsDone = Array.isArray(d.levelsDone)
+      ? d.levelsDone.filter(function (x) { return typeof x === 'string' && x.length < 16; }).slice(0, 999)
+      : [];
+    b.detective.best = strNumMap(d.best, 0, 100000, 400);
     b.detective.played = {};
     if (d.played && typeof d.played === 'object') {
       Object.keys(d.played).slice(0, 4000).forEach(function (k) {
@@ -116,6 +142,11 @@
     b.clash.rounds = num(cl.rounds, 0, 100000, 0);
     b.clash.correct = num(cl.correct, 0, 1000000, 0);
     b.clash.asked = num(cl.asked, 0, 1000000, 0);
+    b.clash.levelsDone = Array.isArray(cl.levelsDone)
+      ? cl.levelsDone.filter(function (x) { return typeof x === 'string' && x.length < 16; }).slice(0, 999)
+      : [];
+    b.clash.bestByLevel = strNumMap(cl.bestByLevel, 0, 100000, 400);
+    b.clash.timeUsedBest = strNumMap(cl.timeUsedBest, 0, 100000, 400);
 
     var dl = raw.daily || {};
     b.daily.streak = num(dl.streak, 0, 100000, 0);
@@ -145,13 +176,64 @@
     var t = raw.totals || {};
     b.totals.games = num(t.games, 0, 1000000, 0);
     b.totals.daysPlayed = num(t.daysPlayed, 0, 100000, 0);
+    b.totals.xpEarned = num(t.xpEarned, 0, 100000000, b.xp);
+    b.totals.xpFromReplay = num(t.xpFromReplay, 0, 100000000, 0);
+
+    // vocab is a set of discovered words. It is capped, not unbounded: a
+    // player who plays for years must not eventually blow the 5 MB localStorage
+    // quota and lose everything else.
+    if (raw.vocab && typeof raw.vocab === 'object') {
+      var keys = Object.keys(raw.vocab).slice(0, 20000);
+      for (var vi = 0; vi < keys.length; vi++) {
+        var vk = keys[vi];
+        if (/^[a-z]{3,15}$/.test(vk)) b.vocab[vk] = 1;
+      }
+    }
     return b;
   }
 
+  // ---------------------------------------------------------------- v1 -> v2
+  //
+  // WHAT CHANGED IN v2, and why each change is additive:
+  //
+  //   connect.best / detective.best / clash.bestByLevel
+  //       The brief asks the level map to show "best performance" per level.
+  //       v1 only kept a single global best, so there was nowhere to put it.
+  //   connect.played, detective.levelsDone, clash.levelsDone
+  //       Play counts and completion lists per game, so the three games can
+  //       have independent progression feeding one XP total.
+  //   totals.xpEarned / totals.xpFromReplay
+  //       Replay XP is allowed but capped. Tracking how much came from replay
+  //       is what makes that cap enforceable.
+  //   vocab
+  //       "Vocabulary discovered" - the count of distinct words found.
+  //
+  // NOTHING IS RENAMED OR DELETED. connect.levelsDone keeps its meaning and its
+  // contents, which is what "did I clear this level" is answered from, so a
+  // player who cleared 12 levels before this upgrade still has 12 after it.
+  // The in-progress pointer (connect.level) is recomputed from levelsDone in the
+  // game code, because level POSITIONS moved when the 100-level tiers landed.
   function migrate(obj) {
-    // No v0 payloads ever shipped, so there is exactly one shape. The hook
-    // exists so the next version has somewhere to go instead of wiping.
-    return sanitise(obj);
+    if (!obj || typeof obj !== 'object') return blank();
+
+    var from = num(obj.v, 1, 99, 1);
+
+    if (from < 2) {
+      // Seed the fields v2 adds from what v1 did record, so numbers do not
+      // start at zero for an existing player.
+      var c = obj.connect || {};
+      var t = obj.totals || {};
+      t.xpEarned = num(obj.xp, 0, 100000000, 0);
+      t.xpFromReplay = 0;
+      obj.totals = t;
+      c.played = Array.isArray(c.levelsDone) ? c.levelsDone.length : 0;
+      obj.connect = c;
+      obj.v = 2;
+    }
+
+    var state = sanitise(obj);
+    state.v = VERSION;
+    return state;
   }
 
   var state = null;
@@ -168,7 +250,25 @@
       // in-memory so the games remain playable for this session.
       storeWorks = false;
     }
+    // Capture the stored version BEFORE migrating: migrate() upgrades the
+    // object in place, so afterwards there is nothing left to compare against
+    // and the write-back below would never fire.
+    var storedVersion = (raw && typeof raw === 'object') ? raw.v : null;
+
     state = migrate(raw);
+
+    // WRITE THE UPGRADE BACK IMMEDIATELY. A migration that only exists in
+    // memory is not a migration: the player would be re-migrated on every page
+    // load, and any bug in the upgrade path would keep being hit. Saving once,
+    // at load, also means the next version can trust that what is in storage
+    // matches the version stamp.
+    if (storedVersion !== VERSION) {
+      try {
+        window.localStorage.setItem(KEY, JSON.stringify(state));
+      } catch (e) {
+        storeWorks = false;
+      }
+    }
     return state;
   }
 
@@ -225,11 +325,108 @@
     if (!amount) return 0;
     var before = titleFor(state.xp);
     state.xp += amount;
+    state.totals.xpEarned = (state.totals.xpEarned || 0) + amount;
     var after = titleFor(state.xp);
     save();
     if (after !== before) fire('levelup', { title: after, xp: state.xp });
     fire('xp', { amount: amount, reason: reason || '' });
     return amount;
+  }
+
+  /* --------------------------------------------------------------- replay --
+   *
+   * Replaying a level must be allowed - it is good practice, and a player who
+   * wants to beat their own score should be able to. It must not be a slot
+   * machine. The rule, per the brief's "no unlimited XP farming":
+   *
+   *   first clear    full level XP
+   *   replay         a small, real reward (so a replay is never pointless)
+   *                  but it DECAYS with each replay of that same level, and
+   *                  stops entirely after REPLAY_CAP replays
+   *
+   * Word XP earned during play is separate and is NOT capped here: finding a
+   * new word is a genuine discovery every time, and the word itself only pays
+   * out once because the level knows which words it has already paid for.
+   */
+  var REPLAY_RATE = 0.25;   // 25% of level XP for the first replay
+  var REPLAY_DECAY = 0.5;   // halved each replay after that
+  var REPLAY_CAP = 3;       // after this many replays, level XP is 0
+
+  function replayXP(levelId, fullXP, timesAlreadyCleared) {
+    if (!timesAlreadyCleared) return Math.max(0, Math.round(fullXP));
+    if (timesAlreadyCleared > REPLAY_CAP) return 0;
+    var mult = REPLAY_RATE * Math.pow(REPLAY_DECAY, timesAlreadyCleared - 1);
+    return Math.max(0, Math.round(fullXP * mult));
+  }
+
+  // Pay XP for finishing a level, honouring the replay rule and recording the
+  // completion. Returns { xp, first, replayBonus }.
+  function completeLevel(game, levelId, fullXP) {
+    load();
+    var bag = state[game];
+    if (!bag) return { xp: 0, first: false };
+    if (!Array.isArray(bag.levelsDone)) bag.levelsDone = [];
+
+    var already = bag.levelsDone.indexOf(levelId) !== -1;
+    bag.levelsDone.push(levelId);
+    if (bag.levelsDone.length > 999) bag.levelsDone = bag.levelsDone.slice(-999);
+
+    // how many times this exact level has been finished before
+    var times = 0;
+    for (var i = 0; i < bag.levelsDone.length - 1; i++) {
+      if (bag.levelsDone[i] === levelId) times++;
+    }
+
+    var xp = replayXP(levelId, fullXP, times);
+    if (xp) {
+      var before = titleFor(state.xp);
+      state.xp += xp;
+      state.totals.xpEarned = (state.totals.xpEarned || 0) + xp;
+      if (times) state.totals.xpFromReplay = (state.totals.xpFromReplay || 0) + xp;
+      var after = titleFor(state.xp);
+      if (after !== before) fire('levelup', { title: after, xp: state.xp });
+    }
+
+    if (bag.played != null) bag.played += 1;
+    if (bag.played_count != null) bag.played_count += 1;
+    state.totals.games = (state.totals.games || 0) + 1;
+
+    save();
+    checkAchievements();
+    return { xp: xp, first: !already, replaysBefore: times };
+  }
+
+  // Record a per-level best score, returning true when it is a new best.
+  function recordBest(game, levelId, score, key) {
+    load();
+    var bag = state[game];
+    if (!bag) return false;
+    var mapName = key || 'best';
+    if (!bag[mapName] || typeof bag[mapName] !== 'object') bag[mapName] = {};
+    var prev = num(bag[mapName][levelId], 0, 100000, 0);
+    if (score > prev) {
+      bag[mapName][levelId] = Math.round(score);
+      save();
+      return true;
+    }
+    return false;
+  }
+
+  // Note that a word has been discovered. Counts distinct words once.
+  function discover(word) {
+    load();
+    if (!word) return false;
+    var w = String(word).toLowerCase();
+    if (!/^[a-z]{3,15}$/.test(w)) return false;
+    if (state.vocab[w]) return false;
+    state.vocab[w] = 1;
+    save();
+    return true;
+  }
+
+  function vocabCount() {
+    load();
+    return Object.keys(state.vocab || {}).length;
   }
 
   /* ------------------------------------------------------------- daily ---- */
@@ -369,6 +566,20 @@
     return a;
   }
 
+  // Which level should "Continue" take the player to? The first level in the
+  // given order that is not cleared. This is derived from levelsDone rather
+  // than stored, because level POSITIONS changed when the 100-level tiers
+  // landed and a stored pointer would point at the wrong puzzle.
+  function nextLevelPosition(game, orderedIds) {
+    load();
+    if (!Array.isArray(orderedIds) || !orderedIds.length) return 1;
+    var done = (state[game] && state[game].levelsDone) || [];
+    for (var i = 0; i < orderedIds.length; i++) {
+      if (done.indexOf(orderedIds[i]) === -1) return i + 1;
+    }
+    return orderedIds.length;   // everything cleared: the last level is current
+  }
+
   window.BRYME = {
     dayKey: dayKey,
     dayIndex: dayIndex,
@@ -378,6 +589,28 @@
     state: function () { return load(); },
     storageAvailable: function () { load(); return storeWorks; },
     addXP: addXP,
+    completeLevel: completeLevel,
+    replayXP: replayXP,
+    recordBest: recordBest,
+    discover: discover,
+    vocabCount: vocabCount,
+    // Level state for the map UI: which levels are cleared, which is current,
+    // and which are still locked. Locked is a UI affordance, never a wall -
+    // the game itself allows ?level=N for any level in range, because a player
+    // who is stuck should be able to look ahead rather than be trapped.
+    levelState: function (game, levelId, position, orderedIds) {
+      load();
+      var bag = state[game] || {};
+      var done = Array.isArray(bag.levelsDone) ? bag.levelsDone : [];
+      var cleared = done.indexOf(levelId) !== -1;
+      var best = (bag.best && bag.best[levelId]) || (bag.bestByLevel && bag.bestByLevel[levelId]) || 0;
+      return {
+        cleared: cleared,
+        best: best,
+        current: !cleared && position === nextLevelPosition(game, orderedIds),
+      };
+    },
+    nextLevelPosition: nextLevelPosition,
     titleFor: titleFor,
     nextTitle: nextTitle,
     TITLES: TITLES,

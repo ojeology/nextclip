@@ -1,0 +1,1352 @@
+[
+ {
+  "id": "c01",
+  "tier": "Beginner",
+  "position": 1,
+  "seconds": 30,
+  "xp": 60,
+  "questions": [
+   63,
+   66,
+   162,
+   20,
+   133,
+   3,
+   86,
+   120
+  ],
+  "difficulty": 2
+ },
+ {
+  "id": "c02",
+  "tier": "Beginner",
+  "position": 2,
+  "seconds": 30,
+  "xp": 60,
+  "questions": [
+   17,
+   132,
+   220,
+   23,
+   88,
+   122,
+   152,
+   26
+  ],
+  "difficulty": 2
+ },
+ {
+  "id": "c03",
+  "tier": "Beginner",
+  "position": 3,
+  "seconds": 30,
+  "xp": 60,
+  "questions": [
+   16,
+   87,
+   121,
+   151,
+   11,
+   29,
+   41,
+   176
+  ],
+  "difficulty": 2
+ },
+ {
+  "id": "c04",
+  "tier": "Beginner",
+  "position": 4,
+  "seconds": 30,
+  "xp": 60,
+  "questions": [
+   150,
+   6,
+   28,
+   40,
+   175,
+   178,
+   143,
+   2
+  ],
+  "difficulty": 2
+ },
+ {
+  "id": "c05",
+  "tier": "Beginner",
+  "position": 5,
+  "seconds": 30,
+  "xp": 60,
+  "questions": [
+   39,
+   174,
+   177,
+   111,
+   0,
+   14,
+   77,
+   30
+  ],
+  "difficulty": 2
+ },
+ {
+  "id": "c06",
+  "tier": "Beginner",
+  "position": 6,
+  "seconds": 30,
+  "xp": 60,
+  "questions": [
+   110,
+   144,
+   4,
+   76,
+   21,
+   51,
+   194,
+   9
+  ],
+  "difficulty": 2
+ },
+ {
+  "id": "c07",
+  "tier": "Beginner",
+  "position": 7,
+  "seconds": 30,
+  "xp": 60,
+  "questions": [
+   75,
+   12,
+   31,
+   53,
+   196,
+   37,
+   100,
+   209
+  ],
+  "difficulty": 2
+ },
+ {
+  "id": "c08",
+  "tier": "Beginner",
+  "position": 8,
+  "seconds": 30,
+  "xp": 60,
+  "questions": [
+   52,
+   195,
+   10,
+   99,
+   208,
+   64,
+   160,
+   173
+  ],
+  "difficulty": 2
+ },
+ {
+  "id": "c09",
+  "tier": "Beginner",
+  "position": 9,
+  "seconds": 30,
+  "xp": 60,
+  "questions": [
+   98,
+   207,
+   63,
+   66,
+   162,
+   20,
+   133,
+   3
+  ],
+  "difficulty": 2
+ },
+ {
+  "id": "c10",
+  "tier": "Beginner",
+  "position": 10,
+  "seconds": 30,
+  "xp": 60,
+  "questions": [
+   65,
+   161,
+   17,
+   132,
+   220,
+   23,
+   88,
+   122
+  ],
+  "difficulty": 2
+ },
+ {
+  "id": "c11",
+  "tier": "Intermediate",
+  "position": 11,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   63,
+   173,
+   220,
+   120,
+   11,
+   174,
+   143,
+   76
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c12",
+  "tier": "Intermediate",
+  "position": 12,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   17,
+   3,
+   121,
+   26,
+   175,
+   144,
+   77,
+   53
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c13",
+  "tier": "Intermediate",
+  "position": 13,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   16,
+   122,
+   28,
+   176,
+   0,
+   12,
+   194,
+   99
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c14",
+  "tier": "Intermediate",
+  "position": 14,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   150,
+   29,
+   177,
+   2,
+   21,
+   195,
+   100,
+   163
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c15",
+  "tier": "Intermediate",
+  "position": 15,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   39,
+   178,
+   4,
+   30,
+   196,
+   207,
+   164,
+   136
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c16",
+  "tier": "Intermediate",
+  "position": 16,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   110,
+   14,
+   31,
+   9,
+   208,
+   165,
+   137,
+   90
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c17",
+  "tier": "Intermediate",
+  "position": 17,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   75,
+   51,
+   10,
+   209,
+   172,
+   221,
+   91,
+   154
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c18",
+  "tier": "Intermediate",
+  "position": 18,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   52,
+   37,
+   67,
+   13,
+   222,
+   92,
+   155,
+   43
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c19",
+  "tier": "Intermediate",
+  "position": 19,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   98,
+   68,
+   33,
+   223,
+   123,
+   5,
+   44,
+   184
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c20",
+  "tier": "Intermediate",
+  "position": 20,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   69,
+   134,
+   34,
+   124,
+   8,
+   45,
+   185,
+   7
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c21",
+  "tier": "Intermediate",
+  "position": 21,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   135,
+   35,
+   125,
+   18,
+   179,
+   186,
+   24,
+   25
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c22",
+  "tier": "Intermediate",
+  "position": 22,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   89,
+   126,
+   22,
+   180,
+   112,
+   32,
+   54,
+   200
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c23",
+  "tier": "Intermediate",
+  "position": 23,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   153,
+   27,
+   181,
+   113,
+   78,
+   55,
+   201,
+   211
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c24",
+  "tier": "Intermediate",
+  "position": 24,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   42,
+   182,
+   114,
+   79,
+   56,
+   38,
+   212,
+   160
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c25",
+  "tier": "Intermediate",
+  "position": 25,
+  "seconds": 25,
+  "xp": 80,
+  "questions": [
+   183,
+   145,
+   80,
+   57,
+   101,
+   213,
+   161,
+   133
+  ],
+  "difficulty": 4
+ },
+ {
+  "id": "c26",
+  "tier": "Advanced",
+  "position": 26,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   67,
+   13,
+   222,
+   92,
+   155,
+   43,
+   183,
+   145,
+   80,
+   57
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c27",
+  "tier": "Advanced",
+  "position": 27,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   135,
+   35,
+   125,
+   18,
+   179,
+   186,
+   24,
+   25,
+   199,
+   104
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c28",
+  "tier": "Advanced",
+  "position": 28,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   91,
+   154,
+   42,
+   182,
+   114,
+   79,
+   56,
+   38,
+   212,
+   164
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c29",
+  "tier": "Advanced",
+  "position": 29,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   8,
+   45,
+   185,
+   7,
+   19,
+   198,
+   103,
+   67,
+   13,
+   222
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c30",
+  "tier": "Advanced",
+  "position": 30,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   181,
+   113,
+   78,
+   55,
+   201,
+   211,
+   163,
+   135,
+   35,
+   125
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c31",
+  "tier": "Advanced",
+  "position": 31,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   146,
+   15,
+   197,
+   102,
+   214,
+   172,
+   221,
+   91,
+   154,
+   42
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c32",
+  "tier": "Advanced",
+  "position": 32,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   54,
+   200,
+   210,
+   69,
+   134,
+   34,
+   124,
+   8,
+   45,
+   185
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c33",
+  "tier": "Advanced",
+  "position": 33,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   101,
+   213,
+   165,
+   137,
+   90,
+   153,
+   27,
+   181,
+   113,
+   78
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c34",
+  "tier": "Advanced",
+  "position": 34,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   68,
+   33,
+   223,
+   123,
+   5,
+   44,
+   184,
+   146,
+   15,
+   197
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c35",
+  "tier": "Advanced",
+  "position": 35,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   136,
+   89,
+   126,
+   22,
+   180,
+   112,
+   32,
+   54,
+   200,
+   210
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c36",
+  "tier": "Advanced",
+  "position": 36,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   92,
+   155,
+   43,
+   183,
+   145,
+   80,
+   57,
+   101,
+   213,
+   165
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c37",
+  "tier": "Advanced",
+  "position": 37,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   18,
+   179,
+   186,
+   24,
+   25,
+   199,
+   104,
+   68,
+   33,
+   223
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c38",
+  "tier": "Advanced",
+  "position": 38,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   182,
+   114,
+   79,
+   56,
+   38,
+   212,
+   164,
+   136,
+   89,
+   126
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c39",
+  "tier": "Advanced",
+  "position": 39,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   7,
+   19,
+   198,
+   103,
+   67,
+   13,
+   222,
+   92,
+   155,
+   43
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c40",
+  "tier": "Advanced",
+  "position": 40,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   55,
+   201,
+   211,
+   163,
+   135,
+   35,
+   125,
+   18,
+   179,
+   186
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c41",
+  "tier": "Advanced",
+  "position": 41,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   102,
+   214,
+   172,
+   221,
+   91,
+   154,
+   42,
+   182,
+   114,
+   79
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c42",
+  "tier": "Advanced",
+  "position": 42,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   69,
+   134,
+   34,
+   124,
+   8,
+   45,
+   185,
+   7,
+   19,
+   198
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c43",
+  "tier": "Advanced",
+  "position": 43,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   137,
+   90,
+   153,
+   27,
+   181,
+   113,
+   78,
+   55,
+   201,
+   211
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c44",
+  "tier": "Advanced",
+  "position": 44,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   123,
+   5,
+   44,
+   184,
+   146,
+   15,
+   197,
+   102,
+   214,
+   172
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c45",
+  "tier": "Advanced",
+  "position": 45,
+  "seconds": 20,
+  "xp": 110,
+  "questions": [
+   22,
+   180,
+   112,
+   32,
+   54,
+   200,
+   210,
+   69,
+   134,
+   34
+  ],
+  "difficulty": 7
+ },
+ {
+  "id": "c46",
+  "tier": "Expert",
+  "position": 46,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   70,
+   168,
+   141,
+   93,
+   129,
+   47,
+   190,
+   118,
+   83,
+   62
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c47",
+  "tier": "Expert",
+  "position": 47,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   171,
+   225,
+   96,
+   157,
+   50,
+   193,
+   148,
+   58,
+   204,
+   108
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c48",
+  "tier": "Expert",
+  "position": 48,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   36,
+   128,
+   46,
+   189,
+   117,
+   82,
+   61,
+   1,
+   216,
+   74
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c49",
+  "tier": "Expert",
+  "position": 49,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   156,
+   49,
+   192,
+   147,
+   85,
+   203,
+   107,
+   70,
+   168,
+   141
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c50",
+  "tier": "Expert",
+  "position": 50,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   188,
+   116,
+   81,
+   60,
+   206,
+   215,
+   73,
+   171,
+   225,
+   96
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c51",
+  "tier": "Expert",
+  "position": 51,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   119,
+   84,
+   202,
+   106,
+   218,
+   167,
+   140,
+   36,
+   128,
+   46
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c52",
+  "tier": "Expert",
+  "position": 52,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   59,
+   205,
+   109,
+   72,
+   170,
+   224,
+   95,
+   156,
+   49,
+   192
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c53",
+  "tier": "Expert",
+  "position": 53,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   105,
+   217,
+   166,
+   139,
+   227,
+   127,
+   159,
+   188,
+   116,
+   81
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c54",
+  "tier": "Expert",
+  "position": 54,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   71,
+   169,
+   142,
+   94,
+   130,
+   48,
+   191,
+   119,
+   84,
+   202
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c55",
+  "tier": "Expert",
+  "position": 55,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   138,
+   226,
+   97,
+   158,
+   187,
+   115,
+   149,
+   59,
+   205,
+   109
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c56",
+  "tier": "Expert",
+  "position": 56,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   93,
+   129,
+   47,
+   190,
+   118,
+   83,
+   62,
+   105,
+   217,
+   166
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c57",
+  "tier": "Expert",
+  "position": 57,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   157,
+   50,
+   193,
+   148,
+   58,
+   204,
+   108,
+   71,
+   169,
+   142
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c58",
+  "tier": "Expert",
+  "position": 58,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   189,
+   117,
+   82,
+   61,
+   1,
+   216,
+   74,
+   138,
+   226,
+   97
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c59",
+  "tier": "Expert",
+  "position": 59,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   147,
+   85,
+   203,
+   107,
+   70,
+   168,
+   141,
+   93,
+   129,
+   47
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c60",
+  "tier": "Expert",
+  "position": 60,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   60,
+   206,
+   215,
+   73,
+   171,
+   225,
+   96,
+   157,
+   50,
+   193
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c61",
+  "tier": "Expert",
+  "position": 61,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   106,
+   218,
+   167,
+   140,
+   36,
+   128,
+   46,
+   189,
+   117,
+   82
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c62",
+  "tier": "Expert",
+  "position": 62,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   72,
+   170,
+   224,
+   95,
+   156,
+   49,
+   192,
+   147,
+   85,
+   203
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c63",
+  "tier": "Expert",
+  "position": 63,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   139,
+   227,
+   127,
+   159,
+   188,
+   116,
+   81,
+   60,
+   206,
+   215
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c64",
+  "tier": "Expert",
+  "position": 64,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   94,
+   130,
+   48,
+   191,
+   119,
+   84,
+   202,
+   106,
+   218,
+   167
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c65",
+  "tier": "Expert",
+  "position": 65,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   158,
+   187,
+   115,
+   149,
+   59,
+   205,
+   109,
+   72,
+   170,
+   224
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c66",
+  "tier": "Expert",
+  "position": 66,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   190,
+   118,
+   83,
+   62,
+   105,
+   217,
+   166,
+   139,
+   227,
+   127
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c67",
+  "tier": "Expert",
+  "position": 67,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   148,
+   58,
+   204,
+   108,
+   71,
+   169,
+   142,
+   94,
+   130,
+   48
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c68",
+  "tier": "Expert",
+  "position": 68,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   61,
+   1,
+   216,
+   74,
+   138,
+   226,
+   97,
+   158,
+   187,
+   115
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c69",
+  "tier": "Expert",
+  "position": 69,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   107,
+   70,
+   168,
+   141,
+   93,
+   129,
+   47,
+   190,
+   118,
+   83
+  ],
+  "difficulty": 9
+ },
+ {
+  "id": "c70",
+  "tier": "Expert",
+  "position": 70,
+  "seconds": 15,
+  "xp": 150,
+  "questions": [
+   73,
+   171,
+   225,
+   96,
+   157,
+   50,
+   193,
+   148,
+   58,
+   204
+  ],
+  "difficulty": 9
+ }
+]

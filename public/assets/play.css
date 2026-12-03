@@ -426,9 +426,19 @@
 
 .pl-controls {
   display: flex;
+  flex-wrap: wrap;          /* four buttons must be able to fall to a 2x2 grid */
   gap: 9px;
   justify-content: center;
   margin-top: 6px;
+}
+
+/* The in-game row under the word wheel. At 320px, Shuffle / Clear / Submit /
+   Hint do not fit on one line: the row was 342px wide against a 272px stage and
+   scrolled the whole page sideways. Two per row is legible and every target
+   stays well over 44px tall. */
+.pl-controls .pl-btn { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 380px) {
+  .pl-controls .pl-btn { flex: 1 1 calc(50% - 5px); }
 }
 
 .pl-btn {
@@ -644,8 +654,11 @@
 }
 
 .pl-stat small {
-  font: 600 11px/1 var(--sans, system-ui);
-  letter-spacing: .12em;
+  /* 11.5px is the readable floor the mobile test enforces; the label is the
+     only thing telling a player what the number means, so it has to be legible
+     at 320px. */
+  font: 600 11.5px/1 var(--sans, system-ui);
+  letter-spacing: .09em;
   text-transform: uppercase;
   color: var(--dim);
 }
@@ -921,4 +934,281 @@
   color: var(--muted);
   margin: 0 0 18px;
   max-width: 54ch;
+}
+
+/* ------------------------------------------- result screen: word summary --- */
+/*
+ * The recap must show EVERY word found - required and bonus - with its
+ * definition. An Expert level can produce 100+ bonus words, so this is a
+ * bounded, independently scrollable region rather than a long page: the card
+ * itself already scrolls, and nesting an unbounded list inside it would push
+ * the Next level button off-screen on a 320 px phone.
+ *
+ * -webkit-overflow-scrolling and overscroll-behavior keep a flick inside the
+ * list from scrolling the page behind it on iOS.
+ */
+.pl-words {
+  text-align: left;
+  margin: 4px 0 18px;
+  max-height: min(42vh, 340px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 2px 4px;
+}
+
+.pl-word-group + .pl-word-group { margin-top: 14px; }
+
+.pl-word-group h3 {
+  font: 700 11px/1.3 var(--sans, system-ui);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin: 0 0 8px;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding: 4px 0;
+}
+
+.pl-word-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pl-word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 9px;
+  font: 400 13px/1.45 var(--sans, system-ui);
+  color: var(--muted);
+  padding-bottom: 6px;
+  border-bottom: 1px dotted var(--line);
+}
+.pl-word:last-child { border-bottom: 0; }
+
+.pl-word b {
+  font: 700 14px/1.2 var(--sans, system-ui);
+  color: var(--ink);
+  letter-spacing: .01em;
+  /* a long bonus word must not overflow a 320 px card */
+  overflow-wrap: anywhere;
+}
+
+/* bonus words read as a reward, not as a task */
+.pl-word.bonus b { color: var(--brass); }
+
+/* a required word the player did not find: shown as dots, so the shape of what
+   they missed is visible without simply handing them the answer */
+.pl-word.missed b { color: var(--dim); letter-spacing: .18em; }
+
+.pl-word span {
+  flex: 1 1 12ch;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+@media (max-width: 380px) {
+  .pl-words { max-height: min(38vh, 300px); }
+  .pl-word { font-size: 12.5px; gap: 3px 7px; }
+  .pl-word b { font-size: 13.5px; }
+  .pl-word span { font-size: 11.5px; }
+}
+
+/* --------------------------------------------------------- tier badge --- */
+.pl-tag {
+  display: inline-block;
+  font: 700 11px/1 var(--sans, system-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--brass);
+  border: 1px solid var(--brass-deco, rgba(150,110,40,.35));
+  border-radius: 999px;
+  padding: 6px 11px;
+  margin: 2px 0 14px;
+}
+
+/* ---------------------------------------------------------- level map --- */
+/*
+ * The map is how a player sees where they are. Three states, visually distinct
+ * without relying on colour alone (which a colour-blind player may not
+ * distinguish): cleared levels get a tick, the current level is outlined and
+ * bolder, locked levels are dimmed with a small lock glyph in the label.
+ *
+ * Tap targets are 44x44 minimum, per the mobile requirement.
+ */
+.pl-map {
+  margin: 26px 0 10px;
+  scroll-margin-top: 14px;
+}
+
+.pl-map h2 {
+  font: 800 clamp(18px,4.6vw,22px)/1.15 var(--display, Georgia, serif);
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.pl-map .pl-map-sub {
+  font: 400 13px/1.5 var(--sans, system-ui);
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.pl-tier {
+  margin: 0 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.pl-tier > summary {
+  cursor: pointer;
+  padding: 13px 15px;
+  font: 700 13px/1.3 var(--sans, system-ui);
+  color: var(--ink);
+  letter-spacing: .02em;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+}
+.pl-tier > summary::-webkit-details-marker { display: none; }
+.pl-tier > summary::after {
+  content: "";
+  margin-left: auto;
+  width: 7px; height: 7px;
+  border-right: 2px solid var(--dim);
+  border-bottom: 2px solid var(--dim);
+  transform: rotate(45deg);
+  transition: transform .18s ease;
+}
+.pl-tier[open] > summary::after { transform: rotate(-135deg); }
+
+.pl-tier-count {
+  font: 600 12px/1 var(--sans, system-ui);
+  color: var(--dim);
+  letter-spacing: .06em;
+  margin-left: auto;
+  margin-right: 4px;
+}
+
+.pl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 8px;
+  padding: 4px 14px 16px;
+}
+
+.pl-lv {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+  text-decoration: none;
+  font: 800 15px/1 var(--display, Georgia, serif);
+  padding: 5px 2px;
+  -webkit-tap-highlight-color: transparent;
+}
+.pl-lv small {
+  font: 600 11.5px/1 var(--sans, system-ui);
+  letter-spacing: .02em;
+  color: var(--dim);
+}
+
+/* cleared */
+.pl-lv.done {
+  border-color: rgba(55,95,75,.42);
+  background: rgba(55,95,75,.10);
+}
+.pl-lv.done::before {
+  content: "\2713";
+  position: absolute;
+  top: 2px; right: 4px;
+  font-size: 9px;
+  color: #2f6b4f;
+}
+
+/* the level the player should play next */
+.pl-lv.current {
+  border-color: var(--brass);
+  border-width: 2px;
+  background: rgba(150,110,40,.09);
+  box-shadow: 0 2px 10px rgba(150,110,40,.16);
+}
+
+/* not yet unlocked - reachable, but flagged */
+.pl-lv.locked {
+  opacity: .55;
+  background: transparent;
+  border-style: dashed;
+}
+
+.pl-lv:hover, .pl-lv:focus-visible { border-color: var(--brass); }
+
+@media (max-width: 340px) {
+  .pl-grid { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; padding: 4px 11px 14px; }
+  .pl-lv { min-height: 44px; font-size: 14px; }
+}
+
+/* clue recap rows on the result screen: number and text sit side by side */
+.pl-clue-recap {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-top: 7px;
+  font: 400 13px/1.5 var(--sans, system-ui);
+  color: var(--muted);
+}
+.pl-clue-recap b {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  font: 700 10px/16px var(--sans, system-ui);
+  text-align: center;
+  color: var(--dim);
+  margin-top: 2px;
+}
+.pl-clue-recap span { flex: 1 1 auto; min-width: 0; }
+
+/* Result-screen buttons: keep the label on one line where it can fit, and let
+   the row wrap as a unit rather than breaking a label mid-word. */
+.pl-card .pl-controls { gap: 8px; }
+.pl-card .pl-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+@media (max-width: 400px) {
+  .pl-card .pl-btn { font-size: 12.5px; padding-left: 9px; padding-right: 9px; }
+}
+
+/* Four buttons in a row do not fit a 320px screen: the row measured 342px and
+   pushed the whole page sideways. Two per row from 420px down, with a capped
+   flex-basis so the pair divides evenly instead of one stretching. */
+.pl-card .pl-controls { flex-wrap: wrap; }
+.pl-card .pl-btn { flex: 1 1 calc(50% - 5px); max-width: 100%; }
+@media (min-width: 420px) {
+  .pl-card .pl-btn { flex: 1 1 auto; }
 }

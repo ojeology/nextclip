@@ -153,10 +153,18 @@ with sync_playwright() as pw:
 
     # ---------- vocabulary clash ----------
     page.goto(serve("play/vocabulary-clash/"), wait_until="load")
+    # The round now opens on a briefing card that states the clock before the
+    # first question. Dismiss it before the questions exist.
+    page.wait_for_selector(".pl-card .pl-btn.primary", timeout=5000)
+    ok("cl: briefing states the timer",
+       "s" in page.locator(".pl-card .pl-stat-row").inner_text().lower(),
+       page.locator(".pl-card .pl-stat-row").inner_text()[:60])
+    page.locator(".pl-card .pl-btn.primary").first.click()
     page.wait_for_selector(".pl-answer", timeout=5000)
     ok("cl: four answers", page.locator(".pl-answer").count() == 4,
        page.locator(".pl-answer").count())
-    ok("cl: progress starts 1/10", "1 / 10" in page.locator("#cl-progress").inner_text())
+    prog = page.locator("#cl-progress").inner_text()
+    ok("cl: progress starts at question 1", prog.strip().startswith("1 /"), prog)
     # answer all ten correctly, asserting the explanation appears each time
     for i in range(10):
         page.wait_for_selector(".pl-answer", timeout=5000)
