@@ -1212,3 +1212,60 @@
 @media (min-width: 420px) {
   .pl-card .pl-btn { flex: 1 1 auto; }
 }
+
+/* ------------------------------------------------- per-game progress rows --- */
+.pl-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 4px 0 22px;
+}
+
+.pl-ladder-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "name count" "bar bar" "go go";
+  gap: 5px 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  text-decoration: none;
+  color: var(--ink);
+  min-height: 62px;
+}
+.pl-ladder-row:hover, .pl-ladder-row:focus-visible { border-color: var(--brass); }
+
+.pl-ladder-name {
+  grid-area: name;
+  font: 700 14px/1.2 var(--sans, system-ui);
+  color: var(--ink);
+}
+.pl-ladder-row > b {
+  grid-area: count;
+  font: 800 15px/1 var(--display, Georgia, serif);
+  color: var(--brass);
+}
+.pl-ladder-bar {
+  grid-area: bar;
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.pl-ladder-bar u {
+  display: block;
+  height: 100%;
+  background: var(--brass);
+  border-radius: 3px;
+  text-decoration: none;
+}
+.pl-ladder-row > small {
+  grid-area: go;
+  font: 600 11.5px/1 var(--sans, system-ui);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--dim);
+}

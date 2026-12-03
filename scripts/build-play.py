@@ -232,6 +232,8 @@ def word_connect() -> str:
   <div class="pl-found" id="wc-found" aria-label="Bonus words found"></div>
   <p class="pl-note">Drag across the letters, or tap them one at a time. Tap the
      last letter again to submit.</p>
+
+  <div class="pl-map" id="pl-map"></div>
 </section>
 """
     schema = {

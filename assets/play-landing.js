@@ -8,6 +8,7 @@
   'use strict';
 
   var B = window.BRYME;
+  var D = window.BRYME_PLAY_DATA || {};
   if (!B) return;
 
   var state = B.state();
@@ -105,27 +106,80 @@
     bar.appendChild(fill);
     host.appendChild(bar);
 
+    /* ---------------------------------------------------- per-game ----------
+     * One BRYME profile, three independent progressions, one XP total. The
+     * brief asks for exactly this, and asks that it be visible, so each game
+     * gets a line showing how far that game has been taken.
+     *
+     * "Levels completed", not "highest level reached": the two disagree the
+     * moment someone clears level 1 out of order, and a tile reading
+     * "not started" next to "3 words found" is true to a variable and a lie to
+     * the player.
+     */
+    var play = document.createElement('h2');
+    play.className = 'pl-section-h';
+    play.textContent = 'Your progress';
+    host.appendChild(play);
+
+    var ladder = document.createElement('div');
+    ladder.className = 'pl-ladder';
+    [
+      ['Word Connect', 'connect', D.levels, '/play/word-connect/'],
+      ['Word Detective', 'detective', D.detectiveLevels || [], '/play/word-detective/'],
+      ['Vocabulary Clash', 'clash', D.clashLevels || [], '/play/vocabulary-clash/'],
+    ].forEach(function (row) {
+      var name = row[0], key = row[1], levels = row[2], url = row[3];
+      var bag = state[key] || {};
+      var done = Array.isArray(bag.levelsDone) ? bag.levelsDone.length : 0;
+      var total = levels.length;
+      var nextPos = B.nextLevelPosition(key, levels.map(function (l) { return l.id; }));
+
+      var a = document.createElement('a');
+      a.className = 'pl-ladder-row';
+      a.href = url + (done < total ? '?level=' + nextPos : '');
+
+      var label = document.createElement('span');
+      label.className = 'pl-ladder-name';
+      label.textContent = name;
+      a.appendChild(label);
+
+      var count = document.createElement('b');
+      count.textContent = done + ' / ' + total;
+      a.appendChild(count);
+
+      var bar = document.createElement('i');
+      bar.className = 'pl-ladder-bar';
+      var fill = document.createElement('u');
+      fill.style.width = (total ? Math.min(100, (done / total) * 100) : 0) + '%';
+      bar.appendChild(fill);
+      a.appendChild(bar);
+
+      var go = document.createElement('small');
+      go.textContent = done >= total ? 'complete' : (done ? 'continue' : 'start');
+      a.appendChild(go);
+
+      ladder.appendChild(a);
+    });
+    host.appendChild(ladder);
+
     // The facts, plainly stated.
     var stats = document.createElement('div');
     stats.className = 'pl-ach';
     [
-      // "levels completed", not "highest level reached": the two disagree the
-      // moment someone clears level 1, and the tile then reads "not started"
-      // next to "3 words found" - true to one variable, a lie to the player.
-      ['Word Connect', state.connect.levelsDone.length
-        ? state.connect.levelsDone.length + ' level' + (state.connect.levelsDone.length === 1 ? '' : 's') + ' cleared'
-        : 'not started'],
       ['Words found', B.fmt(state.connect.wordsFound)],
+      ['Vocabulary discovered', B.fmt(B.vocabCount())],
       ['Clash best', state.clash.best ? state.clash.best + ' pts' : '—'],
       ['Detective solved', B.fmt(state.detective.solved)],
+      ['Games played', B.fmt(state.totals.games || 0)],
       ['Longest streak', state.daily.longest + ' day' + (state.daily.longest === 1 ? '' : 's')],
+      ['Total XP', B.fmt(state.xp)],
       ['Daily XP', B.fmt(B.dailyStatus().xp)],
     ].forEach(function (pair) {
       var d = document.createElement('div');
       d.className = 'on';
       var t = document.createElement('b'); t.textContent = pair[1];
-      var s = document.createElement('small'); s.textContent = pair[0];
-      d.appendChild(t); d.appendChild(s);
+      var s2 = document.createElement('small'); s2.textContent = pair[0];
+      d.appendChild(t); d.appendChild(s2);
       stats.appendChild(d);
     });
     host.appendChild(stats);
