@@ -116,11 +116,8 @@
      * "not started" next to "3 words found" is true to a variable and a lie to
      * the player.
      */
-    var play = document.createElement('h2');
-    play.className = 'pl-section-h';
-    play.textContent = 'Your progress';
-    host.appendChild(play);
-
+    // The page already carries an <h2>Your progress</h2> above this mount
+    // point; adding another here printed the heading twice.
     var ladder = document.createElement('div');
     ladder.className = 'pl-ladder';
     [

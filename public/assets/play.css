@@ -842,7 +842,11 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity .2s ease, transform .2s ease;
-  z-index: 95;
+  /* BELOW the result overlay (z 90), not above it. A toast that floats over a
+     completion card hides the Next level button and the last words in the list -
+     which is exactly what it did before this changed. Its job is to answer
+     "did that register?" during play, not to talk over the results. */
+  z-index: 80;
   max-width: min(90vw, 380px);
   text-align: center;
 }
@@ -1003,11 +1007,14 @@
 }
 
 /* bonus words read as a reward, not as a task */
-.pl-word.bonus b { color: var(--brass); }
+.pl-word.bon b { color: var(--brass); }
 
 /* a required word the player did not find: shown as dots, so the shape of what
    they missed is visible without simply handing them the answer */
 .pl-word.missed b { color: var(--dim); letter-spacing: .18em; }
+
+/* a bonus word that carries a definition gets a little more room */
+.pl-word.bon span { color: var(--muted); }
 
 .pl-word span {
   flex: 1 1 12ch;
