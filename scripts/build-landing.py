@@ -721,6 +721,29 @@ html[data-theme=dark] .kicker{{background:#1a212c;color:#d0aa52;border-color:rgb
     <button type="button" class="btn secondary" data-house-open-palette><span>Find anything</span><kbd style="display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--line);border-radius:4px;font:700 10px/1 ui-monospace,monospace">K</kbd></button>
   </div>
   <div class="meta"><b>{N_MARKETS}</b> paying markets <span class="sep">·</span> <b>{N_GUIDES}</b> guides <span class="sep">·</span> <b>{N_TOOLS}</b> tools <span class="sep">·</span> <b>{N_ARTICLES}</b> reported articles <span class="sep">·</span> <b>{N_ESSAYS}</b> essays <span class="sep">·</span> <b>0</b> pop-up windows <span class="sep">·</span> Every record verified {SWEEP_OLDEST}&ndash;{SWEEP} <span class="sep">·</span> Reviewed {REVIEWED}</div>
+
+
+<section class="wrap dest-band" aria-label="BRYME destinations">
+  <a class="dest-card dest-flagship" href="{H("/writers/")}">
+    <span class="dest-k">BRYME Flagship</span>
+    <b>Learn the trade. Get paid for the words.</b>
+    <small>{N_MARKETS} paying markets checked by hand, {N_GUIDES} craft guides, {N_TOOLS} browser tools.</small>
+    <span class="dest-go">Enter the desk →</span>
+  </a>
+  <a class="dest-card dest-articles" href="{H("/writers/articles/")}">
+    <span class="dest-k">BRYME Articles</span>
+    <b>Reporting on the world of work and money.</b>
+    <small>Longer reads on people, pricing and how the industry actually runs.</small>
+    <span class="dest-go">Read the articles →</span>
+  </a>
+  <a class="dest-card dest-play" href="{H("/play/")}">
+    <span class="dest-k">BRYME Word Games</span>
+    <b>Play with words. Sharpen your mind.</b>
+    <small>Three games and a daily challenge. Free, no account.</small>
+    <span class="dest-go">Play now →</span>
+  </a>
+</section>
+
   <!-- The top ad band goes here, not after the hero: this page's
        <section class="house-hero"> wraps the whole document, so the
        generic 'after the section holding the h1' rule would park the
@@ -777,26 +800,7 @@ html[data-theme=dark] .kicker{{background:#1a212c;color:#d0aa52;border-color:rgb
 
 </section>
 
-<section class="wrap dest-band" aria-label="BRYME destinations">
-  <a class="dest-card dest-flagship" href="{H("/writers/")}">
-    <span class="dest-k">BRYME Flagship</span>
-    <b>Learn the trade. Get paid for the words.</b>
-    <small>{N_MARKETS} paying markets checked by hand, {N_GUIDES} craft guides, {N_TOOLS} browser tools.</small>
-    <span class="dest-go">Enter the desk →</span>
-  </a>
-  <a class="dest-card dest-articles" href="{H("/writers/articles/")}">
-    <span class="dest-k">BRYME Articles</span>
-    <b>Reporting on the world of work and money.</b>
-    <small>Longer reads on people, pricing and how the industry actually runs.</small>
-    <span class="dest-go">Read the articles →</span>
-  </a>
-  <a class="dest-card dest-play" href="{H("/play/")}">
-    <span class="dest-k">BRYME Word Games</span>
-    <b>Play with words. Sharpen your mind.</b>
-    <small>Three games and a daily challenge. Free, no account.</small>
-    <span class="dest-go">Play now →</span>
-  </a>
-</section>
+
 
 </div></main>
 
