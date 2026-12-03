@@ -592,10 +592,22 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visib
 /* masthead Play affordance - quiet, brass, never competing with Flagship */
 .mast-play{font:800 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:999px}
 .mast-play:hover{color:var(--brass);background:var(--paper-2)}
-@media(max-width:520px){.mast-play{display:none}}
+/* On a phone the wordmark and the Flagship pill already crowd the masthead,
+   so Play takes the space between them rather than being hidden - hiding it
+   removed the only above-the-fold route to the games on the smallest screens. */
+@media(max-width:520px){
+  .mast-play{font-size:10.5px;letter-spacing:.10em;padding:8px 4px}
+  .mast-brand .mast-section{display:none}
+}
 
 /* Skip link: the rule lives in bryme-v2.css, which the play shell does not
  * load. Without it the link renders as a visible blue anchor at the top of
  * every game page - an accessibility aid turned into a defect. */
 .skip-link{position:fixed;z-index:2147405000;top:10px;left:10px;transform:translateY(-160%);padding:10px 16px;background:var(--forest);color:var(--sheet);font:700 13px/1 var(--sans,system-ui);border-radius:8px;text-decoration:none;transition:transform .18s ease}
 .skip-link:focus{transform:none}
+
+/* The masthead kicker ("EST. 2026 · NO POP-UP WINDOWS") measures 492px on a
+ * 390px phone and was bleeding off the right edge. It is decorative - the trust
+ * claim it makes is repeated in the page body and the footer - so it goes below
+ * 560px rather than being allowed to overflow. */
+@media(max-width:560px){.mast-in>.kicker,.mast-top .kicker{display:none}}
