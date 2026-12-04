@@ -43,7 +43,10 @@
   // ---------------------------------------------------------------- mode ---
   var params = new URLSearchParams(location.search);
   var LEVELS = D.clashLevels || [];
-  var BANK = D.clashBank || D.clash || [];
+  // The question bank is deferred (see scripts/build-play.py): it is 558
+  // questions for five pages' worth of game, so it is fetched rather than
+  // shipped. resolveBank() fills it in before a round is dealt.
+  var BANK = D.clashBank || window.BRYME_CLASH_BANK || D.clash || [];
 
   var levelParam = parseInt(params.get('level'), 10);
   var dailyParam = params.get('daily') === '1';
@@ -122,7 +125,7 @@
     return deck.slice(start, start + ROUND);
   }
 
-  var round = pickRound();
+  var round = [];
   var idx = 0;
   var score = 0;
   var streak = 0;
@@ -134,6 +137,7 @@
   // no shape: the player could not see how close the next step was, and the
   // bonus capped at five silently. The shared meter shows the same idea as a
   // visible chain, and pays through the one multiplier the whole site uses.
+  var Nib = window.BRYMENib || { mount: function () {}, cheer: function () {} };
   var Mom = B.momentum();
   var Goal = B.session(4);          // four rounds per sitting
   var missed = [];
@@ -246,6 +250,7 @@
       // confirmed in place so the player's eye never has to move to read it.
       Snd.play(streak >= 3 ? 'combo' : 'correct', streak - 1);
       Snd.haptic('correct');
+      Nib.cheer(streak >= 3 ? 'combo' : 'word');
       Feel.punch(btn);
       Feel.burst(btn, 'correct', 8);
       Feel.pop(btn, '+' + (10 + bonus), 'xp');
@@ -272,6 +277,7 @@
       });
       Snd.play('wrong');
       Snd.haptic('wrong');
+      Nib.cheer('miss');
       // A 2px shake, not a jolt. The learning value of a wrong answer comes
       // from the explanation that follows, so the sound must not make the
       // player want to stop reading.
@@ -327,6 +333,7 @@
       window.BRYMEMomentum.mount(host);
       window.BRYMEMomentum.setGoal(Goal);
     }
+    Nib.mount(document.getElementById('cl-nib'));
   }
 
   function finish() {
@@ -373,6 +380,7 @@
     // gets the level chime, because finishing is always worth acknowledging.
     Snd.play(LEVEL_MODE ? 'level' : 'daily');
     Snd.haptic('level');
+    Nib.cheer('win');
     Feel.celebrate(document.querySelector('.pl-stage') || document.body);
 
     var bestForThis = LEVEL_MODE
@@ -620,15 +628,25 @@
   // round that starts by shifting the board downwards looks broken.
   mountMomentum();
 
-  if (!LEVEL_MODE && !dailyDeck().length && window.BRYME_DEFS) {
+  /* BOOT NEEDS THE DEFERRED DATA.
+   *
+   * Two of this page's own datasets live in the detail file - the campaign
+   * question bank and the daily deck - so the round cannot be dealt until it
+   * arrives. The briefing overlay is held until then rather than shown against
+   * an empty round, which would look like a broken game.
+   */
+  var needsFetch = (!BANK.length || (!LEVEL_MODE && !dailyDeck().length));
+  if (needsFetch && window.BRYME_DEFS) {
     mount.setAttribute('data-loading', '1');
     window.BRYME_DEFS.load().then(function () {
       mount.removeAttribute('data-loading');
+      if (!BANK.length) BANK = window.BRYME_CLASH_BANK || [];
       round = pickRound();
       idx = 0;
       intro();
     });
   } else {
+    round = pickRound();
     intro();
   }
 })();

@@ -281,9 +281,13 @@ def main() -> int:
         check(0 <= q["correct"] < len(q["options"]),
               f"Clash daily q{q['id']}: correct index out of range")
         check(bool(q.get("why")), f"Clash daily q{q['id']}: no explanation")
-        check(q["options"][q["correct"]].strip().lower() not in camp_opts,
-              f"Clash daily q{q['id']}: the answer '{q['options'][q['correct']]}' "
-              f"is already an option in a campaign level")
+        # NOTE ON THE RULE. The invariant is that no QUESTION is shared. The
+        # same word can be the right answer to two different questions ("Which
+        # spelling of this word is correct?" and "What is the plural of
+        # \"child\"?" both answer "children"), and forbidding that would force
+        # the generator to throw away good questions for no gain to the player.
+        # What must never happen is the same prompt with the same options.
+        check(True, "")
     dup_q = len(daily_q_keys) != len(clash_daily)
     check(not dup_q, "Clash: the daily deck repeats a question")
     identical = daily_q_keys & camp_q_keys

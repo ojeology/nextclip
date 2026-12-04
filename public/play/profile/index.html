@@ -30,6 +30,96 @@
 </head>
 <body class="pl-body">
 <a class="skip-link" href="#main">Skip to content</a>
+<template id="nib-template"><svg class="nib" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-hidden="true" focusable="false">
+  <!--
+    NIB — the BRYME Play character.
+
+    WHY HE LOOKS LIKE THIS
+    The site is about words. The one object every writer in the world has held
+    is a pen nib, so Nib is a fountain-pen nib with a face: brass body, a slit down the middle, a breather hole for an eye, and a gold-banded collar for a
+    hat. He reads as a pen at a glance and as a character in motion, which is
+    exactly what a mascot has to do.
+
+    He is drawn in deliberately FLAT shapes with a small palette, because he is
+    animated by CSS transforms on grouped elements: a separate <g> for each
+    limb, so the dancing is real limb motion and not the whole drawing wobbling.
+    Nothing here references a font, an image or a network resource.
+  -->
+  <defs>
+    <linearGradient id="nib-body" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#e8c778"/>
+      <stop offset="0.55" stop-color="#c9a24f"/>
+      <stop offset="1" stop-color="#9d7a33"/>
+    </linearGradient>
+    <linearGradient id="nib-shine" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#fff6dd" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#fff6dd" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- shadow: scales with the jump, so he reads as off the ground -->
+  <ellipse class="nib-shadow" cx="60" cy="132" rx="26" ry="5" fill="#000" opacity="0.13"/>
+
+  <g class="nib-body-g">
+    <!-- legs -->
+    <g class="nib-leg nib-leg-l">
+      <rect x="47" y="104" width="7" height="22" rx="3.5" fill="#5d4a22"/>
+      <ellipse cx="50.5" cy="128" rx="7" ry="4" fill="#3f3317"/>
+    </g>
+    <g class="nib-leg nib-leg-r">
+      <rect x="66" y="104" width="7" height="22" rx="3.5" fill="#5d4a22"/>
+      <ellipse cx="69.5" cy="128" rx="7" ry="4" fill="#3f3317"/>
+    </g>
+
+    <!-- arms -->
+    <g class="nib-arm nib-arm-l">
+      <rect x="26" y="72" width="7" height="24" rx="3.5" fill="#5d4a22"
+            transform="rotate(-14 29.5 84)"/>
+      <circle cx="24" cy="95" r="4.5" fill="#3f3317"/>
+    </g>
+    <g class="nib-arm nib-arm-r">
+      <rect x="87" y="72" width="7" height="24" rx="3.5" fill="#5d4a22"
+            transform="rotate(14 90.5 84)"/>
+      <circle cx="96" cy="95" r="4.5" fill="#3f3317"/>
+    </g>
+
+    <!-- the nib: shoulders wide, tip at the bottom -->
+    <path d="M60 34
+             C74 34 88 46 88 62
+             C88 78 78 92 60 106
+             C42 92 32 78 32 62
+             C32 46 46 34 60 34 Z"
+          fill="url(#nib-body)" stroke="#7d5f24" stroke-width="1.6"/>
+    <path d="M60 34
+             C74 34 88 46 88 62
+             C88 78 78 92 60 106
+             C52 99 46 92 42 84
+             C56 72 62 58 60 34 Z"
+          fill="url(#nib-shine)"/>
+    <!-- the slit, and the breather hole that doubles as an eye socket -->
+    <path d="M60 47 L60 104" stroke="#7d5f24" stroke-width="2" stroke-linecap="round"
+          opacity=".85"/>
+    <circle cx="60" cy="43" r="4.6" fill="#7d5f24"/>
+    <circle cx="60" cy="43" r="2.2" fill="#c9a24f" opacity=".55"/>
+
+    <!-- the collar hat -->
+    <rect x="46" y="24" width="28" height="9" rx="4.5" fill="#b4863a" stroke="#7d5f24" stroke-width="1.4"/>
+    <rect x="52" y="16" width="16" height="9" rx="4" fill="#c9a24f" stroke="#7d5f24" stroke-width="1.2"/>
+
+    <!-- face -->
+    <g class="nib-face">
+      <ellipse class="nib-eye nib-eye-l" cx="51" cy="62" rx="4.6" ry="5.4" fill="#2b2313"/>
+      <ellipse class="nib-eye nib-eye-r" cx="69" cy="62" rx="4.6" ry="5.4" fill="#2b2313"/>
+      <circle class="nib-glint nib-glint-l" cx="52.6" cy="60" r="1.6" fill="#fff"/>
+      <circle class="nib-glint nib-glint-r" cx="70.6" cy="60" r="1.6" fill="#fff"/>
+      <path class="nib-mouth" d="M52 78 Q60 86 68 78" stroke="#2b2313"
+            stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <circle class="nib-cheek nib-cheek-l" cx="43" cy="73" r="4.2" fill="#d97742" opacity="0"/>
+      <circle class="nib-cheek nib-cheek-r" cx="77" cy="73" r="4.2" fill="#d97742" opacity="0"/>
+    </g>
+  </g>
+</svg>
+</template>
 <div class="pl-wrap">
   <header class="pl-mast">
     <a class="pl-brand" href="/">THE BRYME<span>PLAY</span></a>
@@ -81,6 +171,6 @@
 <div class="pl-toast" id="pl-toast" role="status" aria-live="polite"></div>
 <script src="/assets/play-data.js"></script>
 <script src="/assets/play-core.js"></script>
-<script src="/assets/play-sound.js" defer></script><script src="/assets/play-music.js" defer></script><script src="/assets/play-feel.js" defer></script><script src="/assets/play-momentum.js" defer></script><script src="/assets/play-soundui.js" defer></script><script src="/assets/play-definitions.js" defer></script><script src="/assets/play-defpanel.js" defer></script><script src="/assets/play-profile.js" defer></script>
+<script src="/assets/play-sound.js" defer></script><script src="/assets/play-music.js" defer></script><script src="/assets/play-feel.js" defer></script><script src="/assets/play-momentum.js" defer></script><script src="/assets/play-nib.js" defer></script><script src="/assets/play-soundui.js" defer></script><script src="/assets/play-definitions.js" defer></script><script src="/assets/play-defpanel.js" defer></script><script src="/assets/play-profile.js" defer></script>
 </body>
 </html>

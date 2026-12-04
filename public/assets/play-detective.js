@@ -108,6 +108,7 @@
   // guess costs an attempt inside the puzzle, and breaking a combo on top of
   // that would punish the same mistake twice. The chain breaks when a puzzle is
   // finished unsolved, which is the honest boundary.
+  var Nib = window.BRYMENib || { mount: function () {}, cheer: function () {} };
   var Mom = B.momentum();
   var Goal = B.session(5);
   function mountMomentum() {
@@ -116,6 +117,7 @@
       window.BRYMEMomentum.mount(host);
       window.BRYMEMomentum.setGoal(Goal);
     }
+    Nib.mount(document.getElementById('dt-nib'));
   }
 
   var solved = LEVEL_MODE ? false : !!(today && today.solved);
@@ -423,6 +425,7 @@
       // distinct from the Connect level chime so each game keeps a personality.
       Snd.play(LEVEL_MODE ? 'level' : 'daily');
       Snd.haptic('level');
+      Nib.cheer('win');
       var solvedEl = document.getElementById('dt-result') || document.body;
       Feel.celebrate(document.querySelector('.pl-stage') || document.body);
       Feel.pop(solvedEl, '+' + result.xp + ' XP', 'gold');
@@ -442,11 +445,13 @@
         // player. A harsh failure sound measurably reduces return visits.
         Snd.play('wrong');
         Snd.haptic('wrong');
+        Nib.cheer('miss');
         reveal(false);
       } else {
         render();
         Snd.play('wrong');
         Snd.haptic('wrong');
+        Nib.cheer('miss');
         if (input) {
           input.classList.remove('shake');
           void input.offsetWidth;

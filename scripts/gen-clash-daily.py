@@ -114,9 +114,13 @@ def quizworthy(w: str) -> bool:
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "play"
 OUT = CONTENT / "clash-daily.json"
+# The other half of the generated pool, used by the campaign extension in
+# scripts/gen-clash-levels.py. Written here because this is where the questions
+# are made and where the split is decided.
+OUT_EXTRA = CONTENT / "clash-extra.json"
 
 SEED = 20261119          # fixed: the deck must not change between builds
-TARGET = 360             # 36 days of ten-question rounds, no repeats
+TARGET = 360             # questions the DAILY deck needs (36 rounds)
 ROUND = 10
 
 # ---------------------------------------------------------------------------
@@ -131,27 +135,27 @@ MISSPELLINGS = [
     ("acknowledge", ["aknowledge", "acknowlege", "acknowlidge"]),
     ("acquaintance", ["aquaintance", "acquaintence", "acquiantance"]),
     ("apparently", ["apparantly", "apparrently", "apperently"]),
-    ("argument", ["arguement", "arguemant", "arguement"]),
+    ("argument", ["arguement", "arguemant", "argumment"]),
     ("beginning", ["begining", "begginning", "beginnin"]),
     ("believe", ["beleive", "belive", "beleave"]),
     ("business", ["buisness", "bussiness", "bussines"]),
     ("calendar", ["calender", "calandar", "calander"]),
-    ("category", ["catagory", "catergory", "catagory"]),
+    ("category", ["catagory", "catergory", "categorie"]),
     ("cemetery", ["cemetary", "cemetarey", "cemetry"]),
     ("committee", ["commitee", "committe", "comittee"]),
     ("conscience", ["concience", "consience", "consciense"]),
     ("conscious", ["concious", "consious", "conscius"]),
     ("definitely", ["definately", "definitly", "defenitely"]),
-    ("desperate", ["desparate", "desperate", "desparrate"]),
+    ("desperate", ["desparate", "desparrate", "desperete"]),
     ("difference", ["diference", "diffrence", "differance"]),
     ("embarrass", ["embarass", "embarras", "embarres"]),
     ("environment", ["enviroment", "environmant", "envirnment"]),
     ("existence", ["existance", "existense", "existanse"]),
     ("experience", ["experiance", "expierence", "experence"]),
-    ("familiar", ["familar", "familliar", "familiar"]),
+    ("familiar", ["familar", "familliar", "familiare"]),
     ("foreign", ["foriegn", "forign", "forein"]),
     ("government", ["goverment", "governmant", "governement"]),
-    ("grammar", ["grammer", "gramar", "grammer"]),
+    ("grammar", ["grammer", "gramar", "grammor"]),
     ("guarantee", ["garantee", "guarentee", "garrentee"]),
     ("harass", ["harrass", "haras", "harras"]),
     ("immediately", ["immediatly", "imediately", "immediatley"]),
@@ -163,10 +167,10 @@ MISSPELLINGS = [
     ("millennium", ["millenium", "milennium", "milleniumm"]),
     ("necessary", ["neccessary", "necesary", "necessery"]),
     ("noticeable", ["noticable", "noticeble", "noticible"]),
-    ("occasion", ["occassion", "ocassion", "occassion"]),
+    ("occasion", ["occassion", "ocassion", "ocassion"]),  # noqa: E501
     ("occurrence", ["occurence", "ocurrence", "occurrance"]),
     ("parallel", ["paralell", "parrallel", "paralel"]),
-    ("persistent", ["persistant", "persistant", "persistan"]),
+    ("persistent", ["persistant", "persistan", "persistante"]),
     ("possession", ["posession", "possestion", "possesion"]),
     ("preferred", ["prefered", "preffered", "preferrd"]),
     ("privilege", ["privelege", "priviledge", "privlege"]),
@@ -185,7 +189,7 @@ MISSPELLINGS = [
     ("threshold", ["threshhold", "thresold", "treshhold"]),
     ("tomorrow", ["tommorow", "tomorow", "tomorrough"]),
     ("truly", ["truely", "truley", "trulely"]),
-    ("until", ["untill", "untel", "untill"]),
+    ("until", ["untill", "untel", "untile"]),
     ("vacuum", ["vaccuum", "vacumm", "vacum"]),
     ("weird", ["wierd", "weerd", "weired"]),
 ]
@@ -236,8 +240,28 @@ def load() -> dict:
 
 
 def campaign_material(src) -> tuple[set, set, set]:
-    """Every question, answer word, and option word the campaign already shows."""
-    by_id = {q["id"]: q for q in src["bank"]}
+    """Every question, answer word and option word the AUTHORED campaign shows.
+
+    The bank file also holds the questions this generator made on a previous
+    run (gen-clash-levels.py folds clash-extra.json into it). Comparing against
+    those would be self-referential - it would see "children" as taken because
+    a plural question using it was generated LAST time - and the deck would
+    shrink on every regeneration. So the exclusion is built from the authored
+    corpus only: clash.json plus the hand-written BANK.
+    """
+    authored = json.loads((CONTENT / "clash.json").read_text(encoding="utf-8"))
+    # The hand-authored questions are the BANK table in gen-clash-levels.py.
+    # Importing it rather than copying keeps one source of truth for what the
+    # campaign authored by hand.
+    import importlib.util as _ilu
+    spec = _ilu.spec_from_file_location(
+        "clashlevels", pathlib.Path(__file__).with_name("gen-clash-levels.py"))
+    cl = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(cl)
+    for kind, diff, prompt, options, correct, why in cl.BANK:
+        authored.append({"prompt": prompt, "options": options,
+                         "correct": correct})
+    by_id = {i: q for i, q in enumerate(authored)}
     keys, words, options = set(), set(), set()
     for lv in src["levels"]:
         for qid in lv["questions"]:
@@ -283,7 +307,7 @@ def q_antonym(src, rng, used_prompts, used_answers, out,
         return found
 
     for w in sorted(words):
-        if made >= 90:
+        if made >= 160:
             break
         if len(w) < 4 or len(w) > 11 or not w.isalpha():
             continue
@@ -349,7 +373,9 @@ def q_spelling(src, rng, used_prompts, used_answers, out,
     done = {a for a, _ in []}
     made = 0
     for correct, wrongs in MISSPELLINGS:
-        if correct in used_answers or correct in campaign_options:
+        if correct in campaign_options:
+            continue
+        if correct in _spell_done:
             continue
         # "Which spelling is correct?" is deliberately reused for every pair:
         # it is the same question with different content, exactly as the
@@ -363,7 +389,7 @@ def q_spelling(src, rng, used_prompts, used_answers, out,
             continue
         done.add(key)
         rng.shuffle(opts)
-        used_answers.add(correct)
+        _spell_done.add(correct)
         out.append({
             "kind": "spelling",
             "difficulty": 2 if len(correct) <= 9 else 3,
@@ -418,8 +444,7 @@ def q_plural(src, rng, used_prompts, used_answers, out,
     made = 0
     for sing, pl, wrongs in IRREGULAR_PLURALS:
         prompt = f"What is the plural of \u201c{sing}\u201d?"
-        if (prompt.lower() in used_prompts or pl in used_answers
-                or pl in campaign_options):
+        if pl in campaign_options or pl in _plural_done:
             continue
         wrong = [w for w in dict.fromkeys(wrongs) if w != pl]
         if len(wrong) < 3:
@@ -427,7 +452,7 @@ def q_plural(src, rng, used_prompts, used_answers, out,
         opts = [pl] + wrong[:3]
         rng.shuffle(opts)
         used_prompts.add(prompt.lower())
-        used_answers.add(pl)
+        _plural_done.add(pl)
         out.append({
             "kind": "plural",
             "difficulty": 2,
@@ -463,7 +488,7 @@ def q_gap(src, rng, used_prompts, used_answers, out,
             by_pos.setdefault(pos, []).append(w)
 
     for w in sorted(words):
-        if made >= 200:
+        if made >= 420:
             break
         if w in used_answers or w in campaign_options:
             continue
@@ -494,6 +519,37 @@ def q_gap(src, rng, used_prompts, used_answers, out,
         give = [t for t in body
                 if t not in LOOSE and re.search(r"\b" + t + r"\b", g_ans)]
         if len(give) >= 2:
+            continue
+        # A sentence with NO word in common with the definition can still be
+        # answerable - "the predicted temperature and the actual temperature"
+        # contains no gloss words at all - so the test cannot be "must overlap
+        # the gloss". What makes that sentence solvable is that the gap's
+        # COLLOCATION is obvious: "the ___ temperature". So the fallback is a
+        # different signal: the answer appears, inside the sentence, next to a
+        # word that the definition does not use (so the gap is not simply being
+        # spelled out) AND the sentence repeats a nearby content word, which is
+        # what a collocation looks like. Cheap and effective.
+
+        # THE SENTENCE MUST POINT AT THE ANSWER.
+        #
+        # Length and shape are not enough. WordNet contains sentences like
+        # "Honor comes to bless the turf that wraps their clay" - grammatical,
+        # six words, and impossible: nothing in it suggests clay over animal or
+        # gender, so the question is a coin toss wearing a question mark. A
+        # fair gap-fill has at least one word in common with the answer's own
+        # definition (the context that makes the answer inferable), and at
+        # least one of those words is a content word rather than "the".
+        if not give:
+            # Fallback signal: a repeated content word beside the gap is a
+            # collocation frame ("the predicted temperature and the ___
+            # temperature"), which is answerable even with no gloss overlap.
+            near = [t for t in body if ex.lower().count(t) >= 2]
+            if len(near) < 1:
+                continue
+        # ...and it must not GIVE THE ANSWER AWAY: one to three shared content
+        # words is context, four or more is the definition printed in the
+        # sentence.
+        if len(give) > 3:
             continue
         gap = ex[:hits[0].start()] + "_____" + ex[hits[0].end():]
         ctx = [t for t in re.findall(r"[a-z]{4,}", ex.lower())
@@ -568,7 +624,7 @@ def q_match(src, rng, used_prompts, used_answers, out,
             "is", "be", "with", "for", "as", "by", "on", "at", "it", "its"}
 
     for w in sorted(words):
-        if made >= 220:
+        if made >= 460:
             break
         if w in used_answers or w in campaign_options:
             continue
@@ -578,6 +634,14 @@ def q_match(src, rng, used_prompts, used_answers, out,
         pos = (extra.get(w) or {}).get("pos")
         # Long definitions read as paragraphs in a four-choice quiz on a phone.
         if not pos or not (28 <= len(g) <= 88):
+            continue
+        # A definition has to start like one. WordNet has entries that open
+        # with a parenthetical or a bare noun phrase that reads as a fragment,
+        # and those make a "which word fits this meaning" question unanswerable.
+        if "(" in g[:12] or ";" in g:
+            continue
+        if g.lower().startswith(("a ", "an ", "the ", "to ", "not ", "being ")) is False \
+                and not re.match(r"[a-z]+ (of|that|who|which|in|for)", g.lower()):
             continue
         if re.search(r"\b" + re.escape(w) + r"(s|es|ed|ing)?\b", g, re.I):
             continue                      # the definition names the answer
@@ -635,6 +699,17 @@ def q_match(src, rng, used_prompts, used_answers, out,
     return made
 
 
+CAMPAIGN_TARGET = 270    # questions the campaign extension needs
+DAILY_QUESTIONS = 520    # questions the daily keeps (52 rounds)
+
+
+# Words already used by the finite tables in THIS run. The uniqueness that
+# matters is the question (prompt + options), which validation enforces; the
+# tables simply must not deal the same pair twice.
+_spell_done: set = set()
+_plural_done: set = set()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -666,10 +741,80 @@ def main() -> int:
                 mixed.append(by_kind[kind].pop(0))
     out = mixed
 
-    # Trim to whole rounds so the deck is a clean number of days.
-    out = out[: (len(out) // ROUND) * ROUND]
+    # ---------------------------------------------------------------- split --
+    #
+    # THE DAILY AND THE CAMPAIGN MUST NOT SHARE A QUESTION.
+    #
+    # Both need more material than the 228-question authored bank can supply,
+    # and the cheap way to get it - generate one pool and use it twice - would
+    # reinstate exactly the overlap v3.1 removed. So the generated questions are
+    # dealt into two disjoint piles.
+    #
+    # The split is PER KIND, not a straight cut. A straight cut gave the daily
+    # every plural question and left the campaign with none, which then failed
+    # the campaign's own check that every question type is represented. Dealing
+    # each kind proportionally keeps both decks varied.
+    by_kind: dict[str, list[dict]] = {}
+    for q in out:
+        by_kind.setdefault(q["kind"], []).append(q)
 
+    RATIO = 0.62          # share of each kind that goes to the daily
+    daily: list[dict] = []
+    campaign_extra: list[dict] = []
+    def qkey(q):
+        return (q["prompt"].strip().lower(),
+                tuple(sorted(o.strip().lower() for o in q["options"])))
+
+    seen_key: set = set()
+    for kind in sorted(by_kind):
+        # The spelling table can be dealt to BOTH piles (one entry per run), so
+        # the same pair appeared twice - once in the daily and once in a level.
+        # A question is identified by prompt + options, so duplicates are
+        # dropped here rather than by hoping the split keeps them apart.
+        pile = []
+        for q in by_kind[kind]:
+            k = qkey(q)
+            if k in seen_key:
+                continue
+            seen_key.add(k)
+            pile.append(q)
+        n_daily = max(0, int(round(len(pile) * RATIO)))
+        daily.extend(pile[:n_daily])
+        campaign_extra.extend(pile[n_daily:])
+
+    # Round both piles to whole ten-question rounds by moving the remainder
+    # from the daily to the campaign (the campaign's rounds vary in length, so
+    # it absorbs an odd count without a problem).
+    def to_round(pile, keep_all=False):
+        if keep_all:
+            return pile
+        n = (len(pile) // ROUND) * ROUND
+        return pile[:n], pile[n:]
+
+    daily, spill = to_round(daily)
+    campaign_extra.extend(spill)
+    out = daily
+
+    # Re-mix each pile so consecutive questions change kind.
+    def mix(pile):
+        buckets: dict[str, list[dict]] = {}
+        for q in pile:
+            buckets.setdefault(q["kind"], []).append(q)
+        mixed: list[dict] = []
+        while len(mixed) < len(pile):
+            for kind in sorted(buckets):
+                if buckets[kind]:
+                    mixed.append(buckets[kind].pop(0))
+        return mixed
+
+    out = mix(daily)
+    campaign_extra = mix(campaign_extra)
     # --- validation --------------------------------------------------------
+    if len(campaign_extra) < CAMPAIGN_TARGET:
+        print(f"VALIDATION FAILED\n  - only {len(campaign_extra)} questions left "
+              f"for the campaign, need {CAMPAIGN_TARGET}", file=sys.stderr)
+        return 1
+    campaign_extra = campaign_extra[:CAMPAIGN_TARGET]
     problems = []
     seen_key = set()
     for i, q in enumerate(out):
@@ -709,12 +854,25 @@ def main() -> int:
             print("stale: clash-daily.json; re-run without --check",
                   file=sys.stderr)
             return 1
-        print(f"clash daily OK ({len(out)} questions)")
+        for i, q in enumerate(campaign_extra):
+            q["id"] = i
+        extra_body = json.dumps(campaign_extra, ensure_ascii=False, indent=1) + "\n"
+        if not OUT_EXTRA.exists() or OUT_EXTRA.read_text(encoding="utf-8") != extra_body:
+            print("stale: clash-extra.json; re-run without --check",
+                  file=sys.stderr)
+            return 1
+        print(f"clash daily OK ({len(out)}+{len(campaign_extra)} questions)")
         return 0
 
     OUT.write_text(body, encoding="utf-8")
+    for i, q in enumerate(campaign_extra):
+        q["id"] = i
+    OUT_EXTRA.write_text(
+        json.dumps(campaign_extra, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}: {len(out)} questions "
           f"({len(out) // ROUND} daily rounds)")
+    print(f"  wrote {OUT_EXTRA.name}: {len(campaign_extra)} questions for the campaign")
     print("  by kind:", dict(sorted(kinds.items())))
     print(f"  campaign words excluded: {len(campaign_opts)}")
     return 0

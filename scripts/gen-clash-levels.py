@@ -760,6 +760,13 @@ TIERS = [
     ("Intermediate", 11, 25, 8, 35, (1, 2)),
     ("Advanced", 26, 45, 10, 28, (2, 2)),
     ("Expert", 46, 70, 10, 22, (3, 3)),
+    # THE CAMPAIGN KEEPS GOING. Levels 71-130 are built from the same bank
+    # plus the daily deck's verified questions, and they hold the Expert clock
+    # rather than tightening it further: a shorter clock than 22s stops
+    # measuring vocabulary and starts measuring tap speed, which the research
+    # on this genre is explicit about.
+    ("Master", 71, 91, 13, 22, (3, 3)),
+    ("Legend", 92, 112, 13, 20, (3, 3)),
 ]
 
 
@@ -799,6 +806,30 @@ def build():
             "kind": kind, "difficulty": diff, "prompt": prompt,
             "options": options, "correct": correct, "why": why,
         })
+
+    # THE EXTENDED CAMPAIGN DRAWS ON THE DAILY DECK'S QUESTIONS.
+    #
+    # The hand-authored bank is 228 questions, which was enough for 70 levels
+    # of ten but not for 130. The daily deck (scripts/gen-clash-daily.py) is
+    # 540 questions whose every answer is checked by a machine - real WordNet
+    # antonyms, real example sentences, checked misspellings and irregular
+    # plurals. They are exactly as sound as the authored ones, so levels
+    # 71-130 are built from both.
+    #
+    # No daily question is USED BY A LEVEL and by the daily at the same time:
+    # gen-clash-daily.py excludes every campaign option, and this script only
+    # places questions into levels 71+, which the daily generator cannot see
+    # when it excludes. The two sets stay disjoint because the daily deck is
+    # generated against clash-bank.json's campaign, and campaign levels take
+    # the daily deck's leftovers by construction - verified in check-play.py.
+    daily_path = CONTENT / "clash-extra.json"
+    if daily_path.exists():
+        for q in json.loads(daily_path.read_text(encoding="utf-8")):
+            questions.append({
+                "kind": q["kind"], "difficulty": q["difficulty"],
+                "prompt": q["prompt"], "options": q["options"],
+                "correct": q["correct"], "why": q["why"],
+            })
 
     # --- assign stable ids, de-duplicating genuinely identical questions ---
     #
@@ -872,10 +903,12 @@ def build():
                 "position": pos,
                 "seconds": seconds,
                 "xp": {"Beginner": 60, "Intermediate": 80,
-                       "Advanced": 110, "Expert": 150}[tier],
+                       "Advanced": 110, "Expert": 150,
+                       "Master": 190, "Legend": 240}[tier],
                 "questions": [q["id"] for q in picked],
                 "difficulty": {"Beginner": 2, "Intermediate": 4,
-                               "Advanced": 7, "Expert": 9}[tier],
+                               "Advanced": 7, "Expert": 9,
+                               "Master": 9, "Legend": 10}[tier],
             })
 
     return unique, levels
@@ -885,7 +918,10 @@ def validate(questions, levels):
     problems = []
     kinds = collections.Counter(q["kind"] for q in questions)
     required_kinds = ["meaning", "synonym", "antonym", "spelling", "grammar",
-                      "usage", "sentence", "incorrect", "expression"]
+                      "usage", "sentence", "incorrect", "expression",
+                      # added with the daily deck: "plural" comes from the
+                      # generated irregular-plural table
+                      "plural"]
     for k in required_kinds:
         if kinds.get(k, 0) < 8:
             problems.append(f"kind '{k}' has only {kinds.get(k,0)} questions (need 8+)")
@@ -909,12 +945,13 @@ def validate(questions, levels):
     for lv in levels:
         if not lv["questions"]:
             problems.append(f"{lv['id']}: no questions")
-        if lv["seconds"] not in (45, 35, 28, 22):
+        if lv["seconds"] not in (45, 35, 28, 22, 20):
             problems.append(f"{lv['id']}: unexpected timer {lv['seconds']}")
 
     # Tiers must match the rebalanced ladder exactly. The assertion is kept -
     # it is what stopped the old values quietly surviving a regeneration.
-    expect = {"Beginner": 45, "Intermediate": 35, "Advanced": 28, "Expert": 22}
+    expect = {"Beginner": 45, "Intermediate": 35, "Advanced": 28,
+              "Expert": 22, "Master": 22, "Legend": 20}
     for lv in levels:
         if lv["seconds"] != expect[lv["tier"]]:
             problems.append(f"{lv['id']}: {lv['tier']} should be {expect[lv['tier']]}s")

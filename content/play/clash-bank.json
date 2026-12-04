@@ -3190,5 +3190,3785 @@
   "correct": 0,
   "why": "States the problem and the ask in one sentence. The others hedge until the reader cannot tell what is being requested.",
   "id": 227
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “junior”?",
+  "options": [
+   "Annoying",
+   "Senior",
+   "Address",
+   "Term"
+  ],
+  "correct": 1,
+  "why": "“senior” is the opposite of “junior”. The others describe junior, which is why they tempt.",
+  "id": 228
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the feeling of being bored by something tedious”",
+  "options": [
+   "Decline",
+   "Cost",
+   "Boredom",
+   "Fairy"
+  ],
+  "correct": 2,
+  "why": "“boredom” (noun): the feeling of being bored by something tedious",
+  "id": 229
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “appendix”?",
+  "options": [
+   "Appendices",
+   "Appendexes",
+   "Appendicies",
+   "Appendixes"
+  ],
+  "correct": 0,
+  "why": "“appendix” → “appendices”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 230
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Persistante",
+   "Persistent",
+   "Persistant",
+   "Persistan"
+  ],
+  "correct": 1,
+  "why": "“persistent” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 231
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Early peoples passed on plant and animal _____ through legend.”",
+  "options": [
+   "Making",
+   "Buzz",
+   "Lore",
+   "Wish"
+  ],
+  "correct": 2,
+  "why": "“lore” (noun) is the word the sentence was built around: Early peoples passed on plant and animal lore through legend.",
+  "id": 232
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “keep”?",
+  "options": [
+   "Lose",
+   "Living",
+   "Financial",
+   "Support"
+  ],
+  "correct": 0,
+  "why": "“lose” is the opposite of “keep”. The others describe keep, which is why they tempt.",
+  "id": 233
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “one of the administrative divisions of a large city”",
+  "options": [
+   "District",
+   "Large",
+   "Forest",
+   "Borough"
+  ],
+  "correct": 3,
+  "why": "“borough” (noun): one of the administrative divisions of a large city",
+  "id": 234
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “index”?",
+  "options": [
+   "Indecies",
+   "Indexes",
+   "Indices",
+   "Indice"
+  ],
+  "correct": 2,
+  "why": "“index” → “indices”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 235
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Posession",
+   "Possesion",
+   "Possestion",
+   "Possession"
+  ],
+  "correct": 3,
+  "why": "“possession” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 236
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “In Paris the subway system is called the `_____' and in London it is called the `tube' or the `underground'.”",
+  "options": [
+   "Burning",
+   "Need",
+   "Metro",
+   "Spawn"
+  ],
+  "correct": 2,
+  "why": "“metro” (noun) is the word the sentence was built around: In Paris the subway system is called the `metro' and in London it is called the `tube' or the `underground'.",
+  "id": 237
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “lady”?",
+  "options": [
+   "Name",
+   "Woman",
+   "Lord",
+   "Madam"
+  ],
+  "correct": 2,
+  "why": "“lord” is the opposite of “lady”. The others describe lady, which is why they tempt.",
+  "id": 238
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a Russian or Polish soup usually containing beet juice as a foundation”",
+  "options": [
+   "Borsch",
+   "Cabal",
+   "Fish",
+   "Collins"
+  ],
+  "correct": 0,
+  "why": "“borsch” (noun): a Russian or Polish soup usually containing beet juice as a foundation",
+  "id": 239
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “leaf”?",
+  "options": [
+   "Leavies",
+   "Leafes",
+   "Leaves",
+   "Leafs"
+  ],
+  "correct": 2,
+  "why": "“leaf” → “leaves”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 240
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Preferred",
+   "Prefered",
+   "Preffered",
+   "Preferrd"
+  ],
+  "correct": 0,
+  "why": "“preferred” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 241
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “He wanted to feel a _____ of something bigger than himself.”",
+  "options": [
+   "Beacon",
+   "Motto",
+   "Safari",
+   "Part"
+  ],
+  "correct": 3,
+  "why": "“part” (noun) is the word the sentence was built around: He wanted to feel a part of something bigger than himself.",
+  "id": 242
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “leave”?",
+  "options": [
+   "Time",
+   "During",
+   "Arrive",
+   "Period"
+  ],
+  "correct": 2,
+  "why": "“arrive” is the opposite of “leave”. The others describe leave, which is why they tempt.",
+  "id": 243
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the chest considered as the place where secret thoughts are kept”",
+  "options": [
+   "Side",
+   "Garden",
+   "Bosom",
+   "Blinds"
+  ],
+  "correct": 2,
+  "why": "“bosom” (noun): the chest considered as the place where secret thoughts are kept",
+  "id": 244
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “wolf”?",
+  "options": [
+   "Wolves",
+   "Wolve",
+   "Wolfes",
+   "Wolfs"
+  ],
+  "correct": 0,
+  "why": "“wolf” → “wolves”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 245
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Privelege",
+   "Privilege",
+   "Priviledge",
+   "Privlege"
+  ],
+  "correct": 1,
+  "why": "“privilege” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 246
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “Current through the _____ coil induces current in the secondary coil.”",
+  "options": [
+   "Caste",
+   "Primary",
+   "Middle",
+   "Graphics"
+  ],
+  "correct": 1,
+  "why": "“primary” (noun) is the word the sentence was built around: Current through the primary coil induces current in the secondary coil.",
+  "id": 247
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “left”?",
+  "options": [
+   "Near",
+   "Right",
+   "Direction",
+   "Location"
+  ],
+  "correct": 1,
+  "why": "“right” is the opposite of “left”. The others describe left, which is why they tempt.",
+  "id": 248
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a glass or plastic vessel used for storing drinks or other liquids”",
+  "options": [
+   "Bath",
+   "Bottle",
+   "Trainer",
+   "Wand"
+  ],
+  "correct": 1,
+  "why": "“bottle” (noun): a glass or plastic vessel used for storing drinks or other liquids",
+  "id": 249
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “thief”?",
+  "options": [
+   "Thiefes",
+   "Thieves",
+   "Thiefs",
+   "Thieve"
+  ],
+  "correct": 1,
+  "why": "“thief” → “thieves”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 250
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Professinal",
+   "Professional",
+   "Proffesional",
+   "Profesional"
+  ],
+  "correct": 1,
+  "why": "“professional” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 251
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “In Paris the _____ system is called the `metro' and in London it is called the `tube' or the `underground'.”",
+  "options": [
+   "Homer",
+   "Subway",
+   "Busboy",
+   "Village"
+  ],
+  "correct": 1,
+  "why": "“subway” (noun) is the word the sentence was built around: In Paris the subway system is called the `metro' and in London it is called the `tube' or the `underground'.",
+  "id": 252
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “legal”?",
+  "options": [
+   "Accepted",
+   "Illegal",
+   "Upon",
+   "Official"
+  ],
+  "correct": 1,
+  "why": "“illegal” is the opposite of “legal”. The others describe legal, which is why they tempt.",
+  "id": 253
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a lady's bedroom or private sitting room”",
+  "options": [
+   "Boudoir",
+   "Storey",
+   "Seat",
+   "Fluid"
+  ],
+  "correct": 0,
+  "why": "“boudoir” (noun): a lady's bedroom or private sitting room",
+  "id": 254
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “shelf”?",
+  "options": [
+   "Shelfes",
+   "Shelfs",
+   "Shelves",
+   "Shelve"
+  ],
+  "correct": 2,
+  "why": "“shelf” → “shelves”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 255
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Pronuntiation",
+   "Pronunciaton",
+   "Pronunciation",
+   "Pronounciation"
+  ],
+  "correct": 2,
+  "why": "“pronunciation” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 256
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “In Paris the subway system is called the `metro' and in London it is called the `_____' or the `underground'.”",
+  "options": [
+   "Terminal",
+   "Tube",
+   "Leap",
+   "Damn"
+  ],
+  "correct": 1,
+  "why": "“tube” (noun) is the word the sentence was built around: In Paris the subway system is called the `metro' and in London it is called the `tube' or the `underground'.",
+  "id": 257
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “level”?",
+  "options": [
+   "Raise",
+   "Degree",
+   "Tier",
+   "Grade"
+  ],
+  "correct": 0,
+  "why": "“raise” is the opposite of “level”. The others describe level, which is why they tempt.",
+  "id": 258
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “any of the larger branches of a tree”",
+  "options": [
+   "Tree",
+   "Stump",
+   "Branch",
+   "Bough"
+  ],
+  "correct": 3,
+  "why": "“bough” (noun): any of the larger branches of a tree",
+  "id": 259
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “loaf”?",
+  "options": [
+   "Loafes",
+   "Loaves",
+   "Loave",
+   "Loafs"
+  ],
+  "correct": 1,
+  "why": "“loaf” → “loaves”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 260
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Recommand",
+   "Reccommend",
+   "Recomend",
+   "Recommend"
+  ],
+  "correct": 3,
+  "why": "“recommend” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 261
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “All veins except the pulmonary _____ carry unaerated blood.”",
+  "options": [
+   "Forty",
+   "Wares",
+   "Dressing",
+   "Vein"
+  ],
+  "correct": 3,
+  "why": "“vein” (noun) is the word the sentence was built around: All veins except the pulmonary vein carry unaerated blood.",
+  "id": 262
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “likely”?",
+  "options": [
+   "Chance",
+   "Being",
+   "Good",
+   "Unlikely"
+  ],
+  "correct": 3,
+  "why": "“unlikely” is the opposite of “likely”. The others describe likely, which is why they tempt.",
+  "id": 263
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a large smooth mass of rock detached from its place of origin”",
+  "options": [
+   "Shunt",
+   "Planet",
+   "Scree",
+   "Boulder"
+  ],
+  "correct": 3,
+  "why": "“boulder” (noun): a large smooth mass of rock detached from its place of origin",
+  "id": 264
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “half”?",
+  "options": [
+   "Halve",
+   "Halfs",
+   "Halves",
+   "Halfes"
+  ],
+  "correct": 2,
+  "why": "“half” → “halves”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 265
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Recieve",
+   "Receive",
+   "Receve",
+   "Recieive"
+  ],
+  "correct": 1,
+  "why": "“receive” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 266
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “_____ varieties of peas and tomatoes mature before most standard varieties.”",
+  "options": [
+   "Early",
+   "Mossy",
+   "Abroad",
+   "Jazzy"
+  ],
+  "correct": 0,
+  "why": "“early” (adjective) is the word the sentence was built around: Early varieties of peas and tomatoes mature before most standard varieties.",
+  "id": 267
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “limited”?",
+  "options": [
+   "Express",
+   "Limit",
+   "Unlimited",
+   "Bound"
+  ],
+  "correct": 2,
+  "why": "“unlimited” is the opposite of “limited”. The others describe limited, which is why they tempt.",
+  "id": 268
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an inlaid furniture decoration”",
+  "options": [
+   "Buffet",
+   "Bangle",
+   "Decor",
+   "Boule"
+  ],
+  "correct": 3,
+  "why": "“boule” (noun): an inlaid furniture decoration",
+  "id": 269
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “wife”?",
+  "options": [
+   "Wive",
+   "Wives",
+   "Wifes",
+   "Wifies"
+  ],
+  "correct": 1,
+  "why": "“wife” → “wives”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 270
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Repetition",
+   "Repetion",
+   "Repitition",
+   "Reppetition"
+  ],
+  "correct": 0,
+  "why": "“repetition” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 271
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The _____ could be settled by requiring public education for everyone.”",
+  "options": [
+   "Issue",
+   "Bowel",
+   "Floss",
+   "Architect"
+  ],
+  "correct": 0,
+  "why": "“issue” (noun) is the word the sentence was built around: The issue could be settled by requiring public education for everyone.",
+  "id": 272
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “loud”?",
+  "options": [
+   "Flash",
+   "Brassy",
+   "Soft",
+   "Tacky"
+  ],
+  "correct": 2,
+  "why": "“soft” is the opposite of “loud”. The others describe loud, which is why they tempt.",
+  "id": 273
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the quality of a substance that is able to rebound”",
+  "options": [
+   "Fuel",
+   "Rigour",
+   "Bounce",
+   "Layer"
+  ],
+  "correct": 2,
+  "why": "“bounce” (noun): the quality of a substance that is able to rebound",
+  "id": 274
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Schedule",
+   "Scheduel",
+   "Scheddule",
+   "Schedual"
+  ],
+  "correct": 0,
+  "why": "“schedule” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 275
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “Some people have little power to do good, and have _____ little strength to resist evil.”",
+  "options": [
+   "Extremely",
+   "Quietly",
+   "Likewise",
+   "Regularly"
+  ],
+  "correct": 2,
+  "why": "“likewise” (adverb) is the word the sentence was built around: Some people have little power to do good, and have likewise little strength to resist evil.",
+  "id": 276
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “lyric”?",
+  "options": [
+   "Language",
+   "Words",
+   "Dramatic",
+   "Text"
+  ],
+  "correct": 2,
+  "why": "“dramatic” is the opposite of “lyric”. The others describe lyric, which is why they tempt.",
+  "id": 277
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a person whose duty is to throw troublemakers out of a bar or public meeting”",
+  "options": [
+   "Lush",
+   "Bouncer",
+   "Child",
+   "Riots"
+  ],
+  "correct": 1,
+  "why": "“bouncer” (noun): a person whose duty is to throw troublemakers out of a bar or public meeting",
+  "id": 278
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Seperate",
+   "Seperete",
+   "Separate",
+   "Separete"
+  ],
+  "correct": 2,
+  "why": "“separate” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 279
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The _____ of points equidistant from a given point is a circle.”",
+  "options": [
+   "Decoy",
+   "Mercy",
+   "Locus",
+   "Junior"
+  ],
+  "correct": 2,
+  "why": "“locus” (noun) is the word the sentence was built around: The locus of points equidistant from a given point is a circle.",
+  "id": 280
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “major”?",
+  "options": [
+   "Officer",
+   "Minor",
+   "Military",
+   "Army"
+  ],
+  "correct": 1,
+  "why": "“minor” is the opposite of “major”. The others describe major, which is why they tempt.",
+  "id": 281
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a line determining the limits of an area”",
+  "options": [
+   "Heading",
+   "Delta",
+   "Patio",
+   "Bound"
+  ],
+  "correct": 3,
+  "why": "“bound” (noun): a line determining the limits of an area",
+  "id": 282
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Successful",
+   "Successfull",
+   "Sucessful",
+   "Succesful"
+  ],
+  "correct": 0,
+  "why": "“successful” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 283
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “majority”?",
+  "options": [
+   "Minority",
+   "Bulk",
+   "Property",
+   "Resulting"
+  ],
+  "correct": 0,
+  "why": "“minority” is the opposite of “majority”. The others describe majority, which is why they tempt.",
+  "id": 284
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the line or plane indicating the limit or extent of something”",
+  "options": [
+   "Boundary",
+   "Drive",
+   "Shaking",
+   "Coil"
+  ],
+  "correct": 0,
+  "why": "“boundary” (noun): the line or plane indicating the limit or extent of something",
+  "id": 285
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Surprize",
+   "Surpprise",
+   "Suprise",
+   "Surprise"
+  ],
+  "correct": 3,
+  "why": "“surprise” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 286
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “manage”?",
+  "options": [
+   "Fail",
+   "Deal",
+   "Care",
+   "Handle"
+  ],
+  "correct": 0,
+  "why": "“fail” is the opposite of “manage”. The others describe manage, which is why they tempt.",
+  "id": 287
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “move forward by leaps and bounds”",
+  "options": [
+   "Pried",
+   "Risen",
+   "Carried",
+   "Bounded"
+  ],
+  "correct": 3,
+  "why": "“bounded” (verb): move forward by leaps and bounds",
+  "id": 288
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Temprature",
+   "Temperature",
+   "Tempratue",
+   "Temperatre"
+  ],
+  "correct": 1,
+  "why": "“temperature” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 289
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “minus”?",
+  "options": [
+   "Plus",
+   "Between",
+   "Operation",
+   "Which"
+  ],
+  "correct": 0,
+  "why": "“plus” is the opposite of “minus”. The others describe minus, which is why they tempt.",
+  "id": 290
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an arrangement of flowers that is usually given as a present”",
+  "options": [
+   "Golem",
+   "Bouquet",
+   "Moor",
+   "Gown"
+  ],
+  "correct": 1,
+  "why": "“bouquet” (noun): an arrangement of flowers that is usually given as a present",
+  "id": 291
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Threshold",
+   "Treshhold",
+   "Threshhold",
+   "Thresold"
+  ],
+  "correct": 0,
+  "why": "“threshold” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 292
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “miss”?",
+  "options": [
+   "Girl",
+   "Missy",
+   "Attend",
+   "Woman"
+  ],
+  "correct": 2,
+  "why": "“attend” is the opposite of “miss”. The others describe miss, which is why they tempt.",
+  "id": 293
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an archaic term for a boundary”",
+  "options": [
+   "Mull",
+   "Nazi",
+   "Lawsuit",
+   "Bourne"
+  ],
+  "correct": 3,
+  "why": "“bourne” (noun): an archaic term for a boundary",
+  "id": 294
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Tomorow",
+   "Tomorrough",
+   "Tomorrow",
+   "Tommorow"
+  ],
+  "correct": 2,
+  "why": "“tomorrow” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 295
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “mother”?",
+  "options": [
+   "Woman",
+   "Given",
+   "Birth",
+   "Father"
+  ],
+  "correct": 3,
+  "why": "“father” is the opposite of “mother”. The others describe mother, which is why they tempt.",
+  "id": 296
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “any of various members of the genus Bos”",
+  "options": [
+   "Cannabis",
+   "Prawn",
+   "Roses",
+   "Bovine"
+  ],
+  "correct": 3,
+  "why": "“bovine” (noun): any of various members of the genus Bos",
+  "id": 297
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Truly",
+   "Truley",
+   "Truely",
+   "Trulely"
+  ],
+  "correct": 0,
+  "why": "“truly” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 298
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “much”?",
+  "options": [
+   "Amount",
+   "Great",
+   "Little",
+   "Extent"
+  ],
+  "correct": 2,
+  "why": "“little” is the opposite of “much”. The others describe much, which is why they tempt.",
+  "id": 299
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the part of the alimentary canal between the stomach and the anus”",
+  "options": [
+   "Bowel",
+   "Feedback",
+   "Ankle",
+   "Brain"
+  ],
+  "correct": 0,
+  "why": "“bowel” (noun): the part of the alimentary canal between the stomach and the anus",
+  "id": 300
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Until",
+   "Untile",
+   "Untel",
+   "Untill"
+  ],
+  "correct": 0,
+  "why": "“until” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 301
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “nasty”?",
+  "options": [
+   "Tight",
+   "Offensive",
+   "Nice",
+   "Awful"
+  ],
+  "correct": 2,
+  "why": "“nice” is the opposite of “nasty”. The others describe nasty, which is why they tempt.",
+  "id": 302
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a cricketer who delivers the ball to the batsman in cricket”",
+  "options": [
+   "Polo",
+   "Bowler",
+   "Driving",
+   "Football"
+  ],
+  "correct": 1,
+  "why": "“bowler” (noun): a cricketer who delivers the ball to the batsman in cricket",
+  "id": 303
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Vacuum",
+   "Vaccuum",
+   "Vacum",
+   "Vacumm"
+  ],
+  "correct": 0,
+  "why": "“vacuum” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 304
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “niece”?",
+  "options": [
+   "Your",
+   "Nephew",
+   "Daughter",
+   "Brother"
+  ],
+  "correct": 1,
+  "why": "“nephew” is the opposite of “niece”. The others describe niece, which is why they tempt.",
+  "id": 305
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a freight car with roof and sliding doors in the sides”",
+  "options": [
+   "Cabinet",
+   "Boxcar",
+   "Skid",
+   "Sedan"
+  ],
+  "correct": 1,
+  "why": "“boxcar” (noun): a freight car with roof and sliding doors in the sides",
+  "id": 306
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Weird",
+   "Weerd",
+   "Weired",
+   "Wierd"
+  ],
+  "correct": 0,
+  "why": "“weird” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 307
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “north”?",
+  "options": [
+   "Point",
+   "Union",
+   "Compass",
+   "South"
+  ],
+  "correct": 3,
+  "why": "“south” is the opposite of “north”. The others describe north, which is why they tempt.",
+  "id": 308
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “someone who fights with his fists for sport”",
+  "options": [
+   "Mention",
+   "Miller",
+   "Boxer",
+   "Cynic"
+  ],
+  "correct": 2,
+  "why": "“boxer” (noun): someone who fights with his fists for sport",
+  "id": 309
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “northern”?",
+  "options": [
+   "Southern",
+   "Region",
+   "Mason",
+   "North"
+  ],
+  "correct": 0,
+  "why": "“southern” is the opposite of “northern”. The others describe northern, which is why they tempt.",
+  "id": 310
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a support that steadies or strengthens something else”",
+  "options": [
+   "Struggle",
+   "Brace",
+   "Quantum",
+   "Perch"
+  ],
+  "correct": 1,
+  "why": "“brace” (noun): a support that steadies or strengthens something else",
+  "id": 311
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “opposite”?",
+  "options": [
+   "Word",
+   "Alternate",
+   "Contrary",
+   "Reverse"
+  ],
+  "correct": 1,
+  "why": "“alternate” is the opposite of “opposite”. The others describe opposite, which is why they tempt.",
+  "id": 312
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a structural member used to stiffen a framework”",
+  "options": [
+   "Lance",
+   "Bracing",
+   "Tile",
+   "Senator"
+  ],
+  "correct": 1,
+  "why": "“bracing” (noun): a structural member used to stiffen a framework",
+  "id": 313
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “outer”?",
+  "options": [
+   "Being",
+   "Further",
+   "From",
+   "Inner"
+  ],
+  "correct": 3,
+  "why": "“inner” is the opposite of “outer”. The others describe outer, which is why they tempt.",
+  "id": 314
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a category falling within certain defined limits”",
+  "options": [
+   "Bracket",
+   "Silk",
+   "Bivalve",
+   "Paper"
+  ],
+  "correct": 0,
+  "why": "“bracket” (noun): a category falling within certain defined limits",
+  "id": 315
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “pain”?",
+  "options": [
+   "Physical",
+   "Some",
+   "Pleasure",
+   "Hurting"
+  ],
+  "correct": 2,
+  "why": "“pleasure” is the opposite of “pain”. The others describe pain, which is why they tempt.",
+  "id": 316
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a restraint used to slow or stop a vehicle”",
+  "options": [
+   "Bike",
+   "Passenger",
+   "Grout",
+   "Brake"
+  ],
+  "correct": 3,
+  "why": "“brake” (noun): a restraint used to slow or stop a vehicle",
+  "id": 317
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “passive”?",
+  "options": [
+   "Indicate",
+   "Voice",
+   "Active",
+   "Used"
+  ],
+  "correct": 2,
+  "why": "“active” is the opposite of “passive”. The others describe passive, which is why they tempt.",
+  "id": 318
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “any of various rough thorny shrubs or vines”",
+  "options": [
+   "Hedge",
+   "Workout",
+   "Bramble",
+   "Wolf"
+  ],
+  "correct": 2,
+  "why": "“bramble” (noun): any of various rough thorny shrubs or vines",
+  "id": 319
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “physical”?",
+  "options": [
+   "Body",
+   "From",
+   "Mental",
+   "Mind"
+  ],
+  "correct": 2,
+  "why": "“mental” is the opposite of “physical”. The others describe physical, which is why they tempt.",
+  "id": 320
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a division of some larger or more complex organization”",
+  "options": [
+   "Commute",
+   "Branch",
+   "Brigade",
+   "Syndrome"
+  ],
+  "correct": 1,
+  "why": "“branch” (noun): a division of some larger or more complex organization",
+  "id": 321
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “poverty”?",
+  "options": [
+   "Wealth",
+   "Money",
+   "Material",
+   "State"
+  ],
+  "correct": 0,
+  "why": "“wealth” is the opposite of “poverty”. The others describe poverty, which is why they tempt.",
+  "id": 322
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a name given to a product or service”",
+  "options": [
+   "Volunteer",
+   "Brand",
+   "Multiple",
+   "Golem"
+  ],
+  "correct": 1,
+  "why": "“brand” (noun): a name given to a product or service",
+  "id": 323
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “primary”?",
+  "options": [
+   "Secondary",
+   "Election",
+   "Chosen",
+   "Where"
+  ],
+  "correct": 0,
+  "why": "“secondary” is the opposite of “primary”. The others describe primary, which is why they tempt.",
+  "id": 324
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a swaggering show of courage”",
+  "options": [
+   "Deed",
+   "Bravado",
+   "Professor",
+   "Shift"
+  ],
+  "correct": 1,
+  "why": "“bravado” (noun): a swaggering show of courage",
+  "id": 325
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “privately”?",
+  "options": [
+   "Publicly",
+   "Those",
+   "Kept",
+   "Private"
+  ],
+  "correct": 0,
+  "why": "“publicly” is the opposite of “privately”. The others describe privately, which is why they tempt.",
+  "id": 326
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a North American Indian warrior”",
+  "options": [
+   "Tunas",
+   "Newts",
+   "Brave",
+   "Northeast"
+  ],
+  "correct": 2,
+  "why": "“brave” (noun): a North American Indian warrior",
+  "id": 327
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “proud”?",
+  "options": [
+   "Humble",
+   "Feeling",
+   "Lofty",
+   "Self"
+  ],
+  "correct": 0,
+  "why": "“humble” is the opposite of “proud”. The others describe proud, which is why they tempt.",
+  "id": 328
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a murderer who kills by a surprise attack and often is hired to do the deed”",
+  "options": [
+   "Gown",
+   "Carp",
+   "Bravo",
+   "Raid"
+  ],
+  "correct": 2,
+  "why": "“bravo” (noun): a murderer who kills by a surprise attack and often is hired to do the deed",
+  "id": 329
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “public”?",
+  "options": [
+   "People",
+   "General",
+   "Private",
+   "World"
+  ],
+  "correct": 2,
+  "why": "“private” is the opposite of “public”. The others describe public, which is why they tempt.",
+  "id": 330
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a failure to perform some promised act or obligation”",
+  "options": [
+   "Zone",
+   "Wait",
+   "Breach",
+   "Cordon"
+  ],
+  "correct": 2,
+  "why": "“breach” (noun): a failure to perform some promised act or obligation",
+  "id": 331
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “push”?",
+  "options": [
+   "Pushing",
+   "Pull",
+   "Force",
+   "Move"
+  ],
+  "correct": 1,
+  "why": "“pull” is the opposite of “push”. The others describe push, which is why they tempt.",
+  "id": 332
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a baked food made from flour”",
+  "options": [
+   "Bread",
+   "Beer",
+   "Annuity",
+   "Step"
+  ],
+  "correct": 0,
+  "why": "“bread” (noun): a baked food made from flour",
+  "id": 333
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “queen”?",
+  "options": [
+   "Colony",
+   "King",
+   "Only",
+   "Female"
+  ],
+  "correct": 1,
+  "why": "“king” is the opposite of “queen”. The others describe queen, which is why they tempt.",
+  "id": 334
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the capacity to understand a broad range of topics”",
+  "options": [
+   "Flap",
+   "Breadth",
+   "Litre",
+   "Litres"
+  ],
+  "correct": 1,
+  "why": "“breadth” (noun): the capacity to understand a broad range of topics",
+  "id": 335
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “refuse”?",
+  "options": [
+   "Garbage",
+   "Decline",
+   "Accept",
+   "Food"
+  ],
+  "correct": 2,
+  "why": "“accept” is the opposite of “refuse”. The others describe refuse, which is why they tempt.",
+  "id": 336
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the act of disrupting an established order so it fails to continue”",
+  "options": [
+   "Cheques",
+   "Breakdown",
+   "Handle",
+   "Canon"
+  ],
+  "correct": 1,
+  "why": "“breakdown” (noun): the act of disrupting an established order so it fails to continue",
+  "id": 337
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “relax”?",
+  "options": [
+   "Tense",
+   "Rest",
+   "Less",
+   "Become"
+  ],
+  "correct": 0,
+  "why": "“tense” is the opposite of “relax”. The others describe relax, which is why they tempt.",
+  "id": 338
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a quarry worker who splits off blocks of stone”",
+  "options": [
+   "Cobble",
+   "Breaker",
+   "Barrow",
+   "Nerve"
+  ],
+  "correct": 1,
+  "why": "“breaker” (noun): a quarry worker who splits off blocks of stone",
+  "id": 339
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “remember”?",
+  "options": [
+   "Forget",
+   "Knowledge",
+   "Think",
+   "From"
+  ],
+  "correct": 0,
+  "why": "“forget” is the opposite of “remember”. The others describe remember, which is why they tempt.",
+  "id": 340
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the termination or disintegration of a relationship”",
+  "options": [
+   "Belonging",
+   "Catching",
+   "Breakup",
+   "Romance"
+  ],
+  "correct": 2,
+  "why": "“breakup” (noun): the termination or disintegration of a relationship",
+  "id": 341
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “repair”?",
+  "options": [
+   "Fixing",
+   "Something",
+   "Break",
+   "Mend"
+  ],
+  "correct": 2,
+  "why": "“break” is the opposite of “repair”. The others describe repair, which is why they tempt.",
+  "id": 342
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the front of the trunk from the neck to the abdomen”",
+  "options": [
+   "Crupper",
+   "Breast",
+   "Central",
+   "Caramel"
+  ],
+  "correct": 1,
+  "why": "“breast” (noun): the front of the trunk from the neck to the abdomen",
+  "id": 343
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “resist”?",
+  "options": [
+   "Elude",
+   "Defy",
+   "Surrender",
+   "Refuse"
+  ],
+  "correct": 2,
+  "why": "“surrender” is the opposite of “resist”. The others describe resist, which is why they tempt.",
+  "id": 344
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the bodily process of inhalation and exhalation”",
+  "options": [
+   "Shunt",
+   "Interim",
+   "Alas",
+   "Breathing"
+  ],
+  "correct": 3,
+  "why": "“breathing” (noun): the bodily process of inhalation and exhalation",
+  "id": 345
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “reverse”?",
+  "options": [
+   "Opposite",
+   "Relation",
+   "Contrary",
+   "Forward"
+  ],
+  "correct": 3,
+  "why": "“forward” is the opposite of “reverse”. The others describe reverse, which is why they tempt.",
+  "id": 346
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “opening in the rear of the barrel of a gun where bullets can be loaded”",
+  "options": [
+   "Cockpit",
+   "Ways",
+   "Breech",
+   "Workshop"
+  ],
+  "correct": 2,
+  "why": "“breech” (noun): opening in the rear of the barrel of a gun where bullets can be loaded",
+  "id": 347
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “ride”?",
+  "options": [
+   "Walk",
+   "Journey",
+   "Drive",
+   "Vehicle"
+  ],
+  "correct": 0,
+  "why": "“walk” is the opposite of “ride”. The others describe ride, which is why they tempt.",
+  "id": 348
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a special variety of domesticated animals within a species”",
+  "options": [
+   "Breed",
+   "Slot",
+   "Worm",
+   "Halal"
+  ],
+  "correct": 0,
+  "why": "“breed” (noun): a special variety of domesticated animals within a species",
+  "id": 349
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “rise”?",
+  "options": [
+   "Ascent",
+   "Growth",
+   "Strength",
+   "Fall"
+  ],
+  "correct": 3,
+  "why": "“fall” is the opposite of “rise”. The others describe rise, which is why they tempt.",
+  "id": 350
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a document entitling a commissioned officer to hold a higher rank temporarily”",
+  "options": [
+   "Brevet",
+   "Gavel",
+   "Brief",
+   "Chairman"
+  ],
+  "correct": 0,
+  "why": "“brevet” (noun): a document entitling a commissioned officer to hold a higher rank temporarily",
+  "id": 351
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “rough”?",
+  "options": [
+   "Smooth",
+   "Golf",
+   "Course",
+   "Part"
+  ],
+  "correct": 0,
+  "why": "“smooth” is the opposite of “rough”. The others describe rough, which is why they tempt.",
+  "id": 352
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the use of brief expressions”",
+  "options": [
+   "Reject",
+   "Summary",
+   "Spree",
+   "Brevity"
+  ],
+  "correct": 3,
+  "why": "“brevity” (noun): the use of brief expressions",
+  "id": 353
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “round”?",
+  "options": [
+   "Single",
+   "Square",
+   "Charge",
+   "Cycle"
+  ],
+  "correct": 1,
+  "why": "“square” is the opposite of “round”. The others describe round, which is why they tempt.",
+  "id": 354
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “someone who brews beer or ale from malt and hops and water”",
+  "options": [
+   "Brewer",
+   "Voltage",
+   "Data",
+   "Narrow"
+  ],
+  "correct": 0,
+  "why": "“brewer” (noun): someone who brews beer or ale from malt and hops and water",
+  "id": 355
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “rural”?",
+  "options": [
+   "Farming",
+   "Country",
+   "Urban",
+   "Living"
+  ],
+  "correct": 2,
+  "why": "“urban” is the opposite of “rural”. The others describe rural, which is why they tempt.",
+  "id": 356
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a plant where beer is brewed by fermentation”",
+  "options": [
+   "Cactus",
+   "Brewery",
+   "Straw",
+   "Theatres"
+  ],
+  "correct": 1,
+  "why": "“brewery” (noun): a plant where beer is brewed by fermentation",
+  "id": 357
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “separate”?",
+  "options": [
+   "Joint",
+   "Printed",
+   "That",
+   "Article"
+  ],
+  "correct": 0,
+  "why": "“joint” is the opposite of “separate”. The others describe separate, which is why they tempt.",
+  "id": 358
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the practice of offering something in order to gain an illicit advantage”",
+  "options": [
+   "Tithe",
+   "Junk",
+   "Display",
+   "Bribery"
+  ],
+  "correct": 3,
+  "why": "“bribery” (noun): the practice of offering something in order to gain an illicit advantage",
+  "id": 359
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “silence”?",
+  "options": [
+   "Being",
+   "Sound",
+   "State",
+   "Silent"
+  ],
+  "correct": 1,
+  "why": "“sound” is the opposite of “silence”. The others describe silence, which is why they tempt.",
+  "id": 360
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a woman who has recently been married”",
+  "options": [
+   "Bride",
+   "Criminal",
+   "Gown",
+   "Chemise"
+  ],
+  "correct": 0,
+  "why": "“bride” (noun): a woman who has recently been married",
+  "id": 361
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “sleep”?",
+  "options": [
+   "Wake",
+   "Rest",
+   "State",
+   "Natural"
+  ],
+  "correct": 0,
+  "why": "“wake” is the opposite of “sleep”. The others describe sleep, which is why they tempt.",
+  "id": 362
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a light roll rich with eggs and butter and somewhat sweet”",
+  "options": [
+   "Apple",
+   "Flame",
+   "Spark",
+   "Brioche"
+  ],
+  "correct": 3,
+  "why": "“brioche” (noun): a light roll rich with eggs and butter and somewhat sweet",
+  "id": 363
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “slowly”?",
+  "options": [
+   "Quickly",
+   "Easy",
+   "Without",
+   "Slow"
+  ],
+  "correct": 0,
+  "why": "“quickly” is the opposite of “slowly”. The others describe slowly, which is why they tempt.",
+  "id": 364
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a cut of meat from the breast or lower chest especially of beef”",
+  "options": [
+   "Linen",
+   "Security",
+   "Liner",
+   "Brisket"
+  ],
+  "correct": 3,
+  "why": "“brisket” (noun): a cut of meat from the breast or lower chest especially of beef",
+  "id": 365
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “smart”?",
+  "options": [
+   "Pain",
+   "Stupid",
+   "Ache",
+   "Hurt"
+  ],
+  "correct": 1,
+  "why": "“stupid” is the opposite of “smart”. The others describe smart, which is why they tempt.",
+  "id": 366
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a decorative pin worn by women”",
+  "options": [
+   "Broach",
+   "Toga",
+   "Finishing",
+   "Uniform"
+  ],
+  "correct": 0,
+  "why": "“broach” (noun): a decorative pin worn by women",
+  "id": 367
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “spoken”?",
+  "options": [
+   "Talk",
+   "Speak",
+   "Utter",
+   "Written"
+  ],
+  "correct": 3,
+  "why": "“written” is the opposite of “spoken”. The others describe spoken, which is why they tempt.",
+  "id": 368
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “message that is transmitted by radio or television”",
+  "options": [
+   "Reading",
+   "Lens",
+   "Promotion",
+   "Broadcast"
+  ],
+  "correct": 3,
+  "why": "“broadcast” (noun): message that is transmitted by radio or television",
+  "id": 369
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “standing”?",
+  "options": [
+   "Running",
+   "Financial",
+   "Social",
+   "Status"
+  ],
+  "correct": 0,
+  "why": "“running” is the opposite of “standing”. The others describe standing, which is why they tempt.",
+  "id": 370
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a businessman who buys or sells for another in exchange for a commission”",
+  "options": [
+   "Trill",
+   "Broker",
+   "Fortune",
+   "Oxide"
+  ],
+  "correct": 1,
+  "why": "“broker” (noun): a businessman who buys or sells for another in exchange for a commission",
+  "id": 371
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “stop”?",
+  "options": [
+   "Something",
+   "Event",
+   "Start",
+   "Halt"
+  ],
+  "correct": 2,
+  "why": "“start” is the opposite of “stop”. The others describe stop, which is why they tempt.",
+  "id": 372
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “any of the salts of hydrobromic acid”",
+  "options": [
+   "Brine",
+   "Soap",
+   "Alkali",
+   "Bromide"
+  ],
+  "correct": 3,
+  "why": "“bromide” (noun): any of the salts of hydrobromic acid",
+  "id": 373
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “strange”?",
+  "options": [
+   "Ordinary",
+   "Familiar",
+   "Unusual",
+   "Being"
+  ],
+  "correct": 1,
+  "why": "“familiar” is the opposite of “strange”. The others describe strange, which is why they tempt.",
+  "id": 374
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “either of the two main branches of the trachea”",
+  "options": [
+   "Trunk",
+   "Pasta",
+   "Bronchi",
+   "Resin"
+  ],
+  "correct": 2,
+  "why": "“bronchi” (noun): either of the two main branches of the trachea",
+  "id": 375
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “strength”?",
+  "options": [
+   "Weakness",
+   "Property",
+   "Being",
+   "Mentally"
+  ],
+  "correct": 0,
+  "why": "“weakness” is the opposite of “strength”. The others describe strength, which is why they tempt.",
+  "id": 376
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an unbroken or imperfectly broken mustang”",
+  "options": [
+   "Watching",
+   "Bronco",
+   "Reference",
+   "Wall"
+  ],
+  "correct": 1,
+  "why": "“bronco” (noun): an unbroken or imperfectly broken mustang",
+  "id": 377
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “studio”?",
+  "options": [
+   "Workplace",
+   "Teaching",
+   "Location",
+   "Practice"
+  ],
+  "correct": 2,
+  "why": "“location” is the opposite of “studio”. The others describe studio, which is why they tempt.",
+  "id": 378
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an alloy of copper and tin and sometimes other elements”",
+  "options": [
+   "Over",
+   "Burger",
+   "Almanac",
+   "Bronze"
+  ],
+  "correct": 3,
+  "why": "“bronze” (noun): an alloy of copper and tin and sometimes other elements",
+  "id": 379
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “success”?",
+  "options": [
+   "Intended",
+   "Event",
+   "Failure",
+   "That"
+  ],
+  "correct": 2,
+  "why": "“failure” is the opposite of “success”. The others describe success, which is why they tempt.",
+  "id": 380
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a domestic hen ready to brood”",
+  "options": [
+   "Broody",
+   "Pork",
+   "Calf",
+   "Furniture"
+  ],
+  "correct": 0,
+  "why": "“broody” (noun): a domestic hen ready to brood",
+  "id": 381
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “sweet”?",
+  "options": [
+   "Dish",
+   "Course",
+   "Last",
+   "Sour"
+  ],
+  "correct": 3,
+  "why": "“sour” is the opposite of “sweet”. The others describe sweet, which is why they tempt.",
+  "id": 382
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a natural stream of water smaller than a river”",
+  "options": [
+   "Brook",
+   "Cracker",
+   "Couch",
+   "Mere"
+  ],
+  "correct": 0,
+  "why": "“brook” (noun): a natural stream of water smaller than a river",
+  "id": 383
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “tame”?",
+  "options": [
+   "Wild",
+   "Chasten",
+   "Correct",
+   "Moderate"
+  ],
+  "correct": 0,
+  "why": "“wild” is the opposite of “tame”. The others describe tame, which is why they tempt.",
+  "id": 384
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a cleaning implement for sweeping”",
+  "options": [
+   "Flail",
+   "Tool",
+   "Broom",
+   "Cleaner"
+  ],
+  "correct": 2,
+  "why": "“broom” (noun): a cleaning implement for sweeping",
+  "id": 385
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “tender”?",
+  "options": [
+   "Something",
+   "Stamp",
+   "That",
+   "Tough"
+  ],
+  "correct": 3,
+  "why": "“tough” is the opposite of “tender”. The others describe tender, which is why they tempt.",
+  "id": 386
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “liquid in which meat and vegetables are simmered”",
+  "options": [
+   "Broth",
+   "Dregs",
+   "Clyster",
+   "Halal"
+  ],
+  "correct": 0,
+  "why": "“broth” (noun): liquid in which meat and vegetables are simmered",
+  "id": 387
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “thick”?",
+  "options": [
+   "Something",
+   "Other",
+   "Midst",
+   "Thin"
+  ],
+  "correct": 3,
+  "why": "“thin” is the opposite of “thick”. The others describe thick, which is why they tempt.",
+  "id": 388
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a male with the same parents as someone else”",
+  "options": [
+   "Coach",
+   "Clapper",
+   "Brother",
+   "Juror"
+  ],
+  "correct": 2,
+  "why": "“brother” (noun): a male with the same parents as someone else",
+  "id": 389
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an orange of low brightness and saturation”",
+  "options": [
+   "Lifetime",
+   "Brown",
+   "Glare",
+   "Feedback"
+  ],
+  "correct": 1,
+  "why": "“brown” (noun): an orange of low brightness and saturation",
+  "id": 390
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “vegetation that is suitable for animals to eat”",
+  "options": [
+   "Bounty",
+   "Browse",
+   "Meat",
+   "Fitness"
+  ],
+  "correct": 1,
+  "why": "“browse” (noun): vegetation that is suitable for animals to eat",
+  "id": 391
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a viewer who looks around casually without seeking anything in particular”",
+  "options": [
+   "Browser",
+   "Factor",
+   "Roll",
+   "Pension"
+  ],
+  "correct": 0,
+  "why": "“browser” (noun): a viewer who looks around casually without seeking anything in particular",
+  "id": 392
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an injury that doesn't break the skin but results in some discoloration”",
+  "options": [
+   "Macro",
+   "Bruise",
+   "Plum",
+   "Excuse"
+  ],
+  "correct": 1,
+  "why": "“bruise” (noun): an injury that doesn't break the skin but results in some discoloration",
+  "id": 393
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a white sparkling wine either produced in Champagne or resembling that produced there”",
+  "options": [
+   "Cabinet",
+   "Peony",
+   "Kids",
+   "Bubbly"
+  ],
+  "correct": 3,
+  "why": "“bubbly” (noun): a white sparkling wine either produced in Champagne or resembling that produced there",
+  "id": 394
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a roughly cylindrical vessel that is open at the top”",
+  "options": [
+   "Pizza",
+   "Bucket",
+   "Chalice",
+   "Silo"
+  ],
+  "correct": 1,
+  "why": "“bucket” (noun): a roughly cylindrical vessel that is open at the top",
+  "id": 395
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “fastener that fastens together two ends of a belt or strap”",
+  "options": [
+   "Buckle",
+   "Clack",
+   "Cheroot",
+   "Striking"
+  ],
+  "correct": 0,
+  "why": "“buckle” (noun): fastener that fastens together two ends of a belt or strap",
+  "id": 396
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a coarse cotton fabric stiffened with glue”",
+  "options": [
+   "Linen",
+   "Canvas",
+   "Buckram",
+   "Rayon"
+  ],
+  "correct": 2,
+  "why": "“buckram” (noun): a coarse cotton fabric stiffened with glue",
+  "id": 397
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a close friend who accompanies his buddies in their activities”",
+  "options": [
+   "Buddy",
+   "Companion",
+   "Designer",
+   "Audible"
+  ],
+  "correct": 0,
+  "why": "“buddy” (noun): a close friend who accompanies his buddies in their activities",
+  "id": 398
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a sum of money allocated for a particular purpose”",
+  "options": [
+   "Customs",
+   "Budget",
+   "Stash",
+   "Odour"
+  ],
+  "correct": 1,
+  "why": "“budget” (noun): a sum of money allocated for a particular purpose",
+  "id": 399
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an ionic compound that resists changes in its pH”",
+  "options": [
+   "Tithe",
+   "Buffer",
+   "Saviour",
+   "Melt"
+  ],
+  "correct": 1,
+  "why": "“buffer” (noun): an ionic compound that resists changes in its pH",
+  "id": 400
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a piece of furniture that stands at the side of a dining room”",
+  "options": [
+   "Storeys",
+   "Buffet",
+   "Page",
+   "Post"
+  ],
+  "correct": 1,
+  "why": "“buffet” (noun): a piece of furniture that stands at the side of a dining room",
+  "id": 401
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an imaginary monster used to frighten children”",
+  "options": [
+   "Comma",
+   "Ditto",
+   "Bugaboo",
+   "Sails"
+  ],
+  "correct": 2,
+  "why": "“bugaboo” (noun): an imaginary monster used to frighten children",
+  "id": 402
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a small lightweight carriage”",
+  "options": [
+   "Mince",
+   "Almond",
+   "Buggy",
+   "Drops"
+  ],
+  "correct": 2,
+  "why": "“buggy” (noun): a small lightweight carriage",
+  "id": 403
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a brass instrument without valves”",
+  "options": [
+   "Bugle",
+   "Lorry",
+   "Solo",
+   "Gift"
+  ],
+  "correct": 0,
+  "why": "“bugle” (noun): a brass instrument without valves",
+  "id": 404
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “constitution of the human body”",
+  "options": [
+   "Someone",
+   "Palsy",
+   "Jury",
+   "Build"
+  ],
+  "correct": 3,
+  "why": "“build” (noun): constitution of the human body",
+  "id": 405
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a substance added to soaps or detergents to increase their cleansing action”",
+  "options": [
+   "Builder",
+   "Recap",
+   "Liquid",
+   "Caustic"
+  ],
+  "correct": 0,
+  "why": "“builder” (noun): a substance added to soaps or detergents to increase their cleansing action",
+  "id": 406
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a structure that has a roof and walls and stands more or less permanently in one place”",
+  "options": [
+   "Alloy",
+   "Tour",
+   "Building",
+   "Weave"
+  ],
+  "correct": 2,
+  "why": "“building” (noun): a structure that has a roof and walls and stands more or less permanently in one place",
+  "id": 407
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a sturdy thickset short-haired breed with a large head and strong undershot lower jaw”",
+  "options": [
+   "Helmet",
+   "Bulldog",
+   "Veil",
+   "Cyclops"
+  ],
+  "correct": 1,
+  "why": "“bulldog” (noun): a sturdy thickset short-haired breed with a large head and strong undershot lower jaw",
+  "id": 408
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a projectile that is fired from a gun”",
+  "options": [
+   "Palm",
+   "Bullet",
+   "Corpus",
+   "Plea"
+  ],
+  "correct": 1,
+  "why": "“bullet” (noun): a projectile that is fired from a gun",
+  "id": 409
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an embankment built around a space for defensive purposes”",
+  "options": [
+   "Territory",
+   "Pivot",
+   "Quay",
+   "Bulwark"
+  ],
+  "correct": 3,
+  "why": "“bulwark” (noun): an embankment built around a space for defensive purposes",
+  "id": 410
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a person who is not very intelligent or interested in culture”",
+  "options": [
+   "Dirge",
+   "Serf",
+   "Bumpkin",
+   "Anti"
+  ],
+  "correct": 2,
+  "why": "“bumpkin” (noun): a person who is not very intelligent or interested in culture",
+  "id": 411
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a grouping of a number of similar things”",
+  "options": [
+   "Slew",
+   "Bunch",
+   "Thirty",
+   "Meet"
+  ],
+  "correct": 1,
+  "why": "“bunch” (noun): a grouping of a number of similar things",
+  "id": 412
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a collection of things wrapped or boxed together”",
+  "options": [
+   "Album",
+   "Household",
+   "Bundle",
+   "Relation"
+  ],
+  "correct": 2,
+  "why": "“bundle” (noun): a collection of things wrapped or boxed together",
+  "id": 413
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a painful swelling of the bursa of the first joint of the big toe”",
+  "options": [
+   "Seams",
+   "Bunion",
+   "Pass",
+   "Sore"
+  ],
+  "correct": 1,
+  "why": "“bunion” (noun): a painful swelling of the bursa of the first joint of the big toe",
+  "id": 414
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a young waitress in a nightclub whose costume includes the tail and ears of a rabbit”",
+  "options": [
+   "Prism",
+   "Puppy",
+   "Bunny",
+   "Curve"
+  ],
+  "correct": 2,
+  "why": "“bunny” (noun): a young waitress in a nightclub whose costume includes the tail and ears of a rabbit",
+  "id": 415
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a loosely woven fabric used for flags, etc”",
+  "options": [
+   "Shack",
+   "Principle",
+   "Cereal",
+   "Bunting"
+  ],
+  "correct": 3,
+  "why": "“bunting” (noun): a loosely woven fabric used for flags, etc",
+  "id": 416
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an onerous or difficult concern”",
+  "options": [
+   "Burden",
+   "Member",
+   "Cricket",
+   "Uniform"
+  ],
+  "correct": 0,
+  "why": "“burden” (noun): an onerous or difficult concern",
+  "id": 417
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “measuring instrument consisting of a graduated glass tube with a tap at the bottom”",
+  "options": [
+   "Loam",
+   "Seams",
+   "Slide",
+   "Burette"
+  ],
+  "correct": 3,
+  "why": "“burette” (noun): measuring instrument consisting of a graduated glass tube with a tap at the bottom",
+  "id": 418
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a citizen of an English borough”",
+  "options": [
+   "Cuff",
+   "Voter",
+   "Drove",
+   "Burgher"
+  ],
+  "correct": 3,
+  "why": "“burgher” (noun): a citizen of an English borough",
+  "id": 419
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a thief who enters a building with intent to steal”",
+  "options": [
+   "House",
+   "Capitol",
+   "Burglar",
+   "Rink"
+  ],
+  "correct": 2,
+  "why": "“burglar” (noun): a thief who enters a building with intent to steal",
+  "id": 420
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the ritual placing of a corpse in a grave”",
+  "options": [
+   "Tomb",
+   "Coffin",
+   "Medical",
+   "Burial"
+  ],
+  "correct": 3,
+  "why": "“burial” (noun): the ritual placing of a corpse in a grave",
+  "id": 421
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the property of being smooth and shiny”",
+  "options": [
+   "Ivory",
+   "Burnish",
+   "Deed",
+   "Nutrition"
+  ],
+  "correct": 1,
+  "why": "“burnish” (noun): the property of being smooth and shiny",
+  "id": 422
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a hole made by an animal, usually for shelter”",
+  "options": [
+   "Burrow",
+   "Ceramic",
+   "Slash",
+   "Pilaf"
+  ],
+  "correct": 0,
+  "why": "“burrow” (noun): a hole made by an animal, usually for shelter",
+  "id": 423
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the treasurer at a college or university”",
+  "options": [
+   "Vessel",
+   "Pinky",
+   "Campus",
+   "Bursar"
+  ],
+  "correct": 3,
+  "why": "“bursar” (noun): the treasurer at a college or university",
+  "id": 424
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the treasury of a public institution or religious order”",
+  "options": [
+   "Bylaw",
+   "Bursary",
+   "Park",
+   "Prison"
+  ],
+  "correct": 1,
+  "why": "“bursary” (noun): the treasury of a public institution or religious order",
+  "id": 425
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a restaurant attendant who sets tables and assists waiters and clears away dirty dishes”",
+  "options": [
+   "Grill",
+   "Cartage",
+   "Tabs",
+   "Busboy"
+  ],
+  "correct": 3,
+  "why": "“busboy” (noun): a restaurant attendant who sets tables and assists waiters and clears away dirty dishes",
+  "id": 426
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a United States dry measure equal to 4 pecks or 2152.42 cubic inches”",
+  "options": [
+   "Equal",
+   "Bushel",
+   "Pact",
+   "Equation"
+  ],
+  "correct": 1,
+  "why": "“bushel” (noun): a United States dry measure equal to 4 pecks or 2152.42 cubic inches",
+  "id": 427
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a commercial or industrial enterprise and the people who constitute it”",
+  "options": [
+   "Queue",
+   "Business",
+   "Elderly",
+   "Ferry"
+  ],
+  "correct": 1,
+  "why": "“business” (noun): a commercial or industrial enterprise and the people who constitute it",
+  "id": 428
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a boot reaching halfway up to the knee”",
+  "options": [
+   "Pulp",
+   "Buskin",
+   "Gang",
+   "Waltz"
+  ],
+  "correct": 1,
+  "why": "“buskin” (noun): a boot reaching halfway up to the knee",
+  "id": 429
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a manservant who has charge of wines and the table”",
+  "options": [
+   "Butler",
+   "Strategy",
+   "Backlog",
+   "Valet"
+  ],
+  "correct": 0,
+  "why": "“butler” (noun): a manservant who has charge of wines and the table",
+  "id": 430
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a hill that rises abruptly from the surrounding region”",
+  "options": [
+   "Butte",
+   "Caramel",
+   "Deer",
+   "Odium"
+  ],
+  "correct": 0,
+  "why": "“butte” (noun): a hill that rises abruptly from the surrounding region",
+  "id": 431
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an edible emulsion of fat globules made by churning milk or cream”",
+  "options": [
+   "Jewelry",
+   "Gather",
+   "Whack",
+   "Butter"
+  ],
+  "correct": 3,
+  "why": "“butter” (noun): an edible emulsion of fat globules made by churning milk or cream",
+  "id": 432
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a small storeroom for storing foods or wines”",
+  "options": [
+   "Chip",
+   "Buttery",
+   "Coronet",
+   "Covey"
+  ],
+  "correct": 1,
+  "why": "“buttery” (noun): a small storeroom for storing foods or wines",
+  "id": 433
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “either of the two large fleshy masses of muscular tissue that form the human rump”",
+  "options": [
+   "Chassis",
+   "Buttock",
+   "Caldera",
+   "Park"
+  ],
+  "correct": 1,
+  "why": "“buttock” (noun): either of the two large fleshy masses of muscular tissue that form the human rump",
+  "id": 434
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a round fastener sewn to shirts and coats etc to fit through buttonholes”",
+  "options": [
+   "Axis",
+   "Disk",
+   "Button",
+   "Pearl"
+  ],
+  "correct": 2,
+  "why": "“button” (noun): a round fastener sewn to shirts and coats etc to fit through buttonholes",
+  "id": 435
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “acquisition of a company by purchasing a controlling percentage of its stock”",
+  "options": [
+   "Comrade",
+   "Franchise",
+   "Buyout",
+   "Companion"
+  ],
+  "correct": 2,
+  "why": "“buyout” (noun): acquisition of a company by purchasing a controlling percentage of its stock",
+  "id": 436
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a push button at an outer door that gives a ringing or buzzing signal when pushed”",
+  "options": [
+   "Fuse",
+   "Change",
+   "Dying",
+   "Buzzer"
+  ],
+  "correct": 3,
+  "why": "“buzzer” (noun): a push button at an outer door that gives a ringing or buzzing signal when pushed",
+  "id": 437
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a clique that seeks power usually through intrigue”",
+  "options": [
+   "Drag",
+   "Cabal",
+   "Nuts",
+   "Corps"
+  ],
+  "correct": 1,
+  "why": "“cabal” (noun): a clique that seeks power usually through intrigue",
+  "id": 438
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a small tent used as a dressing room beside the sea or a swimming pool”",
+  "options": [
+   "Cabana",
+   "Drop",
+   "Choke",
+   "Crumbs"
+  ],
+  "correct": 0,
+  "why": "“cabana” (noun): a small tent used as a dressing room beside the sea or a swimming pool",
+  "id": 439
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a piece of furniture resembling a cupboard with doors and shelves and drawers”",
+  "options": [
+   "Mice",
+   "Site",
+   "Surface",
+   "Cabinet"
+  ],
+  "correct": 3,
+  "why": "“cabinet” (noun): a piece of furniture resembling a cupboard with doors and shelves and drawers",
+  "id": 440
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the area for food preparation on a ship”",
+  "options": [
+   "Caboose",
+   "Dish",
+   "Cook",
+   "Eggs"
+  ],
+  "correct": 0,
+  "why": "“caboose” (noun): the area for food preparation on a ship",
+  "id": 441
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an indication of approved or superior status”",
+  "options": [
+   "Better",
+   "Racism",
+   "Caste",
+   "Cachet"
+  ],
+  "correct": 3,
+  "why": "“cachet” (noun): an indication of approved or superior status",
+  "id": 442
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the sound made by a hen after laying an egg”",
+  "options": [
+   "Bleat",
+   "Runs",
+   "Gash",
+   "Cackle"
+  ],
+  "correct": 3,
+  "why": "“cackle” (noun): the sound made by a hen after laying an egg",
+  "id": 443
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an attendant who carries the golf clubs for a player”",
+  "options": [
+   "Bluff",
+   "Anime",
+   "Bother",
+   "Caddie"
+  ],
+  "correct": 3,
+  "why": "“caddie” (noun): an attendant who carries the golf clubs for a player",
+  "id": 444
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the accent in a metrical foot of verse”",
+  "options": [
+   "Cadence",
+   "Shoe",
+   "Trike",
+   "Toes"
+  ],
+  "correct": 0,
+  "why": "“cadence” (noun): the accent in a metrical foot of verse",
+  "id": 445
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a soft bluish-white ductile malleable toxic bivalent metallic element”",
+  "options": [
+   "Orca",
+   "Cadmium",
+   "Duvet",
+   "Crumpet"
+  ],
+  "correct": 1,
+  "why": "“cadmium” (noun): a soft bluish-white ductile malleable toxic bivalent metallic element",
+  "id": 446
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a small unit serving as part of or as the nucleus of a larger political movement”",
+  "options": [
+   "Duck",
+   "Cadre",
+   "Republic",
+   "Even"
+  ],
+  "correct": 1,
+  "why": "“cadre” (noun): a small unit serving as part of or as the nucleus of a larger political movement",
+  "id": 447
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an ornamental sunken panel in a ceiling or dome”",
+  "options": [
+   "Caisson",
+   "Footage",
+   "Strategy",
+   "User"
+  ],
+  "correct": 0,
+  "why": "“caisson” (noun): an ornamental sunken panel in a ceiling or dome",
+  "id": 448
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a white metallic element that burns with a brilliant light”",
+  "options": [
+   "Banter",
+   "Calcium",
+   "Cornet",
+   "Brazil"
+  ],
+  "correct": 1,
+  "why": "“calcium” (noun): a white metallic element that burns with a brilliant light",
+  "id": 449
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a system of timekeeping that defines the beginning and length and divisions of the year”",
+  "options": [
+   "Calendar",
+   "Give",
+   "Economy",
+   "Input"
+  ],
+  "correct": 0,
+  "why": "“calendar” (noun): a system of timekeeping that defines the beginning and length and divisions of the year",
+  "id": 450
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a degree or grade of excellence or worth”",
+  "options": [
+   "Caliber",
+   "Classic",
+   "Upgrade",
+   "Forte"
+  ],
+  "correct": 0,
+  "why": "“caliber” (noun): a degree or grade of excellence or worth",
+  "id": 451
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an instrument for measuring the distance between two points”",
+  "options": [
+   "Nexus",
+   "Caliper",
+   "Diameter",
+   "Rung"
+  ],
+  "correct": 1,
+  "why": "“caliper” (noun): an instrument for measuring the distance between two points",
+  "id": 452
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a social or business visitor”",
+  "options": [
+   "Roots",
+   "Caller",
+   "Host",
+   "Queen"
+  ],
+  "correct": 1,
+  "why": "“caller” (noun): a social or business visitor",
+  "id": 453
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the particular occupation for which you are trained”",
+  "options": [
+   "Server",
+   "Calling",
+   "Station",
+   "Fauna"
+  ],
+  "correct": 1,
+  "why": "“calling” (noun): the particular occupation for which you are trained",
+  "id": 454
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an area of skin that is thick or hard from continual pressure or friction”",
+  "options": [
+   "Callus",
+   "Shuck",
+   "Lash",
+   "Cowlick"
+  ],
+  "correct": 0,
+  "why": "“callus” (noun): an area of skin that is thick or hard from continual pressure or friction",
+  "id": 455
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a tasteless colorless powder used medicinally as a cathartic”",
+  "options": [
+   "Cyclops",
+   "Currency",
+   "Calomel",
+   "Yacht"
+  ],
+  "correct": 2,
+  "why": "“calomel” (noun): a tasteless colorless powder used medicinally as a cathartic",
+  "id": 456
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a highly decorated ceremonial pipe of Amerindians”",
+  "options": [
+   "Majesty",
+   "Almond",
+   "Calumet",
+   "Power"
+  ],
+  "correct": 2,
+  "why": "“calumet” (noun): a highly decorated ceremonial pipe of Amerindians",
+  "id": 457
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “equipment for taking photographs”",
+  "options": [
+   "Crouch",
+   "Camera",
+   "Theft",
+   "Stealing"
+  ],
+  "correct": 1,
+  "why": "“camera” (noun): equipment for taking photographs",
+  "id": 458
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a large truck designed to carry heavy loads”",
+  "options": [
+   "Planet",
+   "Cello",
+   "Sails",
+   "Camion"
+  ],
+  "correct": 3,
+  "why": "“camion” (noun): a large truck designed to carry heavy loads",
+  "id": 459
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a race between candidates for elective office”",
+  "options": [
+   "Shin",
+   "Tilt",
+   "Thigh",
+   "Campaign"
+  ],
+  "correct": 3,
+  "why": "“campaign” (noun): a race between candidates for elective office",
+  "id": 460
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the act of encamping and living in tents in a camp”",
+  "options": [
+   "Life",
+   "Wounds",
+   "Camping",
+   "Community"
+  ],
+  "correct": 2,
+  "why": "“camping” (noun): the act of encamping and living in tents in a camp",
+  "id": 461
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a field on which the buildings of a university are situated”",
+  "options": [
+   "Campus",
+   "Great",
+   "Canon",
+   "Polo"
+  ],
+  "correct": 0,
+  "why": "“campus” (noun): a field on which the buildings of a university are situated",
+  "id": 462
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an indistinct surface feature of Mars once thought to be a system of channels”",
+  "options": [
+   "Canal",
+   "Turf",
+   "Nick",
+   "Feedback"
+  ],
+  "correct": 0,
+  "why": "“canal” (noun): an indistinct surface feature of Mars once thought to be a system of channels",
+  "id": 463
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a deliberately misleading fabrication”",
+  "options": [
+   "Ends",
+   "Chest",
+   "Fable",
+   "Canard"
+  ],
+  "correct": 3,
+  "why": "“canard” (noun): a deliberately misleading fabrication",
+  "id": 464
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a form of rummy using two decks of cards and four jokers”",
+  "options": [
+   "Canasta",
+   "Heat",
+   "Verse",
+   "Anomaly"
+  ],
+  "correct": 0,
+  "why": "“canasta” (noun): a form of rummy using two decks of cards and four jokers",
+  "id": 465
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a notation cancelling a previous sharp or flat”",
+  "options": [
+   "Cancel",
+   "Bitter",
+   "Flick",
+   "Mesa"
+  ],
+  "correct": 0,
+  "why": "“cancel” (noun): a notation cancelling a previous sharp or flat",
+  "id": 466
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “postpone indefinitely or annul something that was scheduled”",
+  "options": [
+   "Cancelled",
+   "Develop",
+   "Dwelt",
+   "Vying"
+  ],
+  "correct": 0,
+  "why": "“cancelled” (verb): postpone indefinitely or annul something that was scheduled",
+  "id": 467
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the basic unit of luminous intensity adopted under the Systeme International d'Unites”",
+  "options": [
+   "Pence",
+   "Name",
+   "Candela",
+   "Outfit"
+  ],
+  "correct": 2,
+  "why": "“candela” (noun): the basic unit of luminous intensity adopted under the Systeme International d'Unites",
+  "id": 468
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a politician who is running for public office”",
+  "options": [
+   "Election",
+   "Premiere",
+   "Plaza",
+   "Candidate"
+  ],
+  "correct": 3,
+  "why": "“candidate” (noun): a politician who is running for public office",
+  "id": 469
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “stick of wax with a wick in the middle”",
+  "options": [
+   "Glade",
+   "Flail",
+   "Candle",
+   "Mention"
+  ],
+  "correct": 2,
+  "why": "“candle” (noun): stick of wax with a wick in the middle",
+  "id": 470
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a rich sweet made of flavored sugar and often combined with fruit or nuts”",
+  "options": [
+   "Armor",
+   "Cling",
+   "Collage",
+   "Candy"
+  ],
+  "correct": 3,
+  "why": "“candy” (noun): a rich sweet made of flavored sugar and often combined with fruit or nuts",
+  "id": 471
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “one of the four pointed conical teeth located between the incisors and the premolars”",
+  "options": [
+   "Rung",
+   "Canine",
+   "Combat",
+   "Shoulder"
+  ],
+  "correct": 1,
+  "why": "“canine” (noun): one of the four pointed conical teeth located between the incisors and the premolars",
+  "id": 472
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a fungal disease of woody plants that causes localized damage to the bark”",
+  "options": [
+   "Complaint",
+   "Health",
+   "Wilt",
+   "Canker"
+  ],
+  "correct": 3,
+  "why": "“canker” (noun): a fungal disease of woody plants that causes localized damage to the bark",
+  "id": 473
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a factory where food is canned”",
+  "options": [
+   "Workplace",
+   "Immigrant",
+   "Office",
+   "Cannery"
+  ],
+  "correct": 3,
+  "why": "“cannery” (noun): a factory where food is canned",
+  "id": 474
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a large artillery gun that is usually on wheels”",
+  "options": [
+   "Cannon",
+   "Cowlick",
+   "Finding",
+   "Yucca"
+  ],
+  "correct": 0,
+  "why": "“cannon” (noun): a large artillery gun that is usually on wheels",
+  "id": 475
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the transparent covering of an aircraft cockpit”",
+  "options": [
+   "Cover",
+   "Canopy",
+   "Coat",
+   "Diamond"
+  ],
+  "correct": 1,
+  "why": "“canopy” (noun): the transparent covering of an aircraft cockpit",
+  "id": 476
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a musical composition for voices and orchestra based on a religious text”",
+  "options": [
+   "Carol",
+   "Cantata",
+   "Seal",
+   "Prior"
+  ],
+  "correct": 1,
+  "why": "“cantata” (noun): a musical composition for voices and orchestra based on a religious text",
+  "id": 477
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a heavy, closely woven fabric”",
+  "options": [
+   "Canvas",
+   "Mercury",
+   "Husky",
+   "Denim"
+  ],
+  "correct": 0,
+  "why": "“canvas” (noun): a heavy, closely woven fabric",
+  "id": 478
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the setting for a narrative or fictional or dramatic account”",
+  "options": [
+   "Novel",
+   "Fable",
+   "Magnitude",
+   "Canvass"
+  ],
+  "correct": 3,
+  "why": "“canvass” (noun): the setting for a narrative or fictional or dramatic account",
+  "id": 479
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a ravine formed by a river in an area with little rainfall”",
+  "options": [
+   "Margin",
+   "Weald",
+   "Foam",
+   "Canyon"
+  ],
+  "correct": 3,
+  "why": "“canyon” (noun): a ravine formed by a river in an area with little rainfall",
+  "id": 480
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “any of numerous plants of the genus Capparis”",
+  "options": [
+   "Melon",
+   "Spore",
+   "Bamboo",
+   "Caper"
+  ],
+  "correct": 3,
+  "why": "“caper” (noun): any of numerous plants of the genus Capparis",
+  "id": 481
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a building occupied by a state legislature”",
+  "options": [
+   "Change",
+   "Sleeping",
+   "Capitol",
+   "Chaos"
+  ],
+  "correct": 2,
+  "why": "“capitol” (noun): a building occupied by a state legislature",
+  "id": 482
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “flesh of a castrated male chicken”",
+  "options": [
+   "Monk",
+   "Tenor",
+   "Trout",
+   "Capon"
+  ],
+  "correct": 3,
+  "why": "“capon” (noun): flesh of a castrated male chicken",
+  "id": 483
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an officer holding a rank below a major but above a lieutenant”",
+  "options": [
+   "Captain",
+   "Royal",
+   "Strap",
+   "Ditto"
+  ],
+  "correct": 0,
+  "why": "“captain” (noun): an officer holding a rank below a major but above a lieutenant",
+  "id": 484
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the act of forcibly dispossessing an owner of property”",
+  "options": [
+   "Mass",
+   "Lease",
+   "Number",
+   "Capture"
+  ],
+  "correct": 3,
+  "why": "“capture” (noun): the act of forcibly dispossessing an owner of property",
+  "id": 485
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a procession traveling together in single file”",
+  "options": [
+   "Crowd",
+   "Join",
+   "Caravan",
+   "Family"
+  ],
+  "correct": 2,
+  "why": "“caravan” (noun): a procession traveling together in single file",
+  "id": 486
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a binary compound of carbon with a more electropositive element”",
+  "options": [
+   "Carbide",
+   "Times",
+   "Cobalt",
+   "Oxygen"
+  ],
+  "correct": 0,
+  "why": "“carbide” (noun): a binary compound of carbon with a more electropositive element",
+  "id": 487
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the dead body of an animal especially one slaughtered and dressed for food”",
+  "options": [
+   "Carcass",
+   "Talon",
+   "Meal",
+   "Funeral"
+  ],
+  "correct": 0,
+  "why": "“carcass” (noun): the dead body of an animal especially one slaughtered and dressed for food",
+  "id": 488
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a gentle affectionate stroking”",
+  "options": [
+   "Cuddle",
+   "Caress",
+   "Cloture",
+   "Knave"
+  ],
+  "correct": 1,
+  "why": "“caress” (noun): a gentle affectionate stroking",
+  "id": 489
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a waiter at a drive-in restaurant”",
+  "options": [
+   "Pass",
+   "Carhop",
+   "Boiler",
+   "Maul"
+  ],
+  "correct": 1,
+  "why": "“carhop” (noun): a waiter at a drive-in restaurant",
+  "id": 490
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a variable color averaging a vivid red”",
+  "options": [
+   "Yellow",
+   "Cypress",
+   "Amber",
+   "Carmine"
+  ],
+  "correct": 3,
+  "why": "“carmine” (noun): a variable color averaging a vivid red",
+  "id": 491
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the savage and excessive killing of many people”",
+  "options": [
+   "Line",
+   "Wounded",
+   "Sept",
+   "Carnage"
+  ],
+  "correct": 3,
+  "why": "“carnage” (noun): the savage and excessive killing of many people",
+  "id": 492
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a simple pistil or one element of a compound pistil”",
+  "options": [
+   "Point",
+   "Steep",
+   "Oxygen",
+   "Carpel"
+  ],
+  "correct": 3,
+  "why": "“carpel” (noun): a simple pistil or one element of a compound pistil",
+  "id": 493
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “garage for one or two cars consisting of a flat roof supported on poles”",
+  "options": [
+   "Rail",
+   "Window",
+   "Flue",
+   "Carport"
+  ],
+  "correct": 3,
+  "why": "“carport” (noun): garage for one or two cars consisting of a flat roof supported on poles",
+  "id": 494
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a joint between the distal end of the radius and the proximal row of carpal bones”",
+  "options": [
+   "Gender",
+   "Volts",
+   "Carpus",
+   "Distance"
+  ],
+  "correct": 2,
+  "why": "“carpus” (noun): a joint between the distal end of the radius and the proximal row of carpal bones",
+  "id": 495
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the dead and rotting body of an animal”",
+  "options": [
+   "Nerve",
+   "Horse",
+   "Carrion",
+   "Dirge"
+  ],
+  "correct": 2,
+  "why": "“carrion” (noun): the dead and rotting body of an animal",
+  "id": 496
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the work of taking something away in a cart or truck and disposing of it”",
+  "options": [
+   "Quality",
+   "Cartage",
+   "Inside",
+   "Closer"
+  ],
+  "correct": 1,
+  "why": "“cartage” (noun): the work of taking something away in a cart or truck and disposing of it",
+  "id": 497
  }
 ]

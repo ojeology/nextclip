@@ -246,4 +246,15 @@
   });
 
   renderAll();
+
+  // NIB ON THE LANDING PAGE.
+  //
+  // He is the site's character, so the first page a new player sees is where
+  // they meet him. The greeting fires after the page has painted rather than on
+  // load: an animation that starts before layout settles judders on a slow
+  // connection, and the one impression he must not make is "broken".
+  if (window.BRYMENib) {
+    window.BRYMENib.mount(document.getElementById('pl-nib-hero'));
+    window.setTimeout(function () { window.BRYMENib.cheer('word'); }, 900);
+  }
 })();

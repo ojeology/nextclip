@@ -55,9 +55,18 @@ def page(*, title: str, description: str, route: str, body: str,
     # nowhere to land.
     scripts = ["/assets/play-sound.js", "/assets/play-music.js",
                "/assets/play-feel.js", "/assets/play-momentum.js",
+               "/assets/play-nib.js",
                "/assets/play-soundui.js",
                "/assets/play-definitions.js", "/assets/play-defpanel.js"] + list(scripts)
     js = "".join(f'<script src="{s}" defer></script>' for s in scripts)
+
+    # Nib is inlined rather than fetched: one <svg> is a few hundred bytes, a
+    # separate request on a 3G connection is a round trip, and inlining keeps
+    # him in the first paint with the board. <template> means the markup is
+    # inert until play-nib.js clones it, so nothing renders twice.
+    nib_svg = (ROOT / "assets" / "nib.svg").read_text(encoding="utf-8")
+    nib_svg = nib_svg[nib_svg.index("<svg"):]
+    nib_template = ('<template id="nib-template">' + nib_svg + "</template>")
     # JSON-LD stays inline: it is a data block, not executable script, and CSP
     # script-src does not apply to type="application/ld+json". check-play.py
     # allows exactly this type and rejects every other inline <script>.
@@ -93,6 +102,7 @@ def page(*, title: str, description: str, route: str, body: str,
 </head>
 <body class="pl-body">
 <a class="skip-link" href="#main">Skip to content</a>
+{nib_template}
 <div class="pl-wrap">
   <header class="pl-mast">
     <a class="pl-brand" href="/">THE BRYME<span>PLAY</span></a>
@@ -135,13 +145,25 @@ LANES = """
 def landing() -> str:
     levels = json.loads((ROOT / "content" / "play" / "levels.json").read_text())
     total_levels = len(levels)
+    det_levels = json.loads((ROOT / "content" / "play" / "detective-levels.json").read_text())
+    clash_levels = json.loads((ROOT / "content" / "play" / "clash-levels.json").read_text())
+    total_det = len(det_levels)
+    total_clash = len(clash_levels)
+    total_all = total_levels + total_det + total_clash
 
     body = f"""
 <section class="pl-hero">
   <span class="pl-kicker">BRYME Word Games</span>
-  <h1>Play with words.<br><em>Sharpen your mind.</em></h1>
-  <p>Word games, vocabulary challenges and daily puzzles that make English
-     worth playing with. Free, no account, and no pop-ups in the middle of a word.</p>
+  <div class="pl-hero-row">
+    <div class="pl-hero-copy">
+      <h1>Play with words.<br><em>Sharpen your mind.</em></h1>
+      <p>Word games, vocabulary challenges and daily puzzles that make English
+         worth playing with. Free, no account, and no pop-ups in the middle of a word.</p>
+      <p class="pl-hero-stat"><b>{total_all}</b> levels across three games
+         · <b>{total_levels}</b> in Word Connect alone.</p>
+    </div>
+    <div class="pl-nib pl-nib-hero" id="pl-nib-hero" aria-hidden="true"></div>
+  </div>
 </section>
 
 <section class="pl-daily" id="pl-daily" aria-labelledby="daily-h">
@@ -181,14 +203,18 @@ def landing() -> str:
     <h3>Word Detective</h3>
     <p>One word. Three clues, revealed one at a time. The fewer clues you need,
        the more you score.</p>
-    <div class="pl-tile-meta"><span>daily</span><span class="pl-dot"></span><span>4 attempts</span></div>
+    <div class="pl-tile-meta">
+      <span>{total_det} levels</span><span class="pl-dot"></span><span>new puzzle daily</span>
+    </div>
   </a>
   <a class="pl-tile" href="/play/vocabulary-clash/">
     <div class="pl-tile-icon" aria-hidden="true">⚡</div>
     <h3>Vocabulary Clash</h3>
-    <p>Ten fast questions on meaning, spelling, grammar and the right word for
+    <p>Ten questions on meaning, spelling, grammar and the right word for
        the job. Every answer explains itself.</p>
-    <div class="pl-tile-meta"><span>timed</span><span class="pl-dot"></span><span>streak bonus</span></div>
+    <div class="pl-tile-meta">
+      <span>{total_clash} levels</span><span class="pl-dot"></span><span>a fresh round daily</span>
+    </div>
   </a>
 </div>
 
@@ -233,7 +259,10 @@ def word_connect() -> str:
 
   <div class="pl-wc-targets" id="wc-targets" aria-label="Words to find"></div>
 
-  <div class="pl-wheel-hold" id="wc-wheel"></div>
+  <div class="pl-wheel-row">
+    <div class="pl-wheel-hold" id="wc-wheel"></div>
+    <div class="pl-nib" id="wc-nib" aria-hidden="true"></div>
+  </div>
   <div class="pl-current" id="wc-current" aria-live="polite"></div>
 
   <div class="pl-controls">
@@ -287,6 +316,7 @@ def word_detective() -> str:
   <div class="pl-tag" id="dt-badge">Today&#39;s puzzle</div>
 
   <div id="dt-body">
+    <div class="pl-nib pl-nib-dt" id="dt-nib" aria-hidden="true"></div>
     <div class="pl-clues" id="dt-clues"></div>
     <div class="pl-attempts" id="dt-attempts" aria-label="Attempts remaining"></div>
 
@@ -343,6 +373,7 @@ def vocabulary_clash() -> str:
     <span class="pl-chip" id="cl-progress" style="min-width:52px;justify-content:center">1 / 10</span>
     <div class="pl-timer" id="cl-timer" aria-hidden="true"><i id="cl-timerfill"></i></div>
     <span class="pl-streak" id="cl-streak"></span>
+    <div class="pl-nib pl-nib-cl" id="cl-nib" aria-hidden="true"></div>
   </div>
 
   <p class="pl-reason">Ten questions on meaning, spelling, grammar and the right
@@ -577,8 +608,21 @@ def emit_data() -> None:
         # smaller on the wire and the whole file gzips to a few KB.
         "  words: JSON.parse('" + json.dumps(" ".join(words)) + "').trim().split(/\\s+/),",
     ]
+    # BONUS WORDS DO NOT SHIP.
+    #
+    # Every level's bonus list is "the dictionary words spellable from this
+    # ring that are not required answers" - derivable on the device from data
+    # already in memory. Shipping them cost 9,054 words (~60 KB compressed)
+    # after the campaign grew to 250 levels, for a lookup that takes under a
+    # millisecond. The lists stay in levels.json as the authority that
+    # check-play.py validates, and the page computes the same set at run time.
+    payload["levels"] = [
+        {k: v for k, v in lv.items() if k != "bonus"}
+        for lv in payload["levels"]
+    ]
+
     for key in ("levels", "definitions", "detective",
-                "detectiveLevels", "clash", "clashBank", "clashLevels"):
+                "detectiveLevels", "clash", "clashLevels"):
         if key not in payload:
             continue
         lines.append(f"  {key}: " + json.dumps(payload[key], ensure_ascii=False,
@@ -608,6 +652,11 @@ def emit_data() -> None:
         # cannot live in clashBank. Same deferred-file treatment as the other
         # two daily decks.
         "clashDaily": payload.get("clashDaily", []),
+        # The campaign question bank. It grew to 558 questions when the
+        # campaign went from 70 to 120 levels, and it is needed by exactly one
+        # page, so it travels with the other deferred data instead of being
+        # paid for by every visitor to the play hub.
+        "clashBank": payload.get("clashBank", []),
     }
     detail.write_text(
         "/* BRYME Play detail data. Generated - do not edit.\n"
@@ -650,7 +699,7 @@ def stage_assets() -> None:
              # shared sound-settings row. Kept as three small files so a page
              # that needs only the controls does not pay for the synthesiser.
              "play-sound.js", "play-music.js", "play-feel.js", "play-soundui.js",
-             "play-momentum.js",
+             "play-momentum.js", "play-nib.js",
              "play-definitions.js", "play-definitions-data.js",
              "play-defpanel.js", "play-profile.js"]
     dest = PUB / "assets"

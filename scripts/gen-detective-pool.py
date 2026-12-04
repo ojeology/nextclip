@@ -44,6 +44,7 @@ import re
 import sys
 
 from nltk.corpus import wordnet as wn
+from wordfreq import zipf_frequency
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "play"
@@ -98,6 +99,19 @@ def usable_synonym(answer: str, gloss: str) -> str | None:
             if name.startswith(answer) or answer.startswith(name):
                 continue        # "pragmatic"/"pragmatic sanction" style trap
             if name in ("thing", "something", "someone", "person", "object"):
+                continue
+            # A SYNONYM THE PLAYER HAS NEVER SEEN IS NOT A CLUE.
+            #
+            # "Another word for it is \u201cledgeman\u201d" is not a hint, it is a
+            # second puzzle - the player must now work out what the synonym
+            # means before they can use it. WordNet contains a great deal of
+            # this: obscure dialect ("drogue" for a sea anchor), technical
+            # compounds ("rosin" for resin), and words that are simply not in
+            # circulation. The floor is the same familiarity test the answers
+            # themselves have to pass.
+            if zipf_frequency(name, "en") < 3.0:
+                continue
+            if not name.isalpha():
                 continue
             if best is None or len(name) < len(best):
                 best = name

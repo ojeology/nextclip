@@ -64,6 +64,7 @@ window.BRYME_DEFS = (function () {
         if (payload.connectDaily) window.BRYME_CONNECT_DAILY = payload.connectDaily;
         if (payload.dailyGloss) window.BRYME_DAILY_GLOSS = payload.dailyGloss;
         if (payload.clashDaily) window.BRYME_CLASH_DAILY = payload.clashDaily;
+        if (payload.clashBank) window.BRYME_CLASH_BANK = payload.clashBank;
         return cache;
       })
       .catch(function () {

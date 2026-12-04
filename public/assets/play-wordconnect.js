@@ -47,6 +47,65 @@
   var WORDSET = Object.create(null);
   D.words.forEach(function (w) { WORDSET[w] = 1; });
 
+  /* BONUS WORDS ARE COMPUTED, NOT DOWNLOADED.
+   *
+   * A level's bonus list is exactly "every dictionary word spellable from this
+   * ring that is not a required answer". Shipping it costs 9,000 words across
+   * the campaign - about 60 KB compressed - to save a lookup the phone can do
+   * in under a millisecond per level, from a word list that is already in
+   * memory. The build used to emit the lists (they are still the authority for
+   * check-play.py); the page derives them.
+   *
+   * A word qualifies when the ring holds every letter it needs, with repeats:
+   * "letter" from L,E,T,T,E,R needs two T's and two E's.
+   */
+  var WORD_BAGS = null;     // word -> letter count map, built once, lazily
+  var RING_COUNTS = null;   // the current level's letter counts
+
+  function bag(word) {
+    var b = Object.create(null);
+    for (var i = 0; i < word.length; i++) {
+      b[word[i]] = (b[word[i]] || 0) + 1;
+    }
+    return b;
+  }
+
+  function ringCounts(letters) {
+    var out = Object.create(null);
+    for (var i = 0; i < letters.length; i++) {
+      var ch = String(letters[i]).toLowerCase();
+      out[ch] = (out[ch] || 0) + 1;
+    }
+    return out;
+  }
+
+  function spellable(word, counts) {
+    var need = bag(word);
+    for (var ch in need) {
+      if ((counts[ch] || 0) < need[ch]) return false;
+    }
+    return true;
+  }
+
+  // The set of words this level accepts as a bonus. Memoised per level because
+  // submit() asks on every guess.
+  var bonusCache = null, bonusCacheFor = null;
+
+  function bonusSet() {
+    if (bonusCacheFor === level.id) return bonusCache;
+    var counts = RING_COUNTS || ringCounts(level.letters);
+    var out = Object.create(null);
+    for (var i = 0; i < D.words.length; i++) {
+      var w = D.words[i];
+      if (w.length < 3 || w.length > level.letters.length) continue;
+      if (level.answers.indexOf(w) !== -1) continue;
+      if (spellable(w, counts)) out[w] = 1;
+    }
+    bonusCache = out;
+    bonusCacheFor = level.id;
+    return out;
+  }
+
   var state = B.state();
 
   // DAILY MODE.
@@ -103,6 +162,9 @@
   // It survives finishing a level on purpose: a player clearing several levels
   // in one sitting is exactly the session we want to reward, and resetting the
   // chain at every overlay would punish them for continuing.
+  // NIB. He is mounted once, in his own slot beside the wheel, and cheered from
+  // the same places the sound is played so motion and audio never disagree.
+  var Nib = window.BRYMENib || { mount: function () {}, cheer: function () {} };
   var Mom = B.momentum();
   var Goal = B.session(6);          // six levels or dailies per sitting
   var found = [];      // target words found
@@ -265,7 +327,7 @@
     }
 
     var isTarget = level.answers.indexOf(word) !== -1;
-    var isBonus = level.bonus.indexOf(word) !== -1;
+    var isBonus = bonusSet()[word] === 1;
 
     if (!isTarget && !isBonus) {
       // Distinguish "not a word" from "a word, but not in this puzzle" - the
@@ -279,6 +341,7 @@
       }
       Snd.play('wrong');
       Snd.haptic('wrong');
+      Nib.cheer('miss');
       Mom.miss();
       if (window.BRYMEMomentum) window.BRYMEMomentum.miss();
       var cur = document.getElementById('wc-current');
@@ -300,6 +363,7 @@
       // celebration is reserved for finishing the level and for bonus finds.
       Snd.play('correct');
       Snd.haptic('correct');
+      Nib.cheer('word');
       var curEl = document.getElementById('wc-current');
       Feel.punch(curEl, 'big');
       Feel.burst(curEl, 'correct', 8);
@@ -316,6 +380,7 @@
       // required word, without being as loud as completing the level.
       Snd.play('bonus');
       Snd.haptic('bonus');
+      Nib.cheer('bonus');
       var curB = document.getElementById('wc-current');
       Feel.punch(curB, 'big');
       Feel.burst(curB, 'bonus', 11);
@@ -337,7 +402,10 @@
     }
     // The combo sound rides on top of the found sound only from the third in a
     // row, where the multiplier first moves. Before that it would be noise.
-    if (hit.chain >= 3) Snd.play('combo', Math.min(hit.chain, 8));
+    if (hit.chain >= 3) {
+      Snd.play('combo', Math.min(hit.chain, 8));
+      Nib.cheer('combo');
+    }
 
     B.checkAchievements();
     renderTargets();
@@ -526,6 +594,7 @@
     // the loudest thing in the product.
     Snd.play(dailyMode ? 'daily' : 'level');
     Snd.haptic('level');
+    Nib.cheer('win');
     Feel.celebrate(document.querySelector('.pl-stage') || document.body);
 
     var hasNext = !dailyMode && levelIndex + 1 < D.levels.length;
@@ -911,6 +980,7 @@
     bind();
 
     mountMomentum();
+    Nib.mount(document.getElementById('wc-nib'));
 
     var hintBtn = document.getElementById('wc-hint');
     hintBtn.textContent = 'Hint (' + level.hints + ')';

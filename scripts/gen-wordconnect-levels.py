@@ -101,13 +101,26 @@ PREFERRED = {
 }
 
 # tier name -> (first level, last level, required-word count, xp, hints)
+#
+# THE SECOND HALF EXISTS TO KEEP GOING.
+#
+# The campaign used to stop at level 100, which a steady player reaches in a
+# few weeks - and the research on this genre is unambiguous that a word game
+# which ends loses the habit it was building. Levels 101-250 are not filler:
+# they use the same gates as the first hundred (each answer must be findable
+# from the ring, common enough to think of, and undefined words are rejected),
+# they simply go wider. "Master" and "Legend" allow the longest rings and one
+# more demanded word, so the ceiling moves instead of repeating.
 TIERS = {
     "Beginner": (1, 10, 3, 30, 3),
     "Intermediate": (11, 25, 5, 45, 3),
     "Advanced": (26, 50, 7, 60, 2),
     "Expert": (51, 100, 9, 90, 2),
+    "Master": (101, 175, 10, 110, 2),
+    "Legend": (176, 250, 11, 130, 1),
 }
-TIER_ORDER = ["Beginner", "Intermediate", "Advanced", "Expert"]
+TIER_ORDER = ["Beginner", "Intermediate", "Advanced", "Expert",
+              "Master", "Legend"]
 
 
 # ---------------------------------------------------------------------------
@@ -150,13 +163,17 @@ def answer_pool(ring, subs):
             and zipf_frequency(w, "en") >= ANSWER_MIN_ZIPF]
 
 
-def fitness(ring, subs, want):
+def fitness(ring, subs, want, tier=None):
     """Can this ring carry a real level in its tier?"""
     if ring not in DICT:
         return False, "not in dictionary"
     if ring in BLOCKED:
         return False, "proper noun"
-    if zipf_frequency(ring, "en") < BASE_MIN_ZIPF:
+    # The last two tiers relax the ring's own familiarity a little - there are
+    # only so many very common 8- and 9-letter words - but never the required
+    # ANSWERS' floor, which is what actually decides whether a level is fair.
+    floor = BASE_MIN_ZIPF - (0.7 if tier in ("Master", "Legend") else 0)
+    if zipf_frequency(ring, "en") < floor:
         return False, "ring word too obscure"
     pool = answer_pool(ring, subs)
     if len(pool) + 1 < want:
@@ -222,12 +239,12 @@ def select_rings():
         sigs = {"".join(sorted(r)) for r in used}
 
         # then curated preferences that pass fitness
-        for ring in PREFERRED[tier]:
+        for ring in PREFERRED.get(tier, []):
             if len(rings) >= need:
                 break
             if ring in used or "".join(sorted(ring)) in sigs:
                 continue
-            ok, why = fitness(ring, subs_for(ring), want)
+            ok, why = fitness(ring, subs_for(ring), want, tier)
             if ok:
                 rings.append(ring)
                 used.add(ring)
@@ -243,7 +260,7 @@ def select_rings():
                 sig = "".join(sorted(ring))
                 if sig in sigs:
                     continue
-                ok, _ = fitness(ring, subs_for(ring), want)
+                ok, _ = fitness(ring, subs_for(ring), want, tier)
                 if ok:
                     rings.append(ring)
                     used.add(ring)
@@ -258,7 +275,12 @@ def select_rings():
 
 
 def tier_of(ring):
-    """Which tier a shipped ring belongs in, by ring length."""
+    """Which tier a SHIPPED ring belongs in, by ring length.
+
+    Only the original hundred have rings that need classifying; every ring
+    generated for the new tiers is placed by the tier being filled, so this
+    never has to decide between Expert and Master.
+    """
     n = len(ring)
     if n <= 4:
         return "Beginner"
@@ -272,7 +294,11 @@ def tier_of(ring):
 def top_up_pool(by_len, tier, want, used):
     """Every dictionary word of the right ring length, most familiar first."""
     lengths = {"Beginner": (3, 4), "Intermediate": (5, 5),
-               "Advanced": (6, 6), "Expert": (7, 9)}[tier]
+               "Advanced": (6, 6), "Expert": (7, 9),
+               # The dictionary stops at 9 letters, so these two tiers draw
+               # from the same band: what makes them harder is the number of
+               # words demanded and the familiarity floor, not ring size.
+               "Master": (7, 9), "Legend": (8, 9)}[tier]
     pool = []
     for n in range(lengths[0], lengths[1] + 1):
         for w in by_len.get(n, ()):
@@ -355,8 +381,9 @@ def build():
 
 def validate(levels):
     problems = []
-    if len(levels) != 100:
-        problems.append(f"expected 100 levels, got {len(levels)}")
+    expect = sum(hi - lo + 1 for lo, hi, *_ in TIERS.values())
+    if len(levels) != expect:
+        problems.append(f"expected {expect} levels, got {len(levels)}")
 
     ids = [L["id"] for L in levels]
     dup = [i for i, n in collections.Counter(ids).items() if n > 1]

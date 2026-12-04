@@ -1,6 +1,6 @@
 [
  {
-  "id": "d01",
+  "id": "d001",
   "tier": "Beginner",
   "position": 1,
   "attempts": 4,
@@ -17,7 +17,7 @@
   "difficulty": 4
  },
  {
-  "id": "d02",
+  "id": "d002",
   "tier": "Beginner",
   "position": 2,
   "attempts": 4,
@@ -34,7 +34,7 @@
   "difficulty": 4
  },
  {
-  "id": "d03",
+  "id": "d003",
   "tier": "Beginner",
   "position": 3,
   "attempts": 4,
@@ -51,7 +51,7 @@
   "difficulty": 5
  },
  {
-  "id": "d04",
+  "id": "d004",
   "tier": "Beginner",
   "position": 4,
   "attempts": 4,
@@ -68,7 +68,7 @@
   "difficulty": 5
  },
  {
-  "id": "d05",
+  "id": "d005",
   "tier": "Beginner",
   "position": 5,
   "attempts": 4,
@@ -85,7 +85,7 @@
   "difficulty": 5
  },
  {
-  "id": "d06",
+  "id": "d006",
   "tier": "Beginner",
   "position": 6,
   "attempts": 4,
@@ -102,7 +102,7 @@
   "difficulty": 6
  },
  {
-  "id": "d07",
+  "id": "d007",
   "tier": "Beginner",
   "position": 7,
   "attempts": 4,
@@ -119,7 +119,7 @@
   "difficulty": 6
  },
  {
-  "id": "d08",
+  "id": "d008",
   "tier": "Beginner",
   "position": 8,
   "attempts": 4,
@@ -136,7 +136,7 @@
   "difficulty": 6
  },
  {
-  "id": "d09",
+  "id": "d009",
   "tier": "Beginner",
   "position": 9,
   "attempts": 4,
@@ -153,7 +153,7 @@
   "difficulty": 6
  },
  {
-  "id": "d10",
+  "id": "d010",
   "tier": "Beginner",
   "position": 10,
   "attempts": 4,
@@ -170,7 +170,7 @@
   "difficulty": 6
  },
  {
-  "id": "d11",
+  "id": "d011",
   "tier": "Beginner",
   "position": 11,
   "attempts": 4,
@@ -187,7 +187,7 @@
   "difficulty": 6
  },
  {
-  "id": "d12",
+  "id": "d012",
   "tier": "Beginner",
   "position": 12,
   "attempts": 4,
@@ -204,7 +204,7 @@
   "difficulty": 7
  },
  {
-  "id": "d13",
+  "id": "d013",
   "tier": "Beginner",
   "position": 13,
   "attempts": 4,
@@ -221,7 +221,7 @@
   "difficulty": 7
  },
  {
-  "id": "d14",
+  "id": "d014",
   "tier": "Beginner",
   "position": 14,
   "attempts": 4,
@@ -238,7 +238,7 @@
   "difficulty": 7
  },
  {
-  "id": "d15",
+  "id": "d015",
   "tier": "Beginner",
   "position": 15,
   "attempts": 4,
@@ -255,7 +255,7 @@
   "difficulty": 8
  },
  {
-  "id": "d16",
+  "id": "d016",
   "tier": "Beginner",
   "position": 16,
   "attempts": 4,
@@ -272,7 +272,7 @@
   "difficulty": 8
  },
  {
-  "id": "d17",
+  "id": "d017",
   "tier": "Beginner",
   "position": 17,
   "attempts": 4,
@@ -289,7 +289,7 @@
   "difficulty": 8
  },
  {
-  "id": "d18",
+  "id": "d018",
   "tier": "Beginner",
   "position": 18,
   "attempts": 4,
@@ -306,7 +306,7 @@
   "difficulty": 8
  },
  {
-  "id": "d19",
+  "id": "d019",
   "tier": "Beginner",
   "position": 19,
   "attempts": 4,
@@ -323,7 +323,7 @@
   "difficulty": 8
  },
  {
-  "id": "d20",
+  "id": "d020",
   "tier": "Beginner",
   "position": 20,
   "attempts": 4,
@@ -340,7 +340,7 @@
   "difficulty": 8
  },
  {
-  "id": "d21",
+  "id": "d021",
   "tier": "Intermediate",
   "position": 21,
   "attempts": 3,
@@ -357,7 +357,7 @@
   "difficulty": 6
  },
  {
-  "id": "d22",
+  "id": "d022",
   "tier": "Intermediate",
   "position": 22,
   "attempts": 3,
@@ -374,7 +374,7 @@
   "difficulty": 6
  },
  {
-  "id": "d23",
+  "id": "d023",
   "tier": "Intermediate",
   "position": 23,
   "attempts": 3,
@@ -391,7 +391,7 @@
   "difficulty": 7
  },
  {
-  "id": "d24",
+  "id": "d024",
   "tier": "Intermediate",
   "position": 24,
   "attempts": 3,
@@ -408,7 +408,7 @@
   "difficulty": 7
  },
  {
-  "id": "d25",
+  "id": "d025",
   "tier": "Intermediate",
   "position": 25,
   "attempts": 3,
@@ -425,7 +425,7 @@
   "difficulty": 7
  },
  {
-  "id": "d26",
+  "id": "d026",
   "tier": "Intermediate",
   "position": 26,
   "attempts": 3,
@@ -442,7 +442,7 @@
   "difficulty": 7
  },
  {
-  "id": "d27",
+  "id": "d027",
   "tier": "Intermediate",
   "position": 27,
   "attempts": 3,
@@ -459,7 +459,7 @@
   "difficulty": 7
  },
  {
-  "id": "d28",
+  "id": "d028",
   "tier": "Intermediate",
   "position": 28,
   "attempts": 3,
@@ -476,7 +476,7 @@
   "difficulty": 8
  },
  {
-  "id": "d29",
+  "id": "d029",
   "tier": "Intermediate",
   "position": 29,
   "attempts": 3,
@@ -493,7 +493,7 @@
   "difficulty": 8
  },
  {
-  "id": "d30",
+  "id": "d030",
   "tier": "Intermediate",
   "position": 30,
   "attempts": 3,
@@ -510,7 +510,7 @@
   "difficulty": 8
  },
  {
-  "id": "d31",
+  "id": "d031",
   "tier": "Intermediate",
   "position": 31,
   "attempts": 3,
@@ -527,7 +527,7 @@
   "difficulty": 8
  },
  {
-  "id": "d32",
+  "id": "d032",
   "tier": "Intermediate",
   "position": 32,
   "attempts": 3,
@@ -544,7 +544,7 @@
   "difficulty": 8
  },
  {
-  "id": "d33",
+  "id": "d033",
   "tier": "Intermediate",
   "position": 33,
   "attempts": 3,
@@ -561,7 +561,7 @@
   "difficulty": 8
  },
  {
-  "id": "d34",
+  "id": "d034",
   "tier": "Intermediate",
   "position": 34,
   "attempts": 3,
@@ -578,7 +578,7 @@
   "difficulty": 8
  },
  {
-  "id": "d35",
+  "id": "d035",
   "tier": "Intermediate",
   "position": 35,
   "attempts": 3,
@@ -595,7 +595,7 @@
   "difficulty": 9
  },
  {
-  "id": "d36",
+  "id": "d036",
   "tier": "Intermediate",
   "position": 36,
   "attempts": 3,
@@ -612,7 +612,7 @@
   "difficulty": 9
  },
  {
-  "id": "d37",
+  "id": "d037",
   "tier": "Intermediate",
   "position": 37,
   "attempts": 3,
@@ -629,7 +629,7 @@
   "difficulty": 9
  },
  {
-  "id": "d38",
+  "id": "d038",
   "tier": "Intermediate",
   "position": 38,
   "attempts": 3,
@@ -646,7 +646,7 @@
   "difficulty": 9
  },
  {
-  "id": "d39",
+  "id": "d039",
   "tier": "Intermediate",
   "position": 39,
   "attempts": 3,
@@ -663,7 +663,7 @@
   "difficulty": 9
  },
  {
-  "id": "d40",
+  "id": "d040",
   "tier": "Intermediate",
   "position": 40,
   "attempts": 3,
@@ -680,7 +680,7 @@
   "difficulty": 10
  },
  {
-  "id": "d41",
+  "id": "d041",
   "tier": "Intermediate",
   "position": 41,
   "attempts": 3,
@@ -697,7 +697,7 @@
   "difficulty": 10
  },
  {
-  "id": "d42",
+  "id": "d042",
   "tier": "Intermediate",
   "position": 42,
   "attempts": 3,
@@ -714,7 +714,7 @@
   "difficulty": 10
  },
  {
-  "id": "d43",
+  "id": "d043",
   "tier": "Intermediate",
   "position": 43,
   "attempts": 3,
@@ -731,7 +731,7 @@
   "difficulty": 10
  },
  {
-  "id": "d44",
+  "id": "d044",
   "tier": "Intermediate",
   "position": 44,
   "attempts": 3,
@@ -748,7 +748,7 @@
   "difficulty": 10
  },
  {
-  "id": "d45",
+  "id": "d045",
   "tier": "Advanced",
   "position": 45,
   "attempts": 3,
@@ -765,7 +765,7 @@
   "difficulty": 7
  },
  {
-  "id": "d46",
+  "id": "d046",
   "tier": "Advanced",
   "position": 46,
   "attempts": 3,
@@ -782,7 +782,7 @@
   "difficulty": 8
  },
  {
-  "id": "d47",
+  "id": "d047",
   "tier": "Advanced",
   "position": 47,
   "attempts": 3,
@@ -799,7 +799,7 @@
   "difficulty": 8
  },
  {
-  "id": "d48",
+  "id": "d048",
   "tier": "Advanced",
   "position": 48,
   "attempts": 3,
@@ -816,7 +816,7 @@
   "difficulty": 8
  },
  {
-  "id": "d49",
+  "id": "d049",
   "tier": "Advanced",
   "position": 49,
   "attempts": 3,
@@ -833,7 +833,7 @@
   "difficulty": 8
  },
  {
-  "id": "d50",
+  "id": "d050",
   "tier": "Advanced",
   "position": 50,
   "attempts": 3,
@@ -850,7 +850,7 @@
   "difficulty": 9
  },
  {
-  "id": "d51",
+  "id": "d051",
   "tier": "Advanced",
   "position": 51,
   "attempts": 3,
@@ -867,7 +867,7 @@
   "difficulty": 9
  },
  {
-  "id": "d52",
+  "id": "d052",
   "tier": "Advanced",
   "position": 52,
   "attempts": 3,
@@ -884,7 +884,7 @@
   "difficulty": 9
  },
  {
-  "id": "d53",
+  "id": "d053",
   "tier": "Advanced",
   "position": 53,
   "attempts": 3,
@@ -901,7 +901,7 @@
   "difficulty": 9
  },
  {
-  "id": "d54",
+  "id": "d054",
   "tier": "Advanced",
   "position": 54,
   "attempts": 3,
@@ -918,7 +918,7 @@
   "difficulty": 9
  },
  {
-  "id": "d55",
+  "id": "d055",
   "tier": "Advanced",
   "position": 55,
   "attempts": 3,
@@ -935,7 +935,7 @@
   "difficulty": 9
  },
  {
-  "id": "d56",
+  "id": "d056",
   "tier": "Advanced",
   "position": 56,
   "attempts": 3,
@@ -952,7 +952,7 @@
   "difficulty": 9
  },
  {
-  "id": "d57",
+  "id": "d057",
   "tier": "Advanced",
   "position": 57,
   "attempts": 3,
@@ -969,7 +969,7 @@
   "difficulty": 9
  },
  {
-  "id": "d58",
+  "id": "d058",
   "tier": "Advanced",
   "position": 58,
   "attempts": 3,
@@ -986,7 +986,7 @@
   "difficulty": 9
  },
  {
-  "id": "d59",
+  "id": "d059",
   "tier": "Advanced",
   "position": 59,
   "attempts": 3,
@@ -1003,7 +1003,7 @@
   "difficulty": 10
  },
  {
-  "id": "d60",
+  "id": "d060",
   "tier": "Advanced",
   "position": 60,
   "attempts": 3,
@@ -1020,7 +1020,7 @@
   "difficulty": 10
  },
  {
-  "id": "d61",
+  "id": "d061",
   "tier": "Advanced",
   "position": 61,
   "attempts": 3,
@@ -1037,7 +1037,7 @@
   "difficulty": 10
  },
  {
-  "id": "d62",
+  "id": "d062",
   "tier": "Advanced",
   "position": 62,
   "attempts": 3,
@@ -1054,7 +1054,7 @@
   "difficulty": 10
  },
  {
-  "id": "d63",
+  "id": "d063",
   "tier": "Advanced",
   "position": 63,
   "attempts": 3,
@@ -1071,7 +1071,7 @@
   "difficulty": 10
  },
  {
-  "id": "d64",
+  "id": "d064",
   "tier": "Advanced",
   "position": 64,
   "attempts": 3,
@@ -1088,7 +1088,7 @@
   "difficulty": 10
  },
  {
-  "id": "d65",
+  "id": "d065",
   "tier": "Advanced",
   "position": 65,
   "attempts": 3,
@@ -1105,7 +1105,7 @@
   "difficulty": 10
  },
  {
-  "id": "d66",
+  "id": "d066",
   "tier": "Advanced",
   "position": 66,
   "attempts": 3,
@@ -1122,7 +1122,7 @@
   "difficulty": 10
  },
  {
-  "id": "d67",
+  "id": "d067",
   "tier": "Advanced",
   "position": 67,
   "attempts": 3,
@@ -1139,7 +1139,7 @@
   "difficulty": 10
  },
  {
-  "id": "d68",
+  "id": "d068",
   "tier": "Advanced",
   "position": 68,
   "attempts": 3,
@@ -1156,7 +1156,7 @@
   "difficulty": 10
  },
  {
-  "id": "d69",
+  "id": "d069",
   "tier": "Expert",
   "position": 69,
   "attempts": 2,
@@ -1173,7 +1173,7 @@
   "difficulty": 7
  },
  {
-  "id": "d70",
+  "id": "d070",
   "tier": "Expert",
   "position": 70,
   "attempts": 2,
@@ -1190,7 +1190,7 @@
   "difficulty": 8
  },
  {
-  "id": "d71",
+  "id": "d071",
   "tier": "Expert",
   "position": 71,
   "attempts": 2,
@@ -1207,7 +1207,7 @@
   "difficulty": 8
  },
  {
-  "id": "d72",
+  "id": "d072",
   "tier": "Expert",
   "position": 72,
   "attempts": 2,
@@ -1224,7 +1224,7 @@
   "difficulty": 8
  },
  {
-  "id": "d73",
+  "id": "d073",
   "tier": "Expert",
   "position": 73,
   "attempts": 2,
@@ -1241,7 +1241,7 @@
   "difficulty": 8
  },
  {
-  "id": "d74",
+  "id": "d074",
   "tier": "Expert",
   "position": 74,
   "attempts": 2,
@@ -1258,7 +1258,7 @@
   "difficulty": 8
  },
  {
-  "id": "d75",
+  "id": "d075",
   "tier": "Expert",
   "position": 75,
   "attempts": 2,
@@ -1275,7 +1275,7 @@
   "difficulty": 8
  },
  {
-  "id": "d76",
+  "id": "d076",
   "tier": "Expert",
   "position": 76,
   "attempts": 2,
@@ -1292,7 +1292,7 @@
   "difficulty": 8
  },
  {
-  "id": "d77",
+  "id": "d077",
   "tier": "Expert",
   "position": 77,
   "attempts": 2,
@@ -1309,7 +1309,7 @@
   "difficulty": 9
  },
  {
-  "id": "d78",
+  "id": "d078",
   "tier": "Expert",
   "position": 78,
   "attempts": 2,
@@ -1326,7 +1326,7 @@
   "difficulty": 9
  },
  {
-  "id": "d79",
+  "id": "d079",
   "tier": "Expert",
   "position": 79,
   "attempts": 2,
@@ -1343,7 +1343,7 @@
   "difficulty": 9
  },
  {
-  "id": "d80",
+  "id": "d080",
   "tier": "Expert",
   "position": 80,
   "attempts": 2,
@@ -1360,7 +1360,7 @@
   "difficulty": 9
  },
  {
-  "id": "d81",
+  "id": "d081",
   "tier": "Expert",
   "position": 81,
   "attempts": 2,
@@ -1377,7 +1377,7 @@
   "difficulty": 9
  },
  {
-  "id": "d82",
+  "id": "d082",
   "tier": "Expert",
   "position": 82,
   "attempts": 2,
@@ -1394,7 +1394,7 @@
   "difficulty": 9
  },
  {
-  "id": "d83",
+  "id": "d083",
   "tier": "Expert",
   "position": 83,
   "attempts": 2,
@@ -1411,7 +1411,7 @@
   "difficulty": 9
  },
  {
-  "id": "d84",
+  "id": "d084",
   "tier": "Expert",
   "position": 84,
   "attempts": 2,
@@ -1428,7 +1428,7 @@
   "difficulty": 9
  },
  {
-  "id": "d85",
+  "id": "d085",
   "tier": "Expert",
   "position": 85,
   "attempts": 2,
@@ -1445,7 +1445,7 @@
   "difficulty": 9
  },
  {
-  "id": "d86",
+  "id": "d086",
   "tier": "Expert",
   "position": 86,
   "attempts": 2,
@@ -1462,7 +1462,7 @@
   "difficulty": 10
  },
  {
-  "id": "d87",
+  "id": "d087",
   "tier": "Expert",
   "position": 87,
   "attempts": 2,
@@ -1479,7 +1479,7 @@
   "difficulty": 10
  },
  {
-  "id": "d88",
+  "id": "d088",
   "tier": "Expert",
   "position": 88,
   "attempts": 2,
@@ -1496,7 +1496,7 @@
   "difficulty": 10
  },
  {
-  "id": "d89",
+  "id": "d089",
   "tier": "Expert",
   "position": 89,
   "attempts": 2,
@@ -1513,7 +1513,7 @@
   "difficulty": 10
  },
  {
-  "id": "d90",
+  "id": "d090",
   "tier": "Expert",
   "position": 90,
   "attempts": 2,
@@ -1530,7 +1530,7 @@
   "difficulty": 10
  },
  {
-  "id": "d91",
+  "id": "d091",
   "tier": "Expert",
   "position": 91,
   "attempts": 2,
@@ -1547,7 +1547,7 @@
   "difficulty": 10
  },
  {
-  "id": "d92",
+  "id": "d092",
   "tier": "Expert",
   "position": 92,
   "attempts": 2,
@@ -1564,7 +1564,7 @@
   "difficulty": 10
  },
  {
-  "id": "d93",
+  "id": "d093",
   "tier": "Expert",
   "position": 93,
   "attempts": 2,
@@ -1579,5 +1579,2674 @@
   "example": "The board gave an unequivocal no to the merger.",
   "synonym": "definite",
   "difficulty": 10
+ },
+ {
+  "id": "d094",
+  "tier": "Master",
+  "position": 94,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "bodily",
+  "clues": [
+   "Of or relating to or belonging to the body.",
+   "Another word for it is “corporal”.",
+   "It has 6 letters and begins with B."
+  ],
+  "meaning": "Of or relating to or belonging to the body.",
+  "example": "",
+  "synonym": "corporal",
+  "difficulty": 7
+ },
+ {
+  "id": "d095",
+  "tier": "Master",
+  "position": 95,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "foam",
+  "clues": [
+   "A mass of small bubbles formed in or on a liquid.",
+   "Fill the gap: The beer had a thick head of ______.",
+   "It has 4 letters and begins with F."
+  ],
+  "meaning": "A mass of small bubbles formed in or on a liquid.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d096",
+  "tier": "Master",
+  "position": 96,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "omega",
+  "clues": [
+   "The ending of a series or sequence.",
+   "Fill the gap: The Alpha and the ______, the first and the last, the beginning and the end.",
+   "It has 5 letters and begins with O."
+  ],
+  "meaning": "The ending of a series or sequence.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d097",
+  "tier": "Master",
+  "position": 97,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "antenna",
+  "clues": [
+   "An electrical device that sends or receives radio or television signals.",
+   "Another word for it is “aerial”.",
+   "It has 7 letters and begins with A."
+  ],
+  "meaning": "An electrical device that sends or receives radio or television signals.",
+  "example": "",
+  "synonym": "aerial",
+  "difficulty": 7
+ },
+ {
+  "id": "d098",
+  "tier": "Master",
+  "position": 98,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "biting",
+  "clues": [
+   "To grip, cut off, or tear with or as if with the teeth or jaws.",
+   "Another word for it is “bite”.",
+   "It has 6 letters and begins with B."
+  ],
+  "meaning": "To grip, cut off, or tear with or as if with the teeth or jaws.",
+  "example": "",
+  "synonym": "bite",
+  "difficulty": 7
+ },
+ {
+  "id": "d099",
+  "tier": "Master",
+  "position": 99,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "bravo",
+  "clues": [
+   "A murderer who kills by a surprise attack and often is hired to do the deed.",
+   "Another word for it is “assassin”.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "A murderer who kills by a surprise attack and often is hired to do the deed.",
+  "example": "",
+  "synonym": "assassin",
+  "difficulty": 7
+ },
+ {
+  "id": "d100",
+  "tier": "Master",
+  "position": 100,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "chop",
+  "clues": [
+   "The irregular motion of waves.",
+   "Fill the gap: The boat headed into the ______.",
+   "It has 4 letters and begins with C."
+  ],
+  "meaning": "The irregular motion of waves.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d101",
+  "tier": "Master",
+  "position": 101,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "conquer",
+  "clues": [
+   "To put down by force or authority.",
+   "Another word for it is “curb”.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "To put down by force or authority.",
+  "example": "",
+  "synonym": "curb",
+  "difficulty": 7
+ },
+ {
+  "id": "d102",
+  "tier": "Master",
+  "position": 102,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "digit",
+  "clues": [
+   "One of the elements that collectively form a system of numeration.",
+   "Another word for it is “figure”.",
+   "It has 5 letters and begins with D."
+  ],
+  "meaning": "One of the elements that collectively form a system of numeration.",
+  "example": "",
+  "synonym": "figure",
+  "difficulty": 7
+ },
+ {
+  "id": "d103",
+  "tier": "Master",
+  "position": 103,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "guts",
+  "clues": [
+   "Fortitude and determination.",
+   "Another word for it is “grit”.",
+   "It has 4 letters and begins with G."
+  ],
+  "meaning": "Fortitude and determination.",
+  "example": "",
+  "synonym": "grit",
+  "difficulty": 7
+ },
+ {
+  "id": "d104",
+  "tier": "Master",
+  "position": 104,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "corpse",
+  "clues": [
+   "The dead body of a human being.",
+   "Another word for it is “clay”.",
+   "It has 6 letters and begins with C."
+  ],
+  "meaning": "The dead body of a human being.",
+  "example": "",
+  "synonym": "clay",
+  "difficulty": 7
+ },
+ {
+  "id": "d105",
+  "tier": "Master",
+  "position": 105,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "foil",
+  "clues": [
+   "A piece of thin and flexible sheet metal.",
+   "Fill the gap: The photographic film was wrapped in ______.",
+   "It has 4 letters and begins with F."
+  ],
+  "meaning": "A piece of thin and flexible sheet metal.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d106",
+  "tier": "Master",
+  "position": 106,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "iris",
+  "clues": [
+   "Plants with sword-shaped leaves and erect stalks bearing bright-colored flowers composed of three petals and.",
+   "Another word for it is “flag”.",
+   "It has 4 letters and begins with I."
+  ],
+  "meaning": "Plants with sword-shaped leaves and erect stalks bearing bright-colored flowers composed of three petals and.",
+  "example": "",
+  "synonym": "flag",
+  "difficulty": 7
+ },
+ {
+  "id": "d107",
+  "tier": "Master",
+  "position": 107,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "metre",
+  "clues": [
+   "The basic unit of length adopted under the Systeme International d'Unites.",
+   "Another word for it is “meter”.",
+   "It has 5 letters and begins with M."
+  ],
+  "meaning": "The basic unit of length adopted under the Systeme International d'Unites.",
+  "example": "",
+  "synonym": "meter",
+  "difficulty": 7
+ },
+ {
+  "id": "d108",
+  "tier": "Master",
+  "position": 108,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "pinch",
+  "clues": [
+   "A painful or straitened circumstance.",
+   "Fill the gap: The ______ of the recession.",
+   "It has 5 letters and begins with P."
+  ],
+  "meaning": "A painful or straitened circumstance.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d109",
+  "tier": "Master",
+  "position": 109,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "rover",
+  "clues": [
+   "Someone who leads a wandering unsettled life.",
+   "Another word for it is “wanderer”.",
+   "It has 5 letters and begins with R."
+  ],
+  "meaning": "Someone who leads a wandering unsettled life.",
+  "example": "",
+  "synonym": "wanderer",
+  "difficulty": 7
+ },
+ {
+  "id": "d110",
+  "tier": "Master",
+  "position": 110,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "armour",
+  "clues": [
+   "A military unit consisting of armored fighting vehicles.",
+   "Another word for it is “armor”.",
+   "It has 6 letters and begins with A."
+  ],
+  "meaning": "A military unit consisting of armored fighting vehicles.",
+  "example": "",
+  "synonym": "armor",
+  "difficulty": 7
+ },
+ {
+  "id": "d111",
+  "tier": "Master",
+  "position": 111,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "bind",
+  "clues": [
+   "Something that hinders as if with bonds.",
+   "Another word for it is “truss”.",
+   "It has 4 letters and begins with B."
+  ],
+  "meaning": "Something that hinders as if with bonds.",
+  "example": "",
+  "synonym": "truss",
+  "difficulty": 7
+ },
+ {
+  "id": "d112",
+  "tier": "Master",
+  "position": 112,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "deed",
+  "clues": [
+   "A legal document signed and sealed and delivered to effect a transfer of property and to show the legal right.",
+   "Another word for it is “title”.",
+   "It has 4 letters and begins with D."
+  ],
+  "meaning": "A legal document signed and sealed and delivered to effect a transfer of property and to show the legal right.",
+  "example": "",
+  "synonym": "title",
+  "difficulty": 7
+ },
+ {
+  "id": "d113",
+  "tier": "Master",
+  "position": 113,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "dwarf",
+  "clues": [
+   "A person who is markedly small.",
+   "Another word for it is “midget”.",
+   "It has 5 letters and begins with D."
+  ],
+  "meaning": "A person who is markedly small.",
+  "example": "",
+  "synonym": "midget",
+  "difficulty": 7
+ },
+ {
+  "id": "d114",
+  "tier": "Master",
+  "position": 114,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "halo",
+  "clues": [
+   "An indication of radiant light drawn around the head of a saint.",
+   "Another word for it is “aura”.",
+   "It has 4 letters and begins with H."
+  ],
+  "meaning": "An indication of radiant light drawn around the head of a saint.",
+  "example": "",
+  "synonym": "aura",
+  "difficulty": 7
+ },
+ {
+  "id": "d115",
+  "tier": "Master",
+  "position": 115,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "liner",
+  "clues": [
+   "A hit that flies straight out from the batter.",
+   "Fill the gap: The batter hit a ______ to the shortstop.",
+   "It has 5 letters and begins with L."
+  ],
+  "meaning": "A hit that flies straight out from the batter.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d116",
+  "tier": "Master",
+  "position": 116,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "mesh",
+  "clues": [
+   "The number of openings per linear inch of a screen.",
+   "Fill the gap: A 100 ______ screen.",
+   "It has 4 letters and begins with M."
+  ],
+  "meaning": "The number of openings per linear inch of a screen.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d117",
+  "tier": "Master",
+  "position": 117,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "naive",
+  "clues": [
+   "Marked by or showing unaffected simplicity and lack of guile or worldly experience.",
+   "Fill the gap: A teenager's ______ ignorance of life.",
+   "It has 5 letters and begins with N."
+  ],
+  "meaning": "Marked by or showing unaffected simplicity and lack of guile or worldly experience.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d118",
+  "tier": "Master",
+  "position": 118,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "rigid",
+  "clues": [
+   "Incapable of or resistant to bending.",
+   "Another word for it is “stiff”.",
+   "It has 5 letters and begins with R."
+  ],
+  "meaning": "Incapable of or resistant to bending.",
+  "example": "",
+  "synonym": "stiff",
+  "difficulty": 7
+ },
+ {
+  "id": "d119",
+  "tier": "Master",
+  "position": 119,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "bounty",
+  "clues": [
+   "Payment or reward for acts such as catching criminals or killing predatory animals or enlisting in the.",
+   "Another word for it is “premium”.",
+   "It has 6 letters and begins with B."
+  ],
+  "meaning": "Payment or reward for acts such as catching criminals or killing predatory animals or enlisting in the.",
+  "example": "",
+  "synonym": "premium",
+  "difficulty": 7
+ },
+ {
+  "id": "d120",
+  "tier": "Master",
+  "position": 120,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "brook",
+  "clues": [
+   "A natural stream of water smaller than a river.",
+   "Another word for it is “creek”.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "A natural stream of water smaller than a river.",
+  "example": "",
+  "synonym": "creek",
+  "difficulty": 7
+ },
+ {
+  "id": "d121",
+  "tier": "Master",
+  "position": 121,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "sunk",
+  "clues": [
+   "Fall or descend to a lower place or level.",
+   "Another word for it is “sink”.",
+   "It has 4 letters and begins with S."
+  ],
+  "meaning": "Fall or descend to a lower place or level.",
+  "example": "",
+  "synonym": "sink",
+  "difficulty": 7
+ },
+ {
+  "id": "d122",
+  "tier": "Master",
+  "position": 122,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "tempo",
+  "clues": [
+   "The speed at which a composition is to be played.",
+   "Another word for it is “pacing”.",
+   "It has 5 letters and begins with T."
+  ],
+  "meaning": "The speed at which a composition is to be played.",
+  "example": "",
+  "synonym": "pacing",
+  "difficulty": 7
+ },
+ {
+  "id": "d123",
+  "tier": "Master",
+  "position": 123,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "vain",
+  "clues": [
+   "Characteristic of false pride.",
+   "Another word for it is “swollen”.",
+   "It has 4 letters and begins with V."
+  ],
+  "meaning": "Characteristic of false pride.",
+  "example": "",
+  "synonym": "swollen",
+  "difficulty": 7
+ },
+ {
+  "id": "d124",
+  "tier": "Master",
+  "position": 124,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "blink",
+  "clues": [
+   "A reflex that closes and opens the eyes rapidly.",
+   "Another word for it is “wink”.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "A reflex that closes and opens the eyes rapidly.",
+  "example": "",
+  "synonym": "wink",
+  "difficulty": 7
+ },
+ {
+  "id": "d125",
+  "tier": "Master",
+  "position": 125,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "coil",
+  "clues": [
+   "A structure consisting of something wound in a continuous series of loops.",
+   "Another word for it is “helix”.",
+   "It has 4 letters and begins with C."
+  ],
+  "meaning": "A structure consisting of something wound in a continuous series of loops.",
+  "example": "",
+  "synonym": "helix",
+  "difficulty": 7
+ },
+ {
+  "id": "d126",
+  "tier": "Master",
+  "position": 126,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "glove",
+  "clues": [
+   "The handwear used by fielders in playing baseball.",
+   "Another word for it is “mitt”.",
+   "It has 5 letters and begins with G."
+  ],
+  "meaning": "The handwear used by fielders in playing baseball.",
+  "example": "",
+  "synonym": "mitt",
+  "difficulty": 7
+ },
+ {
+  "id": "d127",
+  "tier": "Master",
+  "position": 127,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "greet",
+  "clues": [
+   "Express greetings upon meeting someone.",
+   "Another word for it is “recognize”.",
+   "It has 5 letters and begins with G."
+  ],
+  "meaning": "Express greetings upon meeting someone.",
+  "example": "",
+  "synonym": "recognize",
+  "difficulty": 7
+ },
+ {
+  "id": "d128",
+  "tier": "Master",
+  "position": 128,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "pact",
+  "clues": [
+   "A written agreement between two states or sovereigns.",
+   "Another word for it is “treaty”.",
+   "It has 4 letters and begins with P."
+  ],
+  "meaning": "A written agreement between two states or sovereigns.",
+  "example": "",
+  "synonym": "treaty",
+  "difficulty": 7
+ },
+ {
+  "id": "d129",
+  "tier": "Master",
+  "position": 129,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "renew",
+  "clues": [
+   "Reestablish on a new, usually improved, basis or make new or like new.",
+   "Another word for it is “regenerate”.",
+   "It has 5 letters and begins with R."
+  ],
+  "meaning": "Reestablish on a new, usually improved, basis or make new or like new.",
+  "example": "",
+  "synonym": "regenerate",
+  "difficulty": 7
+ },
+ {
+  "id": "d130",
+  "tier": "Master",
+  "position": 130,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "rumor",
+  "clues": [
+   "Gossip passed around by word of mouth.",
+   "Another word for it is “rumour”.",
+   "It has 5 letters and begins with R."
+  ],
+  "meaning": "Gossip passed around by word of mouth.",
+  "example": "",
+  "synonym": "rumour",
+  "difficulty": 7
+ },
+ {
+  "id": "d131",
+  "tier": "Master",
+  "position": 131,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "bleed",
+  "clues": [
+   "Lose blood from one's body.",
+   "Another word for it is “hemorrhage”.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "Lose blood from one's body.",
+  "example": "",
+  "synonym": "hemorrhage",
+  "difficulty": 7
+ },
+ {
+  "id": "d132",
+  "tier": "Master",
+  "position": 132,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "brace",
+  "clues": [
+   "A support that steadies or strengthens something else.",
+   "Fill the gap: He wore a ______ on his knee.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "A support that steadies or strengthens something else.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d133",
+  "tier": "Master",
+  "position": 133,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "condemn",
+  "clues": [
+   "Express strong disapproval of.",
+   "Fill the gap: We ______ the racism in South Africa.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "Express strong disapproval of.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d134",
+  "tier": "Master",
+  "position": 134,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "knot",
+  "clues": [
+   "A tight cluster of people or things.",
+   "Fill the gap: A small ______ of women listened to his sermon.",
+   "It has 4 letters and begins with K."
+  ],
+  "meaning": "A tight cluster of people or things.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d135",
+  "tier": "Master",
+  "position": 135,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "monks",
+  "clues": [
+   "A male religious living in a cloister and devoting himself to contemplation and prayer and work.",
+   "Another word for it is “monastic”.",
+   "It has 5 letters and begins with M."
+  ],
+  "meaning": "A male religious living in a cloister and devoting himself to contemplation and prayer and work.",
+  "example": "",
+  "synonym": "monastic",
+  "difficulty": 7
+ },
+ {
+  "id": "d136",
+  "tier": "Master",
+  "position": 136,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "motto",
+  "clues": [
+   "A favorite saying of a sect or political group.",
+   "Another word for it is “slogan”.",
+   "It has 5 letters and begins with M."
+  ],
+  "meaning": "A favorite saying of a sect or political group.",
+  "example": "",
+  "synonym": "slogan",
+  "difficulty": 7
+ },
+ {
+  "id": "d137",
+  "tier": "Master",
+  "position": 137,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "onset",
+  "clues": [
+   "The beginning of something.",
+   "Another word for it is “oncoming”.",
+   "It has 5 letters and begins with O."
+  ],
+  "meaning": "The beginning of something.",
+  "example": "",
+  "synonym": "oncoming",
+  "difficulty": 7
+ },
+ {
+  "id": "d138",
+  "tier": "Master",
+  "position": 138,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "pixel",
+  "clues": [
+   "The smallest discrete component of an image or picture on a CRT screen.",
+   "Fill the gap: The greater the number of ______ per inch the greater the resolution.",
+   "It has 5 letters and begins with P."
+  ],
+  "meaning": "The smallest discrete component of an image or picture on a CRT screen.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d139",
+  "tier": "Master",
+  "position": 139,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "rang",
+  "clues": [
+   "Sound loudly and sonorously.",
+   "Another word for it is “ring”.",
+   "It has 4 letters and begins with R."
+  ],
+  "meaning": "Sound loudly and sonorously.",
+  "example": "",
+  "synonym": "ring",
+  "difficulty": 7
+ },
+ {
+  "id": "d140",
+  "tier": "Master",
+  "position": 140,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "steer",
+  "clues": [
+   "An indication of potential opportunity.",
+   "Another word for it is “lead”.",
+   "It has 5 letters and begins with S."
+  ],
+  "meaning": "An indication of potential opportunity.",
+  "example": "",
+  "synonym": "lead",
+  "difficulty": 7
+ },
+ {
+  "id": "d141",
+  "tier": "Master",
+  "position": 141,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "accuse",
+  "clues": [
+   "Bring an accusation against.",
+   "Another word for it is “impeach”.",
+   "It has 6 letters and begins with A."
+  ],
+  "meaning": "Bring an accusation against.",
+  "example": "",
+  "synonym": "impeach",
+  "difficulty": 7
+ },
+ {
+  "id": "d142",
+  "tier": "Master",
+  "position": 142,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "ample",
+  "clues": [
+   "More than enough in size or scope or capacity.",
+   "Fill the gap: Had ______ food for the party.",
+   "It has 5 letters and begins with A."
+  ],
+  "meaning": "More than enough in size or scope or capacity.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d143",
+  "tier": "Master",
+  "position": 143,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "bingo",
+  "clues": [
+   "A game in which numbered balls are drawn at random and players cover the corresponding numbers on their cards.",
+   "Another word for it is “lotto”.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "A game in which numbered balls are drawn at random and players cover the corresponding numbers on their cards.",
+  "example": "",
+  "synonym": "lotto",
+  "difficulty": 7
+ },
+ {
+  "id": "d144",
+  "tier": "Master",
+  "position": 144,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "stove",
+  "clues": [
+   "A kitchen appliance used for cooking food.",
+   "Another word for it is “range”.",
+   "It has 5 letters and begins with S."
+  ],
+  "meaning": "A kitchen appliance used for cooking food.",
+  "example": "",
+  "synonym": "range",
+  "difficulty": 7
+ },
+ {
+  "id": "d145",
+  "tier": "Master",
+  "position": 145,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "vista",
+  "clues": [
+   "The visual percept of a region.",
+   "Another word for it is “view”.",
+   "It has 5 letters and begins with V."
+  ],
+  "meaning": "The visual percept of a region.",
+  "example": "",
+  "synonym": "view",
+  "difficulty": 7
+ },
+ {
+  "id": "d146",
+  "tier": "Master",
+  "position": 146,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "vogue",
+  "clues": [
+   "The popular taste at a given time.",
+   "Another word for it is “trend”.",
+   "It has 5 letters and begins with V."
+  ],
+  "meaning": "The popular taste at a given time.",
+  "example": "",
+  "synonym": "trend",
+  "difficulty": 7
+ },
+ {
+  "id": "d147",
+  "tier": "Master",
+  "position": 147,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "akin",
+  "clues": [
+   "Similar in quality or character.",
+   "Another word for it is “kindred”.",
+   "It has 4 letters and begins with A."
+  ],
+  "meaning": "Similar in quality or character.",
+  "example": "",
+  "synonym": "kindred",
+  "difficulty": 7
+ },
+ {
+  "id": "d148",
+  "tier": "Master",
+  "position": 148,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "appoint",
+  "clues": [
+   "Create and charge with a task or function.",
+   "Another word for it is “name”.",
+   "It has 7 letters and begins with A."
+  ],
+  "meaning": "Create and charge with a task or function.",
+  "example": "",
+  "synonym": "name",
+  "difficulty": 7
+ },
+ {
+  "id": "d149",
+  "tier": "Master",
+  "position": 149,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "coping",
+  "clues": [
+   "Brick that is laid sideways at the top of a wall.",
+   "Another word for it is “cope”.",
+   "It has 6 letters and begins with C."
+  ],
+  "meaning": "Brick that is laid sideways at the top of a wall.",
+  "example": "",
+  "synonym": "cope",
+  "difficulty": 7
+ },
+ {
+  "id": "d150",
+  "tier": "Master",
+  "position": 150,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "crust",
+  "clues": [
+   "The outer layer of the Earth.",
+   "Another word for it is “gall”.",
+   "It has 5 letters and begins with C."
+  ],
+  "meaning": "The outer layer of the Earth.",
+  "example": "",
+  "synonym": "gall",
+  "difficulty": 7
+ },
+ {
+  "id": "d151",
+  "tier": "Master",
+  "position": 151,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "cutter",
+  "clues": [
+   "Someone who cuts or carves stone.",
+   "Another word for it is “carver”.",
+   "It has 6 letters and begins with C."
+  ],
+  "meaning": "Someone who cuts or carves stone.",
+  "example": "",
+  "synonym": "carver",
+  "difficulty": 7
+ },
+ {
+  "id": "d152",
+  "tier": "Master",
+  "position": 152,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "idle",
+  "clues": [
+   "The state of an engine or other mechanism that is idling.",
+   "Fill the gap: The car engine was running at ______.",
+   "It has 4 letters and begins with I."
+  ],
+  "meaning": "The state of an engine or other mechanism that is idling.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d153",
+  "tier": "Master",
+  "position": 153,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "modelling",
+  "clues": [
+   "A preliminary sculpture in wax or clay from which a finished work can be copied.",
+   "Another word for it is “molding”.",
+   "It has 9 letters and begins with M."
+  ],
+  "meaning": "A preliminary sculpture in wax or clay from which a finished work can be copied.",
+  "example": "",
+  "synonym": "molding",
+  "difficulty": 8
+ },
+ {
+  "id": "d154",
+  "tier": "Master",
+  "position": 154,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "moody",
+  "clues": [
+   "Showing a brooding ill humor.",
+   "Another word for it is “dark”.",
+   "It has 5 letters and begins with M."
+  ],
+  "meaning": "Showing a brooding ill humor.",
+  "example": "",
+  "synonym": "dark",
+  "difficulty": 7
+ },
+ {
+  "id": "d155",
+  "tier": "Master",
+  "position": 155,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "roar",
+  "clues": [
+   "A deep prolonged loud noise.",
+   "Another word for it is “boom”.",
+   "It has 4 letters and begins with R."
+  ],
+  "meaning": "A deep prolonged loud noise.",
+  "example": "",
+  "synonym": "boom",
+  "difficulty": 7
+ },
+ {
+  "id": "d156",
+  "tier": "Master",
+  "position": 156,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "sank",
+  "clues": [
+   "Fall or descend to a lower place or level.",
+   "Another word for it is “sink”.",
+   "It has 4 letters and begins with S."
+  ],
+  "meaning": "Fall or descend to a lower place or level.",
+  "example": "",
+  "synonym": "sink",
+  "difficulty": 7
+ },
+ {
+  "id": "d157",
+  "tier": "Master",
+  "position": 157,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "spear",
+  "clues": [
+   "A long pointed rod used as a tool or weapon.",
+   "Another word for it is “lance”.",
+   "It has 5 letters and begins with S."
+  ],
+  "meaning": "A long pointed rod used as a tool or weapon.",
+  "example": "",
+  "synonym": "lance",
+  "difficulty": 7
+ },
+ {
+  "id": "d158",
+  "tier": "Master",
+  "position": 158,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "stain",
+  "clues": [
+   "A soiled or discolored appearance.",
+   "Another word for it is “mark”.",
+   "It has 5 letters and begins with S."
+  ],
+  "meaning": "A soiled or discolored appearance.",
+  "example": "",
+  "synonym": "mark",
+  "difficulty": 7
+ },
+ {
+  "id": "d159",
+  "tier": "Master",
+  "position": 159,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "aide",
+  "clues": [
+   "An officer who acts as military assistant to a more senior officer.",
+   "Another word for it is “adjutant”.",
+   "It has 4 letters and begins with A."
+  ],
+  "meaning": "An officer who acts as military assistant to a more senior officer.",
+  "example": "",
+  "synonym": "adjutant",
+  "difficulty": 7
+ },
+ {
+  "id": "d160",
+  "tier": "Master",
+  "position": 160,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "avatar",
+  "clues": [
+   "A new personification of a familiar idea.",
+   "Another word for it is “embodiment”.",
+   "It has 6 letters and begins with A."
+  ],
+  "meaning": "A new personification of a familiar idea.",
+  "example": "",
+  "synonym": "embodiment",
+  "difficulty": 7
+ },
+ {
+  "id": "d161",
+  "tier": "Master",
+  "position": 161,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "blaze",
+  "clues": [
+   "A strong flame that burns brightly.",
+   "Another word for it is “blazing”.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "A strong flame that burns brightly.",
+  "example": "",
+  "synonym": "blazing",
+  "difficulty": 7
+ },
+ {
+  "id": "d162",
+  "tier": "Master",
+  "position": 162,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "bumper",
+  "clues": [
+   "A glass filled to the brim.",
+   "Fill the gap: We quaffed a ______ of ale.",
+   "It has 6 letters and begins with B."
+  ],
+  "meaning": "A glass filled to the brim.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d163",
+  "tier": "Master",
+  "position": 163,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "grim",
+  "clues": [
+   "Not to be placated or appeased or moved by entreaty.",
+   "Another word for it is “stern”.",
+   "It has 4 letters and begins with G."
+  ],
+  "meaning": "Not to be placated or appeased or moved by entreaty.",
+  "example": "",
+  "synonym": "stern",
+  "difficulty": 7
+ },
+ {
+  "id": "d164",
+  "tier": "Master",
+  "position": 164,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "scrub",
+  "clues": [
+   "Dense vegetation consisting of stunted trees or bushes.",
+   "Another word for it is “bush”.",
+   "It has 5 letters and begins with S."
+  ],
+  "meaning": "Dense vegetation consisting of stunted trees or bushes.",
+  "example": "",
+  "synonym": "bush",
+  "difficulty": 7
+ },
+ {
+  "id": "d165",
+  "tier": "Master",
+  "position": 165,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "titan",
+  "clues": [
+   "A person of exceptional importance and reputation.",
+   "Another word for it is “giant”.",
+   "It has 5 letters and begins with T."
+  ],
+  "meaning": "A person of exceptional importance and reputation.",
+  "example": "",
+  "synonym": "giant",
+  "difficulty": 7
+ },
+ {
+  "id": "d166",
+  "tier": "Master",
+  "position": 166,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "clone",
+  "clues": [
+   "A person who is almost identical to another.",
+   "Another word for it is “ringer”.",
+   "It has 5 letters and begins with C."
+  ],
+  "meaning": "A person who is almost identical to another.",
+  "example": "",
+  "synonym": "ringer",
+  "difficulty": 7
+ },
+ {
+  "id": "d167",
+  "tier": "Master",
+  "position": 167,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "courier",
+  "clues": [
+   "A person who carries a message.",
+   "Another word for it is “messenger”.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "A person who carries a message.",
+  "example": "",
+  "synonym": "messenger",
+  "difficulty": 7
+ },
+ {
+  "id": "d168",
+  "tier": "Master",
+  "position": 168,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "drown",
+  "clues": [
+   "Cover completely or make imperceptible.",
+   "Another word for it is “overwhelm”.",
+   "It has 5 letters and begins with D."
+  ],
+  "meaning": "Cover completely or make imperceptible.",
+  "example": "",
+  "synonym": "overwhelm",
+  "difficulty": 7
+ },
+ {
+  "id": "d169",
+  "tier": "Master",
+  "position": 169,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "pike",
+  "clues": [
+   "A broad highway designed for high-speed traffic.",
+   "Another word for it is “freeway”.",
+   "It has 4 letters and begins with P."
+  ],
+  "meaning": "A broad highway designed for high-speed traffic.",
+  "example": "",
+  "synonym": "freeway",
+  "difficulty": 7
+ },
+ {
+  "id": "d170",
+  "tier": "Master",
+  "position": 170,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "advent",
+  "clues": [
+   "Arrival that has been awaited.",
+   "Another word for it is “coming”.",
+   "It has 6 letters and begins with A."
+  ],
+  "meaning": "Arrival that has been awaited.",
+  "example": "",
+  "synonym": "coming",
+  "difficulty": 7
+ },
+ {
+  "id": "d171",
+  "tier": "Master",
+  "position": 171,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "bunker",
+  "clues": [
+   "A hazard on a golf course.",
+   "Another word for it is “trap”.",
+   "It has 6 letters and begins with B."
+  ],
+  "meaning": "A hazard on a golf course.",
+  "example": "",
+  "synonym": "trap",
+  "difficulty": 7
+ },
+ {
+  "id": "d172",
+  "tier": "Master",
+  "position": 172,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "cite",
+  "clues": [
+   "A short note recognizing a source of information or of a quoted passage.",
+   "Another word for it is “credit”.",
+   "It has 4 letters and begins with C."
+  ],
+  "meaning": "A short note recognizing a source of information or of a quoted passage.",
+  "example": "",
+  "synonym": "credit",
+  "difficulty": 7
+ },
+ {
+  "id": "d173",
+  "tier": "Master",
+  "position": 173,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "dent",
+  "clues": [
+   "An appreciable consequence.",
+   "Fill the gap: It made a ______ in my bank account.",
+   "It has 4 letters and begins with D."
+  ],
+  "meaning": "An appreciable consequence.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d174",
+  "tier": "Master",
+  "position": 174,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "fibre",
+  "clues": [
+   "A slender and greatly elongated substance capable of being spun into yarn.",
+   "Another word for it is “fiber”.",
+   "It has 5 letters and begins with F."
+  ],
+  "meaning": "A slender and greatly elongated substance capable of being spun into yarn.",
+  "example": "",
+  "synonym": "fiber",
+  "difficulty": 7
+ },
+ {
+  "id": "d175",
+  "tier": "Master",
+  "position": 175,
+  "attempts": 2,
+  "xp": 120,
+  "answer": "noisy",
+  "clues": [
+   "Full of or characterized by loud and nonmusical sounds.",
+   "Fill the gap: A small ______ dog.",
+   "It has 5 letters and begins with N."
+  ],
+  "meaning": "Full of or characterized by loud and nonmusical sounds.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d176",
+  "tier": "Legend",
+  "position": 176,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "ripe",
+  "clues": [
+   "Fully developed or matured and ready to be eaten or used.",
+   "Another word for it is “mature”.",
+   "It has 4 letters and begins with R."
+  ],
+  "meaning": "Fully developed or matured and ready to be eaten or used.",
+  "example": "",
+  "synonym": "mature",
+  "difficulty": 7
+ },
+ {
+  "id": "d177",
+  "tier": "Legend",
+  "position": 177,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "savior",
+  "clues": [
+   "A person who rescues you from harm or danger.",
+   "Another word for it is “saviour”.",
+   "It has 6 letters and begins with S."
+  ],
+  "meaning": "A person who rescues you from harm or danger.",
+  "example": "",
+  "synonym": "saviour",
+  "difficulty": 7
+ },
+ {
+  "id": "d178",
+  "tier": "Legend",
+  "position": 178,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "spun",
+  "clues": [
+   "Revolve quickly and repeatedly around one's own axis.",
+   "Another word for it is “spin”.",
+   "It has 4 letters and begins with S."
+  ],
+  "meaning": "Revolve quickly and repeatedly around one's own axis.",
+  "example": "",
+  "synonym": "spin",
+  "difficulty": 7
+ },
+ {
+  "id": "d179",
+  "tier": "Legend",
+  "position": 179,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "tutor",
+  "clues": [
+   "A person who gives private instruction.",
+   "Another word for it is “coach”.",
+   "It has 5 letters and begins with T."
+  ],
+  "meaning": "A person who gives private instruction.",
+  "example": "",
+  "synonym": "coach",
+  "difficulty": 7
+ },
+ {
+  "id": "d180",
+  "tier": "Legend",
+  "position": 180,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "chew",
+  "clues": [
+   "A wad of something chewable as tobacco.",
+   "Another word for it is “quid”.",
+   "It has 4 letters and begins with C."
+  ],
+  "meaning": "A wad of something chewable as tobacco.",
+  "example": "",
+  "synonym": "quid",
+  "difficulty": 7
+ },
+ {
+  "id": "d181",
+  "tier": "Legend",
+  "position": 181,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "crunch",
+  "clues": [
+   "The sound of something crunching.",
+   "Another word for it is “crush”.",
+   "It has 6 letters and begins with C."
+  ],
+  "meaning": "The sound of something crunching.",
+  "example": "",
+  "synonym": "crush",
+  "difficulty": 7
+ },
+ {
+  "id": "d182",
+  "tier": "Legend",
+  "position": 182,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "dire",
+  "clues": [
+   "Fraught with extreme danger.",
+   "Another word for it is “desperate”.",
+   "It has 4 letters and begins with D."
+  ],
+  "meaning": "Fraught with extreme danger.",
+  "example": "",
+  "synonym": "desperate",
+  "difficulty": 7
+ },
+ {
+  "id": "d183",
+  "tier": "Legend",
+  "position": 183,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "erase",
+  "clues": [
+   "Remove from memory or existence.",
+   "Fill the gap: Please ______ the formula on the blackboard--it is wrong!",
+   "It has 5 letters and begins with E."
+  ],
+  "meaning": "Remove from memory or existence.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d184",
+  "tier": "Legend",
+  "position": 184,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "manly",
+  "clues": [
+   "Possessing qualities befitting a man.",
+   "Another word for it is “male”.",
+   "It has 5 letters and begins with M."
+  ],
+  "meaning": "Possessing qualities befitting a man.",
+  "example": "",
+  "synonym": "male",
+  "difficulty": 7
+ },
+ {
+  "id": "d185",
+  "tier": "Legend",
+  "position": 185,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "pence",
+  "clues": [
+   "A fractional monetary unit of Ireland and the United Kingdom.",
+   "Another word for it is “cent”.",
+   "It has 5 letters and begins with P."
+  ],
+  "meaning": "A fractional monetary unit of Ireland and the United Kingdom.",
+  "example": "",
+  "synonym": "cent",
+  "difficulty": 7
+ },
+ {
+  "id": "d186",
+  "tier": "Legend",
+  "position": 186,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "rouge",
+  "clues": [
+   "Makeup consisting of a pink or red powder applied to the cheeks.",
+   "Another word for it is “paint”.",
+   "It has 5 letters and begins with R."
+  ],
+  "meaning": "Makeup consisting of a pink or red powder applied to the cheeks.",
+  "example": "",
+  "synonym": "paint",
+  "difficulty": 7
+ },
+ {
+  "id": "d187",
+  "tier": "Legend",
+  "position": 187,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "rumours",
+  "clues": [
+   "Gossip passed around by word of mouth.",
+   "Another word for it is “rumor”.",
+   "It has 7 letters and begins with R."
+  ],
+  "meaning": "Gossip passed around by word of mouth.",
+  "example": "",
+  "synonym": "rumor",
+  "difficulty": 7
+ },
+ {
+  "id": "d188",
+  "tier": "Legend",
+  "position": 188,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "booze",
+  "clues": [
+   "An alcoholic beverage that is distilled rather than fermented.",
+   "Another word for it is “liquor”.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "An alcoholic beverage that is distilled rather than fermented.",
+  "example": "",
+  "synonym": "liquor",
+  "difficulty": 7
+ },
+ {
+  "id": "d189",
+  "tier": "Legend",
+  "position": 189,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "caliber",
+  "clues": [
+   "A degree or grade of excellence or worth.",
+   "Another word for it is “bore”.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "A degree or grade of excellence or worth.",
+  "example": "",
+  "synonym": "bore",
+  "difficulty": 7
+ },
+ {
+  "id": "d190",
+  "tier": "Legend",
+  "position": 190,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "crest",
+  "clues": [
+   "The top line of a hill, mountain, or wave.",
+   "Another word for it is “peak”.",
+   "It has 5 letters and begins with C."
+  ],
+  "meaning": "The top line of a hill, mountain, or wave.",
+  "example": "",
+  "synonym": "peak",
+  "difficulty": 7
+ },
+ {
+  "id": "d191",
+  "tier": "Legend",
+  "position": 191,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "maze",
+  "clues": [
+   "Complex system of paths or tunnels in which it is easy to get lost.",
+   "Another word for it is “labyrinth”.",
+   "It has 4 letters and begins with M."
+  ],
+  "meaning": "Complex system of paths or tunnels in which it is easy to get lost.",
+  "example": "",
+  "synonym": "labyrinth",
+  "difficulty": 7
+ },
+ {
+  "id": "d192",
+  "tier": "Legend",
+  "position": 192,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "nexus",
+  "clues": [
+   "The means of connection between things linked in series.",
+   "Another word for it is “link”.",
+   "It has 5 letters and begins with N."
+  ],
+  "meaning": "The means of connection between things linked in series.",
+  "example": "",
+  "synonym": "link",
+  "difficulty": 7
+ },
+ {
+  "id": "d193",
+  "tier": "Legend",
+  "position": 193,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "baton",
+  "clues": [
+   "A thin tapered rod used by a conductor to lead an orchestra or choir.",
+   "Another word for it is “wand”.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "A thin tapered rod used by a conductor to lead an orchestra or choir.",
+  "example": "",
+  "synonym": "wand",
+  "difficulty": 7
+ },
+ {
+  "id": "d194",
+  "tier": "Legend",
+  "position": 194,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "breakup",
+  "clues": [
+   "The termination or disintegration of a relationship.",
+   "Another word for it is “dissolution”.",
+   "It has 7 letters and begins with B."
+  ],
+  "meaning": "The termination or disintegration of a relationship.",
+  "example": "",
+  "synonym": "dissolution",
+  "difficulty": 7
+ },
+ {
+  "id": "d195",
+  "tier": "Legend",
+  "position": 195,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "corpus",
+  "clues": [
+   "Capital as contrasted with the income derived from it.",
+   "Another word for it is “principal”.",
+   "It has 6 letters and begins with C."
+  ],
+  "meaning": "Capital as contrasted with the income derived from it.",
+  "example": "",
+  "synonym": "principal",
+  "difficulty": 7
+ },
+ {
+  "id": "d196",
+  "tier": "Legend",
+  "position": 196,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "dread",
+  "clues": [
+   "Fearful expectation or anticipation.",
+   "Another word for it is “apprehension”.",
+   "It has 5 letters and begins with D."
+  ],
+  "meaning": "Fearful expectation or anticipation.",
+  "example": "",
+  "synonym": "apprehension",
+  "difficulty": 7
+ },
+ {
+  "id": "d197",
+  "tier": "Legend",
+  "position": 197,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "flank",
+  "clues": [
+   "The side of military or naval formation.",
+   "Another word for it is “wing”.",
+   "It has 5 letters and begins with F."
+  ],
+  "meaning": "The side of military or naval formation.",
+  "example": "",
+  "synonym": "wing",
+  "difficulty": 7
+ },
+ {
+  "id": "d198",
+  "tier": "Legend",
+  "position": 198,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "flare",
+  "clues": [
+   "A shape that spreads outward.",
+   "Another word for it is “flair”.",
+   "It has 5 letters and begins with F."
+  ],
+  "meaning": "A shape that spreads outward.",
+  "example": "",
+  "synonym": "flair",
+  "difficulty": 7
+ },
+ {
+  "id": "d199",
+  "tier": "Legend",
+  "position": 199,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "pest",
+  "clues": [
+   "A serious infection of rodents caused by Yersinia pestis and accidentally transmitted to humans by the bite.",
+   "Another word for it is “plague”.",
+   "It has 4 letters and begins with P."
+  ],
+  "meaning": "A serious infection of rodents caused by Yersinia pestis and accidentally transmitted to humans by the bite.",
+  "example": "",
+  "synonym": "plague",
+  "difficulty": 7
+ },
+ {
+  "id": "d200",
+  "tier": "Legend",
+  "position": 200,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "rift",
+  "clues": [
+   "A gap between cloud masses.",
+   "Another word for it is “break”.",
+   "It has 4 letters and begins with R."
+  ],
+  "meaning": "A gap between cloud masses.",
+  "example": "",
+  "synonym": "break",
+  "difficulty": 7
+ },
+ {
+  "id": "d201",
+  "tier": "Legend",
+  "position": 201,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "align",
+  "clues": [
+   "Place in a line or arrange so as to be parallel or straight.",
+   "Another word for it is “adjust”.",
+   "It has 5 letters and begins with A."
+  ],
+  "meaning": "Place in a line or arrange so as to be parallel or straight.",
+  "example": "",
+  "synonym": "adjust",
+  "difficulty": 7
+ },
+ {
+  "id": "d202",
+  "tier": "Legend",
+  "position": 202,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "attic",
+  "clues": [
+   "Floor consisting of open space at the top of a house just below roof.",
+   "Another word for it is “loft”.",
+   "It has 5 letters and begins with A."
+  ],
+  "meaning": "Floor consisting of open space at the top of a house just below roof.",
+  "example": "",
+  "synonym": "loft",
+  "difficulty": 7
+ },
+ {
+  "id": "d203",
+  "tier": "Legend",
+  "position": 203,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "await",
+  "clues": [
+   "Look forward to the probable occurrence of.",
+   "Another word for it is “look”.",
+   "It has 5 letters and begins with A."
+  ],
+  "meaning": "Look forward to the probable occurrence of.",
+  "example": "",
+  "synonym": "look",
+  "difficulty": 7
+ },
+ {
+  "id": "d204",
+  "tier": "Legend",
+  "position": 204,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "lyric",
+  "clues": [
+   "The text of a popular song or musical-comedy number.",
+   "Another word for it is “words”.",
+   "It has 5 letters and begins with L."
+  ],
+  "meaning": "The text of a popular song or musical-comedy number.",
+  "example": "",
+  "synonym": "words",
+  "difficulty": 7
+ },
+ {
+  "id": "d205",
+  "tier": "Legend",
+  "position": 205,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "plead",
+  "clues": [
+   "Appeal or request earnestly.",
+   "Fill the gap: I ______ with him to stop.",
+   "It has 5 letters and begins with P."
+  ],
+  "meaning": "Appeal or request earnestly.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d206",
+  "tier": "Legend",
+  "position": 206,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "rite",
+  "clues": [
+   "An established ceremony prescribed by a religion.",
+   "Fill the gap: The ______ of baptism.",
+   "It has 4 letters and begins with R."
+  ],
+  "meaning": "An established ceremony prescribed by a religion.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d207",
+  "tier": "Legend",
+  "position": 207,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "safari",
+  "clues": [
+   "An overland journey by hunters.",
+   "Another word for it is “campaign”.",
+   "It has 6 letters and begins with S."
+  ],
+  "meaning": "An overland journey by hunters.",
+  "example": "",
+  "synonym": "campaign",
+  "difficulty": 7
+ },
+ {
+  "id": "d208",
+  "tier": "Legend",
+  "position": 208,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "blossom",
+  "clues": [
+   "Reproductive organ of angiosperm plants especially one having showy or colorful parts.",
+   "Another word for it is “bloom”.",
+   "It has 7 letters and begins with B."
+  ],
+  "meaning": "Reproductive organ of angiosperm plants especially one having showy or colorful parts.",
+  "example": "",
+  "synonym": "bloom",
+  "difficulty": 7
+ },
+ {
+  "id": "d209",
+  "tier": "Legend",
+  "position": 209,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "caravan",
+  "clues": [
+   "A procession traveling together in single file.",
+   "Another word for it is “train”.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "A procession traveling together in single file.",
+  "example": "",
+  "synonym": "train",
+  "difficulty": 7
+ },
+ {
+  "id": "d210",
+  "tier": "Legend",
+  "position": 210,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "fuss",
+  "clues": [
+   "An excited state of agitation.",
+   "Another word for it is “flap”.",
+   "It has 4 letters and begins with F."
+  ],
+  "meaning": "An excited state of agitation.",
+  "example": "",
+  "synonym": "flap",
+  "difficulty": 7
+ },
+ {
+  "id": "d211",
+  "tier": "Legend",
+  "position": 211,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "tally",
+  "clues": [
+   "A score in baseball made by a runner touching all four bases safely.",
+   "Fill the gap: Their first ______ came in the 3rd inning.",
+   "It has 5 letters and begins with T."
+  ],
+  "meaning": "A score in baseball made by a runner touching all four bases safely.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d212",
+  "tier": "Legend",
+  "position": 212,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "timed",
+  "clues": [
+   "Measure the time or duration of an event or action or the person who performs an action in a certain period.",
+   "Another word for it is “clock”.",
+   "It has 5 letters and begins with T."
+  ],
+  "meaning": "Measure the time or duration of an event or action or the person who performs an action in a certain period.",
+  "example": "",
+  "synonym": "clock",
+  "difficulty": 7
+ },
+ {
+  "id": "d213",
+  "tier": "Legend",
+  "position": 213,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "vale",
+  "clues": [
+   "A long depression in the surface of the land that usually contains a river.",
+   "Another word for it is “valley”.",
+   "It has 4 letters and begins with V."
+  ],
+  "meaning": "A long depression in the surface of the land that usually contains a river.",
+  "example": "",
+  "synonym": "valley",
+  "difficulty": 7
+ },
+ {
+  "id": "d214",
+  "tier": "Legend",
+  "position": 214,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "alloy",
+  "clues": [
+   "A mixture containing two or more metallic elements or metallic and nonmetallic elements usually fused.",
+   "Another word for it is “metal”.",
+   "It has 5 letters and begins with A."
+  ],
+  "meaning": "A mixture containing two or more metallic elements or metallic and nonmetallic elements usually fused.",
+  "example": "",
+  "synonym": "metal",
+  "difficulty": 7
+ },
+ {
+  "id": "d215",
+  "tier": "Legend",
+  "position": 215,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "caller",
+  "clues": [
+   "A social or business visitor.",
+   "Another word for it is “company”.",
+   "It has 6 letters and begins with C."
+  ],
+  "meaning": "A social or business visitor.",
+  "example": "",
+  "synonym": "company",
+  "difficulty": 7
+ },
+ {
+  "id": "d216",
+  "tier": "Legend",
+  "position": 216,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "darn",
+  "clues": [
+   "Something of little value.",
+   "Another word for it is “damn”.",
+   "It has 4 letters and begins with D."
+  ],
+  "meaning": "Something of little value.",
+  "example": "",
+  "synonym": "damn",
+  "difficulty": 7
+ },
+ {
+  "id": "d217",
+  "tier": "Legend",
+  "position": 217,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "soak",
+  "clues": [
+   "The process of becoming softened and saturated as a consequence of being immersed in water.",
+   "Fill the gap: A good ______ put life back in the wagon.",
+   "It has 4 letters and begins with S."
+  ],
+  "meaning": "The process of becoming softened and saturated as a consequence of being immersed in water.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d218",
+  "tier": "Legend",
+  "position": 218,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "stint",
+  "clues": [
+   "An unbroken period of time during which you do something.",
+   "Another word for it is “stretch”.",
+   "It has 5 letters and begins with S."
+  ],
+  "meaning": "An unbroken period of time during which you do something.",
+  "example": "",
+  "synonym": "stretch",
+  "difficulty": 7
+ },
+ {
+  "id": "d219",
+  "tier": "Legend",
+  "position": 219,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "storey",
+  "clues": [
+   "A structure consisting of a room or set of rooms at a single position along a vertical scale.",
+   "Another word for it is “floor”.",
+   "It has 6 letters and begins with S."
+  ],
+  "meaning": "A structure consisting of a room or set of rooms at a single position along a vertical scale.",
+  "example": "",
+  "synonym": "floor",
+  "difficulty": 7
+ },
+ {
+  "id": "d220",
+  "tier": "Legend",
+  "position": 220,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "binge",
+  "clues": [
+   "Any act of immoderate indulgence.",
+   "Another word for it is “orgy”.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "Any act of immoderate indulgence.",
+  "example": "",
+  "synonym": "orgy",
+  "difficulty": 7
+ },
+ {
+  "id": "d221",
+  "tier": "Legend",
+  "position": 221,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "caste",
+  "clues": [
+   "Social status or position conferred by a system based on class.",
+   "Fill the gap: Lose ______ by doing work beneath one's station.",
+   "It has 5 letters and begins with C."
+  ],
+  "meaning": "Social status or position conferred by a system based on class.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d222",
+  "tier": "Legend",
+  "position": 222,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "cellar",
+  "clues": [
+   "The lowermost portion of a structure partly or wholly below ground level.",
+   "Another word for it is “basement”.",
+   "It has 6 letters and begins with C."
+  ],
+  "meaning": "The lowermost portion of a structure partly or wholly below ground level.",
+  "example": "",
+  "synonym": "basement",
+  "difficulty": 7
+ },
+ {
+  "id": "d223",
+  "tier": "Legend",
+  "position": 223,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "climax",
+  "clues": [
+   "The highest point of anything conceived of as growing or developing or unfolding.",
+   "Fill the gap: The ______ of the artist's career.",
+   "It has 6 letters and begins with C."
+  ],
+  "meaning": "The highest point of anything conceived of as growing or developing or unfolding.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d224",
+  "tier": "Legend",
+  "position": 224,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "crimson",
+  "clues": [
+   "A deep and vivid red color.",
+   "Another word for it is “ruby”.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "A deep and vivid red color.",
+  "example": "",
+  "synonym": "ruby",
+  "difficulty": 7
+ },
+ {
+  "id": "d225",
+  "tier": "Legend",
+  "position": 225,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "famed",
+  "clues": [
+   "Widely known and esteemed.",
+   "Another word for it is “noted”.",
+   "It has 5 letters and begins with F."
+  ],
+  "meaning": "Widely known and esteemed.",
+  "example": "",
+  "synonym": "noted",
+  "difficulty": 7
+ },
+ {
+  "id": "d226",
+  "tier": "Legend",
+  "position": 226,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "flaw",
+  "clues": [
+   "An imperfection in an object or machine.",
+   "Another word for it is “fault”.",
+   "It has 4 letters and begins with F."
+  ],
+  "meaning": "An imperfection in an object or machine.",
+  "example": "",
+  "synonym": "fault",
+  "difficulty": 7
+ },
+ {
+  "id": "d227",
+  "tier": "Legend",
+  "position": 227,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "mound",
+  "clues": [
+   "The slight elevation on which the pitcher stands.",
+   "Another word for it is “hill”.",
+   "It has 5 letters and begins with M."
+  ],
+  "meaning": "The slight elevation on which the pitcher stands.",
+  "example": "",
+  "synonym": "hill",
+  "difficulty": 7
+ },
+ {
+  "id": "d228",
+  "tier": "Legend",
+  "position": 228,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "prick",
+  "clues": [
+   "Insulting terms of address for people who are stupid or irritating or ridiculous.",
+   "Another word for it is “shit”.",
+   "It has 5 letters and begins with P."
+  ],
+  "meaning": "Insulting terms of address for people who are stupid or irritating or ridiculous.",
+  "example": "",
+  "synonym": "shit",
+  "difficulty": 7
+ },
+ {
+  "id": "d229",
+  "tier": "Legend",
+  "position": 229,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "booty",
+  "clues": [
+   "Goods or money obtained illegally.",
+   "Another word for it is “loot”.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "Goods or money obtained illegally.",
+  "example": "",
+  "synonym": "loot",
+  "difficulty": 7
+ },
+ {
+  "id": "d230",
+  "tier": "Legend",
+  "position": 230,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "browse",
+  "clues": [
+   "Vegetation that is suitable for animals to eat.",
+   "Fill the gap: A deer needs to eat twenty pounds of ______ every day.",
+   "It has 6 letters and begins with B."
+  ],
+  "meaning": "Vegetation that is suitable for animals to eat.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d231",
+  "tier": "Legend",
+  "position": 231,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "buff",
+  "clues": [
+   "An ardent follower and admirer.",
+   "Another word for it is “lover”.",
+   "It has 4 letters and begins with B."
+  ],
+  "meaning": "An ardent follower and admirer.",
+  "example": "",
+  "synonym": "lover",
+  "difficulty": 7
+ },
+ {
+  "id": "d232",
+  "tier": "Legend",
+  "position": 232,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "crusade",
+  "clues": [
+   "A series of actions advancing a principle or tending toward a particular end.",
+   "Another word for it is “cause”.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "A series of actions advancing a principle or tending toward a particular end.",
+  "example": "",
+  "synonym": "cause",
+  "difficulty": 7
+ },
+ {
+  "id": "d233",
+  "tier": "Legend",
+  "position": 233,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "heap",
+  "clues": [
+   "A collection of objects laid on top of each other.",
+   "Another word for it is “pile”.",
+   "It has 4 letters and begins with H."
+  ],
+  "meaning": "A collection of objects laid on top of each other.",
+  "example": "",
+  "synonym": "pile",
+  "difficulty": 7
+ },
+ {
+  "id": "d234",
+  "tier": "Legend",
+  "position": 234,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "muse",
+  "clues": [
+   "The source of an artist's inspiration.",
+   "Fill the gap: Euterpe was his ______.",
+   "It has 4 letters and begins with M."
+  ],
+  "meaning": "The source of an artist's inspiration.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
+ },
+ {
+  "id": "d235",
+  "tier": "Legend",
+  "position": 235,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "beau",
+  "clues": [
+   "A man who is the lover of a girl or young woman.",
+   "Another word for it is “swain”.",
+   "It has 4 letters and begins with B."
+  ],
+  "meaning": "A man who is the lover of a girl or young woman.",
+  "example": "",
+  "synonym": "swain",
+  "difficulty": 7
+ },
+ {
+  "id": "d236",
+  "tier": "Legend",
+  "position": 236,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "cartel",
+  "clues": [
+   "A consortium of independent organizations formed to limit competition by controlling the production and.",
+   "Another word for it is “trust”.",
+   "It has 6 letters and begins with C."
+  ],
+  "meaning": "A consortium of independent organizations formed to limit competition by controlling the production and.",
+  "example": "",
+  "synonym": "trust",
+  "difficulty": 7
+ },
+ {
+  "id": "d237",
+  "tier": "Legend",
+  "position": 237,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "clad",
+  "clues": [
+   "Provide with clothes or put clothes on.",
+   "Another word for it is “garb”.",
+   "It has 4 letters and begins with C."
+  ],
+  "meaning": "Provide with clothes or put clothes on.",
+  "example": "",
+  "synonym": "garb",
+  "difficulty": 7
+ },
+ {
+  "id": "d238",
+  "tier": "Legend",
+  "position": 238,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "cyclist",
+  "clues": [
+   "A person who rides a bicycle.",
+   "Another word for it is “wheeler”.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "A person who rides a bicycle.",
+  "example": "",
+  "synonym": "wheeler",
+  "difficulty": 8
+ },
+ {
+  "id": "d239",
+  "tier": "Legend",
+  "position": 239,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "patty",
+  "clues": [
+   "Small flat mass of chopped food.",
+   "Another word for it is “cake”.",
+   "It has 5 letters and begins with P."
+  ],
+  "meaning": "Small flat mass of chopped food.",
+  "example": "",
+  "synonym": "cake",
+  "difficulty": 7
+ },
+ {
+  "id": "d240",
+  "tier": "Legend",
+  "position": 240,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "adhere",
+  "clues": [
+   "Be compatible or in accordance with.",
+   "Another word for it is “cling”.",
+   "It has 6 letters and begins with A."
+  ],
+  "meaning": "Be compatible or in accordance with.",
+  "example": "",
+  "synonym": "cling",
+  "difficulty": 7
+ },
+ {
+  "id": "d241",
+  "tier": "Legend",
+  "position": 241,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "cashier",
+  "clues": [
+   "An employee of a bank who receives and pays out money.",
+   "Another word for it is “teller”.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "An employee of a bank who receives and pays out money.",
+  "example": "",
+  "synonym": "teller",
+  "difficulty": 8
+ },
+ {
+  "id": "d242",
+  "tier": "Legend",
+  "position": 242,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "fiery",
+  "clues": [
+   "Characterized by intense emotion.",
+   "Another word for it is “ardent”.",
+   "It has 5 letters and begins with F."
+  ],
+  "meaning": "Characterized by intense emotion.",
+  "example": "",
+  "synonym": "ardent",
+  "difficulty": 7
+ },
+ {
+  "id": "d243",
+  "tier": "Legend",
+  "position": 243,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "mummy",
+  "clues": [
+   "Informal terms for a mother.",
+   "Another word for it is “mama”.",
+   "It has 5 letters and begins with M."
+  ],
+  "meaning": "Informal terms for a mother.",
+  "example": "",
+  "synonym": "mama",
+  "difficulty": 7
+ },
+ {
+  "id": "d244",
+  "tier": "Legend",
+  "position": 244,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "vans",
+  "clues": [
+   "Any creative group active in the innovation and application of new concepts and techniques in a given field.",
+   "Another word for it is “vanguard”.",
+   "It has 4 letters and begins with V."
+  ],
+  "meaning": "Any creative group active in the innovation and application of new concepts and techniques in a given field.",
+  "example": "",
+  "synonym": "vanguard",
+  "difficulty": 7
+ },
+ {
+  "id": "d245",
+  "tier": "Legend",
+  "position": 245,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "windy",
+  "clues": [
+   "Abounding in or exposed to the wind or breezes.",
+   "Another word for it is “breezy”.",
+   "It has 5 letters and begins with W."
+  ],
+  "meaning": "Abounding in or exposed to the wind or breezes.",
+  "example": "",
+  "synonym": "breezy",
+  "difficulty": 7
+ },
+ {
+  "id": "d246",
+  "tier": "Legend",
+  "position": 246,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "batter",
+  "clues": [
+   "A ballplayer who is batting.",
+   "Another word for it is “hitter”.",
+   "It has 6 letters and begins with B."
+  ],
+  "meaning": "A ballplayer who is batting.",
+  "example": "",
+  "synonym": "hitter",
+  "difficulty": 7
+ },
+ {
+  "id": "d247",
+  "tier": "Legend",
+  "position": 247,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "blush",
+  "clues": [
+   "A rosy color taken as a sign of good health.",
+   "Another word for it is “bloom”.",
+   "It has 5 letters and begins with B."
+  ],
+  "meaning": "A rosy color taken as a sign of good health.",
+  "example": "",
+  "synonym": "bloom",
+  "difficulty": 7
+ },
+ {
+  "id": "d248",
+  "tier": "Legend",
+  "position": 248,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "commute",
+  "clues": [
+   "A regular journey of some distance to and from your place of work.",
+   "Fill the gap: There is standing room only on the high-speed ______.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "A regular journey of some distance to and from your place of work.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 8
+ },
+ {
+  "id": "d249",
+  "tier": "Legend",
+  "position": 249,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "convict",
+  "clues": [
+   "A person serving a sentence in a jail or prison.",
+   "Another word for it is “inmate”.",
+   "It has 7 letters and begins with C."
+  ],
+  "meaning": "A person serving a sentence in a jail or prison.",
+  "example": "",
+  "synonym": "inmate",
+  "difficulty": 8
+ },
+ {
+  "id": "d250",
+  "tier": "Legend",
+  "position": 250,
+  "attempts": 1,
+  "xp": 150,
+  "answer": "furry",
+  "clues": [
+   "Covered with a dense coat of fine silky hairs.",
+   "Fill the gap: A ______ teddy bear.",
+   "It has 5 letters and begins with F."
+  ],
+  "meaning": "Covered with a dense coat of fine silky hairs.",
+  "example": "",
+  "synonym": "",
+  "difficulty": 7
  }
 ]
