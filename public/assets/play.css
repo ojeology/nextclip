@@ -1290,7 +1290,9 @@
 .pl-toast {
   position: fixed;
   left: 50%;
-  bottom: 26px;
+  /* Sits ABOVE the action row, not on it. At bottom:26px the pill covered the
+     HINT button, so pressing Hint hid both the button and its own counter. */
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%) translateY(14px);
   background: var(--forest);
   color: var(--sheet);

@@ -491,33 +491,153 @@
 
   /* ------------------------------------------------------------- hints --- */
 
+  /*
+   * HINTS THAT GET MORE SPECIFIC.
+   *
+   * The shipped hint had two faults that made it feel broken:
+   *
+   *   1. It always looked at the FIRST unfound answer. Pressing it three times
+   *      on the same board talked about the same word three times, so the
+   *      second and third presses were worse than useless.
+   *   2. Every press said exactly the same thing - "starts with T and has 3
+   *      letters" - because there was only one step. A player who took the
+   *      hint and was still stuck had nowhere left to go.
+   *
+   * Now each press on a word is a STEP, and the steps get closer:
+   *
+   *   step 1  how many letters, and the first letter      (a direction)
+   *   step 2  the last letter too                          (a shape)
+   *   step 3  the middle letters                          (nearly the word)
+   *
+   * MOST LEVELS HAVE TWO HINTS, so two steps is the ladder that actually gets
+   * used: press one points at a word, press two tells you the same word's last
+   * letter. The third step exists because some levels carry three, and it is
+   * only reached when every open word has already had both its stamps.
+   *
+   * Presses ROTATE ACROSS THE UNFOUND WORDS rather than re-hinting one: with
+   * two hints on a seven-word level, talking about two different words is far
+   * more useful than talking about one twice. The fallback when a word has no
+   * steps left is the next word, not the same sentence again.
+   *
+   * Every hint also lights the wheel: the letter it names pulses, so a player
+   * who does not read the line still sees where to start.
+   */
+  var hintState = Object.create(null);   // word -> next step to reveal (1..3)
+
+  function hintOrder() {
+    // Words not yet found, in the level's own order, rotated so the player
+    // works through all of them rather than re-hinting one.
+    var open = level.answers.filter(function (w) { return found.indexOf(w) === -1; });
+    if (!open.length) return [];
+    var start = (level.hints - hintsUsed - 1) % open.length;
+    if (start < 0) start = 0;
+    return open.slice(start).concat(open.slice(0, start));
+  }
+
+  function revealLetter(letter) {
+    if (!letter) return;
+    for (var p = 0; p < letterForSlot.length; p++) {
+      if (letterForSlot[p] === letter) {
+        var node = nodes[p];
+        if (node) {
+          node.classList.remove('hint');
+          void node.offsetWidth;
+          node.classList.add('hint');
+          (function (n) {
+            window.setTimeout(function () { n.classList.remove('hint'); }, 2600);
+          })(node);
+        }
+        return;
+      }
+    }
+  }
+
+  function shape(target, showFirst, showLast, showMid) {
+    // A word drawn as blanks and letters, the way a crossword player reads it.
+    // Never the whole word: a hint that hands over the answer is not a hint.
+    var out = '';
+    for (var i = 0; i < target.length; i++) {
+      var c = target[i];
+      var shown =
+        (showFirst && i === 0) ||
+        (showLast && i === target.length - 1) ||
+        (showMid && i > 0 && i < target.length - 1);
+      out += shown ? c.toUpperCase() : '\u00b7';
+    }
+    return out.split('').join(' ');
+  }
+
+  function hintText(step, target) {
+    var n = target.length;
+    var first = target[0].toUpperCase();
+    var last = target[n - 1].toUpperCase();
+    var mid = target.slice(1, n - 1);
+
+    if (step <= 1) {
+      revealLetter(target[0]);
+      return n + ' letters, starting with ' + first + '.';
+    }
+    if (step === 2) {
+      revealLetter(target[n - 1]);
+      if (n <= 3) {
+        return shape(target, true, true, false) + ' \u2014 ' + n + ' letters.';
+      }
+      return 'Ends with ' + last + '. ' + shape(target, true, true, false) +
+             ' \u2014 ' + n + ' letters.';
+    }
+    revealLetter(mid[0] || target[0]);
+    if (n <= 3) {
+      return shape(target, true, true, false) + ' \u2014 ' + n + ' letters.';
+    }
+    return 'The middle is ' + mid.toUpperCase() + ': ' +
+           shape(target, false, false, true) +
+           ' \u2014 ' + first + ' and ' + last + ' stay hidden.';
+  }
+
   function useHint() {
     if (locked) return;
     var remaining = level.hints - hintsUsed;
     if (remaining <= 0) { nudge('No hints left on this level.'); return; }
 
-    // Reveal the first unfound target, letter by letter is too strong; we
-    // light up its first letter on the wheel and reveal its length slot.
+    var order = hintOrder();
+    if (!order.length) { nudge('Everything here is already found.'); return; }
+
+    // Take the first word that still has a step left to give. If every open
+    // word is exhausted (only possible on a 3-letter word with hints to
+    // spare), fall back to just describing the shape again rather than
+    // refusing the press the player has already spent.
     var target = null;
-    for (var i = 0; i < level.answers.length; i++) {
-      if (found.indexOf(level.answers[i]) === -1) { target = level.answers[i]; break; }
+    var step = 1;
+    // Pass 1: hand out the first step to words that have not had one. Pass 2:
+    // second steps. Pass 3: the middle. Each pass walks the rotation, so a
+    // level's hints cover as many DIFFERENT words as possible before
+    // deepening any single one.
+    for (var pass = 1; pass <= 3 && !target; pass++) {
+      for (var i = 0; i < order.length; i++) {
+        var w = order[i];
+        var used = hintState[w] || 0;
+        var maxSteps = w.length <= 3 ? 2 : 3;
+        if (pass > maxSteps) continue;
+        if (used < pass) { target = w; step = pass; break; }
+      }
     }
-    if (!target) { nudge('Everything here is already found.'); return; }
+    if (!target) {
+      // Every open word is fully described. Say so, and do not charge for it.
+      nudge('Everything here has been hinted. Try the words you have found as a pattern.', 3200);
+      return;
+    }
 
     hintsUsed++;
-    var first = target[0];
-    var slot = null;
-    for (var p = 0; p < letterForSlot.length; p++) {
-      if (letterForSlot[p] === first) { slot = p; break; }
-    }
-    if (slot !== null) {
-      nodes[slot].classList.add('hint');
-      setTimeout(function () { nodes[slot].classList.remove('hint'); }, 2600);
-    }
-    nudge('Starts with ' + first.toUpperCase() + ' and has ' + target.length + ' letters.', 2400);
+    hintState[target] = step;
+
+    var msg = hintText(step, target);
+    nudge(msg, 3600);
+    Snd.play('tap');
+
     var b = document.getElementById('wc-hint');
-    b.textContent = 'Hint (' + (level.hints - hintsUsed) + ')';
-    if (level.hints - hintsUsed <= 0) b.disabled = true;
+    var left = level.hints - hintsUsed;
+    b.textContent = left > 0 ? 'Hint (' + left + ')' : 'No hints left';
+    if (left <= 0) b.disabled = true;
   }
 
   /* ---------------------------------------------------------- completion -- */
