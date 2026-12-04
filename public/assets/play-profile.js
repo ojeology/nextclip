@@ -112,6 +112,67 @@
     gamesBox.appendChild(row);
   });
 
+  /* -------------------------------------------------------- collection ---- */
+  /*
+   * What the player has actually learned, as a shelf rather than a number.
+   * The band above it is the part that answers "why come back": it shows the
+   * distance to the next shelf, and that distance is small on purpose.
+   */
+  var collBox = document.getElementById('pf-coll');
+  if (collBox) {
+    var coll = B.collection();
+    var band = document.createElement('div');
+    band.className = 'pl-coll-band';
+    var top = document.createElement('div');
+    top.className = 'pl-coll-top';
+    var kn = document.createElement('b');
+    kn.textContent = coll.known + (coll.of ? ' of ' + coll.of : '');
+    var lab = document.createElement('span');
+    lab.textContent = 'words collected';
+    top.appendChild(kn); top.appendChild(lab);
+    band.appendChild(top);
+
+    var bar = document.createElement('div');
+    bar.className = 'pl-prof-bar pl-coll-progress';
+    var fill = document.createElement('i');
+    fill.style.width = Math.round((coll.band.progress || 0) * 100) + '%';
+    bar.appendChild(fill);
+    band.appendChild(bar);
+
+    var nextLine = document.createElement('small');
+    nextLine.textContent = coll.band.to
+      ? (coll.band.to - coll.known) + ' more to the next shelf'
+      : 'Every shelf in the house.';
+    band.appendChild(nextLine);
+
+    if (coll.thisWeek) {
+      var week = document.createElement('small');
+      week.className = 'pl-coll-week';
+      week.textContent = coll.thisWeek + ' new this week';
+      band.appendChild(week);
+    }
+    collBox.appendChild(band);
+
+    if (coll.recent.length) {
+      var shelf = document.createElement('div');
+      shelf.className = 'pl-coll-words';
+      coll.recent.forEach(function (w) {
+        var t = document.createElement('a');
+        t.className = 'pl-coll-word';
+        t.href = '/play/word-connect/';
+        t.textContent = w;
+        t.title = w;
+        shelf.appendChild(t);
+      });
+      collBox.appendChild(shelf);
+    } else {
+      var empty = document.createElement('p');
+      empty.className = 'pl-reason';
+      empty.textContent = 'Find your first words in Word Connect and they will appear here.';
+      collBox.appendChild(empty);
+    }
+  }
+
   /* ------------------------------------------------------------ stats ---- */
 
   var words = B.vocabCount();

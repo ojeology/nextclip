@@ -1,21 +1,24 @@
 /* BRYME Play — sound controls.
  *
- * A single small row: Sound on/off, Music on/off, volume. It is built here and
- * injected into whichever page asks for it, so the three games and the landing
- * page cannot drift apart on how the control looks or behaves.
+ * A single small row: Sound on/off, Music on/off, effects volume, music volume.
+ * Built here and injected into whichever page asks for it, so the four play
+ * pages cannot drift apart on how the control looks or behaves.
  *
  * DESIGN DECISIONS
  * ----------------
- * - It is a row, not a modal. Three controls do not justify a dialog that must
- *   be dismissed before play, and onboarding friction is measured in lost
- *   first sessions.
- * - Both toggles are `aria-pressed`, so assistive technology reports state
- *   rather than label text.
- * - Turning sound ON while it was off plays a single quiet tap. That confirms
- *   the control worked without making the player hunt for a test sound.
- * - Music is a separate toggle and is OFF by default. Research is clear that
- *   unsolicited audio is worse than silence, and it also dodges autoplay
- *   restrictions entirely.
+ * - It is a row, not a modal. Four controls do not justify a dialog that must
+ *   be dismissed before play, and onboarding friction is measured in lost first
+ *   sessions.
+ * - Both toggles are `aria-pressed` with a STABLE accessible name ("Sound",
+ *   "Music") so a screen reader reports state rather than announcing
+ *   "Sound off, pressed", which is contradictory.
+ * - Turning sound ON while it was off plays a single quiet tap, confirming the
+ *   control worked without making the player hunt for a test sound.
+ * - Music is a separate toggle AND has its own volume, and is OFF by default.
+ *   Research is clear that unsolicited audio is worse than silence, and it also
+ *   sidesteps autoplay restrictions entirely.
+ * - The two sliders are labelled by their group, not by adjacent text, because
+ *   at 390px there is no room for a visible label and a usable thumb.
  */
 (function () {
   'use strict';
@@ -30,61 +33,81 @@
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', 'Sound settings');
 
-    function mkBtn(id, labelOn, labelOff, pressed) {
+    function mkBtn(id, name, pressed, onGlyph, offGlyph, onText, offText) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'pl-snd-btn';
       b.id = id;
       b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
-      b.setAttribute('aria-label', id === 'pl-snd-sound' ? 'Sound' : 'Music');
+      b.setAttribute('aria-label', name);
       b.innerHTML = '<span class="pl-snd-ico" aria-hidden="true"></span>' +
                     '<span class="pl-snd-lbl"></span>';
-      b.querySelector('.pl-snd-lbl').textContent = pressed ? labelOn : labelOff;
-      b.querySelector('.pl-snd-ico').textContent = pressed ? '\u266A' : '\u2715';
+      b.querySelector('.pl-snd-ico').textContent = pressed ? onGlyph : offGlyph;
+      b.querySelector('.pl-snd-lbl').textContent = pressed ? onText : offText;
       return b;
     }
 
-    var soundBtn = mkBtn('pl-snd-sound', 'Sound on', 'Sound off', p.sound);
-    var musicBtn = mkBtn('pl-snd-music', 'Music on', 'Music off', p.music);
+    function setState(btn, on, onGlyph, offGlyph, onText, offText) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.querySelector('.pl-snd-ico').textContent = on ? onGlyph : offGlyph;
+      btn.querySelector('.pl-snd-lbl').textContent = on ? onText : offText;
+    }
+
+    var soundBtn = mkBtn('pl-snd-sound', 'Sound', p.sound, '\u266A', '\u2715', 'Sound on', 'Sound off');
+    var musicBtn = mkBtn('pl-snd-music', 'Music', p.music, '\u266B', '\u2715', 'Music on', 'Music off');
 
     soundBtn.addEventListener('click', function () {
       var on = S.setSound(soundBtn.getAttribute('aria-pressed') !== 'true');
-      soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      soundBtn.querySelector('.pl-snd-lbl').textContent = on ? 'Sound on' : 'Sound off';
-      soundBtn.querySelector('.pl-snd-ico').textContent = on ? '\u266A' : '\u2715';
-      if (window.BRYMEFeel) window.BRYMEFeel.setEnabled(true);
+      setState(soundBtn, on, '\u266A', '\u2715', 'Sound on', 'Sound off');
+      if (on) S.play('ui');
     });
 
     musicBtn.addEventListener('click', function () {
       var on = S.setMusic(musicBtn.getAttribute('aria-pressed') !== 'true');
-      musicBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      musicBtn.querySelector('.pl-snd-lbl').textContent = on ? 'Music on' : 'Music off';
-      musicBtn.querySelector('.pl-snd-ico').textContent = on ? '\u266B' : '\u2715';
+      setState(musicBtn, on, '\u266B', '\u2715', 'Music on', 'Music off');
+      if (on) S.play('ui');
     });
 
-    var vol = document.createElement('input');
-    vol.type = 'range';
-    vol.className = 'pl-snd-vol';
-    vol.id = 'pl-snd-vol';
-    vol.min = '0';
-    vol.max = '100';
-    vol.step = '5';
-    vol.value = String(Math.round(p.volume * 100));
-    vol.setAttribute('aria-label', 'Volume');
-    vol.addEventListener('input', function () {
-      S.setVolume(Number(vol.value) / 100);
-    });
-    vol.addEventListener('change', function () {
-      S.play('tap');  // hear the level you just set
-    });
+    function mkSlider(id, label, value, onInput, onChange) {
+      var el = document.createElement('input');
+      el.type = 'range';
+      el.className = 'pl-snd-vol';
+      el.id = id;
+      el.min = '0';
+      el.max = '100';
+      el.step = '5';
+      el.value = String(Math.round(value * 100));
+      el.setAttribute('aria-label', label);
+      el.addEventListener('input', function () { onInput(Number(el.value) / 100); });
+      el.addEventListener('change', onChange);
+      return el;
+    }
+
+    var vol = mkSlider('pl-snd-vol', 'Effects volume', p.volume,
+      function (v) { S.setVolume(v); },
+      function () { S.play('tap'); });
+
+    var mvol = mkSlider('pl-snd-mvol', 'Music volume', p.musicVolume,
+      function (v) { S.setMusicVolume(v); },
+      function () {});
 
     row.appendChild(soundBtn);
     row.appendChild(musicBtn);
     row.appendChild(vol);
+    row.appendChild(mvol);
     host.appendChild(row);
+
+    // Keep the controls in sync if something else changes the state (a game
+    // muting itself, or another tab).
+    S.onChange = function () {
+      var q = S.prefs();
+      setState(soundBtn, q.sound, '\u266A', '\u2715', 'Sound on', 'Sound off');
+      setState(musicBtn, q.music, '\u266B', '\u2715', 'Music on', 'Music off');
+      vol.value = String(Math.round(q.volume * 100));
+      mvol.value = String(Math.round(q.musicVolume * 100));
+    };
   }
 
-  // Any element with data-pl-sound gets the row appended to it.
   function init() {
     var hosts = document.querySelectorAll('[data-pl-sound]');
     for (var i = 0; i < hosts.length; i++) build(hosts[i]);

@@ -5,6 +5,9 @@
  * real store; nothing here invents a number.
  */
 (function () {
+  // The landing page is the one place that should feel like a room rather than
+  // a game in progress, so it gets the slowest theme.
+  if (window.BRYMESound && window.BRYMESound.setGame) window.BRYMESound.setGame('menu');
   'use strict';
 
   var B = window.BRYME;

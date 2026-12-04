@@ -22,7 +22,18 @@
   var B = window.BRYME;
   // Sound and game-feel are optional: a page that forgot to load either file
   // must still be fully playable, so both fall back to no-ops.
-  var Snd = window.BRYMESound || { play: function () {}, haptic: function () {} };
+  // LAZY BINDING. `var Snd = window.BRYMESound || {...}` evaluates once, when
+  // this IIFE runs. If the sound module's deferred script has not executed yet
+  // (which depends on network timing), the game would hold the no-op fallback
+  // for the whole session and be permanently silent. Resolving at call time
+  // makes the order of the two <script> tags irrelevant.
+  var Snd = {
+    play: function (a, b) { var s = window.BRYMESound; if (s) return s.play(a, b); },
+    haptic: function (a) { var s = window.BRYMESound; if (s) return s.haptic(a); },
+    setGame: function (a) { var s = window.BRYMESound; if (s) return s.setGame(a); },
+  };
+  // This game's audio identity: its own pitch centre, timbre and music theme.
+  Snd.setGame('connect');
   var Feel = window.BRYMEFeel || {
     burst: function () {}, pop: function () {}, punch: function () {},
     celebrate: function () {}, countTo: function () {}, setEnabled: function () {},
@@ -38,22 +49,62 @@
 
   var state = B.state();
 
-  // DAILY MODE. The daily challenge is a specific set that must be the same for
-  // everyone today, so it cannot be "whatever level this player happens to be
-  // on" - that made the daily tick unreachable for anyone not already at that
-  // level. /play/word-connect/?daily=1 opens today's set directly.
+  // DAILY MODE.
+  //
+  // THE DAILY IS NOT A CAMPAIGN LEVEL ANY MORE. It used to be
+  // `dayIndex() % levels.length` - literally level N of the campaign on a
+  // 100-day loop. That is three separate defects in one line: a daily player
+  // could be handed a puzzle they had already solved, the daily could reveal a
+  // level they had not unlocked, and after 100 days it repeated.
+  //
+  // The daily now draws from its own deck (content/play/connect-daily.json),
+  // built with the SAME generator and the SAME quality gates as the campaign,
+  // but from a disjoint set of letters so the two cannot overlap. It is
+  // deterministic by day index, so every player gets the same puzzle, and it
+  // never touches campaign progress: completing it awards daily XP, not a
+  // level clear.
   var params = new URLSearchParams(location.search);
   var dailyMode = params.get('daily') === '1';
-  var dailyLevelNumber = (B.dayIndex() % D.levels.length) + 1;
 
-  // The store keeps a 1-BASED level number (it is what the player is shown), so
-  // it must be decremented before it can index the array. Missing that produced
-  // a puzzle that rendered level 2 while the UI said "Level 2 of 20" and the
-  // player was one level ahead of their own progress forever.
+  // THE DAILY DECK ARRIVES LATE.
+  //
+  // It lives in the deferred detail file (see scripts/build-play.py) so that a
+  // campaign player never downloads it. That makes `level` unknown at parse
+  // time when the player is in daily mode, so it is filled in by resolveLevel()
+  // before boot(). Everything below reads `level`, never the deck, so the rest
+  // of the module does not care where it came from.
   var requested = parseInt(params.get('level'), 10);
-  var levelIndex = (dailyMode ? dailyLevelNumber
-                    : clampLevel(requested || state.connect.level)) - 1;
-  var level = D.levels[levelIndex];
+  var levelIndex = 0;
+  var level = null;
+  var dailyPuzzle = null;
+
+  // The meter lives directly under the HUD so it reads as part of the score,
+  // not as a banner bolted onto the page.
+  function mountMomentum() {
+    var host = document.getElementById('wc-momentum') || document.getElementById('pl-connect');
+    if (host && window.BRYMEMomentum) {
+      window.BRYMEMomentum.mount(host);
+      window.BRYMEMomentum.setGoal(Goal);
+    }
+  }
+
+  function resolveLevel() {
+    var deck = (D.connectDaily && D.connectDaily.length)
+      ? D.connectDaily : (window.BRYME_CONNECT_DAILY || []);
+    if (dailyMode && deck.length) {
+      dailyPuzzle = deck[B.dayIndex() % deck.length] || null;
+    }
+    if (dailyMode && !dailyPuzzle) dailyMode = false;  // deck failed to load
+    levelIndex = (dailyMode ? 0 : clampLevel(requested || state.connect.level)) - 1;
+    level = dailyMode ? dailyPuzzle : D.levels[levelIndex];
+    if (!level) { dailyMode = false; level = D.levels[0]; }
+  }
+  // MOMENTUM. A chain of finds, broken by a rejected word and by nothing else.
+  // It survives finishing a level on purpose: a player clearing several levels
+  // in one sitting is exactly the session we want to reward, and resetting the
+  // chain at every overlay would punish them for continuing.
+  var Mom = B.momentum();
+  var Goal = B.session(6);          // six levels or dailies per sitting
   var found = [];      // target words found
   var bonuses = [];    // extra valid words found
   var trail = [];      // indices into level.letters, in selection order
@@ -228,6 +279,8 @@
       }
       Snd.play('wrong');
       Snd.haptic('wrong');
+      Mom.miss();
+      if (window.BRYMEMomentum) window.BRYMEMomentum.miss();
       var cur = document.getElementById('wc-current');
       cur.classList.add('shake');
       clearTrail();
@@ -270,6 +323,22 @@
       showWordCard(word, 'Bonus');
     }
 
+    // COMBO. The multiplier is applied to the XP the word is worth, before the
+    // store sees it, so a combo is real value rather than a decoration.
+    var hit = Mom.hit();
+    if (window.BRYMEMomentum) window.BRYMEMomentum.hit(hit);
+    if (hit.mult > 1) {
+      var extra = Math.round(gainedXP * (hit.mult - 1));
+      if (extra > 0) {
+        B.addXP(extra, 'combo');
+        var popEl = document.getElementById('wc-current');
+        if (popEl) Feel.pop(popEl, 'COMBO ×' + (hit.mult % 1 === 0 ? hit.mult : hit.mult.toFixed(1)), 'combo');
+      }
+    }
+    // The combo sound rides on top of the found sound only from the third in a
+    // row, where the multiplier first moves. Before that it would be noise.
+    if (hit.chain >= 3) Snd.play('combo', Math.min(hit.chain, 8));
+
     B.checkAchievements();
     renderTargets();
     renderFound();
@@ -294,7 +363,7 @@
   // This replaces a single line of toast text, which is what "Found: alto — a
   // low female singing voice" used to be squeezed into.
   function showWordCard(word, label) {
-    var def = D.definitions[word] || '';
+    var def = gloss(word);
     var cur = document.getElementById('wc-current');
     cur.classList.add('good');
     Def.show(word, {
@@ -387,6 +456,13 @@
 
   function complete() {
     locked = true;
+    // A cleared level or daily is one unit of the session goal. The goal is
+    // per-sitting and impersonal about which game cleared it, so a player can
+    // mix all three and still make progress.
+    if (window.BRYMEMomentum && window.BRYMEMomentum.goal(Goal)) {
+      Snd.play('achievement');
+      Feel.celebrate(document.body);
+    }
 
     // Score this attempt before anything else, so the recap and the saved best
     // score describe the same run. Words are the score; hints cost a little,
@@ -394,44 +470,65 @@
     var score = found.length * 10 + bonuses.length * 5 - hintsUsed * 6;
     score = Math.max(0, score);
 
-    // XP FOR THE LEVEL, not XP for the replay. completeLevel pays full XP on a
-    // first clear and a decaying fraction on replays, so replaying level 1
-    // forever cannot mint XP. (It could before: this called addXP unconditionally
-    // while only recording the completion once.)
-    var result = B.completeLevel('connect', level.id, level.xp);
-    var xp = result.xp;
-    var levelXP = xp;
+    /* THE DAILY AND THE CAMPAIGN ARE SEPARATE LEDGERS.
+     *
+     * A daily completion must not touch campaign progress at all. Before this
+     * change a daily WAS a campaign level, so clearing it marked that level
+     * done, moved the level pointer and unlocked levels the player had never
+     * seen. Now:
+     *
+     *   campaign  -> completeLevel() + recordBest() + the level pointer
+     *   daily     -> daily XP once per day, a daily personal best, nothing else
+     *
+     * Nobody can use the daily to skip the campaign, and nobody can use the
+     * campaign to complete the daily.
+     */
+    var xp = 0;
+    var levelXP = 0;
+    var result = { first: true, xp: 0 };
+    var isBest = false;
 
-    var isBest = B.recordBest('connect', level.id, score);
+    if (!dailyMode) {
+      // XP FOR THE LEVEL, not XP for the replay. completeLevel pays full XP on a
+      // first clear and a decaying fraction on replays, so replaying level 1
+      // forever cannot mint XP.
+      result = B.completeLevel('connect', level.id, level.xp);
+      xp = result.xp;
+      levelXP = xp;
+      isBest = B.recordBest('connect', level.id, score);
 
-    // Every word found this run is a discovered word, once, forever.
-    found.concat(bonuses).forEach(function (w) { B.discover(w); });
-
-    // The level pointer is derived, never trusted from the store: positions
-    // moved when the 100-level tiers landed.
-    var order = D.levels.map(function (l) { return l.id; });
-    var nextPos = B.nextLevelPosition('connect', order);
-    state.connect.level = nextPos;
-    state.connect.bestLevel = Math.max(state.connect.bestLevel, levelIndex + 1);
-    B.save();
-    B.checkAchievements();
-
-    // Daily XP is awarded once per day, on the day's designated set, whatever
-    // the player's own level happens to be.
-    var isDaily = dailyMode || isDailyConnect();
-    if (isDaily) {
-      if (B.markDaily('connect', 20)) { B.addXP(20, 'daily connect'); xp += 20; }
+      // The level pointer is derived, never trusted from the store: positions
+      // moved when the 100-level tiers landed.
+      var order = D.levels.map(function (l) { return l.id; });
+      state.connect.level = B.nextLevelPosition('connect', order);
+      state.connect.bestLevel = Math.max(state.connect.bestLevel, levelIndex + 1);
+      B.save();
+    } else {
+      // Daily: XP once per day, and a best score kept separately from the
+      // campaign's per-level bests.
+      var dailyXP = level.xp || 30;
+      if (B.markDaily('connect', dailyXP)) {
+        B.addXP(dailyXP, 'daily connect');
+        xp = dailyXP;
+        levelXP = dailyXP;
+      }
+      isBest = B.recordDailyBest('connect', B.dayKey(), score);
     }
+
+    // Every word found this run is a discovered word, once, forever, in either
+    // mode. Learning is the point of the game; the ledger is bookkeeping.
+    found.concat(bonuses).forEach(function (w) { B.discover(w); });
+    B.checkAchievements();
 
     // ---- the one full celebration in a Connect level ----
     // It fires once, on completion, and not on any individual word, which is
     // what keeps it meaningful. The sound and the confetti are deliberately
     // the loudest thing in the product.
-    Snd.play(isDaily ? 'daily' : 'level');
+    Snd.play(dailyMode ? 'daily' : 'level');
     Snd.haptic('level');
     Feel.celebrate(document.querySelector('.pl-stage') || document.body);
 
-    var hasNext = levelIndex + 1 < D.levels.length && !dailyMode;
+    var hasNext = !dailyMode && levelIndex + 1 < D.levels.length;
     var buttons = [];
     if (hasNext) {
       buttons.push({ label: 'Next level', primary: true, action: function () {
@@ -441,9 +538,15 @@
     buttons.push({ label: 'Replay', primary: !hasNext, action: function () {
       location.reload();
     }});
-    buttons.push({ label: 'All levels', action: function () {
-      location.href = '/play/word-connect/#levels';
-    }});
+    // "All levels" only makes sense for the campaign; on the daily the useful
+    // destination is the daily hub.
+    buttons.push(dailyMode
+      ? { label: 'Daily hub', action: function () {
+          location.href = '/play/daily-challenge/';
+        }}
+      : { label: 'All levels', action: function () {
+          location.href = '/play/word-connect/#levels';
+        }});
     buttons.push({ label: 'Share', action: function () {
       // One square per required word, filled when found, plus every bonus as a
       // brass square. No words, no answer - a friend can read the run at a
@@ -479,7 +582,8 @@
                  : 'Replay — this level no longer pays level XP.');
 
     overlay(
-      'Level ' + (level.position || levelIndex + 1) + ' cleared',
+      dailyMode ? "Today's set cleared"
+                : 'Level ' + (level.position || levelIndex + 1) + ' cleared',
       (found.length === level.answers.length
          ? 'All ' + level.answers.length + ' required words found.'
            + (replayNote ? ' ' + replayNote : '')
@@ -502,7 +606,7 @@
         word: w,
         kind: 'required',
         found: got,
-        def: D.definitions[w] || '',
+        def: gloss(w),
       });
     });
     bonuses.forEach(function (w) {
@@ -510,7 +614,7 @@
         word: w,
         kind: 'bonus',
         found: true,
-        def: D.definitions[w] || '',
+        def: gloss(w),
       });
     });
     // required-but-not-found last, so the player reads their finds first
@@ -787,6 +891,15 @@
 
   /* --------------------------------------------------------------- boot -- */
 
+  // Glosses for daily-only words ship in the deferred file, so they are read
+  // from there first and fall back to the always-present campaign glosses.
+  function gloss(word) {
+    var w = String(word || '').toLowerCase();
+    if (D.definitions && D.definitions[w]) return D.definitions[w];
+    var dg = window.BRYME_DAILY_GLOSS;
+    return (dg && dg[w]) || '';
+  }
+
   function boot() {
     if (!level) return;
     layout();
@@ -797,6 +910,8 @@
     renderHud();
     bind();
 
+    mountMomentum();
+
     var hintBtn = document.getElementById('wc-hint');
     hintBtn.textContent = 'Hint (' + level.hints + ')';
 
@@ -806,5 +921,19 @@
     document.getElementById('wc-current').textContent = '';
   }
 
-  boot();
+  // DAILY: the deck is not in the first payload, so fetch it, then build the
+  // board. The wheel area shows a quiet line instead of an empty screen; the
+  // campaign path never waits because play-data.js already has its levels.
+  if (dailyMode && !(D.connectDaily && D.connectDaily.length) && window.BRYME_DEFS) {
+    var mountEl = document.getElementById('pl-connect');
+    if (mountEl) mountEl.setAttribute('data-loading', '1');
+    window.BRYME_DEFS.load().then(function () {
+      if (mountEl) mountEl.removeAttribute('data-loading');
+      resolveLevel();
+      boot();
+    });
+  } else {
+    resolveLevel();
+    boot();
+  }
 })();

@@ -49,42 +49,6 @@
  },
  {
   "id": 4,
-  "answer": "indifferent",
-  "clues": [
-   "Having no interest or sympathy.",
-   "Worse than dislike, in a way.",
-   "It has 11 letters and begins with I."
-  ],
-  "meaning": "Having no interest or sympathy.",
-  "example": "The crowd was indifferent to the second act.",
-  "synonym": "uninterested"
- },
- {
-  "id": 5,
-  "answer": "reticence",
-  "clues": [
-   "The habit of saying little.",
-   "Silence with a reason behind it.",
-   "It has 9 letters and begins with R."
-  ],
-  "meaning": "The habit of saying little.",
-  "example": "His reticence made the interview difficult.",
-  "synonym": "silence"
- },
- {
-  "id": 6,
-  "answer": "prudent",
-  "clues": [
-   "Acting with care for the future rather than the moment.",
-   "The opposite of reckless.",
-   "It has 7 letters and begins with P."
-  ],
-  "meaning": "Acting with care for the future rather than the moment.",
-  "example": "It was prudent to keep a copy.",
-  "synonym": "sensible"
- },
- {
-  "id": 7,
   "answer": "resolute",
   "clues": [
    "Firmly determined, especially when it would be easier to give up.",
@@ -96,7 +60,7 @@
   "synonym": "determined"
  },
  {
-  "id": 8,
+  "id": 5,
   "answer": "eloquence",
   "clues": [
    "Fluent, persuasive expression.",
@@ -108,19 +72,7 @@
   "synonym": "fluency"
  },
  {
-  "id": 9,
-  "answer": "meticulous",
-  "clues": [
-   "Giving great attention to small details.",
-   "The opposite of slapdash.",
-   "It has 10 letters and begins with M."
-  ],
-  "meaning": "Giving great attention to small details.",
-  "example": "The editor was meticulous about commas.",
-  "synonym": "careful"
- },
- {
-  "id": 10,
+  "id": 6,
   "answer": "ephemeral",
   "clues": [
    "Lasting a very short time.",
@@ -132,19 +84,7 @@
   "synonym": "fleeting"
  },
  {
-  "id": 11,
-  "answer": "earnest",
-  "clues": [
-   "Serious, sincere and without any trace of irony.",
-   "Sincerity without cleverness.",
-   "It has 7 letters and begins with E."
-  ],
-  "meaning": "Serious, sincere and without any trace of irony.",
-  "example": "An earnest letter, badly typed, got the job.",
-  "synonym": "sincere"
- },
- {
-  "id": 12,
+  "id": 7,
   "answer": "verbose",
   "clues": [
    "Using more words than necessary.",
@@ -156,7 +96,7 @@
   "synonym": "wordy"
  },
  {
-  "id": 13,
+  "id": 8,
   "answer": "scrutiny",
   "clues": [
    "Close and critical examination.",
@@ -168,19 +108,7 @@
   "synonym": "examination"
  },
  {
-  "id": 14,
-  "answer": "cursory",
-  "clues": [
-   "Done quickly without much care.",
-   "The opposite of meticulous.",
-   "It has 7 letters and begins with C."
-  ],
-  "meaning": "Done quickly without much care.",
-  "example": "A cursory look missed the error entirely.",
-  "synonym": "hasty"
- },
- {
-  "id": 15,
+  "id": 9,
   "answer": "sceptical",
   "clues": [
    "Not easily convinced.",
@@ -192,19 +120,7 @@
   "synonym": "doubtful"
  },
  {
-  "id": 16,
-  "answer": "conscientious",
-  "clues": [
-   "Doing work carefully and to a high standard.",
-   "Praise for a person's character at work.",
-   "It has 13 letters and begins with C."
-  ],
-  "meaning": "Doing work carefully and to a high standard.",
-  "example": "A conscientious student returns library books on time.",
-  "synonym": "dutiful"
- },
- {
-  "id": 17,
+  "id": 10,
   "answer": "colloquial",
   "clues": [
    "Belonging to everyday conversation rather than formal writing.",
@@ -216,7 +132,7 @@
   "synonym": "informal"
  },
  {
-  "id": 18,
+  "id": 11,
   "answer": "credible",
   "clues": [
    "Worthy of belief, because the evidence behind it holds up.",
@@ -228,7 +144,7 @@
   "synonym": "believable"
  },
  {
-  "id": 19,
+  "id": 12,
   "answer": "candour",
   "clues": [
    "Speaking honestly, even when it is uncomfortable.",
@@ -240,43 +156,7 @@
   "synonym": "honesty"
  },
  {
-  "id": 20,
-  "answer": "gregarious",
-  "clues": [
-   "Fond of company; sociable.",
-   "For people, not for plans.",
-   "It has 10 letters and begins with G."
-  ],
-  "meaning": "Fond of company; sociable.",
-  "example": "A gregarious host who remembered every name.",
-  "synonym": "sociable"
- },
- {
-  "id": 21,
-  "answer": "diligent",
-  "clues": [
-   "Steady and careful in effort.",
-   "The adjective for the noun diligence.",
-   "It has 8 letters and begins with D."
-  ],
-  "meaning": "Steady and careful in effort.",
-  "example": "A diligent proofreader catches what others skip.",
-  "synonym": "hardworking"
- },
- {
-  "id": 22,
-  "answer": "laconic",
-  "clues": [
-   "Using very few words.",
-   "The opposite of verbose.",
-   "It has 7 letters and begins with L."
-  ],
-  "meaning": "Using very few words.",
-  "example": "His laconic reply was a single full stop.",
-  "synonym": "brief"
- },
- {
-  "id": 23,
+  "id": 13,
   "answer": "pervasive",
   "clues": [
    "Spreading through everything.",
@@ -288,67 +168,7 @@
   "synonym": "widespread"
  },
  {
-  "id": 24,
-  "answer": "tenacious",
-  "clues": [
-   "Refusing to give up, even after everyone else has moved on.",
-   "Holds on, sometimes too long.",
-   "It has 9 letters and begins with T."
-  ],
-  "meaning": "Refusing to give up, even after everyone else has moved on.",
-  "example": "A tenacious reporter keeps calling until someone answers.",
-  "synonym": "persistent"
- },
- {
-  "id": 25,
-  "answer": "reticent",
-  "clues": [
-   "Reluctant to speak about something.",
-   "Not shy - just unwilling to say.",
-   "It has 8 letters and begins with R."
-  ],
-  "meaning": "Reluctant to speak about something.",
-  "example": "He was reticent about the fee.",
-  "synonym": "reserved"
- },
- {
-  "id": 26,
-  "answer": "benevolent",
-  "clues": [
-   "Kind and generous, and wishing others well.",
-   "Literally, wishing well.",
-   "It has 10 letters and begins with B."
-  ],
-  "meaning": "Kind and generous, and wishing others well.",
-  "example": "A benevolent stranger paid for the fare.",
-  "synonym": "kind"
- },
- {
-  "id": 27,
-  "answer": "cordial",
-  "clues": [
-   "Warm and friendly in manner, even when the topic is difficult.",
-   "Often used when the reality is more formal than warm.",
-   "It has 7 letters and begins with C."
-  ],
-  "meaning": "Warm and friendly in manner, even when the topic is difficult.",
-  "example": "The meeting was cordial but solved nothing.",
-  "synonym": "friendly"
- },
- {
-  "id": 28,
-  "answer": "candid",
-  "clues": [
-   "Truthful and straightforward.",
-   "The opposite of evasive.",
-   "It has 6 letters and begins with C."
-  ],
-  "meaning": "Truthful and straightforward.",
-  "example": "She gave a candid account of what went wrong.",
-  "synonym": "frank"
- },
- {
-  "id": 29,
+  "id": 14,
   "answer": "assistance",
   "clues": [
    "Something that makes a difficult task easier.",
@@ -360,19 +180,7 @@
   "synonym": "help"
  },
  {
-  "id": 30,
-  "answer": "ubiquitous",
-  "clues": [
-   "Seeming to be everywhere at once.",
-   "You can apply it to adverts.",
-   "It has 10 letters and begins with U."
-  ],
-  "meaning": "Seeming to be everywhere at once.",
-  "example": "Smartphones are now ubiquitous.",
-  "synonym": "everywhere"
- },
- {
-  "id": 31,
+  "id": 15,
   "answer": "nuance",
   "clues": [
    "A small but important difference in meaning.",
@@ -384,43 +192,7 @@
   "synonym": "subtlety"
  },
  {
-  "id": 32,
-  "answer": "frugal",
-  "clues": [
-   "Careful with money; spending little.",
-   "Not the same as being mean.",
-   "It has 6 letters and begins with F."
-  ],
-  "meaning": "Careful with money; spending little.",
-  "example": "They lived in a frugal but comfortable way.",
-  "synonym": "thrifty"
- },
- {
-  "id": 33,
-  "answer": "obscure",
-  "clues": [
-   "Not well known, or hard to understand.",
-   "Applied to words and to people alike.",
-   "It has 7 letters and begins with O."
-  ],
-  "meaning": "Not well known, or hard to understand.",
-  "example": "He quoted an obscure poet from the 1920s.",
-  "synonym": "unknown"
- },
- {
-  "id": 34,
-  "answer": "meticulousness",
-  "clues": [
-   "Extreme care about detail.",
-   "The noun behind meticulous.",
-   "It has 14 letters and begins with M."
-  ],
-  "meaning": "Extreme care about detail.",
-  "example": "Her meticulousness saved the print run.",
-  "synonym": "carefulness"
- },
- {
-  "id": 35,
+  "id": 16,
   "answer": "articulate",
   "clues": [
    "Able to express ideas clearly.",
@@ -432,7 +204,7 @@
   "synonym": "clear"
  },
  {
-  "id": 36,
+  "id": 17,
   "answer": "integrity",
   "clues": [
    "Being honest and holding to principles.",
@@ -444,19 +216,7 @@
   "synonym": "honesty"
  },
  {
-  "id": 37,
-  "answer": "pragmatic",
-  "clues": [
-   "Dealing with things practically rather than ideally.",
-   "The opposite of pie-in-the-sky.",
-   "It has 9 letters and begins with P."
-  ],
-  "meaning": "Dealing with things practically rather than ideally.",
-  "example": "A pragmatic editor publishes on time.",
-  "synonym": "practical"
- },
- {
-  "id": 38,
+  "id": 18,
   "answer": "adversity",
   "clues": [
    "Serious difficulty or misfortune.",
@@ -468,19 +228,7 @@
   "synonym": "hardship"
  },
  {
-  "id": 39,
-  "answer": "astute",
-  "clues": [
-   "Quick to notice and understand what matters.",
-   "It is a compliment about judgement, not learning.",
-   "It has 6 letters and begins with A."
-  ],
-  "meaning": "Quick to notice and understand what matters.",
-  "example": "An astute reader spots the contradiction in paragraph two.",
-  "synonym": "shrewd"
- },
- {
-  "id": 40,
+  "id": 19,
   "answer": "inevitable",
   "clues": [
    "Certain to happen, and pointless to argue with in hindsight.",
@@ -492,7 +240,7 @@
   "synonym": "unavoidable"
  },
  {
-  "id": 41,
+  "id": 20,
   "answer": "eloquent",
   "clues": [
    "Speaking or writing in a fluent, persuasive way.",
@@ -504,7 +252,7 @@
   "synonym": "fluent"
  },
  {
-  "id": 42,
+  "id": 21,
   "answer": "resilience",
   "clues": [
    "The ability to recover after something goes wrong.",
@@ -516,7 +264,7 @@
   "synonym": "recovery"
  },
  {
-  "id": 43,
+  "id": 22,
   "answer": "pragmatism",
   "clues": [
    "Dealing with things sensibly in practice.",
@@ -528,55 +276,7 @@
   "synonym": "practicality"
  },
  {
-  "id": 44,
-  "answer": "vindicate",
-  "clues": [
-   "To prove to be right after doubt.",
-   "Usually after being doubted.",
-   "It has 9 letters and begins with V."
-  ],
-  "meaning": "To prove to be right after doubt.",
-  "example": "The correction vindicated the readers who complained.",
-  "synonym": "justify"
- },
- {
-  "id": 45,
-  "answer": "cogent",
-  "clues": [
-   "Clear, logical and convincing.",
-   "Praise for an argument.",
-   "It has 6 letters and begins with C."
-  ],
-  "meaning": "Clear, logical and convincing.",
-  "example": "Her objection was cogent and short.",
-  "synonym": "convincing"
- },
- {
-  "id": 46,
-  "answer": "plausible",
-  "clues": [
-   "Seeming reasonable and possibly true.",
-   "Not the same as true.",
-   "It has 9 letters and begins with P."
-  ],
-  "meaning": "Seeming reasonable and possibly true.",
-  "example": "It was a plausible excuse, which is why she checked it.",
-  "synonym": "believable"
- },
- {
-  "id": 47,
-  "answer": "arbitrary",
-  "clues": [
-   "Based on personal choice rather than reason.",
-   "What a rule becomes without justification.",
-   "It has 9 letters and begins with A."
-  ],
-  "meaning": "Based on personal choice rather than reason.",
-  "example": "The deadline felt arbitrary, but it was firm.",
-  "synonym": "random"
- },
- {
-  "id": 48,
+  "id": 23,
   "answer": "dubious",
   "clues": [
    "Doubtful, or probably not honest.",
@@ -588,7 +288,7 @@
   "synonym": "doubtful"
  },
  {
-  "id": 49,
+  "id": 24,
   "answer": "ambivalent",
   "clues": [
    "Having mixed feelings about something.",
@@ -600,7 +300,7 @@
   "synonym": "uncertain"
  },
  {
-  "id": 50,
+  "id": 25,
   "answer": "amiable",
   "clues": [
    "Friendly and pleasant in manner.",
@@ -612,19 +312,7 @@
   "synonym": "pleasant"
  },
  {
-  "id": 51,
-  "answer": "ambiguous",
-  "clues": [
-   "Having more than one possible meaning.",
-   "A complaint about a contract.",
-   "It has 9 letters and begins with A."
-  ],
-  "meaning": "Having more than one possible meaning.",
-  "example": "The clause was ambiguous and both sides knew it.",
-  "synonym": "unclear"
- },
- {
-  "id": 52,
+  "id": 26,
   "answer": "concise",
   "clues": [
    "Saying much in few words.",
@@ -636,7 +324,7 @@
   "synonym": "brief"
  },
  {
-  "id": 53,
+  "id": 27,
   "answer": "insight",
   "clues": [
    "A clear understanding of something difficult.",
@@ -646,17 +334,5 @@
   "meaning": "A clear understanding of something difficult.",
   "example": "The piece offered real insight into pricing.",
   "synonym": "understanding"
- },
- {
-  "id": 54,
-  "answer": "fastidious",
-  "clues": [
-   "Very concerned about cleanliness or detail.",
-   "Slightly disapproving.",
-   "It has 10 letters and begins with F."
-  ],
-  "meaning": "Very concerned about cleanliness or detail.",
-  "example": "He was fastidious about house style.",
-  "synonym": "particular"
  }
 ]

@@ -1890,14 +1890,14 @@
   "synonym": "opposite"
  },
  {
-  "answer": "practical",
+  "answer": "precision",
   "clues": [
-   "Concerned with actual use or practice.",
-   "Fill the gap: He is a very ______ person.",
+   "The quality of being reproducible in amount or performance.",
+   "Another word for it is “preciseness”.",
    "It has 9 letters and begins with P."
   ],
-  "meaning": "Concerned with actual use or practice.",
-  "synonym": ""
+  "meaning": "The quality of being reproducible in amount or performance.",
+  "synonym": "preciseness"
  },
  {
   "answer": "queer",
@@ -2130,14 +2130,14 @@
   "synonym": "antonym"
  },
  {
-  "answer": "precision",
+  "answer": "pregnancy",
   "clues": [
-   "The quality of being reproducible in amount or performance.",
-   "Another word for it is “preciseness”.",
+   "The state of being pregnant.",
+   "Another word for it is “gestation”.",
    "It has 9 letters and begins with P."
   ],
-  "meaning": "The quality of being reproducible in amount or performance.",
-  "synonym": "preciseness"
+  "meaning": "The state of being pregnant.",
+  "synonym": "gestation"
  },
  {
   "answer": "quell",
@@ -2370,14 +2370,14 @@
   "synonym": "organize"
  },
  {
-  "answer": "pregnancy",
+  "answer": "president",
   "clues": [
-   "The state of being pregnant.",
-   "Another word for it is “gestation”.",
+   "An executive officer of a firm or corporation.",
+   "Another word for it is “prexy”.",
    "It has 9 letters and begins with P."
   ],
-  "meaning": "The state of being pregnant.",
-  "synonym": "gestation"
+  "meaning": "An executive officer of a firm or corporation.",
+  "synonym": "prexy"
  },
  {
   "answer": "query",
@@ -2610,14 +2610,14 @@
   "synonym": ""
  },
  {
-  "answer": "president",
+  "answer": "principle",
   "clues": [
-   "An executive officer of a firm or corporation.",
-   "Another word for it is “prexy”.",
+   "A basic generalization that is accepted as true and that can be used as a basis for reasoning or conduct.",
+   "Another word for it is “rule”.",
    "It has 9 letters and begins with P."
   ],
-  "meaning": "An executive officer of a firm or corporation.",
-  "synonym": "prexy"
+  "meaning": "A basic generalization that is accepted as true and that can be used as a basis for reasoning or conduct.",
+  "synonym": "rule"
  },
  {
   "answer": "quest",
@@ -2850,14 +2850,14 @@
   "synonym": "find"
  },
  {
-  "answer": "principle",
+  "answer": "procedure",
   "clues": [
-   "A basic generalization that is accepted as true and that can be used as a basis for reasoning or conduct.",
-   "Another word for it is “rule”.",
+   "A particular course of action intended to achieve a result.",
+   "Another word for it is “process”.",
    "It has 9 letters and begins with P."
   ],
-  "meaning": "A basic generalization that is accepted as true and that can be used as a basis for reasoning or conduct.",
-  "synonym": "rule"
+  "meaning": "A particular course of action intended to achieve a result.",
+  "synonym": "process"
  },
  {
   "answer": "quilt",
@@ -3080,14 +3080,14 @@
   "synonym": "offense"
  },
  {
-  "answer": "procedure",
+  "answer": "prominent",
   "clues": [
-   "A particular course of action intended to achieve a result.",
-   "Another word for it is “process”.",
+   "Having a quality that thrusts itself into attention.",
+   "Another word for it is “salient”.",
    "It has 9 letters and begins with P."
   ],
-  "meaning": "A particular course of action intended to achieve a result.",
-  "synonym": "process"
+  "meaning": "Having a quality that thrusts itself into attention.",
+  "synonym": "salient"
  },
  {
   "answer": "quirk",
@@ -3220,14 +3220,14 @@
   "synonym": "mode"
  },
  {
-  "answer": "gentle",
+  "answer": "global",
   "clues": [
-   "Cause to be more favorably inclined.",
-   "Another word for it is “pacify”.",
+   "Involving the entire earth.",
+   "Another word for it is “world”.",
    "It has 6 letters and begins with G."
   ],
-  "meaning": "Cause to be more favorably inclined.",
-  "synonym": "pacify"
+  "meaning": "Involving the entire earth.",
+  "synonym": "world"
  },
  {
   "answer": "harvest",
@@ -3310,14 +3310,14 @@
   "synonym": "officeholder"
  },
  {
-  "answer": "prominent",
+  "answer": "promotion",
   "clues": [
-   "Having a quality that thrusts itself into attention.",
-   "Another word for it is “salient”.",
+   "A message issued in behalf of some product or cause or idea or person or institution.",
+   "Another word for it is “publicity”.",
    "It has 9 letters and begins with P."
   ],
-  "meaning": "Having a quality that thrusts itself into attention.",
-  "synonym": "salient"
+  "meaning": "A message issued in behalf of some product or cause or idea or person or institution.",
+  "synonym": "publicity"
  },
  {
   "answer": "quit",
@@ -3450,14 +3450,14 @@
   "synonym": "characteristic"
  },
  {
-  "answer": "global",
+  "answer": "golden",
   "clues": [
-   "Involving the entire earth.",
-   "Another word for it is “world”.",
+   "Having the deep slightly brownish color of gold.",
+   "Another word for it is “gilt”.",
    "It has 6 letters and begins with G."
   ],
-  "meaning": "Involving the entire earth.",
-  "synonym": "world"
+  "meaning": "Having the deep slightly brownish color of gold.",
+  "synonym": "gilt"
  },
  {
   "answer": "healthy",
@@ -3540,14 +3540,14 @@
   "synonym": "view"
  },
  {
-  "answer": "promotion",
+  "answer": "publicity",
   "clues": [
    "A message issued in behalf of some product or cause or idea or person or institution.",
-   "Another word for it is “publicity”.",
+   "Another word for it is “promotion”.",
    "It has 9 letters and begins with P."
   ],
   "meaning": "A message issued in behalf of some product or cause or idea or person or institution.",
-  "synonym": "publicity"
+  "synonym": "promotion"
  },
  {
   "answer": "relative",
@@ -3670,14 +3670,14 @@
   "synonym": "fittingness"
  },
  {
-  "answer": "golden",
+  "answer": "gotten",
   "clues": [
-   "Having the deep slightly brownish color of gold.",
-   "Another word for it is “gilt”.",
+   "Come into the possession of something concrete or abstract.",
+   "Another word for it is “acquire”.",
    "It has 6 letters and begins with G."
   ],
-  "meaning": "Having the deep slightly brownish color of gold.",
-  "synonym": "gilt"
+  "meaning": "Come into the possession of something concrete or abstract.",
+  "synonym": "acquire"
  },
  {
   "answer": "history",
@@ -3760,24 +3760,24 @@
   "synonym": "ocular"
  },
  {
-  "answer": "publicity",
+  "answer": "paradise",
   "clues": [
-   "A message issued in behalf of some product or cause or idea or person or institution.",
-   "Another word for it is “promotion”.",
-   "It has 9 letters and begins with P."
+   "Any place of complete bliss and delight and peace.",
+   "Another word for it is “eden”.",
+   "It has 8 letters and begins with P."
   ],
-  "meaning": "A message issued in behalf of some product or cause or idea or person or institution.",
-  "synonym": "promotion"
+  "meaning": "Any place of complete bliss and delight and peace.",
+  "synonym": "eden"
  },
  {
-  "answer": "relevant",
+  "answer": "reliable",
   "clues": [
-   "Having a bearing on or connection with the subject at issue.",
-   "Fill the gap: The scientist corresponds with colleagues in order to learn about matters ______ to her own research.",
+   "Worthy of reliance or trust.",
+   "Another word for it is “true”.",
    "It has 8 letters and begins with R."
   ],
-  "meaning": "Having a bearing on or connection with the subject at issue.",
-  "synonym": ""
+  "meaning": "Worthy of reliance or trust.",
+  "synonym": "true"
  },
  {
   "answer": "schedule",
@@ -3890,14 +3890,14 @@
   "synonym": "tone"
  },
  {
-  "answer": "gotten",
+  "answer": "ground",
   "clues": [
-   "Come into the possession of something concrete or abstract.",
-   "Another word for it is “acquire”.",
+   "The solid part of the earth's surface.",
+   "Another word for it is “land”.",
    "It has 6 letters and begins with G."
   ],
-  "meaning": "Come into the possession of something concrete or abstract.",
-  "synonym": "acquire"
+  "meaning": "The solid part of the earth's surface.",
+  "synonym": "land"
  },
  {
   "answer": "holiday",
@@ -3930,14 +3930,14 @@
   "synonym": "coffee"
  },
  {
-  "answer": "kind",
+  "answer": "kiss",
   "clues": [
-   "A category of things distinguished by some common characteristic or quality.",
-   "Another word for it is “sort”.",
+   "The act of caressing with the lips.",
+   "Another word for it is “buss”.",
    "It has 4 letters and begins with K."
   ],
-  "meaning": "A category of things distinguished by some common characteristic or quality.",
-  "synonym": "sort"
+  "meaning": "The act of caressing with the lips.",
+  "synonym": "buss"
  },
  {
   "answer": "latest",
@@ -3980,23 +3980,823 @@
   "synonym": "outside"
  },
  {
-  "answer": "paradise",
+  "answer": "parallel",
   "clues": [
-   "Any place of complete bliss and delight and peace.",
-   "Another word for it is “eden”.",
+   "Something having the property of being analogous to something else.",
+   "Another word for it is “analog”.",
    "It has 8 letters and begins with P."
   ],
-  "meaning": "Any place of complete bliss and delight and peace.",
-  "synonym": "eden"
+  "meaning": "Something having the property of being analogous to something else.",
+  "synonym": "analog"
  },
  {
-  "answer": "reliable",
+  "answer": "religion",
   "clues": [
-   "Worthy of reliance or trust.",
-   "Another word for it is “true”.",
+   "A strong belief in a supernatural power or powers that control human destiny.",
+   "Another word for it is “faith”.",
    "It has 8 letters and begins with R."
   ],
-  "meaning": "Worthy of reliance or trust.",
-  "synonym": "true"
+  "meaning": "A strong belief in a supernatural power or powers that control human destiny.",
+  "synonym": "faith"
+ },
+ {
+  "answer": "security",
+  "clues": [
+   "The state of being free from danger or injury.",
+   "Fill the gap: We support the armed services in the name of national ______.",
+   "It has 8 letters and begins with S."
+  ],
+  "meaning": "The state of being free from danger or injury.",
+  "synonym": ""
+ },
+ {
+  "answer": "theatre",
+  "clues": [
+   "A building where theatrical performances or motion-picture shows can be presented.",
+   "Another word for it is “house”.",
+   "It has 7 letters and begins with T."
+  ],
+  "meaning": "A building where theatrical performances or motion-picture shows can be presented.",
+  "synonym": "house"
+ },
+ {
+  "answer": "usual",
+  "clues": [
+   "Occurring or encountered or experienced or observed frequently or in accordance with regular practice or.",
+   "Fill the gap: Grew the ______ vegetables.",
+   "It has 5 letters and begins with U."
+  ],
+  "meaning": "Occurring or encountered or experienced or observed frequently or in accordance with regular practice or.",
+  "synonym": ""
+ },
+ {
+  "answer": "valour",
+  "clues": [
+   "The qualities of a hero or heroine.",
+   "Another word for it is “valor”.",
+   "It has 6 letters and begins with V."
+  ],
+  "meaning": "The qualities of a hero or heroine.",
+  "synonym": "valor"
+ },
+ {
+  "answer": "worker",
+  "clues": [
+   "A person who works at a specific occupation.",
+   "Another word for it is “doer”.",
+   "It has 6 letters and begins with W."
+  ],
+  "meaning": "A person who works at a specific occupation.",
+  "synonym": "doer"
+ },
+ {
+  "answer": "authentic",
+  "clues": [
+   "Conforming to fact and therefore worthy of belief.",
+   "Another word for it is “reliable”.",
+   "It has 9 letters and begins with A."
+  ],
+  "meaning": "Conforming to fact and therefore worthy of belief.",
+  "synonym": "reliable"
+ },
+ {
+  "answer": "bastion",
+  "clues": [
+   "A group that defends a principle.",
+   "Fill the gap: A ______ against corruption.",
+   "It has 7 letters and begins with B."
+  ],
+  "meaning": "A group that defends a principle.",
+  "synonym": ""
+ },
+ {
+  "answer": "confusion",
+  "clues": [
+   "Disorder resulting from a failure to behave predictably.",
+   "Fill the gap: The army retreated in ______.",
+   "It has 9 letters and begins with C."
+  ],
+  "meaning": "Disorder resulting from a failure to behave predictably.",
+  "synonym": ""
+ },
+ {
+  "answer": "designer",
+  "clues": [
+   "A person who specializes in designing architectural interiors and their furnishings.",
+   "Another word for it is “decorator”.",
+   "It has 8 letters and begins with D."
+  ],
+  "meaning": "A person who specializes in designing architectural interiors and their furnishings.",
+  "synonym": "decorator"
+ },
+ {
+  "answer": "extension",
+  "clues": [
+   "A mutually agreed delay in the date set for the completion of a job or payment of a debt.",
+   "Fill the gap: They applied for an ______ of the loan.",
+   "It has 9 letters and begins with E."
+  ],
+  "meaning": "A mutually agreed delay in the date set for the completion of a job or payment of a debt.",
+  "synonym": ""
+ },
+ {
+  "answer": "foreign",
+  "clues": [
+   "Of concern to or concerning the affairs of other nations.",
+   "Another word for it is “strange”.",
+   "It has 7 letters and begins with F."
+  ],
+  "meaning": "Of concern to or concerning the affairs of other nations.",
+  "synonym": "strange"
+ },
+ {
+  "answer": "growth",
+  "clues": [
+   "The process of an individual organism growing organically.",
+   "Another word for it is “growing”.",
+   "It has 6 letters and begins with G."
+  ],
+  "meaning": "The process of an individual organism growing organically.",
+  "synonym": "growing"
+ },
+ {
+  "answer": "horizon",
+  "clues": [
+   "The line at which the sky and Earth appear to meet.",
+   "Another word for it is “skyline”.",
+   "It has 7 letters and begins with H."
+  ],
+  "meaning": "The line at which the sky and Earth appear to meet.",
+  "synonym": "skyline"
+ },
+ {
+  "answer": "interact",
+  "clues": [
+   "Act together or towards others or with others.",
+   "Fill the gap: He should ______ more with his colleagues.",
+   "It has 8 letters and begins with I."
+  ],
+  "meaning": "Act together or towards others or with others.",
+  "synonym": ""
+ },
+ {
+  "answer": "jazz",
+  "clues": [
+   "Empty rhetoric or insincere or exaggerated talk.",
+   "Another word for it is “wind”.",
+   "It has 4 letters and begins with J."
+  ],
+  "meaning": "Empty rhetoric or insincere or exaggerated talk.",
+  "synonym": "wind"
+ },
+ {
+  "answer": "knee",
+  "clues": [
+   "Hinge joint in the human leg connecting the tibia and fibula with the femur and protected in front by the.",
+   "Another word for it is “genu”.",
+   "It has 4 letters and begins with K."
+  ],
+  "meaning": "Hinge joint in the human leg connecting the tibia and fibula with the femur and protected in front by the.",
+  "synonym": "genu"
+ },
+ {
+  "answer": "latter",
+  "clues": [
+   "The second of two or the second mentioned of two.",
+   "Fill the gap: Tom and Dick were both heroes but only the ______ is remembered today.",
+   "It has 6 letters and begins with L."
+  ],
+  "meaning": "The second of two or the second mentioned of two.",
+  "synonym": ""
+ },
+ {
+  "answer": "moderate",
+  "clues": [
+   "A person who takes a position in the political center.",
+   "Another word for it is “centrist”.",
+   "It has 8 letters and begins with M."
+  ],
+  "meaning": "A person who takes a position in the political center.",
+  "synonym": "centrist"
+ },
+ {
+  "answer": "native",
+  "clues": [
+   "An indigenous person who was born in a particular place.",
+   "Another word for it is “indigen”.",
+   "It has 6 letters and begins with N."
+  ],
+  "meaning": "An indigenous person who was born in a particular place.",
+  "synonym": "indigen"
+ },
+ {
+  "answer": "outlook",
+  "clues": [
+   "A habitual or characteristic mental attitude that determines how you will interpret and respond to situations.",
+   "Another word for it is “mindset”.",
+   "It has 7 letters and begins with O."
+  ],
+  "meaning": "A habitual or characteristic mental attitude that determines how you will interpret and respond to situations.",
+  "synonym": "mindset"
+ },
+ {
+  "answer": "paralyse",
+  "clues": [
+   "Make powerless and unable to function.",
+   "Another word for it is “paralyze”.",
+   "It has 8 letters and begins with P."
+  ],
+  "meaning": "Make powerless and unable to function.",
+  "synonym": "paralyze"
+ },
+ {
+  "answer": "remember",
+  "clues": [
+   "Recall knowledge from memory.",
+   "Another word for it is “think”.",
+   "It has 8 letters and begins with R."
+  ],
+  "meaning": "Recall knowledge from memory.",
+  "synonym": "think"
+ },
+ {
+  "answer": "sentence",
+  "clues": [
+   "A string of words satisfying the grammatical rules of a language.",
+   "Fill the gap: He always spoke in grammatical ______.",
+   "It has 8 letters and begins with S."
+  ],
+  "meaning": "A string of words satisfying the grammatical rules of a language.",
+  "synonym": ""
+ },
+ {
+  "answer": "therapy",
+  "clues": [
+   "The act of caring for someone.",
+   "Fill the gap: Heat ______ gave the best relief.",
+   "It has 7 letters and begins with T."
+  ],
+  "meaning": "The act of caring for someone.",
+  "synonym": ""
+ },
+ {
+  "answer": "undo",
+  "clues": [
+   "Cancel, annul, or reverse an action or its effect.",
+   "Fill the gap: I wish I could ______ my actions.",
+   "It has 4 letters and begins with U."
+  ],
+  "meaning": "Cancel, annul, or reverse an action or its effect.",
+  "synonym": ""
+ },
+ {
+  "answer": "vapour",
+  "clues": [
+   "A visible suspension in the air of particles of some substance.",
+   "Another word for it is “vapor”.",
+   "It has 6 letters and begins with V."
+  ],
+  "meaning": "A visible suspension in the air of particles of some substance.",
+  "synonym": "vapor"
+ },
+ {
+  "answer": "wagon",
+  "clues": [
+   "Any of various kinds of wheeled vehicles drawn by an animal or a tractor.",
+   "Another word for it is “waggon”.",
+   "It has 5 letters and begins with W."
+  ],
+  "meaning": "Any of various kinds of wheeled vehicles drawn by an animal or a tractor.",
+  "synonym": "waggon"
+ },
+ {
+  "answer": "authorise",
+  "clues": [
+   "Give or delegate power or authority to.",
+   "Another word for it is “empower”.",
+   "It has 9 letters and begins with A."
+  ],
+  "meaning": "Give or delegate power or authority to.",
+  "synonym": "empower"
+ },
+ {
+  "answer": "beatify",
+  "clues": [
+   "Fill with sublime emotion.",
+   "Another word for it is “exalt”.",
+   "It has 7 letters and begins with B."
+  ],
+  "meaning": "Fill with sublime emotion.",
+  "synonym": "exalt"
+ },
+ {
+  "answer": "consensus",
+  "clues": [
+   "Agreement in the judgment or opinion reached by a group as a whole.",
+   "Fill the gap: The lack of ______ reflected differences in theoretical positions.",
+   "It has 9 letters and begins with C."
+  ],
+  "meaning": "Agreement in the judgment or opinion reached by a group as a whole.",
+  "synonym": ""
+ },
+ {
+  "answer": "dialogue",
+  "clues": [
+   "A conversation between two persons.",
+   "Another word for it is “duologue”.",
+   "It has 8 letters and begins with D."
+  ],
+  "meaning": "A conversation between two persons.",
+  "synonym": "duologue"
+ },
+ {
+  "answer": "extensive",
+  "clues": [
+   "Large in spatial extent or range or scope or quantity.",
+   "Another word for it is “extended”.",
+   "It has 9 letters and begins with E."
+  ],
+  "meaning": "Large in spatial extent or range or scope or quantity.",
+  "synonym": "extended"
+ },
+ {
+  "answer": "forgive",
+  "clues": [
+   "Stop blaming or grant forgiveness.",
+   "Fill the gap: She cannot ______ him for forgetting her birthday.",
+   "It has 7 letters and begins with F."
+  ],
+  "meaning": "Stop blaming or grant forgiveness.",
+  "synonym": ""
+ },
+ {
+  "answer": "gaffe",
+  "clues": [
+   "A socially awkward or tactless act.",
+   "Another word for it is “slip”.",
+   "It has 5 letters and begins with G."
+  ],
+  "meaning": "A socially awkward or tactless act.",
+  "synonym": "slip"
+ },
+ {
+  "answer": "hostile",
+  "clues": [
+   "Troops belonging to the enemy's military forces.",
+   "Fill the gap: The platoon ran into a pack of ______.",
+   "It has 7 letters and begins with H."
+  ],
+  "meaning": "Troops belonging to the enemy's military forces.",
+  "synonym": ""
+ },
+ {
+  "answer": "interest",
+  "clues": [
+   "A sense of concern with and curiosity about someone or something.",
+   "Another word for it is “stake”.",
+   "It has 8 letters and begins with I."
+  ],
+  "meaning": "A sense of concern with and curiosity about someone or something.",
+  "synonym": "stake"
+ },
+ {
+  "answer": "jeep",
+  "clues": [
+   "A car suitable for traveling over rough terrain.",
+   "Another word for it is “landrover”.",
+   "It has 4 letters and begins with J."
+  ],
+  "meaning": "A car suitable for traveling over rough terrain.",
+  "synonym": "landrover"
+ },
+ {
+  "answer": "knew",
+  "clues": [
+   "Be cognizant or aware of a fact or a specific piece of information.",
+   "Another word for it is “know”.",
+   "It has 4 letters and begins with K."
+  ],
+  "meaning": "Be cognizant or aware of a fact or a specific piece of information.",
+  "synonym": "know"
+ },
+ {
+  "answer": "lawyer",
+  "clues": [
+   "A professional person authorized to practice law.",
+   "Another word for it is “attorney”.",
+   "It has 6 letters and begins with L."
+  ],
+  "meaning": "A professional person authorized to practice law.",
+  "synonym": "attorney"
+ },
+ {
+  "answer": "momentum",
+  "clues": [
+   "An impelling force or strength.",
+   "Another word for it is “impulse”.",
+   "It has 8 letters and begins with M."
+  ],
+  "meaning": "An impelling force or strength.",
+  "synonym": "impulse"
+ },
+ {
+  "answer": "nature",
+  "clues": [
+   "The essential qualities or characteristics by which something is recognized.",
+   "Fill the gap: It is the ______ of fire to burn.",
+   "It has 6 letters and begins with N."
+  ],
+  "meaning": "The essential qualities or characteristics by which something is recognized.",
+  "synonym": ""
+ },
+ {
+  "answer": "object",
+  "clues": [
+   "A tangible and visible entity.",
+   "Fill the gap: It was full of rackets, balls and other ______.",
+   "It has 6 letters and begins with O."
+  ],
+  "meaning": "A tangible and visible entity.",
+  "synonym": ""
+ },
+ {
+  "answer": "password",
+  "clues": [
+   "A secret word or phrase known only to a restricted group.",
+   "Another word for it is “parole”.",
+   "It has 8 letters and begins with P."
+  ],
+  "meaning": "A secret word or phrase known only to a restricted group.",
+  "synonym": "parole"
+ },
+ {
+  "answer": "reminder",
+  "clues": [
+   "A message that helps you remember something.",
+   "Fill the gap: He ignored his wife's ______.",
+   "It has 8 letters and begins with R."
+  ],
+  "meaning": "A message that helps you remember something.",
+  "synonym": ""
+ },
+ {
+  "answer": "separate",
+  "clues": [
+   "A separately printed article that originally appeared in a larger publication.",
+   "Another word for it is “reprint”.",
+   "It has 8 letters and begins with S."
+  ],
+  "meaning": "A separately printed article that originally appeared in a larger publication.",
+  "synonym": "reprint"
+ },
+ {
+  "answer": "thereby",
+  "clues": [
+   "By that means or because of that.",
+   "Fill the gap: He knocked over the red wine, ______ ruining the table cloth.",
+   "It has 7 letters and begins with T."
+  ],
+  "meaning": "By that means or because of that.",
+  "synonym": ""
+ },
+ {
+  "answer": "urea",
+  "clues": [
+   "The chief solid component of mammalian urine.",
+   "Another word for it is “carbamide”.",
+   "It has 4 letters and begins with U."
+  ],
+  "meaning": "The chief solid component of mammalian urine.",
+  "synonym": "carbamide"
+ },
+ {
+  "answer": "victor",
+  "clues": [
+   "A combatant who is able to defeat rivals.",
+   "Another word for it is “master”.",
+   "It has 6 letters and begins with V."
+  ],
+  "meaning": "A combatant who is able to defeat rivals.",
+  "synonym": "master"
+ },
+ {
+  "answer": "waive",
+  "clues": [
+   "Do without or cease to hold or adhere to.",
+   "Another word for it is “forgo”.",
+   "It has 5 letters and begins with W."
+  ],
+  "meaning": "Do without or cease to hold or adhere to.",
+  "synonym": "forgo"
+ },
+ {
+  "answer": "authority",
+  "clues": [
+   "The power or right to give orders or make decisions.",
+   "Another word for it is “say-so”.",
+   "It has 9 letters and begins with A."
+  ],
+  "meaning": "The power or right to give orders or make decisions.",
+  "synonym": "say-so"
+ },
+ {
+  "answer": "bedroom",
+  "clues": [
+   "A room used primarily for sleeping.",
+   "Another word for it is “chamber”.",
+   "It has 7 letters and begins with B."
+  ],
+  "meaning": "A room used primarily for sleeping.",
+  "synonym": "chamber"
+ },
+ {
+  "answer": "continent",
+  "clues": [
+   "One of the large landmasses of the earth.",
+   "Fill the gap: There are seven ______.",
+   "It has 9 letters and begins with C."
+  ],
+  "meaning": "One of the large landmasses of the earth.",
+  "synonym": ""
+ },
+ {
+  "answer": "director",
+  "clues": [
+   "Someone who controls resources and expenditures.",
+   "Another word for it is “manager”.",
+   "It has 8 letters and begins with D."
+  ],
+  "meaning": "Someone who controls resources and expenditures.",
+  "synonym": "manager"
+ },
+ {
+  "answer": "election",
+  "clues": [
+   "A vote to select the winner of a position or political office.",
+   "Fill the gap: The results of the ______ will be announced tonight.",
+   "It has 8 letters and begins with E."
+  ],
+  "meaning": "A vote to select the winner of a position or political office.",
+  "synonym": ""
+ },
+ {
+  "answer": "formula",
+  "clues": [
+   "A group of symbols that make a mathematical statement.",
+   "Another word for it is “expression”.",
+   "It has 7 letters and begins with F."
+  ],
+  "meaning": "A group of symbols that make a mathematical statement.",
+  "synonym": "expression"
+ },
+ {
+  "answer": "gauge",
+  "clues": [
+   "A measuring instrument for measuring and indicating a quantity such as the thickness of wire or the amount of.",
+   "Another word for it is “gage”.",
+   "It has 5 letters and begins with G."
+  ],
+  "meaning": "A measuring instrument for measuring and indicating a quantity such as the thickness of wire or the amount of.",
+  "synonym": "gage"
+ },
+ {
+  "answer": "however",
+  "clues": [
+   "Despite anything to the contrary.",
+   "Another word for it is “still”.",
+   "It has 7 letters and begins with H."
+  ],
+  "meaning": "Despite anything to the contrary.",
+  "synonym": "still"
+ },
+ {
+  "answer": "interior",
+  "clues": [
+   "The region that is inside of something.",
+   "Another word for it is “inside”.",
+   "It has 8 letters and begins with I."
+  ],
+  "meaning": "The region that is inside of something.",
+  "synonym": "inside"
+ },
+ {
+  "answer": "jerk",
+  "clues": [
+   "A dull stupid fatuous person.",
+   "Another word for it is “dork”.",
+   "It has 4 letters and begins with J."
+  ],
+  "meaning": "A dull stupid fatuous person.",
+  "synonym": "dork"
+ },
+ {
+  "answer": "knit",
+  "clues": [
+   "A fabric made by knitting.",
+   "Another word for it is “plain”.",
+   "It has 4 letters and begins with K."
+  ],
+  "meaning": "A fabric made by knitting.",
+  "synonym": "plain"
+ },
+ {
+  "answer": "league",
+  "clues": [
+   "An association of sports teams that organizes matches for its members.",
+   "Another word for it is “conference”.",
+   "It has 6 letters and begins with L."
+  ],
+  "meaning": "An association of sports teams that organizes matches for its members.",
+  "synonym": "conference"
+ },
+ {
+  "answer": "monetary",
+  "clues": [
+   "Relating to or involving money.",
+   "Another word for it is “pecuniary”.",
+   "It has 8 letters and begins with M."
+  ],
+  "meaning": "Relating to or involving money.",
+  "synonym": "pecuniary"
+ },
+ {
+  "answer": "normal",
+  "clues": [
+   "Something regarded as a normative example.",
+   "Another word for it is “rule”.",
+   "It has 6 letters and begins with N."
+  ],
+  "meaning": "Something regarded as a normative example.",
+  "synonym": "rule"
+ },
+ {
+  "answer": "office",
+  "clues": [
+   "Place of business where professional or clerical duties are performed.",
+   "Fill the gap: He rented an ______ in the new building.",
+   "It has 6 letters and begins with O."
+  ],
+  "meaning": "Place of business where professional or clerical duties are performed.",
+  "synonym": ""
+ },
+ {
+  "answer": "pathetic",
+  "clues": [
+   "Deserving or inciting pity.",
+   "Another word for it is “poor”.",
+   "It has 8 letters and begins with P."
+  ],
+  "meaning": "Deserving or inciting pity.",
+  "synonym": "poor"
+ },
+ {
+  "answer": "reporter",
+  "clues": [
+   "A person who investigates and reports or edits news stories.",
+   "Another word for it is “newsman”.",
+   "It has 8 letters and begins with R."
+  ],
+  "meaning": "A person who investigates and reports or edits news stories.",
+  "synonym": "newsman"
+ },
+ {
+  "answer": "sequence",
+  "clues": [
+   "Serial arrangement in which things follow in logical order or a recurrent pattern.",
+   "Fill the gap: The ______ of names was alphabetical.",
+   "It has 8 letters and begins with S."
+  ],
+  "meaning": "Serial arrangement in which things follow in logical order or a recurrent pattern.",
+  "synonym": ""
+ },
+ {
+  "answer": "through",
+  "clues": [
+   "Having finished or arrived at completion.",
+   "Another word for it is “done”.",
+   "It has 7 letters and begins with T."
+  ],
+  "meaning": "Having finished or arrived at completion.",
+  "synonym": "done"
+ },
+ {
+  "answer": "user",
+  "clues": [
+   "A person who makes use of a thing.",
+   "Another word for it is “exploiter”.",
+   "It has 4 letters and begins with U."
+  ],
+  "meaning": "A person who makes use of a thing.",
+  "synonym": "exploiter"
+ },
+ {
+  "answer": "virgin",
+  "clues": [
+   "A person who has never had sex.",
+   "Another word for it is “virgo”.",
+   "It has 6 letters and begins with V."
+  ],
+  "meaning": "A person who has never had sex.",
+  "synonym": "virgo"
+ },
+ {
+  "answer": "waken",
+  "clues": [
+   "Cause to become awake or conscious.",
+   "Another word for it is “rouse”.",
+   "It has 5 letters and begins with W."
+  ],
+  "meaning": "Cause to become awake or conscious.",
+  "synonym": "rouse"
+ },
+ {
+  "answer": "available",
+  "clues": [
+   "Obtainable or accessible and ready for use or service.",
+   "Fill the gap: Kept a fire extinguisher ______.",
+   "It has 9 letters and begins with A."
+  ],
+  "meaning": "Obtainable or accessible and ready for use or service.",
+  "synonym": ""
+ },
+ {
+  "answer": "bedside",
+  "clues": [
+   "Space by the side of a bed.",
+   "Fill the gap: The doctor stood at her ______.",
+   "It has 7 letters and begins with B."
+  ],
+  "meaning": "Space by the side of a bed.",
+  "synonym": ""
+ },
+ {
+  "answer": "criticism",
+  "clues": [
+   "Disapproval expressed by pointing out faults or shortcomings.",
+   "Fill the gap: The senator received severe ______ from his opponent.",
+   "It has 9 letters and begins with C."
+  ],
+  "meaning": "Disapproval expressed by pointing out faults or shortcomings.",
+  "synonym": ""
+ },
+ {
+  "answer": "disaster",
+  "clues": [
+   "A state of extreme ruin and misfortune.",
+   "Another word for it is “catastrophe”.",
+   "It has 8 letters and begins with D."
+  ],
+  "meaning": "A state of extreme ruin and misfortune.",
+  "synonym": "catastrophe"
+ },
+ {
+  "answer": "eligible",
+  "clues": [
+   "Qualified for or allowed or worthy of being chosen.",
+   "Fill the gap: ______ to run for office.",
+   "It has 8 letters and begins with E."
+  ],
+  "meaning": "Qualified for or allowed or worthy of being chosen.",
+  "synonym": ""
+ },
+ {
+  "answer": "fortune",
+  "clues": [
+   "An unknown and unpredictable phenomenon that causes an event to result one way rather than another.",
+   "Another word for it is “luck”.",
+   "It has 7 letters and begins with F."
+  ],
+  "meaning": "An unknown and unpredictable phenomenon that causes an event to result one way rather than another.",
+  "synonym": "luck"
+ },
+ {
+  "answer": "gaunt",
+  "clues": [
+   "Very thin especially from disease or hunger or cold.",
+   "Another word for it is “bony”.",
+   "It has 5 letters and begins with G."
+  ],
+  "meaning": "Very thin especially from disease or hunger or cold.",
+  "synonym": "bony"
+ },
+ {
+  "answer": "hammer",
+  "clues": [
+   "The part of a gunlock that strikes the percussion cap when the trigger is pulled.",
+   "Another word for it is “cock”.",
+   "It has 6 letters and begins with H."
+  ],
+  "meaning": "The part of a gunlock that strikes the percussion cap when the trigger is pulled.",
+  "synonym": "cock"
+ },
+ {
+  "answer": "internal",
+  "clues": [
+   "Happening or arising or located within some limits or especially surface.",
+   "Fill the gap: ______ mechanism of a toy.",
+   "It has 8 letters and begins with I."
+  ],
+  "meaning": "Happening or arising or located within some limits or especially surface.",
+  "synonym": ""
  }
 ]

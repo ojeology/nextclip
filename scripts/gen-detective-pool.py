@@ -50,7 +50,7 @@ CONTENT = ROOT / "content" / "play"
 OUT = CONTENT / "detective-pool.json"
 
 MIN_LEN, MAX_LEN = 4, 12
-TARGET = 400          # aim for 400 puzzles: over a year of one-a-day
+TARGET = 480          # aim for 480 puzzles: over a year of one-a-day
 
 
 def load():
@@ -175,6 +175,32 @@ def main() -> int:
 
     defs, hand, proper, words = load()
     taken = set(p["answer"].lower() for p in hand)
+    # THE DAILY MUST NOT ANSWER A CAMPAIGN LEVEL.
+    #
+    # The pool used to exclude only the 55 hand-written daily answers, so 27 of
+    # its puzzles repeated an answer the player had already been quizzed on in
+    # the Detective campaign - either as the clue target of a level or as the
+    # synonym shown in one. Both leak: a puzzle you have already been told the
+    # answer to is not a puzzle. Levels always win, so they are excluded here
+    # and the daily draws the remainder.
+    campaign = json.loads((CONTENT / "detective-levels.json")
+                          .read_text(encoding="utf-8"))
+    campaign_words = set()
+    for lv in campaign:
+        for key in ("answer", "synonym"):
+            v = str(lv.get(key) or "").strip().lower()
+            if v:
+                campaign_words.add(v)
+    taken |= campaign_words
+    # The hand-written daily file is the one thing this script does not write,
+    # so it is checked rather than trusted: any of its answers that duplicates a
+    # campaign answer is reported as an error and must be retired by hand.
+    hand_answers = set(p["answer"].lower() for p in hand)
+    clash = sorted(hand_answers & campaign_words)
+    if clash:
+        print("ERROR: hand-written daily answers collide with campaign:",
+              ", ".join(clash), file=sys.stderr)
+        return 1
 
     pool = []
     skipped = {"short": 0, "proper": 0, "hand": 0, "no-def": 0, "thin": 0}

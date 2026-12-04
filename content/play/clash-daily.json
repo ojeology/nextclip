@@ -1,0 +1,7562 @@
+[
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “able”?",
+  "options": [
+   "Capable",
+   "Unable",
+   "Means",
+   "Skill"
+  ],
+  "correct": 1,
+  "why": "“unable” is the opposite of “able”. The others describe able, which is why they tempt.",
+  "id": 0
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the quality of being able to perform”",
+  "options": [
+   "Aging",
+   "Ability",
+   "Blight",
+   "Source"
+  ],
+  "correct": 1,
+  "why": "“ability” (noun): the quality of being able to perform",
+  "id": 1
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “child”?",
+  "options": [
+   "Childs",
+   "Childes",
+   "Children",
+   "Childrens"
+  ],
+  "correct": 2,
+  "why": "“child” → “children”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 2
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Acheivement",
+   "Achievment",
+   "Achievmant",
+   "Achievement"
+  ],
+  "correct": 3,
+  "why": "“achievement” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 3
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “He gave an inaccurate _____ of the plot to kill the president.”",
+  "options": [
+   "Account",
+   "Attack",
+   "Attic",
+   "Cite"
+  ],
+  "correct": 0,
+  "why": "“account” (noun) is the word the sentence was built around: He gave an inaccurate account of the plot to kill the president.",
+  "id": 4
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “above”?",
+  "options": [
+   "Text",
+   "Written",
+   "Section",
+   "Below"
+  ],
+  "correct": 3,
+  "why": "“below” is the opposite of “above”. The others describe above, which is why they tempt.",
+  "id": 5
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “on a ship, train, plane or other vehicle”",
+  "options": [
+   "Betwixt",
+   "Aboard",
+   "Someday",
+   "Mainly"
+  ],
+  "correct": 1,
+  "why": "“aboard” (adverb): on a ship, train, plane or other vehicle",
+  "id": 6
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “mouse”?",
+  "options": [
+   "Mice",
+   "Meese",
+   "Mices",
+   "Mouses"
+  ],
+  "correct": 0,
+  "why": "“mouse” → “mice”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 7
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Aknowledge",
+   "Acknowledge",
+   "Acknowlege",
+   "Acknowlidge"
+  ],
+  "correct": 1,
+  "why": "“acknowledge” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 8
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The predicted temperature and the _____ temperature were markedly different.”",
+  "options": [
+   "Economic",
+   "Vague",
+   "Lewd",
+   "Actual"
+  ],
+  "correct": 3,
+  "why": "“actual” (adjective) is the word the sentence was built around: The predicted temperature and the actual temperature were markedly different.",
+  "id": 9
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “absence”?",
+  "options": [
+   "Absent",
+   "State",
+   "Presence",
+   "Being"
+  ],
+  "correct": 2,
+  "why": "“presence” is the opposite of “absence”. The others describe absence, which is why they tempt.",
+  "id": 10
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an earlier section of a written text”",
+  "options": [
+   "Above",
+   "Script",
+   "Wedge",
+   "Page"
+  ],
+  "correct": 0,
+  "why": "“above” (noun): an earlier section of a written text",
+  "id": 11
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “goose”?",
+  "options": [
+   "Geese",
+   "Geeses",
+   "Gooses",
+   "Goosen"
+  ],
+  "correct": 0,
+  "why": "“goose” → “geese”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 12
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Acquiantance",
+   "Aquaintance",
+   "Acquaintence",
+   "Acquaintance"
+  ],
+  "correct": 3,
+  "why": "“acquaintance” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 13
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “They had an _____ that they would not interfere in each other's business.”",
+  "options": [
+   "Release",
+   "Faint",
+   "Fourth",
+   "Agreement"
+  ],
+  "correct": 3,
+  "why": "“agreement” (noun) is the word the sentence was built around: They had an agreement that they would not interfere in each other's business.",
+  "id": 14
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “absent”?",
+  "options": [
+   "Remove",
+   "Leave",
+   "Away",
+   "Present"
+  ],
+  "correct": 3,
+  "why": "“present” is the opposite of “absent”. The others describe absent, which is why they tempt.",
+  "id": 15
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a concept or idea not associated with any specific instance”",
+  "options": [
+   "Regret",
+   "Avatar",
+   "Abstract",
+   "Promotion"
+  ],
+  "correct": 2,
+  "why": "“abstract” (noun): a concept or idea not associated with any specific instance",
+  "id": 16
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “foot”?",
+  "options": [
+   "Foots",
+   "Footes",
+   "Feet",
+   "Feets"
+  ],
+  "correct": 2,
+  "why": "“foot” → “feet”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 17
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Apperently",
+   "Apparantly",
+   "Apparently",
+   "Apparrently"
+  ],
+  "correct": 2,
+  "why": "“apparently” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 18
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “It was created with the conscious _____ of answering immediate needs.”",
+  "options": [
+   "Soap",
+   "Hill",
+   "Inlet",
+   "Aim"
+  ],
+  "correct": 3,
+  "why": "“aim” (noun) is the word the sentence was built around: It was created with the conscious aim of answering immediate needs.",
+  "id": 19
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “absolute”?",
+  "options": [
+   "Relation",
+   "Something",
+   "Relative",
+   "That"
+  ],
+  "correct": 2,
+  "why": "“relative” is the opposite of “absolute”. The others describe absolute, which is why they tempt.",
+  "id": 20
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a situation in which life seems irrational and meaningless”",
+  "options": [
+   "Flavours",
+   "Domain",
+   "Childhood",
+   "Absurd"
+  ],
+  "correct": 3,
+  "why": "“absurd” (noun): a situation in which life seems irrational and meaningless",
+  "id": 21
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “man”?",
+  "options": [
+   "Manes",
+   "Mans",
+   "Men",
+   "Mens"
+  ],
+  "correct": 2,
+  "why": "“man” → “men”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 22
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Beginnin",
+   "Beginning",
+   "Begginning",
+   "Begining"
+  ],
+  "correct": 1,
+  "why": "“beginning” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 23
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “This sealed door won't _____ the water come into the basement.”",
+  "options": [
+   "Suffer",
+   "Edit",
+   "Edged",
+   "Allow"
+  ],
+  "correct": 3,
+  "why": "“allow” (verb) is the word the sentence was built around: This sealed door won't allow the water come into the basement.",
+  "id": 24
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “absolve”?",
+  "options": [
+   "Grant",
+   "Blame",
+   "Justify",
+   "Free"
+  ],
+  "correct": 1,
+  "why": "“blame” is the opposite of “absolve”. The others describe absolve, which is why they tempt.",
+  "id": 25
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “an educator who works at a college or university”",
+  "options": [
+   "Miller",
+   "Miner",
+   "Campus",
+   "Academic"
+  ],
+  "correct": 3,
+  "why": "“academic” (noun): an educator who works at a college or university",
+  "id": 26
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “woman”?",
+  "options": [
+   "Womens",
+   "Wimen",
+   "Womans",
+   "Women"
+  ],
+  "correct": 3,
+  "why": "“woman” → “women”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 27
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Believe",
+   "Beleave",
+   "Beleive",
+   "Belive"
+  ],
+  "correct": 0,
+  "why": "“believe” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 28
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The effects of the drought are _____ to anyone who sees the parched fields.”",
+  "options": [
+   "Apparent",
+   "Apropos",
+   "Caudal",
+   "Capable"
+  ],
+  "correct": 0,
+  "why": "“apparent” (adjective) is the word the sentence was built around: The effects of the drought are apparent to anyone who sees the parched fields.",
+  "id": 29
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “abstract”?",
+  "options": [
+   "Concept",
+   "Idea",
+   "With",
+   "Concrete"
+  ],
+  "correct": 3,
+  "why": "“concrete” is the opposite of “abstract”. The others describe abstract, which is why they tempt.",
+  "id": 30
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “distinctive manner of oral expression”",
+  "options": [
+   "Sneer",
+   "Reek",
+   "Accent",
+   "Idiom"
+  ],
+  "correct": 2,
+  "why": "“accent” (noun): distinctive manner of oral expression",
+  "id": 31
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “person”?",
+  "options": [
+   "People",
+   "Peoples",
+   "Persons",
+   "Peopel"
+  ],
+  "correct": 0,
+  "why": "“person” → “people”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 32
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Business",
+   "Bussines",
+   "Bussiness",
+   "Buisness"
+  ],
+  "correct": 0,
+  "why": "“business” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 33
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “His _____ to every problem is to draw up a list of pros and cons.”",
+  "options": [
+   "Aside",
+   "Flick",
+   "Approach",
+   "Bauble"
+  ],
+  "correct": 2,
+  "why": "“approach” (noun) is the word the sentence was built around: His approach to every problem is to draw up a list of pros and cons.",
+  "id": 34
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “actual”?",
+  "options": [
+   "Merely",
+   "Potential",
+   "Possible",
+   "Fact"
+  ],
+  "correct": 1,
+  "why": "“potential” is the opposite of “actual”. The others describe actual, which is why they tempt.",
+  "id": 35
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “harmony of people's opinions or actions or characters”",
+  "options": [
+   "Blinds",
+   "Accord",
+   "Colony",
+   "Phony"
+  ],
+  "correct": 1,
+  "why": "“accord” (noun): harmony of people's opinions or actions or characters",
+  "id": 36
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “crisis”?",
+  "options": [
+   "Crisises",
+   "Crises's",
+   "Crisi",
+   "Crises"
+  ],
+  "correct": 3,
+  "why": "“crisis” → “crises”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 37
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Calander",
+   "Calender",
+   "Calendar",
+   "Calandar"
+  ],
+  "correct": 2,
+  "why": "“calendar” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 38
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The _____ provided a shady resting place in the park.”",
+  "options": [
+   "Pride",
+   "Interest",
+   "Slit",
+   "Arbor"
+  ],
+  "correct": 3,
+  "why": "“arbor” (noun) is the word the sentence was built around: The arbor provided a shady resting place in the park.",
+  "id": 39
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “acute”?",
+  "options": [
+   "Chronic",
+   "Above",
+   "Vowel",
+   "Mark"
+  ],
+  "correct": 0,
+  "why": "“chronic” is the opposite of “acute”. The others describe acute, which is why they tempt.",
+  "id": 40
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the quality of being near to the true value”",
+  "options": [
+   "Burnish",
+   "Nutrition",
+   "Accuracy",
+   "Strength"
+  ],
+  "correct": 2,
+  "why": "“accuracy” (noun): the quality of being near to the true value",
+  "id": 41
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “analysis”?",
+  "options": [
+   "Analyses",
+   "Analysi",
+   "Analysies",
+   "Analysises"
+  ],
+  "correct": 0,
+  "why": "“analysis” → “analyses”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 42
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Cemetry",
+   "Cemetary",
+   "Cemetery",
+   "Cemetarey"
+  ],
+  "correct": 2,
+  "why": "“cemetery” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 43
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “An _____ tenant always reads the small print in a lease.”",
+  "options": [
+   "Chunky",
+   "Fantastic",
+   "Astute",
+   "Gorgeous"
+  ],
+  "correct": 2,
+  "why": "“astute” (adjective) is the word the sentence was built around: An astute tenant always reads the small print in a lease.",
+  "id": 44
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “adopted”?",
+  "options": [
+   "Adopt",
+   "Borrow",
+   "Follow",
+   "Native"
+  ],
+  "correct": 3,
+  "why": "“native” is the opposite of “adopted”. The others describe adopted, which is why they tempt.",
+  "id": 45
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a defendant in a criminal proceeding”",
+  "options": [
+   "Accused",
+   "Ledge",
+   "Strain",
+   "Miser"
+  ],
+  "correct": 0,
+  "why": "“accused” (noun): a defendant in a criminal proceeding",
+  "id": 46
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “thesis”?",
+  "options": [
+   "Thesies",
+   "Theses",
+   "Thesi",
+   "Thesises"
+  ],
+  "correct": 1,
+  "why": "“thesis” → “theses”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 47
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Comittee",
+   "Committee",
+   "Committe",
+   "Commitee"
+  ],
+  "correct": 1,
+  "why": "“committee” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 48
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Whatever the flavor or color of your local paper, do remember that these are read _____ for local information.”",
+  "options": [
+   "Cosily",
+   "Already",
+   "Avidly",
+   "Somewhat"
+  ],
+  "correct": 2,
+  "why": "“avidly” (adverb) is the word the sentence was built around: Whatever the flavor or color of your local paper, do remember that these are read avidly for local information.",
+  "id": 49
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “aged”?",
+  "options": [
+   "Young",
+   "Long",
+   "Lived",
+   "Elderly"
+  ],
+  "correct": 0,
+  "why": "“young” is the opposite of “aged”. The others describe aged, which is why they tempt.",
+  "id": 50
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “come into the possession of something concrete or abstract”",
+  "options": [
+   "Grown",
+   "Develop",
+   "Acquired",
+   "Clued"
+  ],
+  "correct": 2,
+  "why": "“acquired” (verb): come into the possession of something concrete or abstract",
+  "id": 51
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “phenomenon”?",
+  "options": [
+   "Phenomenas",
+   "Phenomenae",
+   "Phenomena",
+   "Phenomenons"
+  ],
+  "correct": 2,
+  "why": "“phenomenon” → “phenomena”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 52
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Conscious",
+   "Consious",
+   "Conscius",
+   "Concious"
+  ],
+  "correct": 0,
+  "why": "“conscious” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 53
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “In all perfectly beautiful objects there is found the opposition of one part to another and a reciprocal _____.”",
+  "options": [
+   "Catarrh",
+   "Balance",
+   "Dancing",
+   "Bedrock"
+  ],
+  "correct": 1,
+  "why": "“balance” (noun) is the word the sentence was built around: In all perfectly beautiful objects there is found the opposition of one part to another and a reciprocal balance.",
+  "id": 54
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “agree”?",
+  "options": [
+   "Concur",
+   "Concord",
+   "Disagree",
+   "Hold"
+  ],
+  "correct": 2,
+  "why": "“disagree” is the opposite of “agree”. The others describe agree, which is why they tempt.",
+  "id": 55
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the performance of a part or role in a drama”",
+  "options": [
+   "Costa",
+   "Minority",
+   "Tenth",
+   "Acting"
+  ],
+  "correct": 3,
+  "why": "“acting” (noun): the performance of a part or role in a drama",
+  "id": 56
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “criterion”?",
+  "options": [
+   "Criteria",
+   "Criterions",
+   "Criterium",
+   "Criterias"
+  ],
+  "correct": 0,
+  "why": "“criterion” → “criteria”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 57
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Diffrence",
+   "Differance",
+   "Difference",
+   "Diference"
+  ],
+  "correct": 2,
+  "why": "“difference” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 58
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “Most churches baptize infants but some insist on adult _____.”",
+  "options": [
+   "Carrier",
+   "Baptism",
+   "Normal",
+   "Nephew"
+  ],
+  "correct": 1,
+  "why": "“baptism” (noun) is the word the sentence was built around: Most churches baptize infants but some insist on adult baptism.",
+  "id": 59
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “ahead”?",
+  "options": [
+   "Position",
+   "Before",
+   "Leading",
+   "Back"
+  ],
+  "correct": 3,
+  "why": "“back” is the opposite of “ahead”. The others describe ahead, which is why they tempt.",
+  "id": 60
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “chemical agent capable of activity”",
+  "options": [
+   "Hobby",
+   "Match",
+   "Market",
+   "Active"
+  ],
+  "correct": 3,
+  "why": "“active” (noun): chemical agent capable of activity",
+  "id": 61
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “datum”?",
+  "options": [
+   "Datas",
+   "Data",
+   "Datums",
+   "Datae"
+  ],
+  "correct": 1,
+  "why": "“datum” → “data”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 62
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Embarras",
+   "Embarres",
+   "Embarrass",
+   "Embarass"
+  ],
+  "correct": 2,
+  "why": "“embarrass” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 63
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “Since he was a _____ he had to be addressed as Sir Henry Jones, Bart.”",
+  "options": [
+   "Error",
+   "Process",
+   "Merit",
+   "Baronet"
+  ],
+  "correct": 3,
+  "why": "“baronet” (noun) is the word the sentence was built around: Since he was a baronet he had to be addressed as Sir Henry Jones, Bart.",
+  "id": 64
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “align”?",
+  "options": [
+   "Skew",
+   "Line",
+   "Place",
+   "Adjust"
+  ],
+  "correct": 0,
+  "why": "“skew” is the opposite of “align”. The others describe align, which is why they tempt.",
+  "id": 65
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a mark placed above a vowel to indicate pronunciation”",
+  "options": [
+   "Crown",
+   "Acute",
+   "Prop",
+   "Welt"
+  ],
+  "correct": 1,
+  "why": "“acute” (noun): a mark placed above a vowel to indicate pronunciation",
+  "id": 66
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “medium”?",
+  "options": [
+   "Media",
+   "Medii",
+   "Medias",
+   "Mediums"
+  ],
+  "correct": 0,
+  "why": "“medium” → “media”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 67
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Environmant",
+   "Environment",
+   "Envirnment",
+   "Enviroment"
+  ],
+  "correct": 1,
+  "why": "“environment” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 68
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “I never laughed, being _____; lowering my head, I looked at the wall.”",
+  "options": [
+   "Bashful",
+   "Municipal",
+   "Nifty",
+   "Fantastic"
+  ],
+  "correct": 0,
+  "why": "“bashful” (adjective) is the word the sentence was built around: I never laughed, being bashful; lowering my head, I looked at the wall.",
+  "id": 69
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “anode”?",
+  "options": [
+   "Which",
+   "Device",
+   "Leave",
+   "Cathode"
+  ],
+  "correct": 3,
+  "why": "“cathode” is the opposite of “anode”. The others describe anode, which is why they tempt.",
+  "id": 70
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “very hard native crystalline carbon valued as a gem”",
+  "options": [
+   "Main",
+   "Ancient",
+   "Adamant",
+   "Clap"
+  ],
+  "correct": 2,
+  "why": "“adamant” (noun): very hard native crystalline carbon valued as a gem",
+  "id": 71
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “curriculum”?",
+  "options": [
+   "Curricula",
+   "Curriculas",
+   "Curriculae",
+   "Curriculums"
+  ],
+  "correct": 0,
+  "why": "“curriculum” → “curricula”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 72
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Existanse",
+   "Existence",
+   "Existance",
+   "Existense"
+  ],
+  "correct": 1,
+  "why": "“existence” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 73
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “In the old days a policeman walked a _____ and knew all his people by name.”",
+  "options": [
+   "Accents",
+   "Mull",
+   "Rick",
+   "Beat"
+  ],
+  "correct": 3,
+  "why": "“beat” (noun) is the word the sentence was built around: In the old days a policeman walked a beat and knew all his people by name.",
+  "id": 74
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “answer”?",
+  "options": [
+   "Reply",
+   "Solution",
+   "Question",
+   "Response"
+  ],
+  "correct": 2,
+  "why": "“question” is the opposite of “answer”. The others describe answer, which is why they tempt.",
+  "id": 75
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a component that is added to something to improve it”",
+  "options": [
+   "Addition",
+   "Gift",
+   "Thick",
+   "Filter"
+  ],
+  "correct": 0,
+  "why": "“addition” (noun): a component that is added to something to improve it",
+  "id": 76
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “bacterium”?",
+  "options": [
+   "Bacteriae",
+   "Bacteria",
+   "Bacteriums",
+   "Bacterias"
+  ],
+  "correct": 1,
+  "why": "“bacterium” → “bacteria”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 77
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Experience",
+   "Experiance",
+   "Experence",
+   "Expierence"
+  ],
+  "correct": 0,
+  "why": "“experience” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 78
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The guardian signed the contract on _____ of the minor child.”",
+  "options": [
+   "Behalf",
+   "Tale",
+   "Fore",
+   "Chief"
+  ],
+  "correct": 0,
+  "why": "“behalf” (noun) is the word the sentence was built around: The guardian signed the contract on behalf of the minor child.",
+  "id": 79
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “appear”?",
+  "options": [
+   "Seem",
+   "Give",
+   "Look",
+   "Disappear"
+  ],
+  "correct": 3,
+  "why": "“disappear” is the opposite of “appear”. The others describe appear, which is why they tempt.",
+  "id": 80
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the code that identifies where a piece of information is stored”",
+  "options": [
+   "Tape",
+   "Armhole",
+   "Address",
+   "Example"
+  ],
+  "correct": 2,
+  "why": "“address” (noun): the code that identifies where a piece of information is stored",
+  "id": 81
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “appendix”?",
+  "options": [
+   "Appendixes",
+   "Appendexes",
+   "Appendicies",
+   "Appendices"
+  ],
+  "correct": 3,
+  "why": "“appendix” → “appendices”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 82
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Forign",
+   "Forein",
+   "Foriegn",
+   "Foreign"
+  ],
+  "correct": 3,
+  "why": "“foreign” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 83
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “Restaurants of _____ design--one like a hat, another like a rabbit.”",
+  "options": [
+   "Reedy",
+   "Wiser",
+   "Silky",
+   "Bizarre"
+  ],
+  "correct": 3,
+  "why": "“bizarre” (adjective) is the word the sentence was built around: Restaurants of bizarre design--one like a hat, another like a rabbit.",
+  "id": 84
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “asset”?",
+  "options": [
+   "Liability",
+   "Plus",
+   "Useful",
+   "Valuable"
+  ],
+  "correct": 0,
+  "why": "“liability” is the opposite of “asset”. The others describe asset, which is why they tempt.",
+  "id": 85
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “someone who is dazzlingly skilled in any field”",
+  "options": [
+   "Adept",
+   "Saver",
+   "Bible",
+   "Brewer"
+  ],
+  "correct": 0,
+  "why": "“adept” (noun): someone who is dazzlingly skilled in any field",
+  "id": 86
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “index”?",
+  "options": [
+   "Indices",
+   "Indice",
+   "Indexes",
+   "Indecies"
+  ],
+  "correct": 0,
+  "why": "“index” → “indices”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 87
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Goverment",
+   "Governmant",
+   "Government",
+   "Governement"
+  ],
+  "correct": 2,
+  "why": "“government” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 88
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “A complete _____ usually requires several applications.”",
+  "options": [
+   "Claque",
+   "Tree",
+   "Bleach",
+   "Feed"
+  ],
+  "correct": 2,
+  "why": "“bleach” (noun) is the word the sentence was built around: A complete bleach usually requires several applications.",
+  "id": 89
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “attack”?",
+  "options": [
+   "Against",
+   "Offensive",
+   "Onset",
+   "Defend"
+  ],
+  "correct": 3,
+  "why": "“defend” is the opposite of “attack”. The others describe attack, which is why they tempt.",
+  "id": 90
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “having the requisite qualities or resources to meet a task”",
+  "options": [
+   "Curly",
+   "Adequate",
+   "Useless",
+   "Colder"
+  ],
+  "correct": 1,
+  "why": "“adequate” (adjective): having the requisite qualities or resources to meet a task",
+  "id": 91
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “leaf”?",
+  "options": [
+   "Leavies",
+   "Leafes",
+   "Leaves",
+   "Leafs"
+  ],
+  "correct": 2,
+  "why": "“leaf” → “leaves”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 92
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Guarentee",
+   "Garantee",
+   "Guarantee",
+   "Garrentee"
+  ],
+  "correct": 2,
+  "why": "“guarantee” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 93
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Life in the Aran Islands has always been _____ and difficult.”",
+  "options": [
+   "Carotid",
+   "Ardent",
+   "Lumpy",
+   "Bleak"
+  ],
+  "correct": 3,
+  "why": "“bleak” (adjective) is the word the sentence was built around: Life in the Aran Islands has always been bleak and difficult.",
+  "id": 94
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “attract”?",
+  "options": [
+   "Pull",
+   "Appeal",
+   "Draw",
+   "Repel"
+  ],
+  "correct": 3,
+  "why": "“repel” is the opposite of “attract”. The others describe attract, which is why they tempt.",
+  "id": 95
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “be compatible or in accordance with”",
+  "options": [
+   "Behead",
+   "Adhere",
+   "Comply",
+   "Matching"
+  ],
+  "correct": 1,
+  "why": "“adhere” (verb): be compatible or in accordance with",
+  "id": 96
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “wolf”?",
+  "options": [
+   "Wolve",
+   "Wolves",
+   "Wolfs",
+   "Wolfes"
+  ],
+  "correct": 1,
+  "why": "“wolf” → “wolves”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 97
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Haras",
+   "Harrass",
+   "Harass",
+   "Harras"
+  ],
+  "correct": 2,
+  "why": "“harass” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 98
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “_____ carries oxygen and nutrients to the tissues and carries away waste products.”",
+  "options": [
+   "Dowel",
+   "Reaching",
+   "Dryer",
+   "Blood"
+  ],
+  "correct": 3,
+  "why": "“blood” (noun) is the word the sentence was built around: Blood carries oxygen and nutrients to the tissues and carries away waste products.",
+  "id": 99
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “aunt”?",
+  "options": [
+   "Uncle",
+   "Your",
+   "Sister",
+   "Auntie"
+  ],
+  "correct": 0,
+  "why": "“uncle” is the opposite of “aunt”. The others describe aunt, which is why they tempt.",
+  "id": 100
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “nearest in space or position”",
+  "options": [
+   "Asunder",
+   "Ahead",
+   "Sudden",
+   "Adjacent"
+  ],
+  "correct": 3,
+  "why": "“adjacent” (adjective): nearest in space or position",
+  "id": 101
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “thief”?",
+  "options": [
+   "Thieves",
+   "Thiefs",
+   "Thiefes",
+   "Thieve"
+  ],
+  "correct": 0,
+  "why": "“thief” → “thieves”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 102
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Imediately",
+   "Immediately",
+   "Immediatly",
+   "Immediatley"
+  ],
+  "correct": 1,
+  "why": "“immediately” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 103
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “He pointed the _____ of the boat toward the finish line.”",
+  "options": [
+   "Bromide",
+   "Tunnel",
+   "Essay",
+   "Bow"
+  ],
+  "correct": 3,
+  "why": "“bow” (noun) is the word the sentence was built around: He pointed the bow of the boat toward the finish line.",
+  "id": 104
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “awake”?",
+  "options": [
+   "Awaken",
+   "Asleep",
+   "Arouse",
+   "Wake"
+  ],
+  "correct": 1,
+  "why": "“asleep” is the opposite of “awake”. The others describe awake, which is why they tempt.",
+  "id": 105
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “close at the end of a session”",
+  "options": [
+   "Plied",
+   "Clung",
+   "Adjourn",
+   "Cohere"
+  ],
+  "correct": 2,
+  "why": "“adjourn” (verb): close at the end of a session",
+  "id": 106
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “shelf”?",
+  "options": [
+   "Shelfs",
+   "Shelfes",
+   "Shelves",
+   "Shelve"
+  ],
+  "correct": 2,
+  "why": "“shelf” → “shelves”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 107
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Independent",
+   "Independant",
+   "Indipendent",
+   "Independend"
+  ],
+  "correct": 0,
+  "why": "“independent” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 108
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “A _____ newcomer disputed the age-old rules for admission to the club.”",
+  "options": [
+   "Whiny",
+   "Lofty",
+   "Brash",
+   "Hard"
+  ],
+  "correct": 2,
+  "why": "“brash” (adjective) is the word the sentence was built around: A brash newcomer disputed the age-old rules for admission to the club.",
+  "id": 109
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “bear”?",
+  "options": [
+   "With",
+   "Bull",
+   "Massive",
+   "Long"
+  ],
+  "correct": 1,
+  "why": "“bull” is the opposite of “bear”. The others describe bear, which is why they tempt.",
+  "id": 110
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “alter or regulate so as to achieve accuracy or conform to a standard”",
+  "options": [
+   "Declined",
+   "Zoned",
+   "Checked",
+   "Adjust"
+  ],
+  "correct": 3,
+  "why": "“adjust” (verb): alter or regulate so as to achieve accuracy or conform to a standard",
+  "id": 111
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “loaf”?",
+  "options": [
+   "Loave",
+   "Loafs",
+   "Loaves",
+   "Loafes"
+  ],
+  "correct": 2,
+  "why": "“loaf” → “loaves”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 112
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Interrupt",
+   "Interupt",
+   "Interrup",
+   "Interrept"
+  ],
+  "correct": 0,
+  "why": "“interrupt” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 113
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “In a final _____ the ballerina appeared to be floating in water.”",
+  "options": [
+   "Kiln",
+   "Bravura",
+   "Crouch",
+   "Jerk"
+  ],
+  "correct": 1,
+  "why": "“bravura” (noun) is the word the sentence was built around: In a final bravura the ballerina appeared to be floating in water.",
+  "id": 114
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “best”?",
+  "options": [
+   "Effort",
+   "Supreme",
+   "Worst",
+   "Make"
+  ],
+  "correct": 2,
+  "why": "“worst” is the opposite of “best”. The others describe best, which is why they tempt.",
+  "id": 115
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the supreme commander of a fleet”",
+  "options": [
+   "Slavery",
+   "Probe",
+   "Clutch",
+   "Admiral"
+  ],
+  "correct": 3,
+  "why": "“admiral” (noun): the supreme commander of a fleet",
+  "id": 116
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “half”?",
+  "options": [
+   "Halfs",
+   "Halve",
+   "Halfes",
+   "Halves"
+  ],
+  "correct": 3,
+  "why": "“half” → “halves”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 117
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Knowledge",
+   "Knowlidge",
+   "Knowlege",
+   "Knowledje"
+  ],
+  "correct": 0,
+  "why": "“knowledge” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 118
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “Long hard years of on the job training had _____ them to their competence.”",
+  "options": [
+   "Weigh",
+   "Warns",
+   "Compete",
+   "Brought"
+  ],
+  "correct": 3,
+  "why": "“brought” (verb) is the word the sentence was built around: Long hard years of on the job training had brought them to their competence.",
+  "id": 119
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “birth”?",
+  "options": [
+   "Something",
+   "Time",
+   "When",
+   "Death"
+  ],
+  "correct": 3,
+  "why": "“death” is the opposite of “birth”. The others describe birth, which is why they tempt.",
+  "id": 120
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the act of admitting someone to enter”",
+  "options": [
+   "Admission",
+   "Pleas",
+   "Natural",
+   "Professor"
+  ],
+  "correct": 0,
+  "why": "“admission” (noun): the act of admitting someone to enter",
+  "id": 121
+ },
+ {
+  "kind": "plural",
+  "difficulty": 2,
+  "prompt": "What is the plural of “wife”?",
+  "options": [
+   "Wives",
+   "Wifes",
+   "Wive",
+   "Wifies"
+  ],
+  "correct": 0,
+  "why": "“wife” → “wives”. It is an irregular plural, so the regular ‑s form is wrong even though it sounds natural.",
+  "id": 122
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Liason",
+   "Liasion",
+   "Liaison",
+   "Liaision"
+  ],
+  "correct": 2,
+  "why": "“liaison” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 123
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “A deer needs to eat twenty pounds of _____ every day.”",
+  "options": [
+   "Browse",
+   "Slack",
+   "Chopper",
+   "Bombard"
+  ],
+  "correct": 0,
+  "why": "“browse” (noun) is the word the sentence was built around: A deer needs to eat twenty pounds of browse every day.",
+  "id": 124
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “black”?",
+  "options": [
+   "White",
+   "Color",
+   "State",
+   "Quality"
+  ],
+  "correct": 0,
+  "why": "“white” is the opposite of “black”. The others describe black, which is why they tempt.",
+  "id": 125
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “declare to be true or admit the existence or reality or truth of”",
+  "options": [
+   "Admitted",
+   "Arose",
+   "Searching",
+   "Arise"
+  ],
+  "correct": 0,
+  "why": "“admitted” (verb): declare to be true or admit the existence or reality or truth of",
+  "id": 126
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Maintainance",
+   "Maintenence",
+   "Maintainence",
+   "Maintenance"
+  ],
+  "correct": 3,
+  "why": "“maintenance” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 127
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The _____ of an atom bomb creates enormous radiation aloft.”",
+  "options": [
+   "Burst",
+   "Basil",
+   "Barrack",
+   "Origin"
+  ],
+  "correct": 0,
+  "why": "“burst” (noun) is the word the sentence was built around: The burst of an atom bomb creates enormous radiation aloft.",
+  "id": 128
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “blond”?",
+  "options": [
+   "Person",
+   "Brunet",
+   "With",
+   "Blonde"
+  ],
+  "correct": 1,
+  "why": "“brunet” is the opposite of “blond”. The others describe blond, which is why they tempt.",
+  "id": 129
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a person who adopts a child of other parents as his or her own child”",
+  "options": [
+   "Chest",
+   "Adopter",
+   "Slave",
+   "Quack"
+  ],
+  "correct": 1,
+  "why": "“adopter” (noun): a person who adopts a child of other parents as his or her own child",
+  "id": 130
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Parrallel",
+   "Paralell",
+   "Parallel",
+   "Paralel"
+  ],
+  "correct": 2,
+  "why": "“parallel” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 131
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “We were part of a _____ of almost a thousand camels.”",
+  "options": [
+   "Occasion",
+   "Down",
+   "Evening",
+   "Caravan"
+  ],
+  "correct": 3,
+  "why": "“caravan” (noun) is the word the sentence was built around: We were part of a caravan of almost a thousand camels.",
+  "id": 132
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “boil”?",
+  "options": [
+   "Freeze",
+   "Painful",
+   "Sore",
+   "With"
+  ],
+  "correct": 0,
+  "why": "“freeze” is the opposite of “boil”. The others describe boil, which is why they tempt.",
+  "id": 133
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the act of accepting with approval”",
+  "options": [
+   "Praise",
+   "Honor",
+   "Adoption",
+   "File"
+  ],
+  "correct": 2,
+  "why": "“adoption” (noun): the act of accepting with approval",
+  "id": 134
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Possestion",
+   "Possesion",
+   "Possession",
+   "Posession"
+  ],
+  "correct": 2,
+  "why": "“possession” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 135
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Used the _____ of subsidized housing for the workers to get their vote.”",
+  "options": [
+   "Carrot",
+   "Links",
+   "Crying",
+   "Pens"
+  ],
+  "correct": 0,
+  "why": "“carrot” (noun) is the word the sentence was built around: Used the carrot of subsidized housing for the workers to get their vote.",
+  "id": 136
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “bold”?",
+  "options": [
+   "Timid",
+   "Thick",
+   "With",
+   "Heavy"
+  ],
+  "correct": 0,
+  "why": "“timid” is the opposite of “bold”. The others describe bold, which is why they tempt.",
+  "id": 137
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “lovable especially in a childlike or naive way”",
+  "options": [
+   "Adorable",
+   "Popular",
+   "Spiky",
+   "Younger"
+  ],
+  "correct": 0,
+  "why": "“adorable” (adjective): lovable especially in a childlike or naive way",
+  "id": 138
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Preffered",
+   "Preferred",
+   "Prefered",
+   "Preferrd"
+  ],
+  "correct": 1,
+  "why": "“preferred” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 139
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “Progressing in severity as though a _____ of genetic damage was occurring.”",
+  "options": [
+   "Dram",
+   "Shoe",
+   "Cascade",
+   "Cole"
+  ],
+  "correct": 2,
+  "why": "“cascade” (noun) is the word the sentence was built around: Progressing in severity as though a cascade of genetic damage was occurring.",
+  "id": 140
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “bright”?",
+  "options": [
+   "Dull",
+   "Brilliant",
+   "Vivid",
+   "Light"
+  ],
+  "correct": 0,
+  "why": "“dull” is the opposite of “bright”. The others describe bright, which is why they tempt.",
+  "id": 141
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a fully developed person from maturity onward”",
+  "options": [
+   "Thaw",
+   "Transfer",
+   "Adult",
+   "Woman"
+  ],
+  "correct": 2,
+  "why": "“adult” (noun): a fully developed person from maturity onward",
+  "id": 142
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Privlege",
+   "Privelege",
+   "Priviledge",
+   "Privilege"
+  ],
+  "correct": 3,
+  "why": "“privilege” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 143
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Lose _____ by doing work beneath one's station.”",
+  "options": [
+   "Caste",
+   "Margin",
+   "Macho",
+   "Gaze"
+  ],
+  "correct": 0,
+  "why": "“caste” (noun) is the word the sentence was built around: Lose caste by doing work beneath one's station.",
+  "id": 144
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “brother”?",
+  "options": [
+   "Sister",
+   "Male",
+   "Same",
+   "With"
+  ],
+  "correct": 0,
+  "why": "“sister” is the opposite of “brother”. The others describe brother, which is why they tempt.",
+  "id": 145
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “move forward, also in the metaphorical sense”",
+  "options": [
+   "Sift",
+   "Ended",
+   "Came",
+   "Advanced"
+  ],
+  "correct": 3,
+  "why": "“advanced” (verb): move forward, also in the metaphorical sense",
+  "id": 146
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Professional",
+   "Proffesional",
+   "Professinal",
+   "Profesional"
+  ],
+  "correct": 0,
+  "why": "“professional” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 147
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “Models displayed clothes on a _____ at the fashion show.”",
+  "options": [
+   "Honor",
+   "Catwalk",
+   "Rafts",
+   "Angina"
+  ],
+  "correct": 1,
+  "why": "“catwalk” (noun) is the word the sentence was built around: Models displayed clothes on a catwalk at the fashion show.",
+  "id": 148
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “change”?",
+  "options": [
+   "When",
+   "Stay",
+   "Event",
+   "That"
+  ],
+  "correct": 1,
+  "why": "“stay” is the opposite of “change”. The others describe change, which is why they tempt.",
+  "id": 149
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the quality of having a superior or more favorable position”",
+  "options": [
+   "Twirl",
+   "Racist",
+   "Advantage",
+   "Tone"
+  ],
+  "correct": 2,
+  "why": "“advantage” (noun): the quality of having a superior or more favorable position",
+  "id": 150
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Pronunciaton",
+   "Pronunciation",
+   "Pronuntiation",
+   "Pronounciation"
+  ],
+  "correct": 1,
+  "why": "“pronunciation” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 151
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “He read a _____ every night before falling asleep.”",
+  "options": [
+   "Vein",
+   "Boat",
+   "Chapter",
+   "Token"
+  ],
+  "correct": 2,
+  "why": "“chapter” (noun) is the word the sentence was built around: He read a chapter every night before falling asleep.",
+  "id": 152
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “child”?",
+  "options": [
+   "Parent",
+   "Person",
+   "Either",
+   "Minor"
+  ],
+  "correct": 0,
+  "why": "“parent” is the opposite of “child”. The others describe child, which is why they tempt.",
+  "id": 153
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “arrival that has been awaited”",
+  "options": [
+   "Saint",
+   "Dole",
+   "Advent",
+   "Junk"
+  ],
+  "correct": 2,
+  "why": "“advent” (noun): arrival that has been awaited",
+  "id": 154
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Recomend",
+   "Reccommend",
+   "Recommand",
+   "Recommend"
+  ],
+  "correct": 3,
+  "why": "“recommend” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 155
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The dumplings were _____ pieces of uncooked dough.”",
+  "options": [
+   "Hasty",
+   "Chunky",
+   "Painful",
+   "Helpful"
+  ],
+  "correct": 1,
+  "why": "“chunky” (adjective) is the word the sentence was built around: The dumplings were chunky pieces of uncooked dough.",
+  "id": 156
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “clean”?",
+  "options": [
+   "Which",
+   "Height",
+   "Dirty",
+   "Shoulder"
+  ],
+  "correct": 2,
+  "why": "“dirty” is the opposite of “clean”. The others describe clean, which is why they tempt.",
+  "id": 157
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a wild and exciting undertaking”",
+  "options": [
+   "Creation",
+   "Tobacco",
+   "Equipment",
+   "Adventure"
+  ],
+  "correct": 3,
+  "why": "“adventure” (noun): a wild and exciting undertaking",
+  "id": 158
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Reppetition",
+   "Repetion",
+   "Repetition",
+   "Repitition"
+  ],
+  "correct": 2,
+  "why": "“repetition” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 159
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Honor comes to bless the turf that wraps their _____.”",
+  "options": [
+   "Reign",
+   "Dime",
+   "None",
+   "Clay"
+  ],
+  "correct": 3,
+  "why": "“clay” (noun) is the word the sentence was built around: Honor comes to bless the turf that wraps their clay.",
+  "id": 160
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “closing”?",
+  "options": [
+   "Opening",
+   "Ending",
+   "Close",
+   "Something"
+  ],
+  "correct": 0,
+  "why": "“opening” is the opposite of “closing”. The others describe closing, which is why they tempt.",
+  "id": 161
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “contrary to your interests or welfare”",
+  "options": [
+   "Proud",
+   "Artless",
+   "Adverse",
+   "Supreme"
+  ],
+  "correct": 2,
+  "why": "“adverse” (adjective): contrary to your interests or welfare",
+  "id": 162
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Scheddule",
+   "Schedual",
+   "Schedule",
+   "Scheduel"
+  ],
+  "correct": 2,
+  "why": "“schedule” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 163
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The ship's rapid rate of _____ gave them little time to avoid a collision.”",
+  "options": [
+   "Closing",
+   "Zeal",
+   "Boom",
+   "Lower"
+  ],
+  "correct": 0,
+  "why": "“closing” (noun) is the word the sentence was built around: The ship's rapid rate of closing gave them little time to avoid a collision.",
+  "id": 164
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “coarse”?",
+  "options": [
+   "Harsh",
+   "Fine",
+   "That",
+   "Common"
+  ],
+  "correct": 1,
+  "why": "“fine” is the opposite of “coarse”. The others describe coarse, which is why they tempt.",
+  "id": 165
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a proposal for an appropriate course of action”",
+  "options": [
+   "Signal",
+   "Tale",
+   "Advice",
+   "Turning"
+  ],
+  "correct": 2,
+  "why": "“advice” (noun): a proposal for an appropriate course of action",
+  "id": 166
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Succesful",
+   "Sucessful",
+   "Successful",
+   "Successfull"
+  ],
+  "correct": 2,
+  "why": "“successful” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 167
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “He needed to grieve before he could achieve a sense of _____.”",
+  "options": [
+   "Cirrus",
+   "Liquor",
+   "Addition",
+   "Closure"
+  ],
+  "correct": 3,
+  "why": "“closure” (noun) is the word the sentence was built around: He needed to grieve before he could achieve a sense of closure.",
+  "id": 168
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “comedy”?",
+  "options": [
+   "Drama",
+   "Light",
+   "With",
+   "Tragedy"
+  ],
+  "correct": 3,
+  "why": "“tragedy” is the opposite of “comedy”. The others describe comedy, which is why they tempt.",
+  "id": 169
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “an announcement that usually advises or warns the public of some threat”",
+  "options": [
+   "Field",
+   "Newt",
+   "Pain",
+   "Advisory"
+  ],
+  "correct": 3,
+  "why": "“advisory” (noun): an announcement that usually advises or warns the public of some threat",
+  "id": 170
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Surprise",
+   "Surprize",
+   "Surpprise",
+   "Suprise"
+  ],
+  "correct": 0,
+  "why": "“surprise” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 171
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Each _____ played six home games with teams in its own division.”",
+  "options": [
+   "Maps",
+   "Circle",
+   "Rear",
+   "Club"
+  ],
+  "correct": 3,
+  "why": "“club” (noun) is the word the sentence was built around: Each club played six home games with teams in its own division.",
+  "id": 172
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “compact”?",
+  "options": [
+   "Case",
+   "With",
+   "Loose",
+   "Small"
+  ],
+  "correct": 2,
+  "why": "“loose” is the opposite of “compact”. The others describe compact, which is why they tempt.",
+  "id": 173
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a person who pleads for a cause or propounds an idea”",
+  "options": [
+   "Advocate",
+   "Scald",
+   "Phony",
+   "Tiger"
+  ],
+  "correct": 0,
+  "why": "“advocate” (noun): a person who pleads for a cause or propounds an idea",
+  "id": 174
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 3,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Temperature",
+   "Temprature",
+   "Tempratue",
+   "Temperatre"
+  ],
+  "correct": 0,
+  "why": "“temperature” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 175
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “He used his computer to make a _____ of pictures superimposed on a map.”",
+  "options": [
+   "Plate",
+   "Pith",
+   "Theta",
+   "Collage"
+  ],
+  "correct": 3,
+  "why": "“collage” (noun) is the word the sentence was built around: He used his computer to make a collage of pictures superimposed on a map.",
+  "id": 176
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “complain”?",
+  "options": [
+   "Plain",
+   "Kick",
+   "Express",
+   "Cheer"
+  ],
+  "correct": 3,
+  "why": "“cheer” is the opposite of “complain”. The others describe complain, which is why they tempt.",
+  "id": 177
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “depending on free oxygen or air”",
+  "options": [
+   "Aerobic",
+   "Catholic",
+   "Safer",
+   "Pure"
+  ],
+  "correct": 0,
+  "why": "“aerobic” (adjective): depending on free oxygen or air",
+  "id": 178
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Threshold",
+   "Treshhold",
+   "Threshhold",
+   "Thresold"
+  ],
+  "correct": 0,
+  "why": "“threshold” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 179
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The thief was forced to wear a heavy wooden _____.”",
+  "options": [
+   "Collar",
+   "Shack",
+   "Juice",
+   "Brag"
+  ],
+  "correct": 0,
+  "why": "“collar” (noun) is the word the sentence was built around: The thief was forced to wear a heavy wooden collar.",
+  "id": 180
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “consume”?",
+  "options": [
+   "Have",
+   "Abstain",
+   "Down",
+   "Take"
+  ],
+  "correct": 1,
+  "why": "“abstain” is the opposite of “consume”. The others describe consume, which is why they tempt.",
+  "id": 181
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “an aircraft that has a fixed wing and is powered by propellers or jets”",
+  "options": [
+   "Canopy",
+   "Aeroplane",
+   "Console",
+   "Fore"
+  ],
+  "correct": 1,
+  "why": "“aeroplane” (noun): an aircraft that has a fixed wing and is powered by propellers or jets",
+  "id": 182
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Tomorrow",
+   "Tomorow",
+   "Tommorow",
+   "Tomorrough"
+  ],
+  "correct": 0,
+  "why": "“tomorrow” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 183
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “A white _____ is made up of many different wavelengths of light.”",
+  "options": [
+   "Color",
+   "Shore",
+   "Volts",
+   "Hound"
+  ],
+  "correct": 0,
+  "why": "“color” (noun) is the word the sentence was built around: A white color is made up of many different wavelengths of light.",
+  "id": 184
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “covered”?",
+  "options": [
+   "With",
+   "Provide",
+   "Bare",
+   "Cover"
+  ],
+  "correct": 2,
+  "why": "“bare” is the opposite of “covered”. The others describe covered, which is why they tempt.",
+  "id": 185
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a philosophical theory as to what is beautiful”",
+  "options": [
+   "Arcade",
+   "Nowhere",
+   "Guild",
+   "Aesthetic"
+  ],
+  "correct": 3,
+  "why": "“aesthetic” (noun): a philosophical theory as to what is beautiful",
+  "id": 186
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Truley",
+   "Trulely",
+   "Truly",
+   "Truely"
+  ],
+  "correct": 2,
+  "why": "“truly” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 187
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “He could always come up with some inspired off-the-wall _____.”",
+  "options": [
+   "Wisdom",
+   "Ramp",
+   "Conceit",
+   "Flavour"
+  ],
+  "correct": 2,
+  "why": "“conceit” (noun) is the word the sentence was built around: He could always come up with some inspired off-the-wall conceit.",
+  "id": 188
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “covert”?",
+  "options": [
+   "Cover",
+   "Screen",
+   "Overt",
+   "Flock"
+  ],
+  "correct": 2,
+  "why": "“overt” is the opposite of “covert”. The others describe covert, which is why they tempt.",
+  "id": 189
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “diffusing warmth and friendliness”",
+  "options": [
+   "Internal",
+   "Awkward",
+   "Affable",
+   "Fond"
+  ],
+  "correct": 2,
+  "why": "“affable” (adjective): diffusing warmth and friendliness",
+  "id": 190
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Vaccuum",
+   "Vacuum",
+   "Vacumm",
+   "Vacum"
+  ],
+  "correct": 1,
+  "why": "“vacuum” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 191
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “He had finally _____ several customers of the advantages of his product.”",
+  "options": [
+   "Pursue",
+   "Convinced",
+   "Began",
+   "Burgle"
+  ],
+  "correct": 1,
+  "why": "“convinced” (verb) is the word the sentence was built around: He had finally convinced several customers of the advantages of his product.",
+  "id": 192
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “crooked”?",
+  "options": [
+   "Straight",
+   "Curve",
+   "Bend",
+   "Crook"
+  ],
+  "correct": 0,
+  "why": "“straight” is the opposite of “crooked”. The others describe crooked, which is why they tempt.",
+  "id": 193
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the conscious subjective aspect of feeling or emotion”",
+  "options": [
+   "Wonder",
+   "Hatred",
+   "Despite",
+   "Affect"
+  ],
+  "correct": 3,
+  "why": "“affect” (noun): the conscious subjective aspect of feeling or emotion",
+  "id": 194
+ },
+ {
+  "kind": "spelling",
+  "difficulty": 2,
+  "prompt": "Which spelling of this word is correct?",
+  "options": [
+   "Weired",
+   "Weird",
+   "Wierd",
+   "Weerd"
+  ],
+  "correct": 1,
+  "why": "“weird” is the standard spelling; the others are forms people commonly write by ear.",
+  "id": 195
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Five periodicals make up the _____ of their publishing program.”",
+  "options": [
+   "Town",
+   "Core",
+   "Yolk",
+   "Navy"
+  ],
+  "correct": 1,
+  "why": "“core” (noun) is the word the sentence was built around: Five periodicals make up the core of their publishing program.",
+  "id": 196
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “curse”?",
+  "options": [
+   "Oath",
+   "Surprise",
+   "Bless",
+   "Usually"
+  ],
+  "correct": 2,
+  "why": "“bless” is the opposite of “curse”. The others describe curse, which is why they tempt.",
+  "id": 197
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a deliberately offensive act or something producing the effect of deliberate disrespect”",
+  "options": [
+   "Demo",
+   "Dimension",
+   "Affront",
+   "Shift"
+  ],
+  "correct": 2,
+  "why": "“affront” (noun): a deliberately offensive act or something producing the effect of deliberate disrespect",
+  "id": 198
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “A _____ may be used to stiffen the material around the heel and to give support to the foot.”",
+  "options": [
+   "Swami",
+   "Counter",
+   "Grape",
+   "Reduction"
+  ],
+  "correct": 1,
+  "why": "“counter” (noun) is the word the sentence was built around: A counter may be used to stiffen the material around the heel and to give support to the foot.",
+  "id": 199
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “danger”?",
+  "options": [
+   "Risk",
+   "Peril",
+   "Safety",
+   "Condition"
+  ],
+  "correct": 2,
+  "why": "“safety” is the opposite of “danger”. The others describe danger, which is why they tempt.",
+  "id": 200
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “far away from home or one's usual surroundings”",
+  "options": [
+   "Therefore",
+   "Afield",
+   "Ashore",
+   "Seemingly"
+  ],
+  "correct": 1,
+  "why": "“afield” (adverb): far away from home or one's usual surroundings",
+  "id": 201
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The _____ of England's young men were killed in the Great War.”",
+  "options": [
+   "Cream",
+   "Workout",
+   "Bodice",
+   "Slaw"
+  ],
+  "correct": 0,
+  "why": "“cream” (noun) is the word the sentence was built around: The cream of England's young men were killed in the Great War.",
+  "id": 202
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “deaf”?",
+  "options": [
+   "Have",
+   "Severe",
+   "Hearing",
+   "People"
+  ],
+  "correct": 2,
+  "why": "“hearing” is the opposite of “deaf”. The others describe deaf, which is why they tempt.",
+  "id": 203
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “filled with fear or apprehension”",
+  "options": [
+   "Scary",
+   "Terrible",
+   "Smoky",
+   "Afraid"
+  ],
+  "correct": 3,
+  "why": "“afraid” (adjective): filled with fear or apprehension",
+  "id": 204
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “A _____ temperature of water is 100 degrees C--its boiling point at standard atmospheric pressure.”",
+  "options": [
+   "Abroad",
+   "Critical",
+   "Neither",
+   "Fabulous"
+  ],
+  "correct": 1,
+  "why": "“critical” (adjective) is the word the sentence was built around: A critical temperature of water is 100 degrees C--its boiling point at standard atmospheric pressure.",
+  "id": 205
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “debit”?",
+  "options": [
+   "Sums",
+   "Credit",
+   "Entry",
+   "That"
+  ],
+  "correct": 1,
+  "why": "“credit” is the opposite of “debit”. The others describe debit, which is why they tempt.",
+  "id": 206
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the part of the day between noon and evening”",
+  "options": [
+   "Nexus",
+   "Lobe",
+   "Afternoon",
+   "Baseball"
+  ],
+  "correct": 2,
+  "why": "“afternoon” (noun): the part of the day between noon and evening",
+  "id": 207
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The new insurance policy is written without _____ or mysterious terms.”",
+  "options": [
+   "Askew",
+   "Feral",
+   "Pithy",
+   "Cryptic"
+  ],
+  "correct": 3,
+  "why": "“cryptic” (adjective) is the word the sentence was built around: The new insurance policy is written without cryptic or mysterious terms.",
+  "id": 208
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “deep”?",
+  "options": [
+   "Most",
+   "Intense",
+   "Central",
+   "Shallow"
+  ],
+  "correct": 3,
+  "why": "“shallow” is the opposite of “deep”. The others describe deep, which is why they tempt.",
+  "id": 209
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an administrative unit of government”",
+  "options": [
+   "Gaol",
+   "Consul",
+   "Corps",
+   "Agency"
+  ],
+  "correct": 3,
+  "why": "“agency” (noun): an administrative unit of government",
+  "id": 210
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “A casual (or _____) inspection failed to reveal the house's structural flaws.”",
+  "options": [
+   "Bushy",
+   "Cursory",
+   "Popular",
+   "Ducal"
+  ],
+  "correct": 1,
+  "why": "“cursory” (adjective) is the word the sentence was built around: A casual (or cursory) inspection failed to reveal the house's structural flaws.",
+  "id": 211
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “defence”?",
+  "options": [
+   "Process",
+   "That",
+   "Defense",
+   "Offence"
+  ],
+  "correct": 3,
+  "why": "“offence” is the opposite of “defence”. The others describe defence, which is why they tempt.",
+  "id": 212
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a temporally organized plan for matters to be attended to”",
+  "options": [
+   "Arbiter",
+   "Storm",
+   "Agenda",
+   "Strategy"
+  ],
+  "correct": 2,
+  "why": "“agenda” (noun): a temporally organized plan for matters to be attended to",
+  "id": 213
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “He _____ that he needed more money to carry out the task he was charged with.”",
+  "options": [
+   "Pried",
+   "Declared",
+   "Bedeck",
+   "Removing"
+  ],
+  "correct": 1,
+  "why": "“declared” (verb) is the word the sentence was built around: He declared that he needed more money to carry out the task he was charged with.",
+  "id": 214
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “defense”?",
+  "options": [
+   "Military",
+   "Action",
+   "Defence",
+   "Offense"
+  ],
+  "correct": 3,
+  "why": "“offense” is the opposite of “defense”. The others describe defense, which is why they tempt.",
+  "id": 215
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an active and efficient cause”",
+  "options": [
+   "Express",
+   "Wren",
+   "Agent",
+   "Apostle"
+  ],
+  "correct": 2,
+  "why": "“agent” (noun): an active and efficient cause",
+  "id": 216
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “He is believed to be the principal _____ of the terrorist bombing attack.”",
+  "options": [
+   "Cookery",
+   "Officer",
+   "Industry",
+   "Designer"
+  ],
+  "correct": 3,
+  "why": "“designer” (noun) is the word the sentence was built around: He is believed to be the principal designer of the terrorist bombing attack.",
+  "id": 217
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “delay”?",
+  "options": [
+   "Hold",
+   "Time",
+   "Rush",
+   "Wait"
+  ],
+  "correct": 2,
+  "why": "“rush” is the opposite of “delay”. The others describe delay, which is why they tempt.",
+  "id": 218
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “acquiring desirable qualities by being left undisturbed for some time”",
+  "options": [
+   "Phase",
+   "Welcome",
+   "Minute",
+   "Aging"
+  ],
+  "correct": 3,
+  "why": "“aging” (noun): acquiring desirable qualities by being left undisturbed for some time",
+  "id": 219
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The _____ is small enough to wear on your wrist.”",
+  "options": [
+   "Bluff",
+   "Taper",
+   "Device",
+   "Cowslip"
+  ],
+  "correct": 2,
+  "why": "“device” (noun) is the word the sentence was built around: The device is small enough to wear on your wrist.",
+  "id": 220
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “different”?",
+  "options": [
+   "Same",
+   "Nature",
+   "Unlike",
+   "Quality"
+  ],
+  "correct": 0,
+  "why": "“same” is the opposite of “different”. The others describe different, which is why they tempt.",
+  "id": 221
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “try to stir up public opinion”",
+  "options": [
+   "Opine",
+   "Stoke",
+   "Agitate",
+   "Posted"
+  ],
+  "correct": 2,
+  "why": "“agitate” (verb): try to stir up public opinion",
+  "id": 222
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “An extremely _____ future on a brave new world of liquid nitrogen, tar, and smog.”",
+  "options": [
+   "Breezy",
+   "Dicey",
+   "Averse",
+   "Insane"
+  ],
+  "correct": 1,
+  "why": "“dicey” (adjective) is the word the sentence was built around: An extremely dicey future on a brave new world of liquid nitrogen, tar, and smog.",
+  "id": 223
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “direct”?",
+  "options": [
+   "Point",
+   "Target",
+   "Place",
+   "Indirect"
+  ],
+  "correct": 3,
+  "why": "“indirect” is the opposite of “direct”. The others describe direct, which is why they tempt.",
+  "id": 224
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the principal character in a work of fiction”",
+  "options": [
+   "Homework",
+   "Effects",
+   "Agonist",
+   "Drama"
+  ],
+  "correct": 2,
+  "why": "“agonist” (noun): the principal character in a work of fiction",
+  "id": 225
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “John _____ the painting, the weeding, and he cleaned out the gutters.”",
+  "options": [
+   "Clued",
+   "Did",
+   "Assert",
+   "Burnt"
+  ],
+  "correct": 1,
+  "why": "“did” (verb) is the word the sentence was built around: John did the painting, the weeding, and he cleaned out the gutters.",
+  "id": 226
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “disorder”?",
+  "options": [
+   "Order",
+   "Condition",
+   "Upset",
+   "Physical"
+  ],
+  "correct": 0,
+  "why": "“order” is the opposite of “disorder”. The others describe disorder, which is why they tempt.",
+  "id": 227
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “stuck in a place where a ship can no longer float”",
+  "options": [
+   "Aground",
+   "Indoor",
+   "Outdoor",
+   "Immediate"
+  ],
+  "correct": 0,
+  "why": "“aground” (adjective): stuck in a place where a ship can no longer float",
+  "id": 228
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The _____ coin has never been popular in the United States.”",
+  "options": [
+   "Real",
+   "Dollar",
+   "Virgin",
+   "Blues"
+  ],
+  "correct": 1,
+  "why": "“dollar” (noun) is the word the sentence was built around: The dollar coin has never been popular in the United States.",
+  "id": 229
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “distant”?",
+  "options": [
+   "Remote",
+   "Space",
+   "Close",
+   "Coming"
+  ],
+  "correct": 2,
+  "why": "“close” is the opposite of “distant”. The others describe distant, which is why they tempt.",
+  "id": 230
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “having the leading position or higher score in a contest”",
+  "options": [
+   "Mangy",
+   "Leafy",
+   "Ahead",
+   "Wooly"
+  ],
+  "correct": 2,
+  "why": "“ahead” (adjective): having the leading position or higher score in a contest",
+  "id": 231
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Everyone was aware of the approaching _____ but was helpless to avoid it.”",
+  "options": [
+   "Fetch",
+   "Glee",
+   "Doom",
+   "Finish"
+  ],
+  "correct": 2,
+  "why": "“doom” (noun) is the word the sentence was built around: Everyone was aware of the approaching doom but was helpless to avoid it.",
+  "id": 232
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “divided”?",
+  "options": [
+   "United",
+   "Into",
+   "Split",
+   "Divide"
+  ],
+  "correct": 0,
+  "why": "“united” is the opposite of “divided”. The others describe divided, which is why they tempt.",
+  "id": 233
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an often persistent bodily disorder or disease”",
+  "options": [
+   "Autopsy",
+   "Bravo",
+   "Ailment",
+   "Mumps"
+  ],
+  "correct": 2,
+  "why": "“ailment” (noun): an often persistent bodily disorder or disease",
+  "id": 234
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “A _____ little man with a quiet tongue-in-cheek kind of humor.”",
+  "options": [
+   "Droll",
+   "Urgent",
+   "Unlimited",
+   "Dodgy"
+  ],
+  "correct": 0,
+  "why": "“droll” (adjective) is the word the sentence was built around: A droll little man with a quiet tongue-in-cheek kind of humor.",
+  "id": 235
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “east”?",
+  "options": [
+   "Point",
+   "Compass",
+   "West",
+   "That"
+  ],
+  "correct": 2,
+  "why": "“west” is the opposite of “east”. The others describe east, which is why they tempt.",
+  "id": 236
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a hose that carries air under pressure”",
+  "options": [
+   "Airline",
+   "Mace",
+   "Litres",
+   "Courier"
+  ],
+  "correct": 0,
+  "why": "“airline” (noun): a hose that carries air under pressure",
+  "id": 237
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “_____ varieties of peas and tomatoes mature before most standard varieties.”",
+  "options": [
+   "Early",
+   "Angry",
+   "Condign",
+   "Crumbly"
+  ],
+  "correct": 0,
+  "why": "“early” (adjective) is the word the sentence was built around: Early varieties of peas and tomatoes mature before most standard varieties.",
+  "id": 238
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “eastern”?",
+  "options": [
+   "Toward",
+   "Lying",
+   "Situated",
+   "Western"
+  ],
+  "correct": 3,
+  "why": "“western” is the opposite of “eastern”. The others describe eastern, which is why they tempt.",
+  "id": 239
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “fear resulting from the awareness of danger”",
+  "options": [
+   "Peril",
+   "Pork",
+   "Gypsy",
+   "Alarm"
+  ],
+  "correct": 3,
+  "why": "“alarm” (noun): fear resulting from the awareness of danger",
+  "id": 240
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “An air-cooled motor was more _____ than a witch's broomstick for rapid long-distance transportation.”",
+  "options": [
+   "Effective",
+   "Staid",
+   "Ardent",
+   "Faster"
+  ],
+  "correct": 0,
+  "why": "“effective” (adjective) is the word the sentence was built around: An air-cooled motor was more effective than a witch's broomstick for rapid long-distance transportation.",
+  "id": 241
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “emit”?",
+  "options": [
+   "Absorb",
+   "Light",
+   "Send",
+   "Breathe"
+  ],
+  "correct": 0,
+  "why": "“absorb” is the opposite of “emit”. The others describe emit, which is why they tempt.",
+  "id": 242
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “one or more recordings issued together”",
+  "options": [
+   "Dowel",
+   "Roast",
+   "Album",
+   "Spade"
+  ],
+  "correct": 2,
+  "why": "“album” (noun): one or more recordings issued together",
+  "id": 243
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The red light gave the central figure increased _____.”",
+  "options": [
+   "Desperate",
+   "Tuck",
+   "Emphasis",
+   "Bunker"
+  ],
+  "correct": 2,
+  "why": "“emphasis” (noun) is the word the sentence was built around: The red light gave the central figure increased emphasis.",
+  "id": 244
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “employee”?",
+  "options": [
+   "Perform",
+   "Employer",
+   "Hired",
+   "Worker"
+  ],
+  "correct": 1,
+  "why": "“employer” is the opposite of “employee”. The others describe employee, which is why they tempt.",
+  "id": 245
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a small recess opening off a larger room”",
+  "options": [
+   "Section",
+   "Alcove",
+   "Duck",
+   "Hovel"
+  ],
+  "correct": 1,
+  "why": "“alcove” (noun): a small recess opening off a larger room",
+  "id": 246
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “We have given it at the _____ of the section since it involves the calculus.”",
+  "options": [
+   "End",
+   "Biplane",
+   "Matter",
+   "Robot"
+  ],
+  "correct": 0,
+  "why": "“end” (noun) is the word the sentence was built around: We have given it at the end of the section since it involves the calculus.",
+  "id": 247
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “erase”?",
+  "options": [
+   "Remove",
+   "Record",
+   "From",
+   "Memory"
+  ],
+  "correct": 1,
+  "why": "“record” is the opposite of “erase”. The others describe erase, which is why they tempt.",
+  "id": 248
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “condition of heightened watchfulness or preparation for action”",
+  "options": [
+   "Rinse",
+   "Alert",
+   "Voice",
+   "Strategy"
+  ],
+  "correct": 1,
+  "why": "“alert” (noun): condition of heightened watchfulness or preparation for action",
+  "id": 249
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The family owned a large _____ on Long Island.”",
+  "options": [
+   "Cult",
+   "Bandage",
+   "Estate",
+   "Principal"
+  ],
+  "correct": 2,
+  "why": "“estate” (noun) is the word the sentence was built around: The family owned a large estate on Long Island.",
+  "id": 250
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “exit”?",
+  "options": [
+   "Issue",
+   "Enter",
+   "Outlet",
+   "Passing"
+  ],
+  "correct": 1,
+  "why": "“enter” is the opposite of “exit”. The others describe exit, which is why they tempt.",
+  "id": 251
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the mathematics of generalized arithmetical operations”",
+  "options": [
+   "Dealing",
+   "Bundle",
+   "Viola",
+   "Algebra"
+  ],
+  "correct": 3,
+  "why": "“algebra” (noun): the mathematics of generalized arithmetical operations",
+  "id": 252
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The landlord wanted to _____ the tenants so he banged on the pipes every morning at 3 a.m.”",
+  "options": [
+   "Grew",
+   "Evict",
+   "Fought",
+   "Took"
+  ],
+  "correct": 1,
+  "why": "“evict” (verb) is the word the sentence was built around: The landlord wanted to evict the tenants so he banged on the pipes every morning at 3 a.m.",
+  "id": 253
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “export”?",
+  "options": [
+   "Import",
+   "Country",
+   "Sold",
+   "Foreign"
+  ],
+  "correct": 0,
+  "why": "“import” is the opposite of “export”. The others describe export, which is why they tempt.",
+  "id": 254
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a precise rule specifying how to solve some problem”",
+  "options": [
+   "Algorithm",
+   "Theory",
+   "Breach",
+   "Wait"
+  ],
+  "correct": 0,
+  "why": "“algorithm” (noun): a precise rule specifying how to solve some problem",
+  "id": 255
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The _____ that smoking causes lung cancer is very compelling.”",
+  "options": [
+   "School",
+   "Watching",
+   "Evidence",
+   "Beech"
+  ],
+  "correct": 2,
+  "why": "“evidence” (noun) is the word the sentence was built around: The evidence that smoking causes lung cancer is very compelling.",
+  "id": 256
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “express”?",
+  "options": [
+   "That",
+   "Local",
+   "Mail",
+   "Limited"
+  ],
+  "correct": 1,
+  "why": "“local” is the opposite of “express”. The others describe express, which is why they tempt.",
+  "id": 257
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a person who comes from a foreign country”",
+  "options": [
+   "Attorney",
+   "Alien",
+   "Lawyer",
+   "Brute"
+  ],
+  "correct": 1,
+  "why": "“alien” (noun): a person who comes from a foreign country",
+  "id": 258
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Trying to drive through a blizzard is the height of _____.”",
+  "options": [
+   "Myrrh",
+   "Lint",
+   "Trunk",
+   "Folly"
+  ],
+  "correct": 3,
+  "why": "“folly” (noun) is the word the sentence was built around: Trying to drive through a blizzard is the height of folly.",
+  "id": 259
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “extensive”?",
+  "options": [
+   "Extended",
+   "Intensive",
+   "Blanket",
+   "Broad"
+  ],
+  "correct": 1,
+  "why": "“intensive” is the opposite of “extensive”. The others describe extensive, which is why they tempt.",
+  "id": 260
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “place in a line or arrange so as to be parallel or straight”",
+  "options": [
+   "Laid",
+   "Align",
+   "Vend",
+   "Handed"
+  ],
+  "correct": 1,
+  "why": "“align” (verb): place in a line or arrange so as to be parallel or straight",
+  "id": 261
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Tom and Dick were both heroes but only the _____ is remembered today.”",
+  "options": [
+   "Former",
+   "Jaunt",
+   "Jewelry",
+   "Hunting"
+  ],
+  "correct": 0,
+  "why": "“former” (noun) is the word the sentence was built around: Tom and Dick were both heroes but only the former is remembered today.",
+  "id": 262
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “failing”?",
+  "options": [
+   "Passing",
+   "Flunk",
+   "Flaw",
+   "Weakness"
+  ],
+  "correct": 0,
+  "why": "“passing” is the opposite of “failing”. The others describe failing, which is why they tempt.",
+  "id": 263
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “having the same or similar characteristics”",
+  "options": [
+   "Spiky",
+   "Alike",
+   "Chipper",
+   "Zesty"
+  ],
+  "correct": 1,
+  "why": "“alike” (adjective): having the same or similar characteristics",
+  "id": 264
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “If the children stay out on the beach for another hour, they'll be _____.”",
+  "options": [
+   "Prevent",
+   "Attain",
+   "Fried",
+   "Gentle"
+  ],
+  "correct": 2,
+  "why": "“fried” (verb) is the word the sentence was built around: If the children stay out on the beach for another hour, they'll be fried.",
+  "id": 265
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “falling”?",
+  "options": [
+   "Free",
+   "Under",
+   "Rising",
+   "Fall"
+  ],
+  "correct": 2,
+  "why": "“rising” is the opposite of “falling”. The others describe falling, which is why they tempt.",
+  "id": 266
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “according to what has been alleged”",
+  "options": [
+   "Allegedly",
+   "Indeed",
+   "Dully",
+   "Forth"
+  ],
+  "correct": 0,
+  "why": "“allegedly” (adverb): according to what has been alleged",
+  "id": 267
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “They recorded the cattle's _____ in weight over a period of weeks.”",
+  "options": [
+   "Gain",
+   "Cymbal",
+   "Bile",
+   "Cabinet"
+  ],
+  "correct": 0,
+  "why": "“gain” (noun) is the word the sentence was built around: They recorded the cattle's gain in weight over a period of weeks.",
+  "id": 268
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “false”?",
+  "options": [
+   "Reality",
+   "Fact",
+   "True",
+   "With"
+  ],
+  "correct": 2,
+  "why": "“true” is the opposite of “false”. The others describe false, which is why they tempt.",
+  "id": 269
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “hypersensitivity reaction to a particular allergen”",
+  "options": [
+   "Area",
+   "Allergy",
+   "Moment",
+   "Provider"
+  ],
+  "correct": 1,
+  "why": "“allergy” (noun): hypersensitivity reaction to a particular allergen",
+  "id": 270
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “He gave us the news and made a great show of the _____.”",
+  "options": [
+   "Wharf",
+   "Wrath",
+   "Cynic",
+   "Giving"
+  ],
+  "correct": 3,
+  "why": "“giving” (noun) is the word the sentence was built around: He gave us the news and made a great show of the giving.",
+  "id": 271
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “fancy”?",
+  "options": [
+   "Many",
+   "Plain",
+   "Fantasy",
+   "Something"
+  ],
+  "correct": 1,
+  "why": "“plain” is the opposite of “fancy”. The others describe fancy, which is why they tempt.",
+  "id": 272
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a narrow street with walls on both sides”",
+  "options": [
+   "Cradle",
+   "Audible",
+   "Alley",
+   "Comb"
+  ],
+  "correct": 2,
+  "why": "“alley” (noun): a narrow street with walls on both sides",
+  "id": 273
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “He tried to give his falsehood the _____ of moral sanction.”",
+  "options": [
+   "Rift",
+   "Domain",
+   "Merit",
+   "Gloss"
+  ],
+  "correct": 3,
+  "why": "“gloss” (noun) is the word the sentence was built around: He tried to give his falsehood the gloss of moral sanction.",
+  "id": 274
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “fauna”?",
+  "options": [
+   "Flora",
+   "Animal",
+   "Beast",
+   "Brute"
+  ],
+  "correct": 0,
+  "why": "“flora” is the opposite of “fauna”. The others describe fauna, which is why they tempt.",
+  "id": 275
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the state of being allied or confederated”",
+  "options": [
+   "Kindness",
+   "Know",
+   "Alliance",
+   "Infection"
+  ],
+  "correct": 2,
+  "why": "“alliance” (noun): the state of being allied or confederated",
+  "id": 276
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The winning _____ came with less than a minute left to play.”",
+  "options": [
+   "Wane",
+   "Goal",
+   "Clothes",
+   "Trade"
+  ],
+  "correct": 1,
+  "why": "“goal” (noun) is the word the sentence was built around: The winning goal came with less than a minute left to play.",
+  "id": 277
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “fewer”?",
+  "options": [
+   "Meaning",
+   "More",
+   "Smaller",
+   "Number"
+  ],
+  "correct": 1,
+  "why": "“more” is the opposite of “fewer”. The others describe fewer, which is why they tempt.",
+  "id": 278
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “become an ally or associate, as by a treaty or marriage”",
+  "options": [
+   "Relaxed",
+   "Waken",
+   "Allied",
+   "Awaken"
+  ],
+  "correct": 2,
+  "why": "“allied” (verb): become an ally or associate, as by a treaty or marriage",
+  "id": 279
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Wild and _____ country full of hot sand and cactus.”",
+  "options": [
+   "Harsh",
+   "Jumpy",
+   "Clammy",
+   "Courtly"
+  ],
+  "correct": 0,
+  "why": "“harsh” (adjective) is the word the sentence was built around: Wild and harsh country full of hot sand and cactus.",
+  "id": 280
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “float”?",
+  "options": [
+   "Deposit",
+   "Between",
+   "Time",
+   "Sink"
+  ],
+  "correct": 3,
+  "why": "“sink” is the opposite of “float”. The others describe float, which is why they tempt.",
+  "id": 281
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “make a more or less disguised reference to”",
+  "options": [
+   "Convince",
+   "Improve",
+   "Allude",
+   "Apologise"
+  ],
+  "correct": 2,
+  "why": "“allude” (verb): make a more or less disguised reference to",
+  "id": 282
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Physicians should be held responsible for the _____ of their patients.”",
+  "options": [
+   "Sound",
+   "Health",
+   "Little",
+   "Calumny"
+  ],
+  "correct": 1,
+  "why": "“health” (noun) is the word the sentence was built around: Physicians should be held responsible for the health of their patients.",
+  "id": 283
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “focus”?",
+  "options": [
+   "Blur",
+   "Energy",
+   "Attention",
+   "Direction"
+  ],
+  "correct": 0,
+  "why": "“blur” is the opposite of “focus”. The others describe focus, which is why they tempt.",
+  "id": 284
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the power to entice or attract through personal charm”",
+  "options": [
+   "Clyster",
+   "Filter",
+   "Cant",
+   "Allure"
+  ],
+  "correct": 3,
+  "why": "“allure” (noun): the power to entice or attract through personal charm",
+  "id": 285
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “There was still a rusty iron _____ for tying a horse.”",
+  "options": [
+   "Swim",
+   "Hoop",
+   "Crop",
+   "Blossom"
+  ],
+  "correct": 1,
+  "why": "“hoop” (noun) is the word the sentence was built around: There was still a rusty iron hoop for tying a horse.",
+  "id": 286
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “following”?",
+  "options": [
+   "Pursuit",
+   "Leading",
+   "Chase",
+   "Group"
+  ],
+  "correct": 1,
+  "why": "“leading” is the opposite of “following”. The others describe following, which is why they tempt.",
+  "id": 287
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “slightly short of or not quite accomplished”",
+  "options": [
+   "Hardly",
+   "Shortly",
+   "Almost",
+   "Barely"
+  ],
+  "correct": 2,
+  "why": "“almost” (adverb): slightly short of or not quite accomplished",
+  "id": 288
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The vice-presidency is a _____ of administrative and legislative offices.”",
+  "options": [
+   "Mule",
+   "Mast",
+   "Maze",
+   "Hybrid"
+  ],
+  "correct": 3,
+  "why": "“hybrid” (noun) is the word the sentence was built around: The vice-presidency is a hybrid of administrative and legislative offices.",
+  "id": 289
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “foot”?",
+  "options": [
+   "Head",
+   "Human",
+   "Part",
+   "Being"
+  ],
+  "correct": 0,
+  "why": "“head” is the opposite of “foot”. The others describe foot, which is why they tempt.",
+  "id": 290
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the 1st letter of the Greek alphabet”",
+  "options": [
+   "Abandon",
+   "Finding",
+   "Alpha",
+   "Game"
+  ],
+  "correct": 2,
+  "why": "“alpha” (noun): the 1st letter of the Greek alphabet",
+  "id": 291
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “People who smoke _____ a great danger to their health.”",
+  "options": [
+   "Cancelled",
+   "Noted",
+   "Recover",
+   "Incur"
+  ],
+  "correct": 3,
+  "why": "“incur” (verb) is the word the sentence was built around: People who smoke incur a great danger to their health.",
+  "id": 292
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “forte”?",
+  "options": [
+   "Strength",
+   "Asset",
+   "Special",
+   "Piano"
+  ],
+  "correct": 3,
+  "why": "“piano” is the opposite of “forte”. The others describe forte, which is why they tempt.",
+  "id": 293
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “prior to a specified or implied time”",
+  "options": [
+   "Finally",
+   "Already",
+   "Duly",
+   "Closely"
+  ],
+  "correct": 1,
+  "why": "“already” (adverb): prior to a specified or implied time",
+  "id": 294
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “In _____ everything gets more valuable except money.”",
+  "options": [
+   "Inflation",
+   "Clatter",
+   "Violence",
+   "Blond"
+  ],
+  "correct": 0,
+  "why": "“inflation” (noun) is the word the sentence was built around: In inflation everything gets more valuable except money.",
+  "id": 295
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “found”?",
+  "options": [
+   "Lost",
+   "Launch",
+   "Food",
+   "Establish"
+  ],
+  "correct": 0,
+  "why": "“lost” is the opposite of “found”. The others describe found, which is why they tempt.",
+  "id": 296
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the table in Christian churches where communion is given”",
+  "options": [
+   "Console",
+   "Altar",
+   "Market",
+   "Depot"
+  ],
+  "correct": 1,
+  "why": "“altar” (noun): the table in Christian churches where communion is given",
+  "id": 297
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Beethoven's manuscript looks like a bloody record of a tremendous _____ battle.”",
+  "options": [
+   "Inner",
+   "Courtly",
+   "Tardy",
+   "Lanky"
+  ],
+  "correct": 0,
+  "why": "“inner” (adjective) is the word the sentence was built around: Beethoven's manuscript looks like a bloody record of a tremendous inner battle.",
+  "id": 298
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “fresh”?",
+  "options": [
+   "Stale",
+   "Made",
+   "Recently",
+   "Produced"
+  ],
+  "correct": 0,
+  "why": "“stale” is the opposite of “fresh”. The others describe fresh, which is why they tempt.",
+  "id": 299
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “someone who takes the place of another person”",
+  "options": [
+   "Player",
+   "Blanket",
+   "Carter",
+   "Alternate"
+  ],
+  "correct": 3,
+  "why": "“alternate” (noun): someone who takes the place of another person",
+  "id": 300
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The article about the artist _____ the exhibition of his recent work.”",
+  "options": [
+   "Lived",
+   "Exciting",
+   "Prevent",
+   "Inspired"
+  ],
+  "correct": 3,
+  "why": "“inspired” (verb) is the word the sentence was built around: The article about the artist inspired the exhibition of his recent work.",
+  "id": 301
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “gather”?",
+  "options": [
+   "Gathering",
+   "Small",
+   "Spread",
+   "Made"
+  ],
+  "correct": 2,
+  "why": "“spread” is the opposite of “gather”. The others describe gather, which is why they tempt.",
+  "id": 302
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a silvery ductile metallic element found primarily in bauxite”",
+  "options": [
+   "Aluminium",
+   "Billy",
+   "Alloy",
+   "Helix"
+  ],
+  "correct": 0,
+  "why": "“aluminium” (noun): a silvery ductile metallic element found primarily in bauxite",
+  "id": 303
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The _____ of the nervous system is required for normal development.”",
+  "options": [
+   "Telling",
+   "Border",
+   "Integrity",
+   "Android"
+  ],
+  "correct": 2,
+  "why": "“integrity” (noun) is the word the sentence was built around: The integrity of the nervous system is required for normal development.",
+  "id": 304
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “give”?",
+  "options": [
+   "Spring",
+   "Take",
+   "That",
+   "Something"
+  ],
+  "correct": 1,
+  "why": "“take” is the opposite of “give”. The others describe give, which is why they tempt.",
+  "id": 305
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a person who has received a degree from a school”",
+  "options": [
+   "Alumni",
+   "Cave",
+   "Warrant",
+   "Bucolic"
+  ],
+  "correct": 0,
+  "why": "“alumni” (noun): a person who has received a degree from a school",
+  "id": 306
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The _____ could be settled by requiring public education for everyone.”",
+  "options": [
+   "Guinea",
+   "Yard",
+   "Issue",
+   "Howdy"
+  ],
+  "correct": 2,
+  "why": "“issue” (noun) is the word the sentence was built around: The issue could be settled by requiring public education for everyone.",
+  "id": 307
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 3,
+  "prompt": "Which word is the opposite of “greater”?",
+  "options": [
+   "Size",
+   "Lesser",
+   "Great",
+   "Degree"
+  ],
+  "correct": 1,
+  "why": "“lesser” is the opposite of “greater”. The others describe greater, which is why they tempt.",
+  "id": 308
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an alloy of mercury with another metal used by dentists to fill cavities in teeth”",
+  "options": [
+   "Servant",
+   "Brake",
+   "Amalgam",
+   "Traveling"
+  ],
+  "correct": 2,
+  "why": "“amalgam” (noun): an alloy of mercury with another metal used by dentists to fill cavities in teeth",
+  "id": 309
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Estimates of the city's loss on that _____ ranged as high as a million dollars.”",
+  "options": [
+   "Sport",
+   "Cover",
+   "Session",
+   "Job"
+  ],
+  "correct": 3,
+  "why": "“job” (noun) is the word the sentence was built around: Estimates of the city's loss on that job ranged as high as a million dollars.",
+  "id": 310
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “green”?",
+  "options": [
+   "Commons",
+   "Ripe",
+   "Park",
+   "Common"
+  ],
+  "correct": 1,
+  "why": "“ripe” is the opposite of “green”. The others describe green, which is why they tempt.",
+  "id": 311
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “someone who pursues a study or sport as a pastime”",
+  "options": [
+   "Annoying",
+   "Amateur",
+   "Collier",
+   "Racing"
+  ],
+  "correct": 1,
+  "why": "“amateur” (noun): someone who pursues a study or sport as a pastime",
+  "id": 312
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Look here, _____, it's none of your business.”",
+  "options": [
+   "Junior",
+   "Carry",
+   "Hoax",
+   "Bushel"
+  ],
+  "correct": 0,
+  "why": "“junior” (noun) is the word the sentence was built around: Look here, junior, it's none of your business.",
+  "id": 313
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “happy”?",
+  "options": [
+   "Marked",
+   "Showing",
+   "Unhappy",
+   "Enjoying"
+  ],
+  "correct": 2,
+  "why": "“unhappy” is the opposite of “happy”. The others describe happy, which is why they tempt.",
+  "id": 314
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a large strong and aggressive woman”",
+  "options": [
+   "Badger",
+   "Amazon",
+   "Longer",
+   "Soldier"
+  ],
+  "correct": 1,
+  "why": "“amazon” (noun): a large strong and aggressive woman",
+  "id": 315
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Urine passes out of the _____ through ureters to the bladder.”",
+  "options": [
+   "Kidney",
+   "Tang",
+   "Quantity",
+   "Gravy"
+  ],
+  "correct": 0,
+  "why": "“kidney” (noun) is the word the sentence was built around: Urine passes out of the kidney through ureters to the bladder.",
+  "id": 316
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “hate”?",
+  "options": [
+   "Love",
+   "Intense",
+   "Emotion",
+   "Hatred"
+  ],
+  "correct": 0,
+  "why": "“love” is the opposite of “hate”. The others describe hate, which is why they tempt.",
+  "id": 317
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a vehicle that takes people to and from hospitals”",
+  "options": [
+   "None",
+   "Port",
+   "Stew",
+   "Ambulance"
+  ],
+  "correct": 3,
+  "why": "“ambulance” (noun): a vehicle that takes people to and from hospitals",
+  "id": 318
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Heart disease is the biggest _____ in the United States.”",
+  "options": [
+   "Hail",
+   "Meter",
+   "Wine",
+   "Killer"
+  ],
+  "correct": 3,
+  "why": "“killer” (noun) is the word the sentence was built around: Heart disease is the biggest killer in the United States.",
+  "id": 319
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “have”?",
+  "options": [
+   "Hold",
+   "Lack",
+   "Person",
+   "Great"
+  ],
+  "correct": 1,
+  "why": "“lack” is the opposite of “have”. The others describe have, which is why they tempt.",
+  "id": 320
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the act of concealing yourself and lying in wait to attack by surprise”",
+  "options": [
+   "Ambush",
+   "Behavior",
+   "Raid",
+   "Bedrock"
+  ],
+  "correct": 0,
+  "why": "“ambush” (noun): the act of concealing yourself and lying in wait to attack by surprise",
+  "id": 321
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The _____ Modern is applied to many different kinds of architecture.”",
+  "options": [
+   "Tuner",
+   "Bronze",
+   "Label",
+   "Foil"
+  ],
+  "correct": 2,
+  "why": "“label” (noun) is the word the sentence was built around: The label Modern is applied to many different kinds of architecture.",
+  "id": 322
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “hawk”?",
+  "options": [
+   "Typically",
+   "Prey",
+   "Bird",
+   "Dove"
+  ],
+  "correct": 3,
+  "why": "“dove” is the opposite of “hawk”. The others describe hawk, which is why they tempt.",
+  "id": 323
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the act of amending or correcting”",
+  "options": [
+   "Amendment",
+   "Button",
+   "Corer",
+   "Bequest"
+  ],
+  "correct": 0,
+  "why": "“amendment” (noun): the act of amending or correcting",
+  "id": 324
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “These students were _____ `learning disabled'.”",
+  "options": [
+   "Crushed",
+   "Valued",
+   "Direct",
+   "Labelled"
+  ],
+  "correct": 3,
+  "why": "“labelled” (verb) is the word the sentence was built around: These students were labelled `learning disabled'.",
+  "id": 325
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “heat”?",
+  "options": [
+   "Cool",
+   "Form",
+   "Energy",
+   "That"
+  ],
+  "correct": 0,
+  "why": "“cool” is the opposite of “heat”. The others describe heat, which is why they tempt.",
+  "id": 326
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “partial or total loss of memory”",
+  "options": [
+   "Spur",
+   "Dime",
+   "Amnesia",
+   "Pluck"
+  ],
+  "correct": 2,
+  "why": "“amnesia” (noun): partial or total loss of memory",
+  "id": 327
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The political _____ looks bleak without a change of administration.”",
+  "options": [
+   "Chicken",
+   "Chemistry",
+   "Stork",
+   "Landscape"
+  ],
+  "correct": 3,
+  "why": "“landscape” (noun) is the word the sentence was built around: The political landscape looks bleak without a change of administration.",
+  "id": 328
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “heaven”?",
+  "options": [
+   "Bliss",
+   "Paradise",
+   "Hell",
+   "Place"
+  ],
+  "correct": 2,
+  "why": "“hell” is the opposite of “heaven”. The others describe heaven, which is why they tempt.",
+  "id": 329
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a period during which offenders are exempt from punishment”",
+  "options": [
+   "Amnesty",
+   "Bigot",
+   "Wind",
+   "Meanwhile"
+  ],
+  "correct": 0,
+  "why": "“amnesty” (noun): a period during which offenders are exempt from punishment",
+  "id": 330
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “A _____ kid transformed almost overnight into a handsome young man.”",
+  "options": [
+   "Spicy",
+   "Bulkier",
+   "Lanky",
+   "Enormous"
+  ],
+  "correct": 2,
+  "why": "“lanky” (adjective) is the word the sentence was built around: A lanky kid transformed almost overnight into a handsome young man.",
+  "id": 331
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “hide”?",
+  "options": [
+   "Show",
+   "Fell",
+   "Skin",
+   "Pelt"
+  ],
+  "correct": 0,
+  "why": "“show” is the opposite of “hide”. The others describe hide, which is why they tempt.",
+  "id": 332
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “increase in size, volume or significance”",
+  "options": [
+   "Evaluate",
+   "Augment",
+   "Enhance",
+   "Amplify"
+  ],
+  "correct": 3,
+  "why": "“amplify” (verb): increase in size, volume or significance",
+  "id": 333
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “Some people have little power to do good, and have _____ little strength to resist evil.”",
+  "options": [
+   "Dully",
+   "Oddly",
+   "Beyond",
+   "Likewise"
+  ],
+  "correct": 3,
+  "why": "“likewise” (adverb) is the word the sentence was built around: Some people have little power to do good, and have likewise little strength to resist evil.",
+  "id": 334
+ },
+ {
+  "kind": "antonym",
+  "difficulty": 2,
+  "prompt": "Which word is the opposite of “hire”?",
+  "options": [
+   "Newly",
+   "Fire",
+   "Hired",
+   "Employee"
+  ],
+  "correct": 1,
+  "why": "“fire” is the opposite of “hire”. The others describe hire, which is why they tempt.",
+  "id": 335
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “to an ample degree or in an ample manner”",
+  "options": [
+   "Crossly",
+   "Gaily",
+   "Dryly",
+   "Amply"
+  ],
+  "correct": 3,
+  "why": "“amply” (adverb): to an ample degree or in an ample manner",
+  "id": 336
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The walls are held together with metal _____ placed in the wet mortar during construction.”",
+  "options": [
+   "Breathing",
+   "Prose",
+   "Bombard",
+   "Links"
+  ],
+  "correct": 3,
+  "why": "“links” (noun) is the word the sentence was built around: The walls are held together with metal links placed in the wet mortar during construction.",
+  "id": 337
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “occupy in an agreeable, entertaining or pleasant fashion”",
+  "options": [
+   "Predict",
+   "Amuse",
+   "Fitted",
+   "Idled"
+  ],
+  "correct": 1,
+  "why": "“amuse” (verb): occupy in an agreeable, entertaining or pleasant fashion",
+  "id": 338
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The _____ of points equidistant from a given point is a circle.”",
+  "options": [
+   "Faint",
+   "Coven",
+   "Locus",
+   "Choler"
+  ],
+  "correct": 2,
+  "why": "“locus” (noun) is the word the sentence was built around: The locus of points equidistant from a given point is a circle.",
+  "id": 339
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a word or phrase spelled by rearranging the letters of another word or phrase”",
+  "options": [
+   "Anagram",
+   "Servant",
+   "Cypher",
+   "Travel"
+  ],
+  "correct": 0,
+  "why": "“anagram” (noun): a word or phrase spelled by rearranging the letters of another word or phrase",
+  "id": 340
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Early peoples passed on plant and animal _____ through legend.”",
+  "options": [
+   "Eater",
+   "Flowing",
+   "Hunting",
+   "Lore"
+  ],
+  "correct": 3,
+  "why": "“lore” (noun) is the word the sentence was built around: Early peoples passed on plant and animal lore through legend.",
+  "id": 341
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “someone who is skilled at analyzing data”",
+  "options": [
+   "Icon",
+   "Wreck",
+   "Scold",
+   "Analyst"
+  ],
+  "correct": 3,
+  "why": "“analyst” (noun): someone who is skilled at analyzing data",
+  "id": 342
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “It takes several years before a _____ starts to break even or make money.”",
+  "options": [
+   "Creak",
+   "Trend",
+   "Active",
+   "Magazine"
+  ],
+  "correct": 3,
+  "why": "“magazine” (noun) is the word the sentence was built around: It takes several years before a magazine starts to break even or make money.",
+  "id": 343
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a state of lawlessness and disorder”",
+  "options": [
+   "Black",
+   "Odium",
+   "Anarchy",
+   "Problem"
+  ],
+  "correct": 2,
+  "why": "“anarchy” (noun): a state of lawlessness and disorder",
+  "id": 344
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The hard disk is covered with a thin coat of _____ material.”",
+  "options": [
+   "Blatant",
+   "Bodily",
+   "Rife",
+   "Magnetic"
+  ],
+  "correct": 3,
+  "why": "“magnetic” (adjective) is the word the sentence was built around: The hard disk is covered with a thin coat of magnetic material.",
+  "id": 345
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the branch of morphology that deals with the structure of animals”",
+  "options": [
+   "Anatomy",
+   "Lice",
+   "Storey",
+   "Pearl"
+  ],
+  "correct": 0,
+  "why": "“anatomy” (noun): the branch of morphology that deals with the structure of animals",
+  "id": 346
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Outbursts of drunken violence and _____ activity and creativity.”",
+  "options": [
+   "Overseas",
+   "Dangerous",
+   "Soapy",
+   "Manic"
+  ],
+  "correct": 3,
+  "why": "“manic” (adjective) is the word the sentence was built around: Outbursts of drunken violence and manic activity and creativity.",
+  "id": 347
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a mechanical device that prevents a vessel from moving”",
+  "options": [
+   "Stout",
+   "Anchor",
+   "Winch",
+   "Annuity"
+  ],
+  "correct": 1,
+  "why": "“anchor” (noun): a mechanical device that prevents a vessel from moving",
+  "id": 348
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The power failure caused a refrigerator _____ that was a disaster.”",
+  "options": [
+   "Facet",
+   "Melt",
+   "Spout",
+   "Corn"
+  ],
+  "correct": 1,
+  "why": "“melt” (noun) is the word the sentence was built around: The power failure caused a refrigerator melt that was a disaster.",
+  "id": 349
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an automaton that resembles a human being”",
+  "options": [
+   "Equality",
+   "Know",
+   "Guile",
+   "Android"
+  ],
+  "correct": 3,
+  "why": "“android” (noun): an automaton that resembles a human being",
+  "id": 350
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The tribe was relatively safe on the _____ but they had to descend into the valley for water.”",
+  "options": [
+   "Sizes",
+   "Mesa",
+   "Skid",
+   "Soot"
+  ],
+  "correct": 1,
+  "why": "“mesa” (noun) is the word the sentence was built around: The tribe was relatively safe on the mesa but they had to descend into the valley for water.",
+  "id": 351
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a deficiency of red blood cells”",
+  "options": [
+   "Swoon",
+   "Anemia",
+   "Vampire",
+   "Protein"
+  ],
+  "correct": 1,
+  "why": "“anemia” (noun): a deficiency of red blood cells",
+  "id": 352
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “In Paris the subway system is called the `_____' and in London it is called the `tube' or the `underground'.”",
+  "options": [
+   "Cleaner",
+   "Vroom",
+   "Effect",
+   "Metro"
+  ],
+  "correct": 3,
+  "why": "“metro” (noun) is the word the sentence was built around: In Paris the subway system is called the `metro' and in London it is called the `tube' or the `underground'.",
+  "id": 353
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “spiritual being attendant upon God”",
+  "options": [
+   "Bondage",
+   "Shade",
+   "Arrears",
+   "Angel"
+  ],
+  "correct": 3,
+  "why": "“angel” (noun): spiritual being attendant upon God",
+  "id": 354
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “Young children should not be allowed to stay up until _____.”",
+  "options": [
+   "Caster",
+   "Midnight",
+   "Glove",
+   "Destiny"
+  ],
+  "correct": 1,
+  "why": "“midnight” (noun) is the word the sentence was built around: Young children should not be allowed to stay up until midnight.",
+  "id": 355
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a strong feeling of displeasure”",
+  "options": [
+   "Pang",
+   "Bitter",
+   "Scowl",
+   "Anger"
+  ],
+  "correct": 3,
+  "why": "“anger” (noun): a strong feeling of displeasure",
+  "id": 356
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The computer program was based on a _____ of the circulatory and respiratory systems.”",
+  "options": [
+   "Model",
+   "Chaise",
+   "Wonder",
+   "Vents"
+  ],
+  "correct": 0,
+  "why": "“model” (noun) is the word the sentence was built around: The computer program was based on a model of the circulatory and respiratory systems.",
+  "id": 357
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the space between two lines or planes that intersect”",
+  "options": [
+   "Angle",
+   "Volt",
+   "Southeast",
+   "Northeast"
+  ],
+  "correct": 0,
+  "why": "“angle” (noun): the space between two lines or planes that intersect",
+  "id": 358
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The national _____ had changed radically since the last election.”",
+  "options": [
+   "Bully",
+   "Mood",
+   "Kiss",
+   "Coinage"
+  ],
+  "correct": 1,
+  "why": "“mood” (noun) is the word the sentence was built around: The national mood had changed radically since the last election.",
+  "id": 359
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “measured by an angle or by the rate of change of an angle”",
+  "options": [
+   "Angular",
+   "Itchy",
+   "Highest",
+   "Renal"
+  ],
+  "correct": 0,
+  "why": "“angular” (adjective): measured by an angle or by the rate of change of an angle",
+  "id": 360
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “He made a _____ lamp that he used as a night light.”",
+  "options": [
+   "Lighter",
+   "Moon",
+   "Curfew",
+   "Removal"
+  ],
+  "correct": 1,
+  "why": "“moon” (noun) is the word the sentence was built around: He made a moon lamp that he used as a night light.",
+  "id": 361
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a living organism characterized by voluntary movement”",
+  "options": [
+   "Animal",
+   "Wilts",
+   "Wildlife",
+   "Flit"
+  ],
+  "correct": 0,
+  "why": "“animal” (noun): a living organism characterized by voluntary movement",
+  "id": 362
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The soldiers _____ towards the city in an attempt to take it before night fell.”",
+  "options": [
+   "Supposed",
+   "Impel",
+   "Moved",
+   "Baptize"
+  ],
+  "correct": 2,
+  "why": "“moved” (verb) is the word the sentence was built around: The soldiers moved towards the city in an attempt to take it before night fell.",
+  "id": 363
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the condition of living or the state of being alive”",
+  "options": [
+   "Community",
+   "Void",
+   "Virus",
+   "Animation"
+  ],
+  "correct": 3,
+  "why": "“animation” (noun): the condition of living or the state of being alive",
+  "id": 364
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “You were not supposed to show your _____ on television.”",
+  "options": [
+   "Mauve",
+   "Navel",
+   "Tempo",
+   "Apron"
+  ],
+  "correct": 1,
+  "why": "“navel” (noun) is the word the sentence was built around: You were not supposed to show your navel on television.",
+  "id": 365
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an addition that extends a main building”",
+  "options": [
+   "Door",
+   "Timber",
+   "Annex",
+   "Room"
+  ],
+  "correct": 2,
+  "why": "“annex” (noun): an addition that extends a main building",
+  "id": 366
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The President _____ her as head of the Civil Rights Commission.”",
+  "options": [
+   "Added",
+   "Blocked",
+   "Happen",
+   "Nominated"
+  ],
+  "correct": 3,
+  "why": "“nominated” (verb) is the word the sentence was built around: The President nominated her as head of the Civil Rights Commission.",
+  "id": 367
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a plant that completes its entire life cycle within the space of a year”",
+  "options": [
+   "Position",
+   "Annual",
+   "Shadow",
+   "Lily"
+  ],
+  "correct": 1,
+  "why": "“annual” (noun): a plant that completes its entire life cycle within the space of a year",
+  "id": 368
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The current middle-class _____ of two children per family.”",
+  "options": [
+   "Cursive",
+   "Demon",
+   "Norm",
+   "Corps"
+  ],
+  "correct": 2,
+  "why": "“norm” (noun) is the word the sentence was built around: The current middle-class norm of two children per family.",
+  "id": 369
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “income from capital investment paid in a series of regular payments”",
+  "options": [
+   "Organic",
+   "Thaw",
+   "Anomaly",
+   "Annuity"
+  ],
+  "correct": 3,
+  "why": "“annuity” (noun): income from capital investment paid in a series of regular payments",
+  "id": 370
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The theatrical _____ of disguise is associated with disaster in his stories.”",
+  "options": [
+   "Copyright",
+   "Tiara",
+   "Printing",
+   "Notion"
+  ],
+  "correct": 3,
+  "why": "“notion” (noun) is the word the sentence was built around: The theatrical notion of disguise is associated with disaster in his stories.",
+  "id": 371
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “choose by or as if by divine intervention”",
+  "options": [
+   "Adopted",
+   "Anoint",
+   "Chose",
+   "Choosing"
+  ],
+  "correct": 1,
+  "why": "“anoint” (verb): choose by or as if by divine intervention",
+  "id": 372
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The golfer asked for an _____ who could give him a ruling.”",
+  "options": [
+   "Swim",
+   "Official",
+   "Crib",
+   "Facing"
+  ],
+  "correct": 1,
+  "why": "“official” (noun) is the word the sentence was built around: The golfer asked for an official who could give him a ruling.",
+  "id": 373
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “deviation from the normal or common order or form or rule”",
+  "options": [
+   "Boulder",
+   "Candor",
+   "Anomaly",
+   "Wool"
+  ],
+  "correct": 2,
+  "why": "“anomaly” (noun): deviation from the normal or common order or form or rule",
+  "id": 374
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The treasurer gave a brief _____ of the financial consequences.”",
+  "options": [
+   "Overview",
+   "Pilaf",
+   "Fell",
+   "Pacer"
+  ],
+  "correct": 0,
+  "why": "“overview” (noun) is the word the sentence was built around: The treasurer gave a brief overview of the financial consequences.",
+  "id": 375
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “having no known name or identity or known source”",
+  "options": [
+   "Anonymous",
+   "Crusty",
+   "Through",
+   "Suave"
+  ],
+  "correct": 0,
+  "why": "“anonymous” (adjective): having no known name or identity or known source",
+  "id": 376
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The _____ temper seeks to settle disputes on grounds of justice rather than by force.”",
+  "options": [
+   "Pacific",
+   "Lofty",
+   "Gruff",
+   "Regional"
+  ],
+  "correct": 0,
+  "why": "“pacific” (adjective) is the word the sentence was built around: The pacific temper seeks to settle disputes on grounds of justice rather than by force.",
+  "id": 377
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a statement that is made to reply to a question or request or criticism or accusation”",
+  "options": [
+   "Answer",
+   "Sable",
+   "Jelly",
+   "Rent"
+  ],
+  "correct": 0,
+  "why": "“answer” (noun): a statement that is made to reply to a question or request or criticism or accusation",
+  "id": 378
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “He wanted to feel a _____ of something bigger than himself.”",
+  "options": [
+   "Yelling",
+   "Part",
+   "Fling",
+   "Leave"
+  ],
+  "correct": 1,
+  "why": "“part” (noun) is the word the sentence was built around: He wanted to feel a part of something bigger than himself.",
+  "id": 379
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an agent that counteracts or neutralizes acidity”",
+  "options": [
+   "Road",
+   "Antacid",
+   "Nurse",
+   "Salsa"
+  ],
+  "correct": 1,
+  "why": "“antacid” (noun): an agent that counteracts or neutralizes acidity",
+  "id": 380
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “In 1992 Perot tried to organize a third _____ at the national level.”",
+  "options": [
+   "Loop",
+   "Weld",
+   "Mode",
+   "Party"
+  ],
+  "correct": 3,
+  "why": "“party” (noun) is the word the sentence was built around: In 1992 Perot tried to organize a third party at the national level.",
+  "id": 381
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an electrical device that sends or receives radio or television signals”",
+  "options": [
+   "Chute",
+   "Traps",
+   "Antenna",
+   "Silver"
+  ],
+  "correct": 2,
+  "why": "“antenna” (noun): an electrical device that sends or receives radio or television signals",
+  "id": 382
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “A visual _____ must include not only objects but the spaces between them.”",
+  "options": [
+   "Pattern",
+   "Rage",
+   "Coupe",
+   "Gale"
+  ],
+  "correct": 0,
+  "why": "“pattern” (noun) is the word the sentence was built around: A visual pattern must include not only objects but the spaces between them.",
+  "id": 383
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a song of devotion or loyalty”",
+  "options": [
+   "Anthem",
+   "Biltong",
+   "Ballad",
+   "Hymn"
+  ],
+  "correct": 0,
+  "why": "“anthem” (noun): a song of devotion or loyalty",
+  "id": 384
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “For uniform color and texture tailors cut velvet with the _____ running the same direction.”",
+  "options": [
+   "Pile",
+   "Beta",
+   "Birds",
+   "Quake"
+  ],
+  "correct": 0,
+  "why": "“pile” (noun) is the word the sentence was built around: For uniform color and texture tailors cut velvet with the pile running the same direction.",
+  "id": 385
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the part of the stamen that contains pollen”",
+  "options": [
+   "Bass",
+   "Petal",
+   "Anther",
+   "Valley"
+  ],
+  "correct": 2,
+  "why": "“anther” (noun): the part of the stamen that contains pollen",
+  "id": 386
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The golfer went to the driving range to practice his _____.”",
+  "options": [
+   "Curvet",
+   "Roll",
+   "Pivot",
+   "Message"
+  ],
+  "correct": 2,
+  "why": "“pivot” (noun) is the word the sentence was built around: The golfer went to the driving range to practice his pivot.",
+  "id": 387
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a mound of earth made by ants as they dig their nest”",
+  "options": [
+   "Mining",
+   "Anthill",
+   "Runs",
+   "Quilt"
+  ],
+  "correct": 1,
+  "why": "“anthill” (noun): a mound of earth made by ants as they dig their nest",
+  "id": 388
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “Current through the _____ coil induces current in the secondary coil.”",
+  "options": [
+   "Bias",
+   "Original",
+   "Primary",
+   "Pulse"
+  ],
+  "correct": 2,
+  "why": "“primary” (noun) is the word the sentence was built around: Current through the primary coil induces current in the secondary coil.",
+  "id": 389
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a ludicrous or grotesque act done for fun and amusement”",
+  "options": [
+   "Sake",
+   "Mode",
+   "Chimera",
+   "Antic"
+  ],
+  "correct": 3,
+  "why": "“antic” (noun): a ludicrous or grotesque act done for fun and amusement",
+  "id": 390
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “National independence takes _____ over class struggle.”",
+  "options": [
+   "Rift",
+   "Noun",
+   "Priority",
+   "Fetch"
+  ],
+  "correct": 2,
+  "why": "“priority” (noun) is the word the sentence was built around: National independence takes priority over class struggle.",
+  "id": 391
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a heavy block of iron or steel on which hot metals are shaped by hammering”",
+  "options": [
+   "Diesel",
+   "Anvil",
+   "Bold",
+   "Chalice"
+  ],
+  "correct": 1,
+  "why": "“anvil” (noun): a heavy block of iron or steel on which hot metals are shaped by hammering",
+  "id": 392
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “_____ than disappoint the children, he did two quick tricks before he left.”",
+  "options": [
+   "Rather",
+   "Regularly",
+   "Lately",
+   "Besides"
+  ],
+  "correct": 0,
+  "why": "“rather” (adverb) is the word the sentence was built around: Rather than disappoint the children, he did two quick tricks before he left.",
+  "id": 393
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “used to indicate that a statement explains or supports a previous statement”",
+  "options": [
+   "Awfully",
+   "Anyway",
+   "Naturally",
+   "Formerly"
+  ],
+  "correct": 1,
+  "why": "“anyway” (adverb): used to indicate that a statement explains or supports a previous statement",
+  "id": 394
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The scientist corresponds with colleagues in order to learn about matters _____ to her own research.”",
+  "options": [
+   "Less",
+   "Curable",
+   "Unlit",
+   "Relevant"
+  ],
+  "correct": 3,
+  "why": "“relevant” (adjective) is the word the sentence was built around: The scientist corresponds with colleagues in order to learn about matters relevant to her own research.",
+  "id": 395
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “remote and separate physically or socially”",
+  "options": [
+   "Apart",
+   "Decent",
+   "Rude",
+   "Ruder"
+  ],
+  "correct": 0,
+  "why": "“apart” (adjective): remote and separate physically or socially",
+  "id": 396
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “They set up a group with a _____ to suggest ways for strengthening family life.”",
+  "options": [
+   "Remit",
+   "Flock",
+   "Mule",
+   "Album"
+  ],
+  "correct": 0,
+  "why": "“remit” (noun) is the word the sentence was built around: They set up a group with a remit to suggest ways for strengthening family life.",
+  "id": 397
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “inability to use or understand language because of a brain lesion”",
+  "options": [
+   "Macro",
+   "Slang",
+   "Aphasia",
+   "Faint"
+  ],
+  "correct": 2,
+  "why": "“aphasia” (noun): inability to use or understand language because of a brain lesion",
+  "id": 398
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The _____ was receiving special clinical training at the hospital.”",
+  "options": [
+   "Slate",
+   "Resident",
+   "Broach",
+   "Belief"
+  ],
+  "correct": 1,
+  "why": "“resident” (noun) is the word the sentence was built around: The resident was receiving special clinical training at the hospital.",
+  "id": 399
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a shed containing a number of beehives”",
+  "options": [
+   "Yeast",
+   "Count",
+   "Apiary",
+   "Comes"
+  ],
+  "correct": 2,
+  "why": "“apiary” (noun): a shed containing a number of beehives",
+  "id": 400
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “A golfer who plays at _____ should be able to achieve par on a course.”",
+  "options": [
+   "Cutting",
+   "Shade",
+   "Scratch",
+   "Harpy"
+  ],
+  "correct": 2,
+  "why": "“scratch” (noun) is the word the sentence was built around: A golfer who plays at scratch should be able to achieve par on a course.",
+  "id": 401
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “great coolness and composure under strain”",
+  "options": [
+   "Aplomb",
+   "Winning",
+   "Slavery",
+   "Crofter"
+  ],
+  "correct": 0,
+  "why": "“aplomb” (noun): great coolness and composure under strain",
+  "id": 402
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “We support the armed services in the name of national _____.”",
+  "options": [
+   "Swoon",
+   "Pink",
+   "Security",
+   "Lighting"
+  ],
+  "correct": 2,
+  "why": "“security” (noun) is the word the sentence was built around: We support the armed services in the name of national security.",
+  "id": 403
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “defend, explain, clear away, or make excuses for by reasoning”",
+  "options": [
+   "Sleek",
+   "Apologise",
+   "Predict",
+   "Dazed"
+  ],
+  "correct": 1,
+  "why": "“apologise” (verb): defend, explain, clear away, or make excuses for by reasoning",
+  "id": 404
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “She _____ a pair of shoes from among the dozen the salesgirl had shown her.”",
+  "options": [
+   "Morph",
+   "Selected",
+   "Knead",
+   "Revealed"
+  ],
+  "correct": 1,
+  "why": "“selected” (verb) is the word the sentence was built around: She selected a pair of shoes from among the dozen the salesgirl had shown her.",
+  "id": 405
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “acknowledge faults or shortcomings or failing”",
+  "options": [
+   "Apologize",
+   "Blurted",
+   "Cumber",
+   "Dazed"
+  ],
+  "correct": 0,
+  "why": "“apologize” (verb): acknowledge faults or shortcomings or failing",
+  "id": 406
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “_____ men were...trying to make capital for themselves out of the sacred cause of civil rights.”",
+  "options": [
+   "Livid",
+   "Selfish",
+   "Shady",
+   "Digital"
+  ],
+  "correct": 1,
+  "why": "“selfish” (adjective) is the word the sentence was built around: Selfish men were...trying to make capital for themselves out of the sacred cause of civil rights.",
+  "id": 407
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an expression of regret at having caused trouble for someone”",
+  "options": [
+   "Eater",
+   "Invite",
+   "Hurt",
+   "Apology"
+  ],
+  "correct": 3,
+  "why": "“apology” (noun): an expression of regret at having caused trouble for someone",
+  "id": 408
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “It takes time to learn the _____ around here.”",
+  "options": [
+   "Goats",
+   "Setup",
+   "Coax",
+   "Scoff"
+  ],
+  "correct": 1,
+  "why": "“setup” (noun) is the word the sentence was built around: It takes time to learn the setup around here.",
+  "id": 409
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an ardent early supporter of a cause or reform”",
+  "options": [
+   "Donation",
+   "Sound",
+   "Buff",
+   "Apostle"
+  ],
+  "correct": 3,
+  "why": "“apostle” (noun): an ardent early supporter of a cause or reform",
+  "id": 410
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Odysseus ordered his crew to plug their ears so they would not hear the _____'s fatal song.”",
+  "options": [
+   "Fortune",
+   "Siren",
+   "Whale",
+   "Blade"
+  ],
+  "correct": 1,
+  "why": "“siren” (noun) is the word the sentence was built around: Odysseus ordered his crew to plug their ears so they would not hear the Siren's fatal song.",
+  "id": 411
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “strike with disgust or revulsion”",
+  "options": [
+   "Forgotten",
+   "Appall",
+   "Waive",
+   "Modelled"
+  ],
+  "correct": 1,
+  "why": "“appall” (verb): strike with disgust or revulsion",
+  "id": 412
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “He wanted his portrait painted but couldn't spare time for the _____.”",
+  "options": [
+   "Parry",
+   "Mobility",
+   "Chattel",
+   "Sitting"
+  ],
+  "correct": 3,
+  "why": "“sitting” (noun) is the word the sentence was built around: He wanted his portrait painted but couldn't spare time for the sitting.",
+  "id": 413
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “give a certain impression or have a certain outward aspect”",
+  "options": [
+   "Dine",
+   "Approve",
+   "Appear",
+   "Listed"
+  ],
+  "correct": 2,
+  "why": "“appear” (verb): give a certain impression or have a certain outward aspect",
+  "id": 414
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The children argued because one slice of cake was _____ larger than the other.”",
+  "options": [
+   "Slightly",
+   "Anyway",
+   "Ashore",
+   "Twice"
+  ],
+  "correct": 0,
+  "why": "“slightly” (adverb) is the word the sentence was built around: The children argued because one slice of cake was slightly larger than the other.",
+  "id": 415
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “cause to be more favorably inclined”",
+  "options": [
+   "Spilt",
+   "Appease",
+   "Combust",
+   "Attach"
+  ],
+  "correct": 1,
+  "why": "“appease” (verb): cause to be more favorably inclined",
+  "id": 416
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The fire produced a tower of black _____ that could be seen for miles.”",
+  "options": [
+   "Anti",
+   "Call",
+   "Smoke",
+   "Bullock"
+  ],
+  "correct": 2,
+  "why": "“smoke” (noun) is the word the sentence was built around: The fire produced a tower of black smoke that could be seen for miles.",
+  "id": 417
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “clap one's hands or shout after performances to indicate approval”",
+  "options": [
+   "Applaud",
+   "Pointed",
+   "Pointing",
+   "Carried"
+  ],
+  "correct": 0,
+  "why": "“applaud” (verb): clap one's hands or shout after performances to indicate approval",
+  "id": 418
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “A _____ can provide food and a habitat for insects and birds.”",
+  "options": [
+   "Bend",
+   "Smog",
+   "Snag",
+   "Liberty"
+  ],
+  "correct": 2,
+  "why": "“snag” (noun) is the word the sentence was built around: A snag can provide food and a habitat for insects and birds.",
+  "id": 419
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “fruit with red or yellow or green skin and sweet to tart crisp whitish flesh”",
+  "options": [
+   "Quail",
+   "Apple",
+   "Itch",
+   "Cracker"
+  ],
+  "correct": 1,
+  "why": "“apple” (noun): fruit with red or yellow or green skin and sweet to tart crisp whitish flesh",
+  "id": 420
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Makes many a sharp comparison but never a mean or _____ one.”",
+  "options": [
+   "Bulkier",
+   "Awesome",
+   "Snide",
+   "Minimal"
+  ],
+  "correct": 2,
+  "why": "“snide” (adjective) is the word the sentence was built around: Makes many a sharp comparison but never a mean or snide one.",
+  "id": 421
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “create and charge with a task or function”",
+  "options": [
+   "Organized",
+   "Modelled",
+   "Appoint",
+   "Assign"
+  ],
+  "correct": 2,
+  "why": "“appoint” (verb): create and charge with a task or function",
+  "id": 422
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “American troops were stationed on Japanese _____.”",
+  "options": [
+   "Gusto",
+   "Season",
+   "Soil",
+   "Pursuit"
+  ],
+  "correct": 2,
+  "why": "“soil” (noun) is the word the sentence was built around: American troops were stationed on Japanese soil.",
+  "id": 423
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “of an appropriate or pertinent nature”",
+  "options": [
+   "Different",
+   "Apropos",
+   "Condign",
+   "Nicer"
+  ],
+  "correct": 1,
+  "why": "“apropos” (adjective): of an appropriate or pertinent nature",
+  "id": 424
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “He expected _____ to discover a woman who would love him.”",
+  "options": [
+   "Once",
+   "Awfully",
+   "Hopefully",
+   "Somehow"
+  ],
+  "correct": 3,
+  "why": "“somehow” (adverb) is the word the sentence was built around: He expected somehow to discover a woman who would love him.",
+  "id": 425
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a plant that lives in or on water”",
+  "options": [
+   "Wand",
+   "Aquatic",
+   "Swill",
+   "Canteen"
+  ],
+  "correct": 1,
+  "why": "“aquatic” (noun): a plant that lives in or on water",
+  "id": 426
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “A _____ is mostly a nucleus surrounded by little other cellular material.”",
+  "options": [
+   "Cordite",
+   "Rote",
+   "Central",
+   "Sperm"
+  ],
+  "correct": 3,
+  "why": "“sperm” (noun) is the word the sentence was built around: A sperm is mostly a nucleus surrounded by little other cellular material.",
+  "id": 427
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “similar to or containing or dissolved in water”",
+  "options": [
+   "Lumpy",
+   "Meaty",
+   "Akin",
+   "Aqueous"
+  ],
+  "correct": 3,
+  "why": "“aqueous” (adjective): similar to or containing or dissolved in water",
+  "id": 428
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The title and author were printed on the _____ of the book.”",
+  "options": [
+   "Regular",
+   "Gray",
+   "Spine",
+   "Newspaper"
+  ],
+  "correct": 2,
+  "why": "“spine” (noun) is the word the sentence was built around: The title and author were printed on the spine of the book.",
+  "id": 429
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “underground bed or layer yielding ground water for wells and springs etc”",
+  "options": [
+   "Reef",
+   "Brine",
+   "Aquifer",
+   "Cortex"
+  ],
+  "correct": 2,
+  "why": "“aquifer” (noun): underground bed or layer yielding ground water for wells and springs etc",
+  "id": 430
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The emerging buds were a sure sign of _____.”",
+  "options": [
+   "Adamant",
+   "Pooch",
+   "City",
+   "Spring"
+  ],
+  "correct": 3,
+  "why": "“spring” (noun) is the word the sentence was built around: The emerging buds were a sure sign of spring.",
+  "id": 431
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “someone with the power to settle matters at will”",
+  "options": [
+   "Theft",
+   "Reference",
+   "Arbiter",
+   "Seller"
+  ],
+  "correct": 2,
+  "why": "“arbiter” (noun): someone with the power to settle matters at will",
+  "id": 432
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “We are in a transitional _____ in which many former ideas must be revised or rejected.”",
+  "options": [
+   "Interview",
+   "Stage",
+   "Mechanics",
+   "Senator"
+  ],
+  "correct": 1,
+  "why": "“stage” (noun) is the word the sentence was built around: We are in a transitional stage in which many former ideas must be revised or rejected.",
+  "id": 433
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a framework that supports climbing plants”",
+  "options": [
+   "Dasheen",
+   "Sponsor",
+   "Arbour",
+   "Lilac"
+  ],
+  "correct": 2,
+  "why": "“arbour” (noun): a framework that supports climbing plants",
+  "id": 434
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “His _____ meant that the coach thought he was one of their best linemen.”",
+  "options": [
+   "Anvil",
+   "Starting",
+   "Grunt",
+   "Engine"
+  ],
+  "correct": 1,
+  "why": "“starting” (noun) is the word the sentence was built around: His starting meant that the coach thought he was one of their best linemen.",
+  "id": 435
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a covered passageway with shops and stalls on either side”",
+  "options": [
+   "Tunnel",
+   "Bedside",
+   "Arcade",
+   "Tongue"
+  ],
+  "correct": 2,
+  "why": "“arcade” (noun): a covered passageway with shops and stalls on either side",
+  "id": 436
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “He brought back a large _____ of Cuban cigars.”",
+  "options": [
+   "Store",
+   "Reaching",
+   "Mimic",
+   "Fighting"
+  ],
+  "correct": 0,
+  "why": "“store” (noun) is the word the sentence was built around: He brought back a large store of Cuban cigars.",
+  "id": 437
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “requiring secret or mysterious knowledge”",
+  "options": [
+   "Hasty",
+   "Skilled",
+   "Outer",
+   "Arcane"
+  ],
+  "correct": 3,
+  "why": "“arcane” (adjective): requiring secret or mysterious knowledge",
+  "id": 438
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “No schools offer graduate _____ in interior design.”",
+  "options": [
+   "Study",
+   "Sheep",
+   "Bout",
+   "Deer"
+  ],
+  "correct": 0,
+  "why": "“study” (noun) is the word the sentence was built around: No schools offer graduate study in interior design.",
+  "id": 439
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “so extremely old as seeming to belong to an earlier period”",
+  "options": [
+   "Severe",
+   "Micro",
+   "Archaic",
+   "Yummy"
+  ],
+  "correct": 2,
+  "why": "“archaic” (adjective): so extremely old as seeming to belong to an earlier period",
+  "id": 440
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “In Paris the _____ system is called the `metro' and in London it is called the `tube' or the `underground'.”",
+  "options": [
+   "General",
+   "Subway",
+   "Trap",
+   "Nature"
+  ],
+  "correct": 1,
+  "why": "“subway” (noun) is the word the sentence was built around: In Paris the subway system is called the `metro' and in London it is called the `tube' or the `underground'.",
+  "id": 441
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a person who is expert in the use of a bow and arrow”",
+  "options": [
+   "Archer",
+   "Rebel",
+   "Blanket",
+   "Wasps"
+  ],
+  "correct": 0,
+  "why": "“archer” (noun): a person who is expert in the use of a bow and arrow",
+  "id": 442
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “Scientists _____ that large dinosaurs lived in swamps.”",
+  "options": [
+   "Booted",
+   "Avert",
+   "Supposed",
+   "Connive"
+  ],
+  "correct": 2,
+  "why": "“supposed” (verb) is the word the sentence was built around: Scientists supposed that large dinosaurs lived in swamps.",
+  "id": 443
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “someone who creates plans to be used in making something”",
+  "options": [
+   "Guide",
+   "Omen",
+   "Extent",
+   "Architect"
+  ],
+  "correct": 3,
+  "why": "“architect” (noun): someone who creates plans to be used in making something",
+  "id": 444
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The secret police _____ their victims from the ceiling and beat them.”",
+  "options": [
+   "Suspended",
+   "Bumble",
+   "Wired",
+   "Confuse"
+  ],
+  "correct": 0,
+  "why": "“suspended” (verb) is the word the sentence was built around: The secret police suspended their victims from the ceiling and beat them.",
+  "id": 445
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a depository containing historical records and documents”",
+  "options": [
+   "Archive",
+   "Bathroom",
+   "Toner",
+   "Brine"
+  ],
+  "correct": 0,
+  "why": "“archive” (noun): a depository containing historical records and documents",
+  "id": 446
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “He knocked over the red wine, _____ ruining the table cloth.”",
+  "options": [
+   "Thereby",
+   "Mentally",
+   "Openly",
+   "Merely"
+  ],
+  "correct": 0,
+  "why": "“thereby” (adverb) is the word the sentence was built around: He knocked over the red wine, thereby ruining the table cloth.",
+  "id": 447
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “characterized by intense emotion”",
+  "options": [
+   "Bumpy",
+   "Ardent",
+   "Arduous",
+   "Sexual"
+  ],
+  "correct": 1,
+  "why": "“ardent” (adjective): characterized by intense emotion",
+  "id": 448
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “It contains approximately a _____ of the minimum daily requirement.”",
+  "options": [
+   "Conifer",
+   "Organ",
+   "Third",
+   "Stamp"
+  ],
+  "correct": 2,
+  "why": "“third” (noun) is the word the sentence was built around: It contains approximately a third of the minimum daily requirement.",
+  "id": 449
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a feeling of strong eagerness”",
+  "options": [
+   "Pang",
+   "Ardor",
+   "Rage",
+   "Hail"
+  ],
+  "correct": 1,
+  "why": "“ardor” (noun): a feeling of strong eagerness",
+  "id": 450
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The catcher made a good _____ to second base.”",
+  "options": [
+   "Throw",
+   "Cable",
+   "Tobacco",
+   "Corpse"
+  ],
+  "correct": 0,
+  "why": "“throw” (noun) is the word the sentence was built around: The catcher made a good throw to second base.",
+  "id": 451
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “characterized by effort to the point of exhaustion”",
+  "options": [
+   "Noisy",
+   "Arduous",
+   "Bumpy",
+   "Perky"
+  ],
+  "correct": 1,
+  "why": "“arduous” (adjective): characterized by effort to the point of exhaustion",
+  "id": 452
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The candidate carefully _____ his appearance at the disaster scene.”",
+  "options": [
+   "Related",
+   "Afflict",
+   "Timed",
+   "Advised"
+  ],
+  "correct": 2,
+  "why": "“timed” (verb) is the word the sentence was built around: The candidate carefully timed his appearance at the disaster scene.",
+  "id": 453
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a particular environment or walk of life”",
+  "options": [
+   "Deity",
+   "Display",
+   "Home",
+   "Arena"
+  ],
+  "correct": 3,
+  "why": "“arena” (noun): a particular environment or walk of life",
+  "id": 454
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Automobile _____ are usually made of rubber and filled with compressed air.”",
+  "options": [
+   "Drill",
+   "Croquet",
+   "Tires",
+   "Corsair"
+  ],
+  "correct": 2,
+  "why": "“tires” (noun) is the word the sentence was built around: Automobile tires are usually made of rubber and filled with compressed air.",
+  "id": 455
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “present reasons and arguments”",
+  "options": [
+   "Become",
+   "Imagine",
+   "Delve",
+   "Argue"
+  ],
+  "correct": 3,
+  "why": "“argue” (verb): present reasons and arguments",
+  "id": 456
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Planks were in danger of being _____ from the crossbars.”",
+  "options": [
+   "Evade",
+   "Torn",
+   "Honed",
+   "Extended"
+  ],
+  "correct": 1,
+  "why": "“torn” (verb) is the word the sentence was built around: Planks were in danger of being torn from the crossbars.",
+  "id": 457
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a fact or assertion offered as evidence that something is true”",
+  "options": [
+   "Argument",
+   "Quality",
+   "Easel",
+   "Omen"
+  ],
+  "correct": 0,
+  "why": "“argument” (noun): a fact or assertion offered as evidence that something is true",
+  "id": 458
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The pirates hid their _____ on a small island in the West Indies.”",
+  "options": [
+   "Inventory",
+   "Possible",
+   "Treasure",
+   "Ropes"
+  ],
+  "correct": 2,
+  "why": "“treasure” (noun) is the word the sentence was built around: The pirates hid their treasure on a small island in the West Indies.",
+  "id": 459
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “prepare oneself for a military confrontation”",
+  "options": [
+   "Worked",
+   "Edit",
+   "Excel",
+   "Armed"
+  ],
+  "correct": 3,
+  "why": "“armed” (verb): prepare oneself for a military confrontation",
+  "id": 460
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “In Paris the subway system is called the `metro' and in London it is called the `_____' or the `underground'.”",
+  "options": [
+   "Tube",
+   "Comedy",
+   "Yell",
+   "Wrath"
+  ],
+  "correct": 0,
+  "why": "“tube” (noun) is the word the sentence was built around: In Paris the subway system is called the `metro' and in London it is called the `tube' or the `underground'.",
+  "id": 461
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the quantity that can be contained in the arms”",
+  "options": [
+   "Minimum",
+   "Armful",
+   "Unit",
+   "Serving"
+  ],
+  "correct": 1,
+  "why": "“armful” (noun): the quantity that can be contained in the arms",
+  "id": 462
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “A bureaucracy...chiefly concerned with _____...and protecting the retirement system.”",
+  "options": [
+   "Verse",
+   "Heel",
+   "Stole",
+   "Turf"
+  ],
+  "correct": 3,
+  "why": "“turf” (noun) is the word the sentence was built around: A bureaucracy...chiefly concerned with turf...and protecting the retirement system.",
+  "id": 463
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a hole through which you put your arm and where a sleeve can be attached”",
+  "options": [
+   "Plate",
+   "Theatres",
+   "Armhole",
+   "Flap"
+  ],
+  "correct": 2,
+  "why": "“armhole” (noun): a hole through which you put your arm and where a sleeve can be attached",
+  "id": 464
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “He took measures to insure the territorial _____ of Croatia.”",
+  "options": [
+   "Workplace",
+   "Unity",
+   "Meals",
+   "Super"
+  ],
+  "correct": 1,
+  "why": "“unity” (noun) is the word the sentence was built around: He took measures to insure the territorial unity of Croatia.",
+  "id": 465
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “protective covering made of metal and used in combat”",
+  "options": [
+   "Hair",
+   "Armor",
+   "Choke",
+   "Glue"
+  ],
+  "correct": 1,
+  "why": "“armor” (noun): protective covering made of metal and used in combat",
+  "id": 466
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “Their descriptions of human behavior become _____, dull, and unclear.”",
+  "options": [
+   "Vague",
+   "Nosey",
+   "Condign",
+   "Lewd"
+  ],
+  "correct": 0,
+  "why": "“vague” (adjective) is the word the sentence was built around: Their descriptions of human behavior become vague, dull, and unclear.",
+  "id": 467
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a military unit consisting of armored fighting vehicles”",
+  "options": [
+   "Armour",
+   "Plate",
+   "Slab",
+   "Decor"
+  ],
+  "correct": 0,
+  "why": "“armour” (noun): a military unit consisting of armored fighting vehicles",
+  "id": 468
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “All veins except the pulmonary _____ carry unaerated blood.”",
+  "options": [
+   "Occasion",
+   "Hint",
+   "Nephew",
+   "Vein"
+  ],
+  "correct": 3,
+  "why": "“vein” (noun) is the word the sentence was built around: All veins except the pulmonary vein carry unaerated blood.",
+  "id": 469
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the hollow under the arm where it is joined to the shoulder”",
+  "options": [
+   "Theatre",
+   "Bonnet",
+   "Chives",
+   "Armpit"
+  ],
+  "correct": 3,
+  "why": "“armpit” (noun): the hollow under the arm where it is joined to the shoulder",
+  "id": 470
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The general always gets credit for his army's _____.”",
+  "options": [
+   "Victory",
+   "Dialog",
+   "Canal",
+   "Anger"
+  ],
+  "correct": 0,
+  "why": "“victory” (noun) is the word the sentence was built around: The general always gets credit for his army's victory.",
+  "id": 471
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “any property detected by the olfactory system”",
+  "options": [
+   "Burnish",
+   "Aroma",
+   "Network",
+   "Placement"
+  ],
+  "correct": 1,
+  "why": "“aroma” (noun): any property detected by the olfactory system",
+  "id": 472
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “He may accomplish by craft in the long run what he cannot do by force and _____ in the short one.”",
+  "options": [
+   "Violence",
+   "Venue",
+   "Remains",
+   "Meals"
+  ],
+  "correct": 0,
+  "why": "“violence” (noun) is the word the sentence was built around: He may accomplish by craft in the long run what he cannot do by force and violence in the short one.",
+  "id": 473
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “call before a court to answer an indictment”",
+  "options": [
+   "Filed",
+   "Arouse",
+   "Retry",
+   "Arraign"
+  ],
+  "correct": 3,
+  "why": "“arraign” (verb): call before a court to answer an indictment",
+  "id": 474
+ },
+ {
+  "kind": "usage",
+  "difficulty": 2,
+  "prompt": "Which word belongs in the gap? “The purpose was to promote homes, clubs, _____, and other services.”",
+  "options": [
+   "Lock",
+   "Steed",
+   "Measure",
+   "Visiting"
+  ],
+  "correct": 3,
+  "why": "“visiting” (noun) is the word the sentence was built around: The purpose was to promote homes, clubs, visiting, and other services.",
+  "id": 475
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “put into a proper or systematic order”",
+  "options": [
+   "Printed",
+   "Apply",
+   "Arrange",
+   "Funded"
+  ],
+  "correct": 2,
+  "why": "“arrange” (verb): put into a proper or systematic order",
+  "id": 476
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The trees cast a delicate _____ of shadows over the lawn.”",
+  "options": [
+   "Taxi",
+   "Assent",
+   "Tall",
+   "Web"
+  ],
+  "correct": 3,
+  "why": "“web” (noun) is the word the sentence was built around: The trees cast a delicate web of shadows over the lawn.",
+  "id": 477
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the state of being behind in payments”",
+  "options": [
+   "Resolve",
+   "Arrears",
+   "Cunning",
+   "Void"
+  ],
+  "correct": 1,
+  "why": "“arrears” (noun): the state of being behind in payments",
+  "id": 478
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The girl in the wheelchair _____ with frustration when she could not get up the stairs.”",
+  "options": [
+   "Wept",
+   "Ordered",
+   "Shocking",
+   "Condone"
+  ],
+  "correct": 0,
+  "why": "“wept” (verb) is the word the sentence was built around: The girl in the wheelchair wept with frustration when she could not get up the stairs.",
+  "id": 479
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “accomplishment of an objective”",
+  "options": [
+   "Crimp",
+   "Commerce",
+   "Arrival",
+   "Worse"
+  ],
+  "correct": 2,
+  "why": "“arrival” (noun): accomplishment of an objective",
+  "id": 480
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “A _____ little fellow with small hands and feet.”",
+  "options": [
+   "Wispy",
+   "Leaky",
+   "Austere",
+   "Global"
+  ],
+  "correct": 0,
+  "why": "“wispy” (adjective) is the word the sentence was built around: A wispy little fellow with small hands and feet.",
+  "id": 481
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a mark to indicate a direction or relation”",
+  "options": [
+   "Command",
+   "Arrow",
+   "Sign",
+   "Welt"
+  ],
+  "correct": 1,
+  "why": "“arrow” (noun): a mark to indicate a direction or relation",
+  "id": 482
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “His sermons were unpredictably _____ and satirical as well as eloquent.”",
+  "options": [
+   "Distinct",
+   "Lucid",
+   "Witty",
+   "Causal"
+  ],
+  "correct": 2,
+  "why": "“witty” (adjective) is the word the sentence was built around: His sermons were unpredictably witty and satirical as well as eloquent.",
+  "id": 483
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “all the weapons and equipment that a country has”",
+  "options": [
+   "Chute",
+   "Defense",
+   "Arsenal",
+   "Salary"
+  ],
+  "correct": 2,
+  "why": "“arsenal” (noun): all the weapons and equipment that a country has",
+  "id": 484
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “She checked several points needing further _____.”",
+  "options": [
+   "Relation",
+   "Cornice",
+   "Work",
+   "Person"
+  ],
+  "correct": 2,
+  "why": "“work” (noun) is the word the sentence was built around: She checked several points needing further work.",
+  "id": 485
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “malicious burning to destroy property”",
+  "options": [
+   "Effects",
+   "Arson",
+   "Calumny",
+   "Matt"
+  ],
+  "correct": 1,
+  "why": "“arson” (noun): malicious burning to destroy property",
+  "id": 486
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “_____ take advantage of automatic file sending and receiving features found on many computers.”",
+  "options": [
+   "Dust",
+   "Boring",
+   "Worms",
+   "Chirrup"
+  ],
+  "correct": 2,
+  "why": "“worms” (noun) is the word the sentence was built around: Worms take advantage of automatic file sending and receiving features found on many computers.",
+  "id": 487
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “not straightforward or candid”",
+  "options": [
+   "Kindly",
+   "Artful",
+   "Legal",
+   "Jumpy"
+  ],
+  "correct": 1,
+  "why": "“artful” (adjective): not straightforward or candid",
+  "id": 488
+ },
+ {
+  "kind": "usage",
+  "difficulty": 1,
+  "prompt": "Which word belongs in the gap? “The interaction of _____ and yang maintains the harmony of the universe.”",
+  "options": [
+   "Boar",
+   "Yin",
+   "Loop",
+   "Pity"
+  ],
+  "correct": 1,
+  "why": "“yin” (noun) is the word the sentence was built around: The interaction of yin and yang maintains the harmony of the universe.",
+  "id": 489
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “nonfictional prose forming an independent part of a publication”",
+  "options": [
+   "Tissue",
+   "Prow",
+   "Article",
+   "Rebel"
+  ],
+  "correct": 2,
+  "why": "“article” (noun): nonfictional prose forming an independent part of a publication",
+  "id": 490
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a skilled worker who practices some trade or handicraft”",
+  "options": [
+   "Bruise",
+   "Essence",
+   "Artisan",
+   "Ascetic"
+  ],
+  "correct": 2,
+  "why": "“artisan” (noun): a skilled worker who practices some trade or handicraft",
+  "id": 491
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a person whose creative work shows sensitivity and imagination”",
+  "options": [
+   "Compeer",
+   "Artist",
+   "Libel",
+   "Critic"
+  ],
+  "correct": 1,
+  "why": "“artist” (noun): a person whose creative work shows sensitivity and imagination",
+  "id": 492
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “relating to or characteristic of art or artists”",
+  "options": [
+   "Natal",
+   "Artistic",
+   "Surgical",
+   "Optical"
+  ],
+  "correct": 1,
+  "why": "“artistic” (adjective): relating to or characteristic of art or artists",
+  "id": 493
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “characterized by an inability to mask your feelings”",
+  "options": [
+   "Precious",
+   "Artless",
+   "Proud",
+   "Fiery"
+  ],
+  "correct": 1,
+  "why": "“artless” (adjective): characterized by an inability to mask your feelings",
+  "id": 494
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “photographs or other visual representations in a printed publication”",
+  "options": [
+   "Desks",
+   "District",
+   "Princess",
+   "Artwork"
+  ],
+  "correct": 3,
+  "why": "“artwork” (noun): photographs or other visual representations in a printed publication",
+  "id": 495
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “someone who practices self denial as a spiritual discipline”",
+  "options": [
+   "Screw",
+   "Ascetic",
+   "Tease",
+   "Hunter"
+  ],
+  "correct": 1,
+  "why": "“ascetic” (noun): someone who practices self denial as a spiritual discipline",
+  "id": 496
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “feeling shame or guilt or embarrassment or remorse”",
+  "options": [
+   "Sure",
+   "Surer",
+   "Angry",
+   "Ashamed"
+  ],
+  "correct": 3,
+  "why": "“ashamed” (adjective): feeling shame or guilt or embarrassment or remorse",
+  "id": 497
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “towards the shore from the water”",
+  "options": [
+   "Afar",
+   "Ashore",
+   "Astray",
+   "Oddly"
+  ],
+  "correct": 1,
+  "why": "“ashore” (adverb): towards the shore from the water",
+  "id": 498
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a line spoken by an actor to the audience but not intended for others on the stage”",
+  "options": [
+   "Coax",
+   "Margin",
+   "Aside",
+   "Fangs"
+  ],
+  "correct": 2,
+  "why": "“aside” (noun): a line spoken by an actor to the audience but not intended for others on the stage",
+  "id": 499
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “turned or twisted toward one side”",
+  "options": [
+   "Wide",
+   "Eastern",
+   "Sider",
+   "Askew"
+  ],
+  "correct": 3,
+  "why": "“askew” (adjective): turned or twisted toward one side",
+  "id": 500
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a distinct feature or element in a problem”",
+  "options": [
+   "Identity",
+   "Cypher",
+   "Aspect",
+   "Silicon"
+  ],
+  "correct": 2,
+  "why": "“aspect” (noun): a distinct feature or element in a problem",
+  "id": 501
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “have an ambitious plan or a lofty goal”",
+  "options": [
+   "Targeted",
+   "Ranked",
+   "Affecting",
+   "Aspire"
+  ],
+  "correct": 3,
+  "why": "“aspire” (verb): have an ambitious plan or a lofty goal",
+  "id": 502
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the acetylated derivative of salicylic acid”",
+  "options": [
+   "Aspirin",
+   "Remote",
+   "Carbine",
+   "Alkali"
+  ],
+  "correct": 0,
+  "why": "“aspirin” (noun): the acetylated derivative of salicylic acid",
+  "id": 503
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “attack someone physically or emotionally”",
+  "options": [
+   "Depressed",
+   "Charging",
+   "Bemuse",
+   "Assail"
+  ],
+  "correct": 3,
+  "why": "“assail” (verb): attack someone physically or emotionally",
+  "id": 504
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “close fighting during the culmination of a military attack”",
+  "options": [
+   "Military",
+   "Assault",
+   "Dream",
+   "Bout"
+  ],
+  "correct": 1,
+  "why": "“assault” (noun): close fighting during the culmination of a military attack",
+  "id": 505
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a group of machine parts that fit together to form a self-contained unit”",
+  "options": [
+   "Barrack",
+   "Leaps",
+   "Striking",
+   "Assembly"
+  ],
+  "correct": 3,
+  "why": "“assembly” (noun): a group of machine parts that fit together to form a self-contained unit",
+  "id": 506
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “agreement with a statement or proposal to do something”",
+  "options": [
+   "Assent",
+   "Relay",
+   "Bind",
+   "Decline"
+  ],
+  "correct": 0,
+  "why": "“assent” (noun): agreement with a statement or proposal to do something",
+  "id": 507
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “evaluate or estimate the nature, quality, ability, extent, or significance of”",
+  "options": [
+   "Stank",
+   "Were",
+   "Define",
+   "Assess"
+  ],
+  "correct": 3,
+  "why": "“assess” (verb): evaluate or estimate the nature, quality, ability, extent, or significance of",
+  "id": 508
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a useful or valuable quality”",
+  "options": [
+   "Splendour",
+   "Asset",
+   "Stability",
+   "Mobility"
+  ],
+  "correct": 1,
+  "why": "“asset” (noun): a useful or valuable quality",
+  "id": 509
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “anything of material value or usefulness that is owned by a person or company”",
+  "options": [
+   "Petty",
+   "Skunk",
+   "Assets",
+   "Teacher"
+  ],
+  "correct": 2,
+  "why": "“assets” (noun): anything of material value or usefulness that is owned by a person or company",
+  "id": 510
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “give an assignment to to a post, or assign a task to”",
+  "options": [
+   "Ordered",
+   "Provided",
+   "Assigned",
+   "Betroth"
+  ],
+  "correct": 2,
+  "why": "“assigned” (verb): give an assignment to to a post, or assign a task to",
+  "id": 511
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the regulation of weights and measures of articles offered for sale”",
+  "options": [
+   "Shop",
+   "Banker",
+   "Assize",
+   "Pocket"
+  ],
+  "correct": 2,
+  "why": "“assize” (noun): the regulation of weights and measures of articles offered for sale",
+  "id": 512
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a person who joins with others in some activity or endeavor”",
+  "options": [
+   "Intro",
+   "Riser",
+   "Associate",
+   "Lover"
+  ],
+  "correct": 2,
+  "why": "“associate” (noun): a person who joins with others in some activity or endeavor",
+  "id": 513
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “take to be the case or to be true”",
+  "options": [
+   "Begun",
+   "Assume",
+   "Bring",
+   "Grown"
+  ],
+  "correct": 1,
+  "why": "“assume” (verb): take to be the case or to be true",
+  "id": 514
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “respiratory disorder characterized by wheezing”",
+  "options": [
+   "Smiling",
+   "Biome",
+   "Asthma",
+   "Viper"
+  ],
+  "correct": 2,
+  "why": "“asthma” (noun): respiratory disorder characterized by wheezing",
+  "id": 515
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “being or relating to or resembling or emanating from stars”",
+  "options": [
+   "Cardiac",
+   "Milky",
+   "Astral",
+   "Strategic"
+  ],
+  "correct": 2,
+  "why": "“astral” (adjective): being or relating to or resembling or emanating from stars",
+  "id": 516
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “away from the right path or direction”",
+  "options": [
+   "Afar",
+   "Astray",
+   "Oddly",
+   "Seemingly"
+  ],
+  "correct": 1,
+  "why": "“astray” (adverb): away from the right path or direction",
+  "id": 517
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “widely separated especially in space”",
+  "options": [
+   "Famous",
+   "Asunder",
+   "Spiky",
+   "Gaunt"
+  ],
+  "correct": 1,
+  "why": "“asunder” (adjective): widely separated especially in space",
+  "id": 518
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a shelter from danger or hardship”",
+  "options": [
+   "Lightning",
+   "Asylum",
+   "Clot",
+   "Bread"
+  ],
+  "correct": 1,
+  "why": "“asylum” (noun): a shelter from danger or hardship",
+  "id": 519
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a reappearance of an earlier characteristic”",
+  "options": [
+   "Atavism",
+   "Dome",
+   "Lingo",
+   "Life"
+  ],
+  "correct": 0,
+  "why": "“atavism” (noun): a reappearance of an earlier characteristic",
+  "id": 520
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “inability to coordinate voluntary muscle movements”",
+  "options": [
+   "Suite",
+   "Blocking",
+   "Ataxia",
+   "Beast"
+  ],
+  "correct": 2,
+  "why": "“ataxia” (noun): inability to coordinate voluntary muscle movements",
+  "id": 521
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a studio especially for an artist or designer”",
+  "options": [
+   "Atelier",
+   "Method",
+   "Cypress",
+   "Reed"
+  ],
+  "correct": 0,
+  "why": "“atelier” (noun): a studio especially for an artist or designer",
+  "id": 522
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a person trained to compete in sports”",
+  "options": [
+   "Dwarf",
+   "Client",
+   "Chair",
+   "Athlete"
+  ],
+  "correct": 3,
+  "why": "“athlete” (noun): a person trained to compete in sports",
+  "id": 523
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an offensive against an enemy”",
+  "options": [
+   "Queer",
+   "Attack",
+   "Bout",
+   "Boycott"
+  ],
+  "correct": 1,
+  "why": "“attack” (noun): an offensive against an enemy",
+  "id": 524
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “earnest and conscientious activity intended to do or accomplish something”",
+  "options": [
+   "Knack",
+   "Struggle",
+   "Attempt",
+   "Crunch"
+  ],
+  "correct": 2,
+  "why": "“attempt” (noun): earnest and conscientious activity intended to do or accomplish something",
+  "id": 525
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “clothing of a distinctive style or for a particular occasion”",
+  "options": [
+   "Attire",
+   "Type",
+   "Provider",
+   "Caftan"
+  ],
+  "correct": 0,
+  "why": "“attire” (noun): clothing of a distinctive style or for a particular occasion",
+  "id": 526
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a professional person authorized to practice law”",
+  "options": [
+   "Divine",
+   "Attorney",
+   "Bribery",
+   "Dear"
+  ],
+  "correct": 1,
+  "why": "“attorney” (noun): a professional person authorized to practice law",
+  "id": 527
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “colored a moderate reddish-brown”",
+  "options": [
+   "Brindle",
+   "Auburn",
+   "Tawny",
+   "Mild"
+  ],
+  "correct": 1,
+  "why": "“auburn” (adjective): colored a moderate reddish-brown",
+  "id": 528
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “a gathering of spectators or listeners at a performance”",
+  "options": [
+   "Shift",
+   "Audience",
+   "Gallery",
+   "Crystal"
+  ],
+  "correct": 1,
+  "why": "“audience” (noun): a gathering of spectators or listeners at a performance",
+  "id": 529
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the audible part of a transmitted signal”",
+  "options": [
+   "Serving",
+   "Radiation",
+   "Audio",
+   "Bodice"
+  ],
+  "correct": 2,
+  "why": "“audio” (noun): the audible part of a transmitted signal",
+  "id": 530
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an inspection of the accounting procedures and records by a trained accountant or CPA”",
+  "options": [
+   "Ballet",
+   "Audit",
+   "Cavalry",
+   "Knight"
+  ],
+  "correct": 1,
+  "why": "“audit” (noun): an inspection of the accounting procedures and records by a trained accountant or CPA",
+  "id": 531
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a religious official who interpreted omens to guide public policy”",
+  "options": [
+   "Intro",
+   "Friar",
+   "Augur",
+   "Priest"
+  ],
+  "correct": 2,
+  "why": "“augur” (noun): a religious official who interpreted omens to guide public policy",
+  "id": 532
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “an event that is experienced as indicating important things to come”",
+  "options": [
+   "Meanwhile",
+   "Destiny",
+   "Augury",
+   "Kiln"
+  ],
+  "correct": 2,
+  "why": "“augury” (noun): an event that is experienced as indicating important things to come",
+  "id": 533
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the sister of your father or mother”",
+  "options": [
+   "Trait",
+   "Workout",
+   "Chute",
+   "Auntie"
+  ],
+  "correct": 3,
+  "why": "“auntie” (noun): the sister of your father or mother",
+  "id": 534
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “conforming to fact and therefore worthy of belief”",
+  "options": [
+   "Cyclic",
+   "Authentic",
+   "Eligible",
+   "False"
+  ],
+  "correct": 1,
+  "why": "“authentic” (adjective): conforming to fact and therefore worthy of belief",
+  "id": 535
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “give or delegate power or authority to”",
+  "options": [
+   "Authorise",
+   "Titled",
+   "Provide",
+   "Assign"
+  ],
+  "correct": 0,
+  "why": "“authorise” (verb): give or delegate power or authority to",
+  "id": 536
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 2,
+  "prompt": "Which word fits this meaning? “the power or right to give orders or make decisions”",
+  "options": [
+   "Control",
+   "Cosine",
+   "Liver",
+   "Authority"
+  ],
+  "correct": 3,
+  "why": "“authority” (noun): the power or right to give orders or make decisions",
+  "id": 537
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “a motor vehicle with four wheels”",
+  "options": [
+   "Starter",
+   "Vroom",
+   "Autos",
+   "Rotor"
+  ],
+  "correct": 2,
+  "why": "“autos” (noun): a motor vehicle with four wheels",
+  "id": 538
+ },
+ {
+  "kind": "meaning",
+  "difficulty": 1,
+  "prompt": "Which word fits this meaning? “the season when the leaves fall from the trees”",
+  "options": [
+   "Autumn",
+   "Thaw",
+   "Chive",
+   "Larva"
+  ],
+  "correct": 0,
+  "why": "“autumn” (noun): the season when the leaves fall from the trees",
+  "id": 539
+ }
+]

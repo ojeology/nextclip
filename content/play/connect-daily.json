@@ -1,0 +1,5389 @@
+[
+ {
+  "id": "d001",
+  "letters": [
+   "A",
+   "C",
+   "M",
+   "N",
+   "O",
+   "P",
+   "Y"
+  ],
+  "answers": [
+   "company",
+   "canopy",
+   "many",
+   "camp",
+   "copy"
+  ],
+  "bonus": [
+   "capon",
+   "pay",
+   "pony",
+   "yam",
+   "yap"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d002",
+  "letters": [
+   "B",
+   "E",
+   "E",
+   "E",
+   "I",
+   "L",
+   "V"
+  ],
+  "answers": [
+   "believe",
+   "live",
+   "evil",
+   "vibe",
+   "veil"
+  ],
+  "bonus": [
+   "belie",
+   "bevel",
+   "vile"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d003",
+  "letters": [
+   "A",
+   "A",
+   "C",
+   "L",
+   "L",
+   "T",
+   "U",
+   "Y"
+  ],
+  "answers": [
+   "actually",
+   "actual",
+   "tally",
+   "tall",
+   "cult"
+  ],
+  "bonus": [
+   "cull"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d004",
+  "letters": [
+   "B",
+   "E",
+   "L",
+   "M",
+   "O",
+   "P",
+   "R"
+  ],
+  "answers": [
+   "problem",
+   "probe",
+   "poem",
+   "bore",
+   "mole"
+  ],
+  "bonus": [
+   "lob",
+   "lobe",
+   "mob",
+   "morel",
+   "orb",
+   "robe"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d005",
+  "letters": [
+   "A",
+   "B",
+   "B",
+   "L",
+   "O",
+   "P",
+   "R",
+   "Y"
+  ],
+  "answers": [
+   "probably",
+   "royal",
+   "labor",
+   "lobby",
+   "polar"
+  ],
+  "bonus": [
+   "baby",
+   "boa",
+   "boar",
+   "boy",
+   "lob",
+   "orb",
+   "pay",
+   "play",
+   "ploy",
+   "ply",
+   "pray",
+   "pry",
+   "yap"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d006",
+  "letters": [
+   "B",
+   "E",
+   "I",
+   "L",
+   "O",
+   "P",
+   "S",
+   "S"
+  ],
+  "answers": [
+   "possible",
+   "bless",
+   "slope",
+   "bliss",
+   "less"
+  ],
+  "bonus": [
+   "boil",
+   "boss",
+   "lob",
+   "lobe",
+   "lose",
+   "piss",
+   "poise",
+   "posse",
+   "slob",
+   "slops",
+   "sob",
+   "sole"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d007",
+  "letters": [
+   "E",
+   "I",
+   "N",
+   "O",
+   "Q",
+   "S",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "question",
+   "quite",
+   "quiet",
+   "quote",
+   "quest"
+  ],
+  "bonus": [
+   "nuts",
+   "onus",
+   "quit",
+   "snout",
+   "stun",
+   "suit",
+   "suite",
+   "sun"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d008",
+  "letters": [
+   "B",
+   "D",
+   "E",
+   "H",
+   "I",
+   "N"
+  ],
+  "answers": [
+   "behind",
+   "hide",
+   "bend",
+   "bind",
+   "hind"
+  ],
+  "bonus": [
+   "bin",
+   "nib"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d009",
+  "letters": [
+   "B",
+   "D",
+   "G",
+   "I",
+   "I",
+   "L",
+   "N",
+   "U"
+  ],
+  "answers": [
+   "building",
+   "build",
+   "blind",
+   "guild",
+   "lung"
+  ],
+  "bonus": [
+   "biding",
+   "big",
+   "bin",
+   "bind",
+   "bud",
+   "bug",
+   "bun",
+   "dig",
+   "dub",
+   "dug",
+   "gild",
+   "gnu",
+   "gun",
+   "lid",
+   "nib",
+   "nub"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d010",
+  "letters": [
+   "A",
+   "E",
+   "E",
+   "L",
+   "M",
+   "P",
+   "X"
+  ],
+  "answers": [
+   "example",
+   "maple",
+   "ample",
+   "exam",
+   "palm"
+  ],
+  "bonus": [
+   "apex",
+   "axe",
+   "expel",
+   "lamp",
+   "lax"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d011",
+  "letters": [
+   "C",
+   "E",
+   "O",
+   "P",
+   "R",
+   "S",
+   "S"
+  ],
+  "answers": [
+   "process",
+   "corpse",
+   "press",
+   "corps",
+   "scope"
+  ],
+  "bonus": [
+   "copse",
+   "corp",
+   "crop",
+   "posse",
+   "roses"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d012",
+  "letters": [
+   "D",
+   "E",
+   "I",
+   "O",
+   "S",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "outside",
+   "studio",
+   "suite",
+   "used",
+   "suit"
+  ],
+  "bonus": [
+   "dust",
+   "stud"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d013",
+  "letters": [
+   "C",
+   "D",
+   "E",
+   "I",
+   "L",
+   "N",
+   "U"
+  ],
+  "answers": [
+   "include",
+   "uncle",
+   "lined",
+   "line",
+   "lied"
+  ],
+  "bonus": [
+   "clue",
+   "clued",
+   "idle",
+   "lid",
+   "lien",
+   "lucid"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d014",
+  "letters": [
+   "D",
+   "E",
+   "I",
+   "O",
+   "P",
+   "R"
+  ],
+  "answers": [
+   "period",
+   "pride",
+   "drop",
+   "dope",
+   "drip"
+  ],
+  "bonus": [
+   "dip",
+   "pored",
+   "pried",
+   "prod"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d015",
+  "letters": [
+   "I",
+   "I",
+   "N",
+   "O",
+   "O",
+   "P",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "position",
+   "option",
+   "poison",
+   "spoon",
+   "snoop"
+  ],
+  "bonus": [
+   "soon",
+   "soot",
+   "stoop"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d016",
+  "letters": [
+   "A",
+   "I",
+   "I",
+   "L",
+   "M",
+   "R",
+   "S"
+  ],
+  "answers": [
+   "similar",
+   "mail",
+   "rail",
+   "liar",
+   "iris"
+  ],
+  "bonus": [
+   "lair"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d017",
+  "letters": [
+   "A",
+   "I",
+   "I",
+   "L",
+   "M",
+   "R",
+   "T",
+   "Y"
+  ],
+  "answers": [
+   "military",
+   "trial",
+   "limit",
+   "trail",
+   "army"
+  ],
+  "bonus": [
+   "lair",
+   "liar",
+   "mail",
+   "rail",
+   "yam"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d018",
+  "letters": [
+   "A",
+   "E",
+   "L",
+   "N",
+   "O",
+   "P",
+   "R",
+   "S"
+  ],
+  "answers": [
+   "personal",
+   "reason",
+   "alone",
+   "spare",
+   "opera"
+  ],
+  "bonus": [
+   "arson",
+   "lose",
+   "loser",
+   "parse",
+   "pearl",
+   "polar",
+   "reaps",
+   "salon",
+   "saner",
+   "slope",
+   "snare",
+   "snarl",
+   "sole",
+   "sonar",
+   "spar",
+   "spear"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d019",
+  "letters": [
+   "C",
+   "E",
+   "I",
+   "R",
+   "S",
+   "T",
+   "U",
+   "Y"
+  ],
+  "answers": [
+   "security",
+   "cruise",
+   "citrus",
+   "tries",
+   "suite"
+  ],
+  "bonus": [
+   "crust",
+   "crusty",
+   "curtsy",
+   "rusty",
+   "suit",
+   "tires"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d020",
+  "letters": [
+   "D",
+   "I",
+   "N",
+   "R",
+   "S",
+   "T",
+   "U",
+   "Y"
+  ],
+  "answers": [
+   "industry",
+   "study",
+   "turns",
+   "rusty",
+   "runs"
+  ],
+  "bonus": [
+   "dust",
+   "duty",
+   "nuts",
+   "stud",
+   "stun",
+   "suit",
+   "sun"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d021",
+  "letters": [
+   "A",
+   "E",
+   "L",
+   "P",
+   "R",
+   "Y"
+  ],
+  "answers": [
+   "player",
+   "reply",
+   "pearl",
+   "repay",
+   "play"
+  ],
+  "bonus": [
+   "pay",
+   "payer",
+   "ply",
+   "pray",
+   "prey",
+   "pry",
+   "yap",
+   "yelp"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d022",
+  "letters": [
+   "D",
+   "D",
+   "E",
+   "I",
+   "L",
+   "M"
+  ],
+  "answers": [
+   "middle",
+   "lied",
+   "mild",
+   "idle",
+   "dime"
+  ],
+  "bonus": [
+   "dim",
+   "idled",
+   "lid",
+   "meld",
+   "mid"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d023",
+  "letters": [
+   "E",
+   "E",
+   "N",
+   "P",
+   "R",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "present",
+   "spent",
+   "teens",
+   "peers",
+   "steep"
+  ],
+  "bonus": [
+   "peer",
+   "pest",
+   "preen",
+   "seen",
+   "sneer",
+   "spree",
+   "step",
+   "tense"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d024",
+  "letters": [
+   "A",
+   "E",
+   "N",
+   "R",
+   "S",
+   "W"
+  ],
+  "answers": [
+   "answer",
+   "swear",
+   "wears",
+   "warns",
+   "news"
+  ],
+  "bonus": [
+   "saner",
+   "saw",
+   "sew",
+   "sewn",
+   "snare",
+   "swan",
+   "wan",
+   "wane",
+   "wanes",
+   "wares",
+   "warn",
+   "wean",
+   "weans"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d025",
+  "letters": [
+   "A",
+   "F",
+   "I",
+   "L",
+   "L",
+   "N",
+   "Y"
+  ],
+  "answers": [
+   "finally",
+   "final",
+   "fall",
+   "fill",
+   "lily"
+  ],
+  "bonus": [
+   "fan",
+   "filly",
+   "flail",
+   "fly",
+   "ill"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d026",
+  "letters": [
+   "E",
+   "E",
+   "I",
+   "N",
+   "R",
+   "S",
+   "T",
+   "T"
+  ],
+  "answers": [
+   "interest",
+   "street",
+   "insert",
+   "tries",
+   "teens"
+  ],
+  "bonus": [
+   "reins",
+   "resin",
+   "rinse",
+   "risen",
+   "seen",
+   "sneer",
+   "stint",
+   "tenet",
+   "tense",
+   "test",
+   "tires",
+   "trite"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d027",
+  "letters": [
+   "A",
+   "C",
+   "D",
+   "E",
+   "I",
+   "L",
+   "M"
+  ],
+  "answers": [
+   "medical",
+   "media",
+   "claim",
+   "email",
+   "ideal"
+  ],
+  "bonus": [
+   "dam",
+   "dial",
+   "dim",
+   "dime",
+   "idle",
+   "laid",
+   "lid",
+   "lied",
+   "mad",
+   "made",
+   "maid",
+   "mail",
+   "medal",
+   "medic",
+   "meld",
+   "mid",
+   "mild"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d028",
+  "letters": [
+   "A",
+   "G",
+   "I",
+   "I",
+   "L",
+   "N",
+   "O",
+   "R"
+  ],
+  "answers": [
+   "original",
+   "origin",
+   "along",
+   "grain",
+   "grail"
+  ],
+  "bonus": [
+   "gaol",
+   "girl",
+   "goal",
+   "lair",
+   "liar",
+   "lingo",
+   "rail"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d029",
+  "letters": [
+   "C",
+   "D",
+   "E",
+   "I",
+   "O",
+   "R",
+   "R",
+   "T"
+  ],
+  "answers": [
+   "director",
+   "record",
+   "credit",
+   "direct",
+   "editor"
+  ],
+  "bonus": [
+   "cordite",
+   "drier",
+   "order",
+   "rider",
+   "trod"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d030",
+  "letters": [
+   "D",
+   "E",
+   "I",
+   "O",
+   "P",
+   "R",
+   "V"
+  ],
+  "answers": [
+   "provide",
+   "period",
+   "proved",
+   "prove",
+   "pride"
+  ],
+  "bonus": [
+   "dip",
+   "dope",
+   "drip",
+   "drop",
+   "pored",
+   "pried",
+   "prod",
+   "viper"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d031",
+  "letters": [
+   "A",
+   "C",
+   "F",
+   "F",
+   "I",
+   "I",
+   "L",
+   "O"
+  ],
+  "answers": [
+   "official",
+   "cliff",
+   "focal",
+   "foil",
+   "calf"
+  ],
+  "bonus": [
+   "foal",
+   "loaf",
+   "off",
+   "offal"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d032",
+  "letters": [
+   "A",
+   "D",
+   "E",
+   "G",
+   "I",
+   "N",
+   "R"
+  ],
+  "answers": [
+   "reading",
+   "grain",
+   "ridge",
+   "drain",
+   "reign"
+  ],
+  "bonus": [
+   "deign",
+   "dig",
+   "dirge",
+   "grid",
+   "grind",
+   "nadir"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d033",
+  "letters": [
+   "A",
+   "E",
+   "E",
+   "H",
+   "R",
+   "T",
+   "V",
+   "W"
+  ],
+  "answers": [
+   "whatever",
+   "weather",
+   "wheat",
+   "wrath",
+   "weave"
+  ],
+  "bonus": [
+   "heave",
+   "thaw",
+   "wave",
+   "waver"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d034",
+  "letters": [
+   "E",
+   "E",
+   "F",
+   "G",
+   "I",
+   "L",
+   "N"
+  ],
+  "answers": [
+   "feeling",
+   "genie",
+   "feel",
+   "line",
+   "flee"
+  ],
+  "bonus": [
+   "feign",
+   "fig",
+   "fling",
+   "lien"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d035",
+  "letters": [
+   "A",
+   "D",
+   "F",
+   "O",
+   "R",
+   "R",
+   "W"
+  ],
+  "answers": [
+   "forward",
+   "arrow",
+   "dwarf",
+   "road",
+   "draw"
+  ],
+  "bonus": [
+   "ardor",
+   "fad",
+   "wad",
+   "ward"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d036",
+  "letters": [
+   "B",
+   "E",
+   "H",
+   "O",
+   "R",
+   "R",
+   "T"
+  ],
+  "answers": [
+   "brother",
+   "bother",
+   "berth",
+   "bore",
+   "herb"
+  ],
+  "bonus": [
+   "broth",
+   "hob",
+   "orb",
+   "robe",
+   "throb"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d037",
+  "letters": [
+   "A",
+   "B",
+   "F",
+   "L",
+   "L",
+   "O",
+   "O",
+   "T"
+  ],
+  "answers": [
+   "football",
+   "ballot",
+   "float",
+   "taboo",
+   "fall"
+  ],
+  "bonus": [
+   "ball",
+   "blot",
+   "boa",
+   "boat",
+   "bolt",
+   "boo",
+   "boot",
+   "foal",
+   "fool",
+   "foot",
+   "loaf",
+   "lob",
+   "loft",
+   "tall",
+   "toll"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d038",
+  "letters": [
+   "A",
+   "A",
+   "L",
+   "N",
+   "R",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "natural",
+   "ultra",
+   "altar",
+   "lunar",
+   "aura"
+  ],
+  "bonus": [
+   "aural",
+   "ulna"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d039",
+  "letters": [
+   "E",
+   "O",
+   "P",
+   "P",
+   "R",
+   "R",
+   "T",
+   "Y"
+  ],
+  "answers": [
+   "property",
+   "report",
+   "proper",
+   "poetry",
+   "type"
+  ],
+  "bonus": [
+   "pep",
+   "pope",
+   "prey",
+   "pry",
+   "retry",
+   "trope"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d040",
+  "letters": [
+   "C",
+   "E",
+   "E",
+   "L",
+   "M",
+   "O",
+   "P",
+   "T"
+  ],
+  "answers": [
+   "complete",
+   "compete",
+   "temple",
+   "tempo",
+   "comet"
+  ],
+  "bonus": [
+   "come",
+   "compel",
+   "mole",
+   "motel",
+   "poem"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d041",
+  "letters": [
+   "D",
+   "E",
+   "I",
+   "L",
+   "N",
+   "O",
+   "V",
+   "V"
+  ],
+  "answers": [
+   "involved",
+   "involve",
+   "lived",
+   "novel",
+   "olive"
+  ],
+  "bonus": [
+   "evil",
+   "idle",
+   "idol",
+   "lid",
+   "lied",
+   "lien",
+   "line",
+   "lined",
+   "live",
+   "love",
+   "oiled",
+   "oven",
+   "veil",
+   "vein",
+   "vile",
+   "vine",
+   "voile"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d042",
+  "letters": [
+   "A",
+   "A",
+   "E",
+   "G",
+   "G",
+   "L",
+   "N",
+   "U"
+  ],
+  "answers": [
+   "language",
+   "gauge",
+   "gang",
+   "lung",
+   "glue"
+  ],
+  "bonus": [
+   "egg",
+   "gag",
+   "gnu",
+   "gun",
+   "lunge",
+   "ulna"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d043",
+  "letters": [
+   "A",
+   "C",
+   "E",
+   "I",
+   "L",
+   "R",
+   "T"
+  ],
+  "answers": [
+   "article",
+   "retail",
+   "trial",
+   "trail",
+   "litre"
+  ],
+  "bonus": [
+   "irate",
+   "lair",
+   "liar",
+   "liter",
+   "rail"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d044",
+  "letters": [
+   "A",
+   "E",
+   "H",
+   "P",
+   "P",
+   "R",
+   "S"
+  ],
+  "answers": [
+   "perhaps",
+   "phrase",
+   "paper",
+   "shape",
+   "phase"
+  ],
+  "bonus": [
+   "parse",
+   "pep",
+   "reaps",
+   "sharp",
+   "spar",
+   "spare",
+   "spear"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d045",
+  "letters": [
+   "C",
+   "E",
+   "E",
+   "I",
+   "L",
+   "N",
+   "O",
+   "T"
+  ],
+  "answers": [
+   "election",
+   "client",
+   "elite",
+   "niece",
+   "clone"
+  ],
+  "bonus": [
+   "inlet",
+   "lien",
+   "line"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d046",
+  "letters": [
+   "E",
+   "F",
+   "G",
+   "I",
+   "N",
+   "O",
+   "R"
+  ],
+  "answers": [
+   "foreign",
+   "region",
+   "finger",
+   "ignore",
+   "grief"
+  ],
+  "bonus": [
+   "feign",
+   "fig",
+   "fog",
+   "forge",
+   "frog",
+   "reign"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d047",
+  "letters": [
+   "A",
+   "C",
+   "E",
+   "E",
+   "I",
+   "N",
+   "R",
+   "S"
+  ],
+  "answers": [
+   "increase",
+   "screen",
+   "easier",
+   "scene",
+   "raise"
+  ],
+  "bonus": [
+   "arise",
+   "arsenic",
+   "careen",
+   "caries",
+   "casein",
+   "cease",
+   "cerise",
+   "crease",
+   "niece",
+   "reins",
+   "resin",
+   "rinse",
+   "risen",
+   "saner",
+   "scree",
+   "seen",
+   "snare",
+   "sneer"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d048",
+  "letters": [
+   "A",
+   "D",
+   "E",
+   "G",
+   "H",
+   "R",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "daughter",
+   "thread",
+   "hatred",
+   "death",
+   "heard"
+  ],
+  "bonus": [
+   "argue",
+   "draught",
+   "drug",
+   "dug",
+   "guard",
+   "head",
+   "herd",
+   "huge",
+   "urge",
+   "urged"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d049",
+  "letters": [
+   "A",
+   "G",
+   "I",
+   "N",
+   "R",
+   "S",
+   "T",
+   "T"
+  ],
+  "answers": [
+   "starting",
+   "transit",
+   "staring",
+   "artist",
+   "rating"
+  ],
+  "bonus": [
+   "grain",
+   "grant",
+   "grist",
+   "grit",
+   "stair",
+   "start",
+   "stint",
+   "strain",
+   "string"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d050",
+  "letters": [
+   "E",
+   "I",
+   "N",
+   "O",
+   "R",
+   "S",
+   "V"
+  ],
+  "answers": [
+   "version",
+   "senior",
+   "risen",
+   "resin",
+   "rinse"
+  ],
+  "bonus": [
+   "oven",
+   "reins",
+   "riven",
+   "vein",
+   "vine"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d051",
+  "letters": [
+   "B",
+   "E",
+   "L",
+   "O",
+   "W"
+  ],
+  "answers": [
+   "below",
+   "elbow",
+   "bowel",
+   "bowl",
+   "blow"
+  ],
+  "bonus": [
+   "bow",
+   "lob",
+   "lobe",
+   "web"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d052",
+  "letters": [
+   "E",
+   "I",
+   "I",
+   "M",
+   "N",
+   "R",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "minister",
+   "interim",
+   "insert",
+   "tries",
+   "merit"
+  ],
+  "bonus": [
+   "iris",
+   "miner",
+   "miser",
+   "reins",
+   "remit",
+   "resin",
+   "rinse",
+   "risen",
+   "timer",
+   "tires",
+   "trims"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d053",
+  "letters": [
+   "C",
+   "E",
+   "E",
+   "N",
+   "P",
+   "R",
+   "T"
+  ],
+  "answers": [
+   "percent",
+   "center",
+   "creep",
+   "pence",
+   "peer"
+  ],
+  "bonus": [
+   "crepe",
+   "preen"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d054",
+  "letters": [
+   "A",
+   "G",
+   "H",
+   "I",
+   "R",
+   "S",
+   "T",
+   "T"
+  ],
+  "answers": [
+   "straight",
+   "artist",
+   "right",
+   "start",
+   "tight"
+  ],
+  "bonus": [
+   "aright",
+   "gash",
+   "girth",
+   "grist",
+   "grit",
+   "stair"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d055",
+  "letters": [
+   "C",
+   "E",
+   "L",
+   "R",
+   "T",
+   "U",
+   "U"
+  ],
+  "answers": [
+   "culture",
+   "cruel",
+   "clue",
+   "cult",
+   "curl"
+  ],
+  "bonus": [
+   "cutler",
+   "ulcer"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d056",
+  "letters": [
+   "C",
+   "D",
+   "D",
+   "E",
+   "I",
+   "L",
+   "N",
+   "U"
+  ],
+  "answers": [
+   "included",
+   "include",
+   "induced",
+   "cuddle",
+   "uncle"
+  ],
+  "bonus": [
+   "clue",
+   "clued",
+   "dud",
+   "dude",
+   "idle",
+   "idled",
+   "lid",
+   "lied",
+   "lien",
+   "line",
+   "lined",
+   "lucid",
+   "undid"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d057",
+  "letters": [
+   "A",
+   "D",
+   "E",
+   "I",
+   "M",
+   "R",
+   "R"
+  ],
+  "answers": [
+   "married",
+   "admire",
+   "media",
+   "dream",
+   "armed"
+  ],
+  "bonus": [
+   "dam",
+   "dim",
+   "dime",
+   "dram",
+   "drier",
+   "mad",
+   "made",
+   "maid",
+   "mid",
+   "rider"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d058",
+  "letters": [
+   "C",
+   "E",
+   "E",
+   "P",
+   "R",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "respect",
+   "secret",
+   "peers",
+   "steep",
+   "creep"
+  ],
+  "bonus": [
+   "crepe",
+   "peer",
+   "pest",
+   "scree",
+   "spree",
+   "step"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d059",
+  "letters": [
+   "E",
+   "E",
+   "N",
+   "O",
+   "P",
+   "R",
+   "S",
+   "S"
+  ],
+  "answers": [
+   "response",
+   "sense",
+   "press",
+   "peers",
+   "roses"
+  ],
+  "bonus": [
+   "peer",
+   "posse",
+   "preen",
+   "seen",
+   "sneer",
+   "sons",
+   "spree"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d060",
+  "letters": [
+   "D",
+   "E",
+   "I",
+   "I",
+   "L",
+   "M",
+   "T"
+  ],
+  "answers": [
+   "limited",
+   "limit",
+   "timed",
+   "lied",
+   "mild"
+  ],
+  "bonus": [
+   "dim",
+   "dime",
+   "idle",
+   "lid",
+   "meld",
+   "mid",
+   "tilde",
+   "timid"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d061",
+  "letters": [
+   "E",
+   "K",
+   "N",
+   "O",
+   "R",
+   "T",
+   "W"
+  ],
+  "answers": [
+   "network",
+   "wrote",
+   "tower",
+   "token",
+   "town"
+  ],
+  "bonus": [
+   "knot",
+   "tow",
+   "two",
+   "wont"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d062",
+  "letters": [
+   "D",
+   "D",
+   "E",
+   "I",
+   "O",
+   "P",
+   "R",
+   "V"
+  ],
+  "answers": [
+   "provided",
+   "provide",
+   "period",
+   "proved",
+   "prove"
+  ],
+  "bonus": [
+   "dip",
+   "dope",
+   "dried",
+   "drip",
+   "drop",
+   "odd",
+   "odder",
+   "pored",
+   "pride",
+   "pried",
+   "prod",
+   "redid",
+   "viper"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d063",
+  "letters": [
+   "D",
+   "E",
+   "N",
+   "S",
+   "T",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "student",
+   "stunt",
+   "used",
+   "test",
+   "dust"
+  ],
+  "bonus": [
+   "dunes",
+   "nuts",
+   "stud",
+   "stun",
+   "sun"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d064",
+  "letters": [
+   "M",
+   "O",
+   "O",
+   "O",
+   "R",
+   "R",
+   "T",
+   "W"
+  ],
+  "answers": [
+   "tomorrow",
+   "motor",
+   "rotor",
+   "root",
+   "worm"
+  ],
+  "bonus": [
+   "moot",
+   "mow",
+   "tow",
+   "two",
+   "woo"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d065",
+  "letters": [
+   "A",
+   "C",
+   "G",
+   "H",
+   "I",
+   "N",
+   "T",
+   "W"
+  ],
+  "answers": [
+   "watching",
+   "acting",
+   "watch",
+   "witch",
+   "chant"
+  ],
+  "bonus": [
+   "caw",
+   "thaw",
+   "twang",
+   "twig",
+   "wag",
+   "wait",
+   "wan",
+   "want",
+   "winch"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d066",
+  "letters": [
+   "A",
+   "D",
+   "I",
+   "L",
+   "N",
+   "S"
+  ],
+  "answers": [
+   "island",
+   "snail",
+   "slain",
+   "said",
+   "laid"
+  ],
+  "bonus": [
+   "dial",
+   "lid",
+   "slid"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d067",
+  "letters": [
+   "E",
+   "E",
+   "P",
+   "R",
+   "R",
+   "S",
+   "S",
+   "U"
+  ],
+  "answers": [
+   "pressure",
+   "press",
+   "super",
+   "peers",
+   "purse"
+  ],
+  "bonus": [
+   "peer",
+   "puree",
+   "spree"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d068",
+  "letters": [
+   "A",
+   "A",
+   "C",
+   "G",
+   "I",
+   "M",
+   "N",
+   "P"
+  ],
+  "answers": [
+   "campaign",
+   "camping",
+   "magic",
+   "panic",
+   "pagan"
+  ],
+  "bonus": [
+   "caiman",
+   "camp",
+   "gap",
+   "mania",
+   "pang"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d069",
+  "letters": [
+   "D",
+   "E",
+   "E",
+   "I",
+   "P",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "despite",
+   "speed",
+   "spite",
+   "steep",
+   "step"
+  ],
+  "bonus": [
+   "deep",
+   "dip",
+   "pest",
+   "seed",
+   "spied",
+   "steed",
+   "tepid"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d070",
+  "letters": [
+   "A",
+   "B",
+   "D",
+   "H",
+   "N",
+   "S",
+   "U"
+  ],
+  "answers": [
+   "husband",
+   "hand",
+   "band",
+   "bush",
+   "dash"
+  ],
+  "bonus": [
+   "ban",
+   "bash",
+   "bud",
+   "bun",
+   "bus",
+   "dub",
+   "nab",
+   "nub",
+   "shun",
+   "sub",
+   "sun"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d071",
+  "letters": [
+   "A",
+   "D",
+   "E",
+   "G",
+   "I",
+   "L",
+   "N"
+  ],
+  "answers": [
+   "leading",
+   "dealing",
+   "ideal",
+   "alien",
+   "lined"
+  ],
+  "bonus": [
+   "agile",
+   "deign",
+   "dial",
+   "dig",
+   "gild",
+   "glad",
+   "glade",
+   "gland",
+   "glide",
+   "idle",
+   "laid",
+   "lid",
+   "lied",
+   "lien",
+   "line"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d072",
+  "letters": [
+   "E",
+   "I",
+   "O",
+   "P",
+   "R",
+   "S",
+   "U",
+   "V"
+  ],
+  "answers": [
+   "previous",
+   "super",
+   "prove",
+   "virus",
+   "purse"
+  ],
+  "bonus": [
+   "poise",
+   "spire",
+   "viper"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d073",
+  "letters": [
+   "C",
+   "D",
+   "E",
+   "I",
+   "N",
+   "O",
+   "R",
+   "S"
+  ],
+  "answers": [
+   "consider",
+   "senior",
+   "sonic",
+   "risen",
+   "resin"
+  ],
+  "bonus": [
+   "censor",
+   "cinder",
+   "coiner",
+   "corned",
+   "cosine",
+   "crone",
+   "reins",
+   "rinse",
+   "scion",
+   "scorn",
+   "snide"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d074",
+  "letters": [
+   "E",
+   "I",
+   "I",
+   "O",
+   "P",
+   "S",
+   "T",
+   "V"
+  ],
+  "answers": [
+   "positive",
+   "soviet",
+   "visit",
+   "spite",
+   "stove"
+  ],
+  "bonus": [
+   "pest",
+   "pesto",
+   "pivot",
+   "poise",
+   "step",
+   "vest",
+   "veto",
+   "vote"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d075",
+  "letters": [
+   "B",
+   "D",
+   "E",
+   "N",
+   "O",
+   "Y"
+  ],
+  "answers": [
+   "beyond",
+   "body",
+   "bond",
+   "bone",
+   "deny"
+  ],
+  "bonus": [
+   "bend",
+   "bony",
+   "boy",
+   "bye",
+   "ebony",
+   "obey"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d076",
+  "letters": [
+   "A",
+   "E",
+   "G",
+   "I",
+   "L",
+   "N",
+   "V"
+  ],
+  "answers": [
+   "leaving",
+   "given",
+   "alive",
+   "alien",
+   "vegan"
+  ],
+  "bonus": [
+   "agile",
+   "anvil",
+   "evil",
+   "gave",
+   "gavel",
+   "give",
+   "lien",
+   "line",
+   "live",
+   "naive",
+   "navel",
+   "vain",
+   "veil",
+   "vein",
+   "venal",
+   "vial",
+   "vile",
+   "vine"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d077",
+  "letters": [
+   "C",
+   "E",
+   "M",
+   "O",
+   "P",
+   "R",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "computer",
+   "compute",
+   "trump",
+   "tumor",
+   "tempo"
+  ],
+  "bonus": [
+   "come",
+   "comet",
+   "corp",
+   "coup",
+   "coupe",
+   "crop",
+   "croup",
+   "crumpet",
+   "emu",
+   "mute",
+   "poem",
+   "rum",
+   "trope"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d078",
+  "letters": [
+   "D",
+   "E",
+   "E",
+   "I",
+   "O",
+   "P",
+   "S"
+  ],
+  "answers": [
+   "episode",
+   "speed",
+   "posed",
+   "deep",
+   "seed"
+  ],
+  "bonus": [
+   "dip",
+   "dope",
+   "poise",
+   "spied"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d079",
+  "letters": [
+   "A",
+   "E",
+   "F",
+   "I",
+   "O",
+   "R",
+   "T",
+   "V"
+  ],
+  "answers": [
+   "favorite",
+   "favor",
+   "voter",
+   "five",
+   "vote"
+  ],
+  "bonus": [
+   "fair",
+   "irate",
+   "ovate",
+   "overt",
+   "rivet",
+   "veto"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d080",
+  "letters": [
+   "C",
+   "E",
+   "I",
+   "J",
+   "S",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "justice",
+   "juice",
+   "suite",
+   "suit",
+   "jets"
+  ],
+  "bonus": [
+   "jest",
+   "jet",
+   "jut"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d081",
+  "letters": [
+   "E",
+   "E",
+   "M",
+   "M",
+   "N",
+   "O",
+   "T",
+   "V"
+  ],
+  "answers": [
+   "movement",
+   "moment",
+   "venom",
+   "move",
+   "vote"
+  ],
+  "bonus": [
+   "memo",
+   "oven",
+   "veto"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d082",
+  "letters": [
+   "D",
+   "E",
+   "O",
+   "P",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "posted",
+   "depot",
+   "posed",
+   "step",
+   "dope"
+  ],
+  "bonus": [
+   "pest",
+   "pesto"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d083",
+  "letters": [
+   "A",
+   "E",
+   "F",
+   "S",
+   "T",
+   "Y"
+  ],
+  "answers": [
+   "safety",
+   "feast",
+   "yeast",
+   "easy",
+   "fast"
+  ],
+  "bonus": [
+   "safe"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d084",
+  "letters": [
+   "D",
+   "D",
+   "E",
+   "E",
+   "G",
+   "I",
+   "N",
+   "S"
+  ],
+  "answers": [
+   "designed",
+   "design",
+   "seeing",
+   "indeed",
+   "needs"
+  ],
+  "bonus": [
+   "deed",
+   "deign",
+   "dense",
+   "dig",
+   "edged",
+   "ended",
+   "genie",
+   "seed",
+   "seen",
+   "siege",
+   "snide"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d085",
+  "letters": [
+   "A",
+   "A",
+   "E",
+   "I",
+   "L",
+   "M",
+   "R",
+   "T"
+  ],
+  "answers": [
+   "material",
+   "retail",
+   "trial",
+   "email",
+   "trail"
+  ],
+  "bonus": [
+   "alarm",
+   "altar",
+   "irate",
+   "lair",
+   "liar",
+   "liter",
+   "litre",
+   "mail",
+   "merit",
+   "rail",
+   "realm",
+   "remit",
+   "tiara",
+   "timer"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d086",
+  "letters": [
+   "C",
+   "D",
+   "O",
+   "P",
+   "R",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "product",
+   "proud",
+   "drop",
+   "corp",
+   "crop"
+  ],
+  "bonus": [
+   "coup",
+   "croup",
+   "prod",
+   "trod"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d087",
+  "letters": [
+   "A",
+   "E",
+   "G",
+   "L",
+   "R",
+   "R",
+   "U"
+  ],
+  "answers": [
+   "regular",
+   "rural",
+   "argue",
+   "ruler",
+   "urge"
+  ],
+  "bonus": [
+   "glue",
+   "gruel"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d088",
+  "letters": [
+   "D",
+   "E",
+   "F",
+   "H",
+   "I",
+   "I",
+   "N",
+   "S"
+  ],
+  "answers": [
+   "finished",
+   "inside",
+   "finish",
+   "fish",
+   "hide"
+  ],
+  "bonus": [
+   "dish",
+   "hind",
+   "shed",
+   "shied",
+   "snide"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d089",
+  "letters": [
+   "A",
+   "C",
+   "H",
+   "I",
+   "L",
+   "P",
+   "S",
+   "Y"
+  ],
+  "answers": [
+   "physical",
+   "chips",
+   "clash",
+   "spicy",
+   "play"
+  ],
+  "bonus": [
+   "caliph",
+   "chip",
+   "palsy",
+   "pay",
+   "ply",
+   "spy",
+   "yap"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d090",
+  "letters": [
+   "A",
+   "A",
+   "C",
+   "H",
+   "O",
+   "P",
+   "P",
+   "R"
+  ],
+  "answers": [
+   "approach",
+   "porch",
+   "corp",
+   "crop",
+   "chop"
+  ],
+  "bonus": [
+   "carhop",
+   "poach"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d091",
+  "letters": [
+   "D",
+   "E",
+   "E",
+   "E",
+   "F",
+   "N",
+   "S"
+  ],
+  "answers": [
+   "defense",
+   "needs",
+   "dense",
+   "seen",
+   "fees"
+  ],
+  "bonus": [
+   "seed"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d092",
+  "letters": [
+   "A",
+   "E",
+   "G",
+   "I",
+   "L",
+   "N",
+   "N",
+   "R"
+  ],
+  "answers": [
+   "learning",
+   "earning",
+   "linear",
+   "inner",
+   "alien"
+  ],
+  "bonus": [
+   "agile",
+   "girl",
+   "grail",
+   "grain",
+   "inane",
+   "lair",
+   "liar",
+   "lien",
+   "line",
+   "linen",
+   "liner",
+   "nine",
+   "rail",
+   "reign"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d093",
+  "letters": [
+   "E",
+   "I",
+   "L",
+   "L",
+   "M",
+   "P",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "multiple",
+   "pull",
+   "mill",
+   "pill",
+   "lump"
+  ],
+  "bonus": [
+   "emu",
+   "ill",
+   "impel",
+   "limp",
+   "mule",
+   "mull",
+   "mute",
+   "plum",
+   "plume",
+   "tulip"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d094",
+  "letters": [
+   "A",
+   "A",
+   "I",
+   "L",
+   "N",
+   "S",
+   "S",
+   "Y"
+  ],
+  "answers": [
+   "analysis",
+   "snail",
+   "slain",
+   "salsa",
+   "sails"
+  ],
+  "bonus": [
+   "assail"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d095",
+  "letters": [
+   "A",
+   "E",
+   "G",
+   "I",
+   "K",
+   "N",
+   "P",
+   "S"
+  ],
+  "answers": [
+   "speaking",
+   "speak",
+   "snake",
+   "sneak",
+   "spike"
+  ],
+  "bonus": [
+   "gap",
+   "gape",
+   "page",
+   "pang",
+   "peak",
+   "peaks",
+   "peg",
+   "pine",
+   "pines",
+   "pink",
+   "sage",
+   "sank",
+   "sink",
+   "ski",
+   "skin",
+   "skip",
+   "snipe",
+   "spank",
+   "spine"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d096",
+  "letters": [
+   "D",
+   "E",
+   "O",
+   "P",
+   "P",
+   "S",
+   "S",
+   "U"
+  ],
+  "answers": [
+   "supposed",
+   "suppose",
+   "posed",
+   "used",
+   "pope"
+  ],
+  "bonus": [
+   "dope",
+   "pep",
+   "posse",
+   "soups",
+   "souse"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d097",
+  "letters": [
+   "C",
+   "D",
+   "E",
+   "L",
+   "O",
+   "S"
+  ],
+  "answers": [
+   "closed",
+   "close",
+   "lose",
+   "sold",
+   "sole"
+  ],
+  "bonus": [
+   "scold"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d098",
+  "letters": [
+   "C",
+   "D",
+   "E",
+   "I",
+   "L",
+   "R",
+   "T",
+   "Y"
+  ],
+  "answers": [
+   "directly",
+   "credit",
+   "direct",
+   "yield",
+   "lyric"
+  ],
+  "bonus": [
+   "deity",
+   "idle",
+   "lid",
+   "lied",
+   "liter",
+   "litre",
+   "tilde"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d099",
+  "letters": [
+   "D",
+   "G",
+   "I",
+   "I",
+   "N",
+   "R",
+   "V"
+  ],
+  "answers": [
+   "driving",
+   "riding",
+   "virgin",
+   "diving",
+   "grind"
+  ],
+  "bonus": [
+   "dig",
+   "grid",
+   "rigid"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d100",
+  "letters": [
+   "A",
+   "E",
+   "L",
+   "L",
+   "O",
+   "R",
+   "V"
+  ],
+  "answers": [
+   "overall",
+   "lover",
+   "love",
+   "roll",
+   "oval"
+  ],
+  "bonus": [
+   "valor"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d101",
+  "letters": [
+   "A",
+   "E",
+   "I",
+   "L",
+   "N",
+   "P",
+   "X"
+  ],
+  "answers": [
+   "explain",
+   "plain",
+   "alien",
+   "pixel",
+   "line"
+  ],
+  "bonus": [
+   "apex",
+   "axe",
+   "lax",
+   "lien",
+   "pine"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d102",
+  "letters": [
+   "D",
+   "G",
+   "H",
+   "I",
+   "L",
+   "N",
+   "O"
+  ],
+  "answers": [
+   "holding",
+   "doing",
+   "hold",
+   "idol",
+   "hind"
+  ],
+  "bonus": [
+   "dig",
+   "gild",
+   "lid",
+   "lingo"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d103",
+  "letters": [
+   "A",
+   "E",
+   "I",
+   "L",
+   "R",
+   "T",
+   "Y"
+  ],
+  "answers": [
+   "reality",
+   "retail",
+   "trial",
+   "trail",
+   "litre"
+  ],
+  "bonus": [
+   "irate",
+   "lair",
+   "liar",
+   "liter",
+   "rail"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d104",
+  "letters": [
+   "B",
+   "E",
+   "K",
+   "N",
+   "O",
+   "R"
+  ],
+  "answers": [
+   "broken",
+   "broke",
+   "borne",
+   "bone",
+   "bore"
+  ],
+  "bonus": [
+   "kerb",
+   "knob",
+   "orb",
+   "robe"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d105",
+  "letters": [
+   "D",
+   "E",
+   "I",
+   "L",
+   "V"
+  ],
+  "answers": [
+   "lived",
+   "live",
+   "evil",
+   "lied",
+   "idle"
+  ],
+  "bonus": [
+   "lid",
+   "veil",
+   "vile"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d106",
+  "letters": [
+   "A",
+   "I",
+   "M",
+   "P",
+   "R",
+   "R",
+   "Y"
+  ],
+  "answers": [
+   "primary",
+   "marry",
+   "parry",
+   "army",
+   "pray"
+  ],
+  "bonus": [
+   "pay",
+   "pry",
+   "yam",
+   "yap"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d107",
+  "letters": [
+   "E",
+   "O",
+   "P",
+   "P",
+   "R",
+   "S",
+   "U"
+  ],
+  "answers": [
+   "purpose",
+   "super",
+   "upper",
+   "purse",
+   "pope"
+  ],
+  "bonus": [
+   "pep"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d108",
+  "letters": [
+   "G",
+   "H",
+   "I",
+   "N",
+   "O",
+   "S",
+   "W"
+  ],
+  "answers": [
+   "showing",
+   "shown",
+   "wings",
+   "swing",
+   "show"
+  ],
+  "bonus": [
+   "snow",
+   "sow",
+   "sown",
+   "swig",
+   "wish"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d109",
+  "letters": [
+   "C",
+   "D",
+   "D",
+   "E",
+   "O",
+   "P",
+   "R",
+   "U"
+  ],
+  "answers": [
+   "produced",
+   "produce",
+   "proud",
+   "crude",
+   "drop"
+  ],
+  "bonus": [
+   "coped",
+   "corp",
+   "coup",
+   "coupe",
+   "crop",
+   "croup",
+   "dope",
+   "dud",
+   "dude",
+   "odd",
+   "odder",
+   "pored",
+   "prod",
+   "udder"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d110",
+  "letters": [
+   "E",
+   "E",
+   "G",
+   "I",
+   "N",
+   "N",
+   "V"
+  ],
+  "answers": [
+   "evening",
+   "engine",
+   "given",
+   "genie",
+   "give"
+  ],
+  "bonus": [
+   "nine",
+   "vein",
+   "vine"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d111",
+  "letters": [
+   "A",
+   "C",
+   "D",
+   "E",
+   "I",
+   "N",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "distance",
+   "instead",
+   "stance",
+   "ascent",
+   "stand"
+  ],
+  "bonus": [
+   "aside",
+   "casein",
+   "said",
+   "scant",
+   "scent",
+   "snide",
+   "staid",
+   "stead"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d112",
+  "letters": [
+   "A",
+   "E",
+   "G",
+   "I",
+   "N",
+   "R",
+   "W"
+  ],
+  "answers": [
+   "wearing",
+   "grain",
+   "reign",
+   "wager",
+   "grew"
+  ],
+  "bonus": [
+   "wag",
+   "wage",
+   "wan",
+   "wane",
+   "warn",
+   "wean"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d113",
+  "letters": [
+   "B",
+   "M",
+   "O",
+   "O",
+   "T",
+   "T"
+  ],
+  "answers": [
+   "bottom",
+   "motto",
+   "boom",
+   "boot",
+   "tomb"
+  ],
+  "bonus": [
+   "boo",
+   "mob",
+   "moot",
+   "toot"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d114",
+  "letters": [
+   "A",
+   "D",
+   "D",
+   "E",
+   "M",
+   "N"
+  ],
+  "answers": [
+   "demand",
+   "named",
+   "amend",
+   "made",
+   "dead"
+  ],
+  "bonus": [
+   "add",
+   "dad",
+   "dam",
+   "damn",
+   "mad",
+   "mend"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d115",
+  "letters": [
+   "E",
+   "E",
+   "G",
+   "I",
+   "K",
+   "N",
+   "P"
+  ],
+  "answers": [
+   "keeping",
+   "genie",
+   "keep",
+   "pink",
+   "pine"
+  ],
+  "bonus": [
+   "peek",
+   "peg"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d116",
+  "letters": [
+   "A",
+   "D",
+   "E",
+   "I",
+   "R",
+   "S"
+  ],
+  "answers": [
+   "raised",
+   "raise",
+   "aside",
+   "arise",
+   "raids"
+  ],
+  "bonus": [
+   "said"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d117",
+  "letters": [
+   "I",
+   "L",
+   "N",
+   "O",
+   "O",
+   "S",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "solution",
+   "tools",
+   "stool",
+   "soon",
+   "soul"
+  ],
+  "bonus": [
+   "nuts",
+   "onus",
+   "snout",
+   "soot",
+   "stun",
+   "suit",
+   "sun",
+   "unlit"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d118",
+  "letters": [
+   "E",
+   "H",
+   "N",
+   "O",
+   "R",
+   "S",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "southern",
+   "hunter",
+   "turns",
+   "nurse",
+   "shout"
+  ],
+  "bonus": [
+   "horns",
+   "nuts",
+   "onus",
+   "runs",
+   "rush",
+   "shorn",
+   "shun",
+   "shunt",
+   "shut",
+   "snout",
+   "stun",
+   "sun"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d119",
+  "letters": [
+   "D",
+   "E",
+   "O",
+   "P",
+   "P",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "stopped",
+   "posted",
+   "depot",
+   "posed",
+   "step"
+  ],
+  "bonus": [
+   "dope",
+   "pep",
+   "pest",
+   "pesto",
+   "pope"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d120",
+  "letters": [
+   "B",
+   "C",
+   "E",
+   "E",
+   "M",
+   "O",
+   "S"
+  ],
+  "answers": [
+   "becomes",
+   "become",
+   "comes",
+   "obese",
+   "come"
+  ],
+  "bonus": [
+   "cob",
+   "comb",
+   "mob",
+   "seem",
+   "sob"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d121",
+  "letters": [
+   "A",
+   "C",
+   "C",
+   "I",
+   "I",
+   "L",
+   "R",
+   "T"
+  ],
+  "answers": [
+   "critical",
+   "critic",
+   "trial",
+   "trail",
+   "rail"
+  ],
+  "bonus": [
+   "cacti",
+   "lair",
+   "liar"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d122",
+  "letters": [
+   "A",
+   "D",
+   "G",
+   "I",
+   "I",
+   "L",
+   "T"
+  ],
+  "answers": [
+   "digital",
+   "digit",
+   "tidal",
+   "glad",
+   "laid"
+  ],
+  "bonus": [
+   "dial",
+   "dig",
+   "gild",
+   "lid"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d123",
+  "letters": [
+   "A",
+   "A",
+   "E",
+   "E",
+   "P",
+   "R",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "separate",
+   "repeat",
+   "apart",
+   "spare",
+   "peers"
+  ],
+  "bonus": [
+   "parse",
+   "pasta",
+   "paste",
+   "peer",
+   "pest",
+   "reaps",
+   "spar",
+   "spear",
+   "spree",
+   "steep",
+   "step",
+   "strap",
+   "traps"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d124",
+  "letters": [
+   "A",
+   "C",
+   "E",
+   "F",
+   "R",
+   "S",
+   "U"
+  ],
+  "answers": [
+   "surface",
+   "cause",
+   "sauce",
+   "safer",
+   "scarf"
+  ],
+  "bonus": [
+   "cafe",
+   "face",
+   "farce",
+   "fuse",
+   "safe",
+   "surf"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d125",
+  "letters": [
+   "A",
+   "L",
+   "L",
+   "O",
+   "T",
+   "T",
+   "Y"
+  ],
+  "answers": [
+   "totally",
+   "total",
+   "loyal",
+   "tally",
+   "alloy"
+  ],
+  "bonus": [
+   "tall",
+   "toll"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d126",
+  "letters": [
+   "E",
+   "F",
+   "I",
+   "L",
+   "O",
+   "P",
+   "R"
+  ],
+  "answers": [
+   "profile",
+   "rifle",
+   "peril",
+   "flip",
+   "prof"
+  ],
+  "bonus": [
+   "flier",
+   "foil",
+   "plier"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d127",
+  "letters": [
+   "A",
+   "E",
+   "G",
+   "I",
+   "L",
+   "L",
+   "V"
+  ],
+  "answers": [
+   "village",
+   "alive",
+   "agile",
+   "give",
+   "live"
+  ],
+  "bonus": [
+   "evil",
+   "gave",
+   "gavel",
+   "gill",
+   "ill",
+   "veil",
+   "vial",
+   "vile"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d128",
+  "letters": [
+   "B",
+   "C",
+   "E",
+   "G",
+   "I",
+   "M",
+   "N",
+   "O"
+  ],
+  "answers": [
+   "becoming",
+   "combine",
+   "coming",
+   "income",
+   "bingo"
+  ],
+  "bonus": [
+   "beg",
+   "big",
+   "bin",
+   "binge",
+   "biome",
+   "bog",
+   "bone",
+   "cob",
+   "cog",
+   "comb",
+   "come",
+   "gob",
+   "mob",
+   "nib"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d129",
+  "letters": [
+   "E",
+   "G",
+   "I",
+   "L",
+   "L",
+   "N",
+   "S"
+  ],
+  "answers": [
+   "selling",
+   "single",
+   "line",
+   "sell",
+   "legs"
+  ],
+  "bonus": [
+   "gill",
+   "ill",
+   "lien",
+   "sill",
+   "sling"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d130",
+  "letters": [
+   "E",
+   "I",
+   "L",
+   "R",
+   "S",
+   "V"
+  ],
+  "answers": [
+   "silver",
+   "liver",
+   "live",
+   "evil",
+   "veil"
+  ],
+  "bonus": [
+   "vile",
+   "viler"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d131",
+  "letters": [
+   "A",
+   "E",
+   "I",
+   "M",
+   "N",
+   "R",
+   "S"
+  ],
+  "answers": [
+   "remains",
+   "remain",
+   "means",
+   "raise",
+   "arise"
+  ],
+  "bonus": [
+   "miner",
+   "miser",
+   "reins",
+   "resin",
+   "rinse",
+   "risen",
+   "saner",
+   "snare"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d132",
+  "letters": [
+   "A",
+   "E",
+   "L",
+   "L",
+   "M",
+   "R",
+   "S"
+  ],
+  "answers": [
+   "smaller",
+   "small",
+   "smell",
+   "meals",
+   "realm"
+  ],
+  "bonus": [
+   "mall",
+   "sell"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d133",
+  "letters": [
+   "E",
+   "I",
+   "M",
+   "O",
+   "P",
+   "R",
+   "V"
+  ],
+  "answers": [
+   "improve",
+   "movie",
+   "prime",
+   "prove",
+   "move"
+  ],
+  "bonus": [
+   "mover",
+   "poem",
+   "viper"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d134",
+  "letters": [
+   "A",
+   "E",
+   "E",
+   "G",
+   "I",
+   "N",
+   "T",
+   "V"
+  ],
+  "answers": [
+   "negative",
+   "vintage",
+   "eating",
+   "native",
+   "given"
+  ],
+  "bonus": [
+   "avenge",
+   "gave",
+   "genie",
+   "give",
+   "naive",
+   "vain",
+   "vegan",
+   "vein",
+   "vine"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d135",
+  "letters": [
+   "B",
+   "E",
+   "L",
+   "O",
+   "R",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "trouble",
+   "butler",
+   "brute",
+   "bout",
+   "bolt"
+  ],
+  "bonus": [
+   "blot",
+   "blur",
+   "blurt",
+   "bore",
+   "boule",
+   "lob",
+   "lobe",
+   "orb",
+   "rebut",
+   "robe",
+   "rub"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d136",
+  "letters": [
+   "A",
+   "E",
+   "E",
+   "N",
+   "R",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "eastern",
+   "nearest",
+   "senate",
+   "teens",
+   "tense"
+  ],
+  "bonus": [
+   "astern",
+   "saner",
+   "seen",
+   "snare",
+   "sneer"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d137",
+  "letters": [
+   "C",
+   "D",
+   "E",
+   "O",
+   "P",
+   "R",
+   "U"
+  ],
+  "answers": [
+   "produce",
+   "proud",
+   "crude",
+   "drop",
+   "corp"
+  ],
+  "bonus": [
+   "coped",
+   "coup",
+   "coupe",
+   "crop",
+   "croup",
+   "dope",
+   "pored",
+   "prod"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d138",
+  "letters": [
+   "B",
+   "I",
+   "L",
+   "O",
+   "P",
+   "S",
+   "S",
+   "Y"
+  ],
+  "answers": [
+   "possibly",
+   "bliss",
+   "boss",
+   "piss",
+   "boil"
+  ],
+  "bonus": [
+   "bossy",
+   "boy",
+   "lob",
+   "ploy",
+   "ply",
+   "posy",
+   "slob",
+   "slops",
+   "sob",
+   "spy"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d139",
+  "letters": [
+   "A",
+   "E",
+   "I",
+   "L",
+   "V"
+  ],
+  "answers": [
+   "alive",
+   "live",
+   "evil",
+   "veil",
+   "vile"
+  ],
+  "bonus": [
+   "vial"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d140",
+  "letters": [
+   "C",
+   "E",
+   "E",
+   "H",
+   "I",
+   "L",
+   "V"
+  ],
+  "answers": [
+   "vehicle",
+   "live",
+   "evil",
+   "veil",
+   "vile"
+  ],
+  "bonus": [
+   "chive",
+   "hive"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d141",
+  "letters": [
+   "E",
+   "L",
+   "M",
+   "O",
+   "U",
+   "V"
+  ],
+  "answers": [
+   "volume",
+   "love",
+   "move",
+   "mole",
+   "mule"
+  ],
+  "bonus": [
+   "emu",
+   "velum"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d142",
+  "letters": [
+   "A",
+   "C",
+   "I",
+   "I",
+   "L",
+   "M",
+   "N",
+   "R"
+  ],
+  "answers": [
+   "criminal",
+   "claim",
+   "mail",
+   "rail",
+   "liar"
+  ],
+  "bonus": [
+   "lair"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d143",
+  "letters": [
+   "A",
+   "C",
+   "L",
+   "L",
+   "R",
+   "T",
+   "U",
+   "U"
+  ],
+  "answers": [
+   "cultural",
+   "ultra",
+   "tall",
+   "cult",
+   "curl"
+  ],
+  "bonus": [
+   "cull"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d144",
+  "letters": [
+   "G",
+   "H",
+   "I",
+   "L",
+   "L",
+   "S",
+   "T",
+   "Y"
+  ],
+  "answers": [
+   "slightly",
+   "slight",
+   "silly",
+   "hill",
+   "lily"
+  ],
+  "bonus": [
+   "gill",
+   "hilly",
+   "ill",
+   "sill",
+   "silty"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d145",
+  "letters": [
+   "E",
+   "G",
+   "G",
+   "S",
+   "S",
+   "T",
+   "U"
+  ],
+  "answers": [
+   "suggest",
+   "guess",
+   "guest",
+   "eggs",
+   "guts"
+  ],
+  "bonus": [
+   "egg",
+   "gust"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d146",
+  "letters": [
+   "E",
+   "I",
+   "P",
+   "R",
+   "R",
+   "S",
+   "S",
+   "U"
+  ],
+  "answers": [
+   "surprise",
+   "issue",
+   "press",
+   "super",
+   "purse"
+  ],
+  "bonus": [
+   "piss",
+   "riser",
+   "spire"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d147",
+  "letters": [
+   "C",
+   "E",
+   "E",
+   "I",
+   "L",
+   "N",
+   "O",
+   "V"
+  ],
+  "answers": [
+   "violence",
+   "novel",
+   "olive",
+   "niece",
+   "clone"
+  ],
+  "bonus": [
+   "clove",
+   "cloven",
+   "coven",
+   "evil",
+   "lien",
+   "line",
+   "live",
+   "love",
+   "oven",
+   "veil",
+   "vein",
+   "vile",
+   "vine",
+   "voile"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d148",
+  "letters": [
+   "A",
+   "B",
+   "E",
+   "G",
+   "I",
+   "K",
+   "N",
+   "R"
+  ],
+  "answers": [
+   "breaking",
+   "bearing",
+   "banker",
+   "bring",
+   "break"
+  ],
+  "bonus": [
+   "bag",
+   "ban",
+   "bang",
+   "bank",
+   "barge",
+   "bark",
+   "barn",
+   "bean",
+   "beg",
+   "began",
+   "big",
+   "bike",
+   "bin",
+   "binge",
+   "brag",
+   "brain",
+   "brake",
+   "bran",
+   "brine",
+   "brink",
+   "grab",
+   "grain",
+   "kerb",
+   "nab",
+   "nib",
+   "rank",
+   "reign"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d149",
+  "letters": [
+   "A",
+   "A",
+   "E",
+   "G",
+   "I",
+   "M",
+   "N",
+   "Z"
+  ],
+  "answers": [
+   "magazine",
+   "amazing",
+   "manage",
+   "image",
+   "mania"
+  ],
+  "bonus": [
+   "anemia",
+   "gaze",
+   "maize",
+   "maze",
+   "zag"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d150",
+  "letters": [
+   "A",
+   "D",
+   "E",
+   "E",
+   "P",
+   "P",
+   "R",
+   "R"
+  ],
+  "answers": [
+   "prepared",
+   "prepare",
+   "reader",
+   "paper",
+   "deep"
+  ],
+  "bonus": [
+   "drape",
+   "padre",
+   "peer",
+   "pep"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d151",
+  "letters": [
+   "E",
+   "G",
+   "I",
+   "I",
+   "L",
+   "N",
+   "O",
+   "R"
+  ],
+  "answers": [
+   "religion",
+   "longer",
+   "region",
+   "origin",
+   "ignore"
+  ],
+  "bonus": [
+   "girl",
+   "lien",
+   "line",
+   "liner",
+   "lingo",
+   "reign"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d152",
+  "letters": [
+   "A",
+   "E",
+   "G",
+   "R",
+   "S",
+   "T",
+   "T",
+   "Y"
+  ],
+  "answers": [
+   "strategy",
+   "target",
+   "treaty",
+   "state",
+   "start"
+  ],
+  "bonus": [
+   "easy",
+   "gay",
+   "gray",
+   "ratty",
+   "sage",
+   "stage",
+   "taste",
+   "tasty",
+   "test",
+   "testy",
+   "tryst",
+   "yeast"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d153",
+  "letters": [
+   "C",
+   "D",
+   "E",
+   "E",
+   "I",
+   "I",
+   "M",
+   "N"
+  ],
+  "answers": [
+   "medicine",
+   "niece",
+   "denim",
+   "medic",
+   "mind"
+  ],
+  "bonus": [
+   "dim",
+   "dime",
+   "mend",
+   "mid"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d154",
+  "letters": [
+   "A",
+   "C",
+   "E",
+   "L",
+   "N",
+   "R",
+   "U"
+  ],
+  "answers": [
+   "nuclear",
+   "uncle",
+   "cruel",
+   "lunar",
+   "clue"
+  ],
+  "bonus": [
+   "curl",
+   "ulcer",
+   "ulna"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d155",
+  "letters": [
+   "C",
+   "E",
+   "E",
+   "E",
+   "N",
+   "P",
+   "R",
+   "S"
+  ],
+  "answers": [
+   "presence",
+   "screen",
+   "scene",
+   "peers",
+   "creep"
+  ],
+  "bonus": [
+   "crepe",
+   "peer",
+   "pence",
+   "preen",
+   "scree",
+   "seen",
+   "sneer",
+   "spree"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d156",
+  "letters": [
+   "C",
+   "E",
+   "H",
+   "L",
+   "O",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "clothes",
+   "closet",
+   "close",
+   "stole",
+   "lose"
+  ],
+  "bonus": [
+   "sole"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d157",
+  "letters": [
+   "C",
+   "C",
+   "E",
+   "E",
+   "I",
+   "L",
+   "R",
+   "T"
+  ],
+  "answers": [
+   "electric",
+   "circle",
+   "elite",
+   "litre",
+   "liter"
+  ],
+  "bonus": [
+   "circlet"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d158",
+  "letters": [
+   "E",
+   "E",
+   "I",
+   "L",
+   "N",
+   "R",
+   "T",
+   "Y"
+  ],
+  "answers": [
+   "entirely",
+   "entry",
+   "elite",
+   "liner",
+   "litre"
+  ],
+  "bonus": [
+   "eye",
+   "inlet",
+   "leery",
+   "lien",
+   "line",
+   "liter"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d159",
+  "letters": [
+   "A",
+   "E",
+   "F",
+   "I",
+   "L",
+   "R",
+   "U"
+  ],
+  "answers": [
+   "failure",
+   "rifle",
+   "flare",
+   "flair",
+   "fair"
+  ],
+  "bonus": [
+   "feral",
+   "flier",
+   "frail",
+   "lair",
+   "liar",
+   "rail"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d160",
+  "letters": [
+   "A",
+   "E",
+   "F",
+   "I",
+   "L",
+   "S",
+   "T",
+   "V"
+  ],
+  "answers": [
+   "festival",
+   "alive",
+   "false",
+   "vital",
+   "feast"
+  ],
+  "bonus": [
+   "evil",
+   "fast",
+   "fist",
+   "five",
+   "islet",
+   "live",
+   "safe",
+   "self",
+   "sift",
+   "stave",
+   "vast",
+   "veil",
+   "vest",
+   "vial",
+   "vile",
+   "visa",
+   "vista"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d161",
+  "letters": [
+   "A",
+   "E",
+   "G",
+   "I",
+   "L",
+   "N",
+   "O",
+   "R"
+  ],
+  "answers": [
+   "regional",
+   "longer",
+   "region",
+   "ignore",
+   "linear"
+  ],
+  "bonus": [
+   "agile",
+   "alien",
+   "alone",
+   "along",
+   "gaol",
+   "girl",
+   "goal",
+   "grail",
+   "grain",
+   "lair",
+   "liar",
+   "lien",
+   "line",
+   "liner",
+   "lingo",
+   "rail",
+   "reign"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d162",
+  "letters": [
+   "A",
+   "C",
+   "E",
+   "G",
+   "H",
+   "I",
+   "N",
+   "T"
+  ],
+  "answers": [
+   "teaching",
+   "cheating",
+   "heating",
+   "eating",
+   "acting"
+  ],
+  "bonus": [
+   "chant"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d163",
+  "letters": [
+   "A",
+   "E",
+   "F",
+   "N",
+   "R",
+   "R",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "transfer",
+   "faster",
+   "safer",
+   "feast",
+   "fast"
+  ],
+  "bonus": [
+   "astern",
+   "fan",
+   "rafts",
+   "safe",
+   "saner",
+   "snare"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d164",
+  "letters": [
+   "A",
+   "C",
+   "D",
+   "E",
+   "H",
+   "T",
+   "W"
+  ],
+  "answers": [
+   "watched",
+   "death",
+   "watch",
+   "wheat",
+   "head"
+  ],
+  "bonus": [
+   "caw",
+   "chew",
+   "thaw",
+   "wad"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d165",
+  "letters": [
+   "A",
+   "E",
+   "E",
+   "H",
+   "N",
+   "R",
+   "W",
+   "Y"
+  ],
+  "answers": [
+   "anywhere",
+   "newer",
+   "renew",
+   "weary",
+   "yeah"
+  ],
+  "bonus": [
+   "eye",
+   "hyena",
+   "wan",
+   "wane",
+   "warn",
+   "wary",
+   "way",
+   "wean",
+   "wry",
+   "yarn",
+   "yaw",
+   "yawn",
+   "yearn",
+   "yew"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d166",
+  "letters": [
+   "D",
+   "G",
+   "I",
+   "I",
+   "K",
+   "N",
+   "N",
+   "R"
+  ],
+  "answers": [
+   "drinking",
+   "riding",
+   "dining",
+   "drink",
+   "grind"
+  ],
+  "bonus": [
+   "dig",
+   "grid",
+   "kid",
+   "kind",
+   "rigid"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d167",
+  "letters": [
+   "E",
+   "I",
+   "M",
+   "O",
+   "P",
+   "R",
+   "S"
+  ],
+  "answers": [
+   "promise",
+   "prime",
+   "sperm",
+   "prism",
+   "poem"
+  ],
+  "bonus": [
+   "miser",
+   "poise",
+   "spire"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d168",
+  "letters": [
+   "A",
+   "C",
+   "E",
+   "H",
+   "P",
+   "R",
+   "S",
+   "U"
+  ],
+  "answers": [
+   "purchase",
+   "phrase",
+   "cause",
+   "super",
+   "shape"
+  ],
+  "bonus": [
+   "carpus",
+   "crush",
+   "cusp",
+   "parse",
+   "pause",
+   "phase",
+   "purse",
+   "push",
+   "reaps",
+   "rush",
+   "sauce",
+   "scrap",
+   "sharp",
+   "spar",
+   "spare",
+   "spear"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d169",
+  "letters": [
+   "D",
+   "E",
+   "G",
+   "I",
+   "N",
+   "N",
+   "P",
+   "S"
+  ],
+  "answers": [
+   "spending",
+   "sending",
+   "pending",
+   "design",
+   "ending"
+  ],
+  "bonus": [
+   "deign",
+   "dig",
+   "dip",
+   "nine",
+   "peg",
+   "pine",
+   "pines",
+   "snide",
+   "snipe",
+   "spied",
+   "spine"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d170",
+  "letters": [
+   "B",
+   "E",
+   "E",
+   "I",
+   "L",
+   "R",
+   "R",
+   "T"
+  ],
+  "answers": [
+   "terrible",
+   "retire",
+   "elite",
+   "tribe",
+   "litre"
+  ],
+  "bonus": [
+   "belie",
+   "liter"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d171",
+  "letters": [
+   "D",
+   "E",
+   "F",
+   "I",
+   "L",
+   "L"
+  ],
+  "answers": [
+   "filled",
+   "field",
+   "filed",
+   "fell",
+   "fill"
+  ],
+  "bonus": [
+   "dell",
+   "idle",
+   "ill",
+   "lid",
+   "lied"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d172",
+  "letters": [
+   "D",
+   "D",
+   "E",
+   "E",
+   "I",
+   "N",
+   "N",
+   "T"
+  ],
+  "answers": [
+   "intended",
+   "indeed",
+   "intend",
+   "ended",
+   "nine"
+  ],
+  "bonus": [
+   "deed"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d173",
+  "letters": [
+   "A",
+   "B",
+   "E",
+   "H",
+   "I",
+   "O",
+   "R",
+   "V"
+  ],
+  "answers": [
+   "behavior",
+   "above",
+   "brave",
+   "bravo",
+   "vibe"
+  ],
+  "bonus": [
+   "boa",
+   "boar",
+   "bore",
+   "herb",
+   "hive",
+   "hob",
+   "orb",
+   "robe",
+   "verb"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d174",
+  "letters": [
+   "C",
+   "D",
+   "E",
+   "I",
+   "M",
+   "O",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "domestic",
+   "modest",
+   "comes",
+   "midst",
+   "comet"
+  ],
+  "bonus": [
+   "come",
+   "dim",
+   "dime",
+   "medic",
+   "mid",
+   "timed"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d175",
+  "letters": [
+   "E",
+   "H",
+   "L",
+   "N",
+   "O",
+   "S",
+   "T",
+   "Y"
+  ],
+  "answers": [
+   "honestly",
+   "stolen",
+   "style",
+   "honey",
+   "stole"
+  ],
+  "bonus": [
+   "holy",
+   "lose",
+   "nosey",
+   "sole",
+   "stony"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d176",
+  "letters": [
+   "D",
+   "E",
+   "I",
+   "L",
+   "S",
+   "T"
+  ],
+  "answers": [
+   "listed",
+   "slide",
+   "lied",
+   "idle",
+   "slid"
+  ],
+  "bonus": [
+   "islet",
+   "lid",
+   "tilde"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d177",
+  "letters": [
+   "D",
+   "D",
+   "E",
+   "L",
+   "N",
+   "S",
+   "U",
+   "Y"
+  ],
+  "answers": [
+   "suddenly",
+   "sudden",
+   "used",
+   "dude",
+   "deny"
+  ],
+  "bonus": [
+   "dud",
+   "duly",
+   "dunes",
+   "sun"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d178",
+  "letters": [
+   "E",
+   "E",
+   "M",
+   "P",
+   "R",
+   "S",
+   "U"
+  ],
+  "answers": [
+   "supreme",
+   "resume",
+   "super",
+   "peers",
+   "purse"
+  ],
+  "bonus": [
+   "emu",
+   "peer",
+   "puree",
+   "rum",
+   "seem",
+   "serum",
+   "sperm",
+   "spree"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d179",
+  "letters": [
+   "E",
+   "G",
+   "N",
+   "O",
+   "R",
+   "U",
+   "Y"
+  ],
+  "answers": [
+   "younger",
+   "young",
+   "rogue",
+   "rouge",
+   "urge"
+  ],
+  "bonus": [
+   "gnu",
+   "gun",
+   "guy",
+   "rung"
+  ],
+  "xp": 30,
+  "hints": 2
+ },
+ {
+  "id": "d180",
+  "letters": [
+   "B",
+   "C",
+   "D",
+   "E",
+   "I",
+   "M",
+   "N",
+   "O"
+  ],
+  "answers": [
+   "combined",
+   "combine",
+   "income",
+   "demon",
+   "denim"
+  ],
+  "bonus": [
+   "bend",
+   "bin",
+   "bind",
+   "biome",
+   "bodice",
+   "bond",
+   "bone",
+   "cob",
+   "comb",
+   "come",
+   "dim",
+   "dime",
+   "medic",
+   "mend",
+   "mid",
+   "mind",
+   "mob",
+   "nib"
+  ],
+  "xp": 30,
+  "hints": 2
+ }
+]

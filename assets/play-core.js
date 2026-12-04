@@ -71,7 +71,12 @@
       clash: { best: 0, rounds: 0, correct: 0, asked: 0,
                levelsDone: [], bestByLevel: {}, timeUsedBest: {} },
       // daily + retention
-      daily: { done: {}, streak: 0, longest: 0, lastDay: null },
+      daily: { done: {}, streak: 0, longest: 0, lastDay: null,
+               // Per-game personal bests for the DAILY, keyed YYYY-MM-DD.
+               // Kept apart from the campaign's per-level bests on purpose: the
+               // daily draws from a different deck, so a score there says
+               // nothing about campaign progress.
+               best: { connect: {}, detective: {}, clash: {} } },
       achievements: {},
       totals: { games: 0, daysPlayed: 0, xpEarned: 0, xpFromReplay: 0 },
       // words the player has found at least once, across every game - the
@@ -149,6 +154,20 @@
     b.clash.timeUsedBest = strNumMap(cl.timeUsedBest, 0, 100000, 400);
 
     var dl = raw.daily || {};
+    // v2 already shipped without daily bests; adopt them forward rather than
+    // discarding anything. A missing branch is created empty, never null.
+    b.daily.best = b.daily.best || {};
+    ['connect', 'detective', 'clash'].forEach(function (g) {
+      var src = (dl.best && dl.best[g]) || {};
+      var out = {};
+      Object.keys(src).slice(-180).forEach(function (k) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k)) {
+          var v = num(src[k], 0, 100000, 0);
+          if (v > 0) out[k] = v;
+        }
+      });
+      b.daily.best[g] = out;
+    });
     b.daily.streak = num(dl.streak, 0, 100000, 0);
     b.daily.longest = num(dl.longest, 0, 100000, 0);
     b.daily.lastDay = /^\d{4}-\d{2}-\d{2}$/.test(dl.lastDay || '') ? dl.lastDay : null;
@@ -182,11 +201,20 @@
     // vocab is a set of discovered words. It is capped, not unbounded: a
     // player who plays for years must not eventually blow the 5 MB localStorage
     // quota and lose everything else.
+    //
+    // The VALUE is the day the word was found, because the profile's shelf is
+    // sorted and filtered by it. An earlier sanitise() rewrote every entry to
+    // 1, which silently threw that away on every load - the shelf then showed
+    // nothing at all and the "new this week" count was always zero. Saves from
+    // before the change hold a bare 1 and are kept as "known, date unknown".
     if (raw.vocab && typeof raw.vocab === 'object') {
       var keys = Object.keys(raw.vocab).slice(0, 20000);
       for (var vi = 0; vi < keys.length; vi++) {
         var vk = keys[vi];
-        if (/^[a-z]{3,15}$/.test(vk)) b.vocab[vk] = 1;
+        if (!/^[a-z]{3,15}$/.test(vk)) continue;
+        var vv = raw.vocab[vk];
+        b.vocab[vk] = (typeof vv === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(vv))
+          ? vv : 1;
       }
     }
     return b;
@@ -397,6 +425,31 @@
   }
 
   // Record a per-level best score, returning true when it is a new best.
+  /* A personal best for one day's daily. Returns true when it beat the previous
+   * best for that day. Only 180 days are kept per game, so the record cannot
+   * grow without bound on a device that is played for years. */
+  function recordDailyBest(game, day, score) {
+    load();
+    if (!state.daily.best) state.daily.best = {};
+    if (!state.daily.best[game]) state.daily.best[game] = {};
+    var bag = state.daily.best[game];
+    var prev = num(bag[day], 0, 100000, 0);
+    if (score > prev) {
+      bag[day] = Math.round(score);
+      var keys = Object.keys(bag).sort();
+      while (keys.length > 180) delete bag[keys.shift()];
+      save();
+      return true;
+    }
+    return false;
+  }
+
+  function dailyBest(game, day) {
+    load();
+    var bag = (state.daily.best && state.daily.best[game]) || {};
+    return num(bag[day || dayKey()], 0, 100000, 0);
+  }
+
   function recordBest(game, levelId, score, key) {
     load();
     var bag = state[game];
@@ -419,7 +472,11 @@
     var w = String(word).toLowerCase();
     if (!/^[a-z]{3,15}$/.test(w)) return false;
     if (state.vocab[w]) return false;
-    state.vocab[w] = 1;
+    // The stored value is the day it was discovered, not a bare flag. A flag
+    // cannot tell a player what they learned this week, and "what did I learn
+    // this week" is the question a collection has to answer to be worth
+    // opening twice. Older saves hold 1; both shapes read as "known".
+    state.vocab[w] = dayKey();
     save();
     return true;
   }
@@ -427,6 +484,58 @@
   function vocabCount() {
     load();
     return Object.keys(state.vocab || {}).length;
+  }
+
+  /* ------------------------------------------------------- the collection -- */
+  /*
+   * A COLLECTION, NOT A SCOREBOARD.
+   *
+   * The profile already showed "N words discovered", which is a number and
+   * nothing else: it never told the player what they had found or what was
+   * still out there, so there was no reason to come back and look at it. This
+   * gives the same data a shape - bands by how many words are known, the most
+   * recent finds, and where the next band starts.
+   *
+   * The bands are deliberately gentle (25 apart early, then wider). The
+   * research on daily-puzzle retention is that a goal must feel close; a
+   * collection that opens at "find 1,000 words" reads as a wall.
+   */
+  var BANDS = [25, 50, 100, 175, 275, 400, 550, 750, 1000, 1500, 2000, 3000];
+
+  function collection() {
+    load();
+    var words = Object.keys(state.vocab || {});
+    var known = words.length;
+    var next = null, prev = 0;
+    for (var i = 0; i < BANDS.length; i++) {
+      if (known < BANDS[i]) { next = BANDS[i]; break; }
+      prev = BANDS[i];
+    }
+    // Recently discovered, newest first. The day key makes this cheap: string
+    // compare on ISO dates is chronological.
+    var recent = words
+      .filter(function (w) { var v = state.vocab[w]; return typeof v === 'string'; })
+      .sort(function (a, b) {
+        var av = state.vocab[a], bv = state.vocab[b];
+        return av < bv ? 1 : av > bv ? -1 : a < b ? -1 : 1;
+      })
+      .slice(0, 18);
+    var today = dayKey();
+    var thisWeek = words.filter(function (w) {
+      var v = state.vocab[w];
+      if (typeof v !== 'string') return false;
+      return daysBetween(v, today) <= 7;
+    }).length;
+    return {
+      known: known,
+      band: { from: prev, to: next, progress: next ? (known - prev) / (next - prev) : 1 },
+      recent: recent,
+      thisWeek: thisWeek,
+      // Everything the site can teach. Used for the "of N" framing, which is
+      // honest: it is the size of the word list, not an invented total.
+      of: (typeof window !== 'undefined' && window.BRYME_PLAY_DATA
+           && window.BRYME_PLAY_DATA.words) ? window.BRYME_PLAY_DATA.words.length : 0,
+    };
   }
 
   /* ------------------------------------------------------------- daily ---- */
@@ -520,6 +629,106 @@
     load();
     state.achievements[name] = value ? Date.now() : 0;
     save();
+  }
+
+  /* ------------------------------------------------------------- momentum -- */
+  /*
+   * WHY THERE IS A COMBO.
+   *
+   * The research on word games says the same thing from three directions:
+   * Wordle's pull is one board and a streak, 7 Little Words' pull is a
+   * deduction cascade (each answer makes the next easier), and quiz games that
+   * punish a mistake lose players ("made for you to lose"). What all three have
+   * in common is MOMENTUM: solving makes the next solve feel closer.
+   *
+   * A combo is the cheapest honest way to build that. It is not a timer, it
+   * does not decay while the player is reading a result, and it never takes
+   * anything away - it only changes how a solve is celebrated and how much of a
+   * bonus it pays. Missing a word breaks it, which is the whole point: the
+   * player has something to protect.
+   *
+   * The multiplier caps at 2x, because an uncapped combo turns a long session
+   * into an XP printer and makes a single break feel like the session is over.
+   */
+  var COMBO_CAP = 8;         // 8 in a row is the top step...
+  var COMBO_MULT = [1, 1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2];
+
+  function comboMultiplier(steps) {
+    var i = Math.max(0, Math.min(COMBO_CAP, steps | 0));
+    return COMBO_MULT[i];
+  }
+
+  /* A per-page momentum tracker. One instance per game.
+   *
+   * It is deliberately NOT persisted: a combo is about this sitting, and
+   * storing it would either freeze a session's best forever or make a returning
+   * player feel they had lost something overnight. The persistent versions of
+   * the same feeling are the daily streak and the personal bests, which already
+   * exist.
+   */
+  function momentum() {
+    var chain = 0;         // consecutive hits
+    var best = 0;          // best chain this page load
+    var hits = 0;          // total hits this page load
+    var misses = 0;
+
+    return {
+      hit: function () {
+        chain += 1;
+        hits += 1;
+        if (chain > best) best = chain;
+        return {
+          chain: chain,
+          best: best,
+          mult: comboMultiplier(chain),
+          // The "call it" thresholds. Announcing every step is noise; these
+          // three are where the multiplier visibly changes.
+          tier: chain === 3 ? 1 : chain === 5 ? 2 : chain >= 8 ? 3 : 0,
+        };
+      },
+      miss: function () {
+        var lost = chain;
+        chain = 0;
+        misses += 1;
+        return { lost: lost, mult: 1 };
+      },
+      chain: function () { return chain; },
+      best: function () { return best; },
+      stats: function () {
+        return { hits: hits, misses: misses, best: best, chain: chain };
+      },
+      reset: function () { chain = 0; best = 0; hits = 0; misses = 0; },
+    };
+  }
+
+  /* --------------------------------------------------------- session goal -- */
+  /*
+   * A SESSION GOAL, NOT A DAILY-LOGIN BONUS.
+   *
+   * Research on daily puzzles is blunt that "play 3 days in a row for 50 coins"
+   * reads as a contract, and that a streak rewards consistency you already have
+   * rather than creating a first visit. What does pull a session longer is a
+   * goal that is visible, close, and finishes when it finishes - no clock, no
+   * expiry, nothing lost by walking away.
+   *
+   * So this is a per-session target the player can see and clear: "finish 6
+   * rounds". It resets when it is met, so the next session starts with a fresh
+   * one. It is not persisted, so closing the tab costs nothing.
+   */
+  function session(goal) {
+    var target = Math.max(1, goal | 0) || 5;
+    var done = 0;
+    var bestChain = 0;
+    return {
+      add: function (n) {
+        done += Math.max(1, n | 0);
+        var met = done >= target;
+        if (met) done = 0;      // immediately re-armed for the next push
+        return { done: done, target: target, met: met };
+      },
+      get: function () { return { done: done, target: target }; },
+      noteChain: function (c) { if (c > bestChain) bestChain = c; return bestChain; },
+    };
   }
 
   /* -------------------------------------------------------------- share --- */
@@ -627,8 +836,12 @@
     completeLevel: completeLevel,
     replayXP: replayXP,
     recordBest: recordBest,
+    recordDailyBest: recordDailyBest,
+    dailyBest: dailyBest,
     discover: discover,
     vocabCount: vocabCount,
+    collection: collection,
+    BANDS: BANDS,
     // Level state for the map UI: which levels are cleared, which is current,
     // and which are still locked. Locked is a UI affordance, never a wall -
     // the game itself allows ?level=N for any level in range, because a player
@@ -666,6 +879,9 @@
     SQ: SQ,
     fmt: fmt,
     el: el,
+    momentum: momentum,
+    comboMultiplier: comboMultiplier,
+    session: session,
     seededShuffle: seededShuffle,
     on: on,
     fire: fire,

@@ -61,7 +61,18 @@
   // The clock. In level mode it comes from the level's tier; in daily mode it
   // is the intermediate allowance, because the daily round mixes difficulties
   // and there is no single tier to take it from.
-  var Snd = window.BRYMESound || { play: function () {}, haptic: function () {} };
+  // LAZY BINDING. `var Snd = window.BRYMESound || {...}` evaluates once, when
+  // this IIFE runs. If the sound module's deferred script has not executed yet
+  // (which depends on network timing), the game would hold the no-op fallback
+  // for the whole session and be permanently silent. Resolving at call time
+  // makes the order of the two <script> tags irrelevant.
+  var Snd = {
+    play: function (a, b) { var s = window.BRYMESound; if (s) return s.play(a, b); },
+    haptic: function (a) { var s = window.BRYMESound; if (s) return s.haptic(a); },
+    setGame: function (a) { var s = window.BRYMESound; if (s) return s.setGame(a); },
+  };
+  // This game's audio identity: its own pitch centre, timbre and music theme.
+  Snd.setGame('clash');
   var Feel = window.BRYMEFeel || {
     burst: function () {}, pop: function () {}, punch: function () {},
     celebrate: function () {}, countTo: function () {}, setEnabled: function () {},
@@ -88,29 +99,27 @@
     return pickDailyRound();
   }
 
+  /*
+   * THE DAILY IS ITS OWN DECK, AND IT IS THE SAME FOR EVERYONE.
+   *
+   * It used to be `Math.random()` over the campaign bank. That made the shared
+   * daily neither shared (two players got different questions) nor disjoint
+   * (226 of the bank's 228 questions sit in a campaign level). The daily deck
+   * is now generated separately - content/play/clash-daily.json - and the day
+   * index picks a fixed window of it, so the whole world meets the same ten
+   * questions and no question overlaps the campaign.
+   */
+  function dailyDeck() {
+    return window.BRYME_CLASH_DAILY
+      || (D.clashDaily && D.clashDaily.length ? D.clashDaily : []);
+  }
+
   function pickDailyRound() {
-    var pool = BANK.slice();
-    var byD = { 1: [], 2: [], 3: [] };
-    pool.forEach(function (q) { (byD[q.difficulty] || byD[1]).push(q); });
-    function take(arr, n) {
-      var out = [];
-      var copy = arr.slice();
-      while (out.length < n && copy.length) {
-        out.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
-      }
-      return out;
-    }
-    var round = take(byD[1], 4).concat(take(byD[2], 4)).concat(take(byD[3], 2));
-    // if any bucket was short, top up from the whole pool without duplicates
-    if (round.length < ROUND) {
-      var have = {};
-      round.forEach(function (q) { have[q.id] = 1; });
-      var rest = BANK.filter(function (q) { return !have[q.id]; });
-      while (round.length < ROUND && rest.length) {
-        round.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);
-      }
-    }
-    return round.slice(0, ROUND);
+    var deck = dailyDeck();
+    if (!deck.length) return BANK.slice(0, ROUND);   // deck not loaded yet
+    var rounds = Math.max(1, Math.floor(deck.length / ROUND));
+    var start = (B.dayIndex() % rounds) * ROUND;
+    return deck.slice(start, start + ROUND);
   }
 
   var round = pickRound();
@@ -121,6 +130,12 @@
   // Questions the player got wrong or ran out of time on. The end-of-round
   // screen must explain these: the brief asks for it, and it is the whole
   // educational point of a quiz that a miss is reviewed rather than forgotten.
+  // MOMENTUM. Clash already paid a per-streak bonus, but it was a number with
+  // no shape: the player could not see how close the next step was, and the
+  // bonus capped at five silently. The shared meter shows the same idea as a
+  // visible chain, and pays through the one multiplier the whole site uses.
+  var Mom = B.momentum();
+  var Goal = B.session(4);          // four rounds per sitting
   var missed = [];
   var correct = 0;
   var incorrect = 0;
@@ -194,6 +209,9 @@
     btns.forEach(function (b) { b.disabled = true; });
     streak = 0;
     incorrect++;
+    // Timing out breaks the combo for the same reason a wrong answer does.
+    Mom.miss();
+    if (window.BRYMEMomentum) window.BRYMEMomentum.miss();
     timeUsed += SECONDS;
     showExplanation(q, false, true);
   }
@@ -211,12 +229,15 @@
     var right = choice === q.correct;
 
     if (right) {
-      // Points: 10 base, plus a streak bonus that caps so long streaks do not
-      // dwarf the rest of the round.
       streak++;
       bestStreak = Math.max(bestStreak, streak);
       correct++;
-      var bonus = Math.min(streak - 1, 5) * 3;
+      var chit = Mom.hit();
+      if (window.BRYMEMomentum) window.BRYMEMomentum.hit(chit);
+      // Points: 10 base. The streak bonus is capped so a long run cannot dwarf
+      // the rest of the round, and it is now the shared multiplier so Clash
+      // cannot drift from what the other two games call a combo.
+      var bonus = Math.round(10 * (chit.mult - 1));
       score += 10 + bonus;
       btn.classList.add('right');
       streakEl.textContent = '🔥 ' + streak + ' streak';
@@ -241,6 +262,8 @@
     } else {
       streak = 0;
       incorrect++;
+      Mom.miss();
+      if (window.BRYMEMomentum) window.BRYMEMomentum.miss();
       missed.push({ q: q, chose: q.options[choice] });
       streakEl.textContent = '';
       btn.classList.add('wrong');
@@ -296,6 +319,16 @@
     render();
   }
 
+  // The meter. Mounted once, before the briefing, so its height is reserved
+  // and starting a round never shifts the board downwards.
+  function mountMomentum() {
+    var host = document.getElementById('cl-momentum') || mount;
+    if (host && window.BRYMEMomentum) {
+      window.BRYMEMomentum.mount(host);
+      window.BRYMEMomentum.setGoal(Goal);
+    }
+  }
+
   function finish() {
     var st = B.state();
     var total = ROUND;
@@ -325,6 +358,14 @@
 
     if (perfect) B.setFlag('_perfect', 1);
     B.checkAchievements();
+
+    // A finished round is one unit of the session goal, and the goal clearing
+    // is worth its own sound: it is the only reward in Clash that is about how
+    // long the player stayed rather than how well they did.
+    if (window.BRYMEMomentum && window.BRYMEMomentum.goal(Goal)) {
+      Snd.play('achievement');
+      Feel.celebrate(document.querySelector('.pl-stage') || document.body);
+    }
 
     if (!LEVEL_MODE) B.markDaily('clash', 25);
 
@@ -567,5 +608,27 @@
     document.body.appendChild(wrap);
   }
 
-  intro();
+  /* --------------------------------------------------------------- boot -- */
+
+  // DAILY NEEDS THE DECK BEFORE IT CAN DEAL A ROUND.
+  //
+  // The deck lives in the deferred detail file so that a campaign player never
+  // downloads it. Loading it first means the round is chosen once, from the
+  // right data, instead of being dealt from the campaign fallback and then
+  // changing under the player's hands. The briefing overlay waits for it.
+  // The meter is created BEFORE the briefing so its height is reserved; a
+  // round that starts by shifting the board downwards looks broken.
+  mountMomentum();
+
+  if (!LEVEL_MODE && !dailyDeck().length && window.BRYME_DEFS) {
+    mount.setAttribute('data-loading', '1');
+    window.BRYME_DEFS.load().then(function () {
+      mount.removeAttribute('data-loading');
+      round = pickRound();
+      idx = 0;
+      intro();
+    });
+  } else {
+    intro();
+  }
 })();

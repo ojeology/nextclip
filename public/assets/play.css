@@ -68,6 +68,150 @@
 }
 
 .pl-chip b { color: var(--ink); font-weight: 700; }
+
+/* -------------------------------------------------------- collection ----- */
+/* The shelf on the profile. Same paper as the rest of the page; the only
+   ornament is the word chips, because the words ARE the reward. */
+.pl-coll-band {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sheet);
+}
+
+.pl-coll-top {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.pl-coll-top b {
+  font: 800 26px/1 var(--display, Georgia, serif);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-coll-top span {
+  font: 600 11px/1 var(--sans, system-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pl-coll-progress { margin: 0 0 7px; }
+
+.pl-coll-band small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pl-coll-week { color: var(--brass) !important; margin-top: 2px; }
+
+.pl-coll-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.pl-coll-word {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: 600 13px/1 var(--sans, system-ui);
+  text-decoration: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pl-coll-word:hover { border-color: var(--brass); }
+
+/* ---------------------------------------------------------- momentum ----- */
+/* The combo meter. Present on every game, quiet until it matters: at 1x it is
+   a thin rule under the score, and it only takes colour once the chain is real.
+   Fixed height and width-independent so it cannot reflow the board. */
+.pl-combo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 18px;
+  margin: 2px 0 4px;
+  font: 600 10px/1 var(--sans, system-ui);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color .18s ease;
+}
+
+.pl-combo-x {
+  min-width: 26px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  opacity: .55;
+  transition: opacity .18s ease, color .18s ease;
+}
+
+.pl-combo-bar {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: 120px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.pl-combo-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-radius: 2px;
+  background: var(--brass);
+  transition: width .22s cubic-bezier(.2, .8, .3, 1);
+}
+
+.pl-combo-label {
+  flex: 0 0 auto;
+  color: var(--brass);
+  min-width: 0;
+}
+
+.pl-combo-goal {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--line) var(--goal, 0%), transparent var(--goal, 0%));
+  white-space: nowrap;
+}
+
+.pl-combo.hot .pl-combo-x { opacity: 1; color: var(--brass); }
+.pl-combo.blaze .pl-combo-x { color: #c2410c; }
+
+.pl-combo.bump .pl-combo-label {
+  animation: pl-combo-bump .34s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+@keyframes pl-combo-bump {
+  0%   { transform: translateY(2px) scale(.9); opacity: .4; }
+  60%  { transform: translateY(0) scale(1.06); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@media (max-width: 359px) {
+  .pl-combo-goal { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-combo-fill { transition: none; }
+  .pl-combo.bump .pl-combo-label { animation: none; }
+}
 .pl-chip.fire { border-color: var(--brass-deco); }
 .pl-chip.fire b { color: var(--brass); }
 
@@ -340,6 +484,19 @@
 .pl-slot.found i {
   border-bottom-color: var(--brass);
   color: var(--brass);
+}
+
+/* the wheel, while the daily deck is still arriving */
+[data-loading="1"] .pl-wheel-hold::after {
+  content: "Loading today\2019s set\2026";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: var(--muted, #8a8378);
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 0, 0, .18);
 }
 
 /* the wheel */
@@ -1469,11 +1626,18 @@
 .pl-snd-vol {
   -webkit-appearance: none;
   appearance: none;
-  width: 74px;
+  width: 62px;
   height: 34px;
   background: transparent;
   cursor: pointer;
 }
+
+/* The two sliders are visually paired and separated from the toggles by a
+   divider, so "effects level" and "music level" are not mistaken for one
+   control with two handles. */
+#pl-snd-mvol { position: relative; margin-left: 2px; }
+
+.pl-snd-vol:first-of-type::before { content: none; }
 
 .pl-snd-vol::-webkit-slider-runnable-track {
   height: 5px;
@@ -1519,8 +1683,17 @@
    and the two toggles keep a full 34px touch target. */
 @media (max-height: 620px) {
   .pl-sound { gap: 4px; margin: 0; }
-  .pl-snd-vol { display: none; }
-  .pl-snd-btn { height: 30px; min-width: 30px; padding: 0 8px; font-size: 11px; }
+  .pl-snd-vol { width: 46px; }
+  .pl-snd-btn { height: 30px; min-width: 30px; padding: 0 7px; font-size: 11px; }
+}
+
+/* Below 360px the labels go and the glyphs stay: the state is still carried by
+   aria-pressed for assistive tech, and a full mute control is worth more than
+   the word "Sound". */
+@media (max-width: 359px) {
+  .pl-snd-lbl { display: none; }
+  .pl-snd-btn { padding: 0 9px; }
+  .pl-snd-vol { width: 52px; }
 }
 
 /* ========================================================== word card === */

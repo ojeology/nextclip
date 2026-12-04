@@ -55,7 +55,7 @@
   // a defect, not a neutral default), but it cannot actually make a noise
   // until a gesture, so defaulting on never surprises anyone with audio on
   // page load.
-  var pref = { sound: true, music: false, volume: 0.7 };
+  var pref = { sound: true, music: false, volume: 0.7, musicVolume: 0.5 };
 
   function readPref() {
     try {
@@ -66,6 +66,9 @@
       if (typeof o.sound === 'boolean') pref.sound = o.sound;
       if (typeof o.music === 'boolean') pref.music = o.music;
       if (typeof o.volume === 'number' && o.volume >= 0 && o.volume <= 1) pref.volume = o.volume;
+      if (typeof o.musicVolume === 'number' && o.musicVolume >= 0 && o.musicVolume <= 1) {
+        pref.musicVolume = o.musicVolume;
+      }
     } catch (e) { /* storage disabled: keep defaults */ }
   }
 
@@ -92,7 +95,7 @@
 
     // Music sits on its own bus so that fading it out never touches effects.
     musicBus = ctx.createGain();
-    musicBus.gain.value = 0;
+    musicBus.gain.value = pref.musicVolume;
     musicBus.connect(master);
     return ctx;
   }
@@ -205,72 +208,140 @@
   var SCALE = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16]; // major scale degrees, semitones
   var ROOT = 523.25; // C5
 
-  function semi(n) { return ROOT * Math.pow(2, n / 12); }
+  // Each game gets its own pitch centre and timbre, so a player can tell which
+  // game they are in with their eyes shut. This is the cheapest possible form
+  // of audio identity: three numbers, no extra downloads.
+  var VOICE_SETS = {
+    connect:   { root: 523.25, lead: 'sine',     body: 'triangle' }, // bright
+    detective: { root: 440.00, lead: 'triangle', body: 'sine' },     // muted
+    clash:     { root: 587.33, lead: 'square',   body: 'sawtooth' }, // sharp
+    menu:      { root: 392.00, lead: 'sine',     body: 'sine' },     // calm
+  };
+  var voices = VOICE_SETS.menu;
+
+  function semi(n) { return voices.root * Math.pow(2, n / 12); }
+
+  function setGame(name) {
+    if (VOICE_SETS[name]) voices = VOICE_SETS[name];
+    pref.theme = name;
+    var M = window.BRYMEMusic;
+    if (M && pref.music) M.setTheme(name);
+  }
 
   var VOICES = {
+    /* A letter pick-up. Two very short partials rather than one, which is what
+     * separates a "tick" from a "click". Peak is 0.10 because this fires
+     * dozens of times a minute. */
     tap: function () {
-      tone({ f: 880, dur: 0.05, type: 'triangle', peak: 0.10 });
+      tone({ f: 1180, dur: 0.045, type: voices.body, peak: 0.085 });
+      tone({ f: 1760, dur: 0.03, type: 'sine', peak: 0.03, at: 0.004 });
     },
 
+    /* A required word. Root, fifth, octave - a triad, not an interval, because
+     * a triad reads as "resolved" and an interval reads as "unfinished". */
     correct: function () {
-      tone({ f: semi(4), dur: 0.10, type: 'sine', peak: 0.20 });
-      tone({ f: semi(9), dur: 0.16, type: 'sine', peak: 0.16, at: 0.055 });
+      tone({ f: semi(4), dur: 0.11, type: voices.lead, peak: 0.17 });
+      tone({ f: semi(7), dur: 0.13, type: voices.lead, peak: 0.15, at: 0.05 });
+      tone({ f: semi(11), dur: 0.22, type: 'sine', peak: 0.13, at: 0.10 });
     },
 
+    /* A bonus word: same shape, brighter voicing, plus a shimmer an octave up.
+     * Deliberately audibly BETTER than `correct` without being a fanfare. */
     bonus: function () {
-      tone({ f: semi(7), dur: 0.09, type: 'triangle', peak: 0.18 });
-      tone({ f: semi(11), dur: 0.10, type: 'triangle', peak: 0.16, at: 0.05 });
-      tone({ f: semi(14), dur: 0.22, type: 'sine', peak: 0.15, at: 0.10 });
+      tone({ f: semi(7), dur: 0.09, type: voices.lead, peak: 0.17 });
+      tone({ f: semi(11), dur: 0.10, type: voices.lead, peak: 0.15, at: 0.05 });
+      tone({ f: semi(14), dur: 0.20, type: voices.lead, peak: 0.13, at: 0.10 });
+      tone({ f: semi(23), dur: 0.30, type: 'sine', peak: 0.06, at: 0.14 });
+      noise({ f: 5200, dur: 0.16, peak: 0.018, at: 0.10, filter: 'highpass' });
     },
 
-    // `step` lets one sound ride the streak instead of needing ten files.
+    /* A combo. The top note climbs with the streak, so the pitch is
+     * information: a player hears how well they are doing. */
     combo: function (step) {
-      var s = Math.max(0, Math.min(9, step || 0));
-      tone({ f: semi(SCALE[s]), dur: 0.09, type: 'sine', peak: 0.18 });
-      tone({ f: semi(SCALE[Math.min(9, s + 2)]), dur: 0.18, type: 'sine', peak: 0.14, at: 0.06 });
+      var s2 = Math.max(0, Math.min(8, step || 0));
+      tone({ f: semi(SCALE[s2]), dur: 0.08, type: voices.lead, peak: 0.16 });
+      tone({ f: semi(SCALE[s2] + 7), dur: 0.09, type: voices.lead, peak: 0.13, at: 0.045 });
+      tone({ f: semi(SCALE[s2] + 12), dur: 0.24, type: 'sine', peak: 0.11, at: 0.09 });
     },
 
+    /* Wrong. A soft falling third with a filtered thump underneath. NOT a
+     * buzzer: the research is clear that punishing sounds teach players to stop
+     * trying, and this game is supposed to teach vocabulary. */
     wrong: function () {
-      tone({ f: 196, dur: 0.16, type: 'sine', peak: 0.17, glide: 140 });
-      noise({ f: 420, dur: 0.10, peak: 0.05 });
+      tone({ f: 233, dur: 0.17, type: voices.body, peak: 0.15, glide: 175 });
+      tone({ f: 175, dur: 0.20, type: 'sine', peak: 0.11, at: 0.05, glide: 140 });
+      noise({ f: 380, dur: 0.09, peak: 0.04 });
     },
 
     deselect: function () {
-      tone({ f: 620, dur: 0.04, type: 'triangle', peak: 0.06 });
+      tone({ f: 700, dur: 0.04, type: voices.body, peak: 0.055, glide: 520 });
     },
 
     tick: function () {
-      tone({ f: 1200, dur: 0.03, type: 'square', peak: 0.03 });
+      tone({ f: 1400, dur: 0.025, type: 'square', peak: 0.022 });
     },
 
+    /* The last three seconds. Two notes, quiet, and it stops rather than
+     * nagging - a repeating alarm under time pressure is the single most
+     * stressful thing a quiz can do. */
+    hurry: function () {
+      tone({ f: semi(9), dur: 0.07, type: 'sine', peak: 0.07 });
+      tone({ f: semi(7), dur: 0.09, type: 'sine', peak: 0.06, at: 0.09 });
+    },
+
+    /* The gate opening. A rising fifth with a slow tail - the shortest sound
+     * that still means "something has changed permanently". */
     unlock: function () {
-      tone({ f: semi(0), dur: 0.14, type: 'sawtooth', peak: 0.06 });
-      tone({ f: semi(7), dur: 0.30, type: 'triangle', peak: 0.14, at: 0.08 });
+      tone({ f: semi(0), dur: 0.16, type: voices.body, peak: 0.10 });
+      tone({ f: semi(7), dur: 0.34, type: voices.lead, peak: 0.15, at: 0.09 });
+      tone({ f: semi(12), dur: 0.50, type: 'sine', peak: 0.10, at: 0.17 });
     },
 
+    /* Level complete. Five notes and a shimmer tail - the largest thing in the
+     * product, and it happens once per level rather than once per action. */
     level: function () {
-      var seq = [0, 4, 7, 11, 14];
-      for (var i = 0; i < seq.length; i++) {
-        tone({ f: semi(seq[i]), dur: 0.34, type: 'sine', peak: 0.17, at: i * 0.085 });
-      }
-      tone({ f: semi(19), dur: 0.55, type: 'sine', peak: 0.10, at: 0.44 });
-      noise({ f: 2400, dur: 0.28, peak: 0.03, at: 0.02, filter: 'highpass' });
+      [0, 4, 7, 11, 14].forEach(function (n, i) {
+        tone({ f: semi(n), dur: 0.36, type: voices.lead, peak: 0.15, at: i * 0.082 });
+      });
+      tone({ f: semi(19), dur: 0.70, type: 'sine', peak: 0.09, at: 0.42 });
+      tone({ f: semi(26), dur: 0.80, type: 'sine', peak: 0.04, at: 0.50 });
+      noise({ f: 2600, dur: 0.34, peak: 0.026, at: 0.02, filter: 'highpass' });
     },
 
+    /* The daily. A distinct four-note motif, calmer and lower than `level`, so
+     * the daily ritual has its own identity rather than borrowing the
+     * campaign's. */
     daily: function () {
-      tone({ f: semi(-5), dur: 0.20, type: 'sine', peak: 0.14 });
-      tone({ f: semi(2), dur: 0.22, type: 'sine', peak: 0.13, at: 0.13 });
-      tone({ f: semi(9), dur: 0.40, type: 'sine', peak: 0.12, at: 0.26 });
+      [ -5, 2, 5, 9 ].forEach(function (n, i) {
+        tone({ f: semi(n), dur: 0.30, type: voices.lead, peak: 0.13, at: i * 0.135 });
+      });
+      tone({ f: semi(9), dur: 0.62, type: 'sine', peak: 0.08, at: 0.56 });
     },
 
     achievement: function () {
-      tone({ f: semi(7), dur: 0.12, type: 'triangle', peak: 0.16 });
-      tone({ f: semi(12), dur: 0.12, type: 'triangle', peak: 0.16, at: 0.09 });
-      tone({ f: semi(16), dur: 0.40, type: 'sine', peak: 0.15, at: 0.18 });
+      tone({ f: semi(7), dur: 0.12, type: voices.lead, peak: 0.15 });
+      tone({ f: semi(12), dur: 0.12, type: voices.lead, peak: 0.15, at: 0.09 });
+      tone({ f: semi(16), dur: 0.44, type: 'sine', peak: 0.14, at: 0.18 });
+      tone({ f: semi(23), dur: 0.60, type: 'sine', peak: 0.07, at: 0.26 });
     },
 
     xp: function () {
-      tone({ f: semi(12), dur: 0.07, type: 'sine', peak: 0.09 });
+      tone({ f: semi(12), dur: 0.06, type: 'sine', peak: 0.075 });
+    },
+
+    /* A new personal best. A rising glissando plus a chime: the only time a
+     * player hears this in a session, so it can afford to be distinctive. */
+    record: function () {
+      for (var i = 0; i < 5; i++) {
+        tone({ f: semi(i * 4), dur: 0.14, type: voices.lead, peak: 0.12, at: i * 0.055 });
+      }
+      tone({ f: semi(20), dur: 0.55, type: 'sine', peak: 0.10, at: 0.30 });
+    },
+
+    /* Page-level: the sound controls themselves. Deliberately the plainest
+     * thing here, because it must not sound like a reward. */
+    ui: function () {
+      tone({ f: 880, dur: 0.03, type: 'sine', peak: 0.04 });
     },
   };
 
@@ -288,71 +359,38 @@
   }
 
   /* --------------------------------------------------------------- music -- */
-  /* Ambient music is a slow, quiet, deliberately sparse arpeggio. It is OFF by
-   * default and only fades in when the player turns it on - the research is
-   * clear that unexpected audio is worse than none, and this also sidesteps
-   * every autoplay rule cleanly.
+  /* The score lives in assets/play-music.js - a separate file because it is a
+   * much bigger idea than "noise when something happens", and because a page
+   * that only needs effects should not pay for a harmony engine.
    *
-   * It is generated, not streamed: 0 bytes, and it can loop forever without a
-   * seam because there is no loop point. */
+   * This module owns the SWITCH; play-music.js owns the sound. Keeping the
+   * switch here means the preference, the volume and the autoplay rules stay in
+   * one place rather than being re-implemented per game.
+   */
 
-  var musicTimer = null;
-  var musicStep = 0;
-  var MELODY = [0, 4, 7, 4, 9, 7, 4, 2]; // bar-long figure over the root
-
-  function musicTick() {
-    if (!pref.music || !ctx || ctx.state !== 'running') return;
-    var n = MELODY[musicStep % MELODY.length];
-    var t = now();
-    var osc = ctx.createOscillator();
-    var g = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.value = semi(n - 12);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.055, t + 0.35);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
-    osc.connect(g); g.connect(musicBus);
-    osc.start(t); osc.stop(t + 1.8);
-
-    // A low drone every other bar gives it a floor instead of floating.
-    if (musicStep % 8 === 0) {
-      var d = ctx.createOscillator();
-      var dg = ctx.createGain();
-      d.type = 'sine';
-      d.frequency.value = semi(-24);
-      dg.gain.setValueAtTime(0.0001, t);
-      dg.gain.exponentialRampToValueAtTime(0.045, t + 1.2);
-      dg.gain.exponentialRampToValueAtTime(0.0001, t + 3.6);
-      d.connect(dg); dg.connect(musicBus);
-      d.start(t); d.stop(t + 3.7);
-    }
-    musicStep++;
-  }
+  function musicEngine() { return window.BRYMEMusic || null; }
 
   function startMusic() {
-    if (musicTimer) return;
-    if (!ensureContext()) return;
-    unlock();
-    if (ctx.state !== 'running') return; // will start on next gesture via retry
-    musicBus.gain.cancelScheduledValues(now());
-    musicBus.gain.setValueAtTime(0.0001, now());
-    musicBus.gain.exponentialRampToValueAtTime(1, now() + 2.5);
-    musicTick();
-    musicTimer = window.setInterval(musicTick, 1800);
+    var M = musicEngine();
+    if (!M || !ensureContext()) return false;
+    if (!unlock()) return false;
+    var ok = M.start(pref.theme || detectTheme(), ctx, musicBus, 1);
+    return ok;
   }
 
   function stopMusic() {
-    if (musicTimer) {
-      window.clearInterval(musicTimer);
-      musicTimer = null;
-    }
-    if (ctx && musicBus) {
-      try {
-        musicBus.gain.cancelScheduledValues(now());
-        musicBus.gain.setValueAtTime(musicBus.gain.value, now());
-        musicBus.gain.exponentialRampToValueAtTime(0.0001, now() + 0.6);
-      } catch (e) {}
-    }
+    var M = musicEngine();
+    if (M) M.stop();
+  }
+
+  /* Which theme? Chosen by the page, not for it: each game sets its own with
+   * BRYMESound.setGame(), and this is only the fallback. */
+  function detectTheme() {
+    var p = location.pathname;
+    if (p.indexOf('word-connect') !== -1) return 'connect';
+    if (p.indexOf('word-detective') !== -1) return 'detective';
+    if (p.indexOf('vocabulary-clash') !== -1) return 'clash';
+    return 'menu';
   }
 
   /* ----------------------------------------------------------- preferences -- */
@@ -374,6 +412,22 @@
     return pref.music;
   }
 
+  /* Music has its own level. A player who wants a quiet bed under the game but
+   * loud effects should not have to choose one number for both. */
+  function setMusicVolume(v) {
+    v = Math.max(0, Math.min(1, Number(v)));
+    if (!isFinite(v)) v = 0.5;
+    pref.musicVolume = v;
+    writePref();
+    if (musicBus && ctx) {
+      try {
+        musicBus.gain.setValueAtTime(musicBus.gain.value, now());
+        musicBus.gain.linearRampToValueAtTime(v, now() + 0.1);
+      } catch (e) { musicBus.gain.value = v; }
+    }
+    return pref.musicVolume;
+  }
+
   function setVolume(v) {
     v = Math.max(0, Math.min(1, Number(v)));
     if (!isFinite(v)) v = 0.7;
@@ -389,7 +443,11 @@
   }
 
   function prefs() {
-    return { sound: pref.sound, music: pref.music, volume: pref.volume };
+    return {
+      sound: pref.sound, music: pref.music,
+      volume: pref.volume, musicVolume: pref.musicVolume,
+      theme: pref.theme || detectTheme(),
+    };
   }
 
   /* ------------------------------------------------------------- haptics -- */
@@ -434,7 +492,12 @@
     });
     // Coming back from the background can leave the context interrupted.
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && ctx && ctx.state !== 'running') resumeIfNeeded();
+      if (document.hidden) return;
+      if (ctx && ctx.state !== 'running') resumeIfNeeded();
+      // A backgrounded tab throttles timers, so the score can stall. Tell the
+      // engine to pick up rather than waiting for the next interval.
+      var M = window.BRYMEMusic;
+      if (M) { M.resumeIfNeeded(); if (pref.music && !M.isPlaying()) startMusic(); }
     });
   }
 
@@ -446,11 +509,13 @@
 
   window.BRYMESound = {
     play: play,
+    setGame: setGame,
     unlock: unlock,
     haptic: haptic,
     setSound: setSound,
     setMusic: setMusic,
     setVolume: setVolume,
+    setMusicVolume: setMusicVolume,
     prefs: prefs,
     isReady: function () { return ready; },
   };

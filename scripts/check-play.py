@@ -49,6 +49,14 @@ def main() -> int:
     defs = json.loads(CP.joinpath("definitions.json").read_text())
     puzzles = json.loads(CP.joinpath("detective.json").read_text())
     clash = json.loads(CP.joinpath("clash.json").read_text())
+    # The three DAILY decks. They are the whole point of the v3.1 work: a daily
+    # challenge that is not the campaign wearing a hat.
+    connect_daily = json.loads(CP.joinpath("connect-daily.json").read_text())
+    det_pool = json.loads(CP.joinpath("detective-pool.json").read_text())
+    det_levels = json.loads(CP.joinpath("detective-levels.json").read_text())
+    clash_daily = json.loads(CP.joinpath("clash-daily.json").read_text())
+    clash_levels = json.loads(CP.joinpath("clash-levels.json").read_text())
+    clash_bank = json.loads(CP.joinpath("clash-bank.json").read_text())
 
     # ---- dictionary ----
     check(len(words) >= 4000, f"dictionary is only {len(words)} words")
@@ -119,7 +127,12 @@ def main() -> int:
     check(len(thin) <= 30, f"{len(thin)} definitions are too thin to be useful: {thin[:8]}")
 
     # ---- detective ----
-    check(len(puzzles) >= 40, f"only {len(puzzles)} detective puzzles; a daily game needs a long runway")
+    # The hand-written puzzles are the best clues but there are only 28 of them
+    # now (27 were retired in v3.1 because their answers were campaign answers).
+    # The daily draws from hand-written + generated pool, so the runway is
+    # checked against the combined deck further down.
+    check(len(puzzles) >= 20,
+          f"only {len(puzzles)} hand-written detective puzzles; the daily needs some hand-written anchor")
     ans = [p["answer"] for p in puzzles]
     check(len(ans) == len(set(ans)), "duplicate detective answers")
     for p in puzzles:
@@ -179,26 +192,133 @@ def main() -> int:
         check("data-ad-zone" not in t and "data-adband" not in t,
               f"public/play/{r}: an in-body ad band was injected into a game page")
 
+    # ---- THE DAILY IS NOT THE CAMPAIGN -------------------------------------
+    #
+    # This is the invariant the player asked for, and it is checked at the
+    # CONTENT level rather than in the browser, because it must hold for every
+    # day of the rotation, not just for today.
+    #
+    # A daily may not share a single answer, word, question or option with its
+    # own campaign. Three separate overlaps existed before v3.1: Word Connect's
+    # daily was literally a campaign level, Detective's daily deck repeated 27
+    # campaign answers, and Clash dealt a random hand from the campaign's own
+    # question bank.
+    campaign_lv_words = set()
+    for lv in levels:
+        campaign_lv_words |= set(lv["answers"])
+        campaign_lv_words |= set(lv.get("bonus", []))
+    daily_lv_words = set()
+    for lv in connect_daily:
+        daily_lv_words |= set(lv["answers"])
+        daily_lv_words |= set(lv.get("bonus", []))
+    shared = sorted(campaign_lv_words & daily_lv_words)
+    check(not shared,
+          f"Connect: {len(shared)} words are in both a level and a daily: {shared[:8]}")
+
+    # The daily decks must still be whole puzzles, or uniqueness was bought by
+    # shipping something worse than what it replaced.
+    check(len(connect_daily) >= 180,
+          f"Connect: only {len(connect_daily)} daily puzzles; the rotation would repeat within six months")
+    for lv in connect_daily:
+        bank = "".join(lv["letters"]).lower()
+        check(len(lv["answers"]) == 5,
+              f"Connect daily {lv['id']}: {len(lv['answers'])} answers, expected 5")
+        check(len(set(lv["answers"])) == len(lv["answers"]),
+              f"Connect daily {lv['id']}: duplicate answers")
+        for w in lv["answers"]:
+            check(letters_ok(w, bank),
+                  f"Connect daily {lv['id']}: '{w}' cannot be spelled from {bank}")
+            check(w in defs, f"Connect daily {lv['id']}: '{w}' has no definition")
+    # Ring uniqueness: no two dailies may be the same letter bank, and no daily
+    # ring may BE a campaign ring.
+    rings = ["".join(sorted(lv["letters"])) for lv in connect_daily]
+    check(len(set(rings)) == len(rings), "Connect: two daily puzzles share a letter ring")
+    camp_rings = {"".join(sorted(lv["letters"])) + str(len(lv["answers"]))
+                  for lv in levels}
+    clash_ring = [r for r, lv in zip(rings, connect_daily)
+                  if r + str(len(lv["answers"])) in camp_rings]
+    check(not clash_ring, f"Connect: {len(clash_ring)} daily rings equal a campaign ring")
+
+    # Detective: daily answers (hand-written + generated pool) must not collide
+    # with a campaign answer OR the synonym a campaign clue shows.
+    camp_det = set()
+    for lv in det_levels:
+        for key in ("answer", "synonym"):
+            v = str(lv.get(key) or "").strip().lower()
+            if v:
+                camp_det.add(v)
+    daily_det = [p["answer"].lower() for p in puzzles] + \
+                [p["answer"].lower() for p in det_pool]
+    check(len(daily_det) == len(set(daily_det)),
+          "Detective: the daily decks repeat an answer")
+    det_shared = sorted(set(daily_det) & camp_det)
+    check(not det_shared,
+          f"Detective: {len(det_shared)} daily answers also appear in campaign levels: "
+          f"{det_shared[:8]}")
+    check(len(daily_det) >= 400,
+          f"Detective: only {len(daily_det)} daily puzzles; a year has 365 days")
+
+    # Clash: the daily deck may not repeat a campaign question, and may not use
+    # a campaign answer as its own answer.
+    bank_by_id = {q["id"]: q for q in clash_bank}
+    camp_q_keys, camp_opts = set(), set()
+    for lv in clash_levels:
+        for qid in lv["questions"]:
+            q = bank_by_id.get(qid)
+            if not q:
+                continue
+            camp_q_keys.add((q["prompt"].strip().lower(),
+                             tuple(sorted(o.strip().lower() for o in q["options"]))))
+            for o in q["options"]:
+                camp_opts.add(o.strip().lower())
+    daily_q_keys = set()
+    for q in clash_daily:
+        key = (q["prompt"].strip().lower(),
+               tuple(sorted(o.strip().lower() for o in q["options"])))
+        daily_q_keys.add(key)
+        check(len(set(o.strip().lower() for o in q["options"])) == len(q["options"]),
+              f"Clash daily q{q['id']}: duplicate options")
+        check(0 <= q["correct"] < len(q["options"]),
+              f"Clash daily q{q['id']}: correct index out of range")
+        check(bool(q.get("why")), f"Clash daily q{q['id']}: no explanation")
+        check(q["options"][q["correct"]].strip().lower() not in camp_opts,
+              f"Clash daily q{q['id']}: the answer '{q['options'][q['correct']]}' "
+              f"is already an option in a campaign level")
+    dup_q = len(daily_q_keys) != len(clash_daily)
+    check(not dup_q, "Clash: the daily deck repeats a question")
+    identical = daily_q_keys & camp_q_keys
+    check(not identical,
+          f"Clash: {len(identical)} daily questions are identical to campaign questions")
+    check(len(clash_daily) >= 300,
+          f"Clash: only {len(clash_daily)} daily questions; the deck would repeat too soon")
+    notes.append(f"daily ⟂ campaign: {len(daily_lv_words)} connect words, "
+                 f"{len(daily_det)} detective answers, {len(clash_daily)} clash "
+                 f"questions — 0 shared")
+
     # ---- the daily rotation is genuinely daily -----------------------------
-    # Both daily puzzles are chosen as (day index mod list length), so the only
-    # way "never repeats yesterday" can fail is a list whose length shares a
-    # factor with the rotation - verify it over five years of real dates.
+    #
+    # Every daily is chosen as (day index mod deck length), so the only way
+    # "never repeats yesterday" can fail is a deck whose length shares a factor
+    # with the rotation. Verified over five years of real dates, per deck.
     import datetime
     base = datetime.date(2026, 1, 1)
-    seq_det, seq_lvl = [], []
-    for i in range(365 * 5):
-        d = base + datetime.timedelta(days=i)
-        n = (d - base).days
-        seq_det.append(puzzles[n % len(puzzles)]["answer"])
-        seq_lvl.append(n % len(levels))
-    check(not any(seq_det[i] == seq_det[i - 1] for i in range(1, len(seq_det))),
-          "daily detective word repeats on consecutive days")
-    check(not any(seq_lvl[i] == seq_lvl[i - 1] for i in range(1, len(seq_lvl))),
-          "daily Word Connect set repeats on consecutive days")
-    check(len(set(seq_lvl)) == len(levels),
-          f"daily Word Connect never reaches {(set(range(len(levels))) - set(seq_lvl))}")
-    notes.append(f"daily rotation clean over 1825 days ({len(puzzles)}-day word cycle, "
-                 f"{len(levels)}-day set cycle)")
+    span = 365 * 5
+
+    def no_repeat(seq, name):
+        clash_ = [i for i in range(1, len(seq)) if seq[i] == seq[i - 1]]
+        check(not clash_, f"{name}: the daily repeats on consecutive days "
+                          f"({len(clash_)} times)")
+
+    dates = [base + datetime.timedelta(days=i) for i in range(span)]
+    no_repeat([(d - base).days % len(puzzles) for d in dates], "Detective hand deck")
+    no_repeat([(d - base).days % len(connect_daily) for d in dates], "Connect daily deck")
+    clash_rounds = max(1, len(clash_daily) // 10)
+    no_repeat([(d - base).days % clash_rounds for d in dates], "Clash daily deck")
+    det_rota = len(puzzles) + len(det_pool)
+    no_repeat([(d - base).days % det_rota for d in dates], "Detective full rotation")
+    notes.append(f"daily rotation clean over {span} days "
+                 f"(connect {len(connect_daily)}, detective {det_rota}, "
+                 f"clash {clash_rounds} rounds)")
 
     # ---- the honest check: does today's answer sit in the shipped HTML? ----
     # It must not. The data file necessarily contains it (static site), and that
@@ -215,7 +335,8 @@ def main() -> int:
             print("  ✗", p)
         return 1
     print(f"check-play: OK — {len(levels)} levels, {len(tied)} words defined, "
-          f"{len(puzzles)} daily puzzles, {len(clash)} clash questions, {len(words)} dictionary words")
+          f"{len(connect_daily) + len(puzzles) + len(det_pool) + len(clash_daily)} "
+          f"daily items, {len(clash)} clash questions, {len(words)} dictionary words")
     for n in notes:
         print(f"  · {n}")
     return 0

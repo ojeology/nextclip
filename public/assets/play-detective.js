@@ -87,11 +87,36 @@
   // show the player's actual reasoning path rather than just a score.
   var wrongGuesses = [];
   var attemptsUsed = LEVEL_MODE ? 0 : ((today && today.tries) || 0);
-  var Snd = window.BRYMESound || { play: function () {}, haptic: function () {} };
+  // LAZY BINDING. `var Snd = window.BRYMESound || {...}` evaluates once, when
+  // this IIFE runs. If the sound module's deferred script has not executed yet
+  // (which depends on network timing), the game would hold the no-op fallback
+  // for the whole session and be permanently silent. Resolving at call time
+  // makes the order of the two <script> tags irrelevant.
+  var Snd = {
+    play: function (a, b) { var s = window.BRYMESound; if (s) return s.play(a, b); },
+    haptic: function (a) { var s = window.BRYMESound; if (s) return s.haptic(a); },
+    setGame: function (a) { var s = window.BRYMESound; if (s) return s.setGame(a); },
+  };
+  // This game's audio identity: its own pitch centre, timbre and music theme.
+  Snd.setGame('detective');
   var Feel = window.BRYMEFeel || {
     burst: function () {}, pop: function () {}, punch: function () {},
     celebrate: function () {}, countTo: function () {}, setEnabled: function () {},
   };
+
+  // MOMENTUM. In this game a chain is SOLVES IN A ROW, not attempts: a wrong
+  // guess costs an attempt inside the puzzle, and breaking a combo on top of
+  // that would punish the same mistake twice. The chain breaks when a puzzle is
+  // finished unsolved, which is the honest boundary.
+  var Mom = B.momentum();
+  var Goal = B.session(5);
+  function mountMomentum() {
+    var host = document.getElementById('dt-momentum') || mount;
+    if (host && window.BRYMEMomentum) {
+      window.BRYMEMomentum.mount(host);
+      window.BRYMEMomentum.setGoal(Goal);
+    }
+  }
 
   var solved = LEVEL_MODE ? false : !!(today && today.solved);
   var finished = LEVEL_MODE ? false : (solved || attemptsUsed >= MAX_ATTEMPTS);
@@ -371,6 +396,25 @@
       state.detective.solved += 1;
       B.setFlag('_detective', 1);
 
+      // Combo: the multiplier tops up the XP already awarded above.
+      var dhit = Mom.hit();
+      if (window.BRYMEMomentum) window.BRYMEMomentum.hit(dhit);
+      if (dhit.mult > 1) {
+        var dExtra = Math.round(result.xp * (dhit.mult - 1));
+        if (dExtra > 0) {
+          B.addXP(dExtra, 'combo');
+          result.xp += dExtra;
+          Feel.pop(document.getElementById('dt-result') || document.body,
+                   'COMBO \u00d7' + (dhit.mult % 1 === 0 ? dhit.mult : dhit.mult.toFixed(1)),
+                   'combo');
+        }
+      }
+      if (dhit.chain >= 2) Snd.play('combo', Math.min(dhit.chain, 8));
+      if (window.BRYMEMomentum && window.BRYMEMomentum.goal(Goal)) {
+        Snd.play('achievement');
+        Feel.celebrate(document.body);
+      }
+
       persist();
       B.checkAchievements();
       render();
@@ -389,6 +433,10 @@
       persist();
       if (attemptsUsed >= MAX_ATTEMPTS) {
         finished = true;
+        // The puzzle is lost, so this is where the chain ends - not on each
+        // wrong guess, which would punish one mistake twice.
+        Mom.miss();
+        if (window.BRYMEMomentum) window.BRYMEMomentum.miss();
         render();
         // Deliberately quiet: failing should end the round, not scold the
         // player. A harsh failure sound measurably reduces return visits.
@@ -434,6 +482,7 @@
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
   clueBtn.addEventListener('click', nextClue);
 
+  mountMomentum();
   render();
 
   /* ---------------------------------------------------------- late pool --- */
