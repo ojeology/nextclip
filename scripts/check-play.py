@@ -178,10 +178,24 @@ def main() -> int:
             check(f'id="{mount}"' in f.read_text(), f"public/play/{r}: missing mount #{mount} (page would be blank)")
 
     # ---- monetisation: present, but never inside the play area --------------
-    # The owner's rule is that the games keep Adsterra running (it is a live
-    # unit on five indexable pages) while no ad ever sits in the play surface.
-    # Both halves are asserted, because either failure is silent: a missing
-    # loader quietly stops revenue, an injected band quietly breaks the game.
+    #
+    # The owner's rule is that the games earn from Adsterra while no ad ever
+    # sits in the play surface. Both halves are asserted, because either
+    # failure is silent: a missing loader quietly stops revenue, an ad in the
+    # tap path quietly breaks the game and risks the network account.
+    #
+    # THE RULE CHANGED ON 2026-11-19 (owner: "integrate the banner ads that are
+    # on the homepage everywhere ... especially on the games"). Game pages now
+    # MAY carry exactly one ad, and it is held to four conditions, all checked
+    # here. This is stricter than the old blanket ban in every way that
+    # matters: it does not merely permit a band, it pins where it goes.
+    #
+    #   1. at most one, and it must be the game band (data-adband="game-display")
+    #   2. never a prose native band, never an AdSense zone
+    #   3. AFTER the answer buttons and the controls in document order, so no
+    #      ad can sit between a question and the tap that answers it
+    #   4. its slot carries an inline height, so it reserves space before the
+    #      creative arrives and cannot shove a button under a moving thumb
     for r in routes:
         f = PUB / r
         if not f.exists():
@@ -189,8 +203,38 @@ def main() -> int:
         t = f.read_text()
         check("/assets/gtag-init.js" in t, f"public/play/{r}: analytics tag missing")
         check("/assets/adsterra-loader.js" in t, f"public/play/{r}: Adsterra loader missing")
-        check("data-ad-zone" not in t and "data-adband" not in t,
-              f"public/play/{r}: an in-body ad band was injected into a game page")
+
+        # 2. no prose native band, no AdSense zone, on any game page ever
+        check("data-ad-zone" not in t,
+              f"public/play/{r}: an AdSense zone was injected into a game page")
+        check('data-adband="adsterra-native"' not in t,
+              f"public/play/{r}: a prose native band was injected into a game page")
+
+        # 1. at most one band, and only the game band
+        band_count = t.count('data-adband="game-display"')
+        check(band_count <= 1,
+              f"public/play/{r}: {band_count} game ad bands (at most one allowed)")
+        other_bands = t.count('data-adband="') - band_count
+        check(other_bands == 0,
+              f"public/play/{r}: {other_bands} other ad band(s) on a game page")
+
+        if band_count == 1:
+            # 3. it must come after the last control and the answers
+            i_band = t.find('data-adband="game-display"')
+            anchors = [t.find(k) for k in
+                       ('id="wc-submit"', 'id="wc-hint"', 'id="cl-answers"',
+                        'id="dt-input"', 'pl-controls')]
+            anchors = [a for a in anchors if a != -1]
+            last_ctrl = max(anchors) if anchors else -1
+            check(i_band > last_ctrl,
+                  f"public/play/{r}: the ad band sits BEFORE the game controls "
+                  f"(band at {i_band}, last control at {last_ctrl}) - that puts an "
+                  f"ad in the tap path")
+            # 4. reserved height, so nothing moves under a thumb
+            seg = t[i_band:i_band + 2000]
+            check("height:" in seg,
+                  f"public/play/{r}: the ad slot has no reserved height, so the "
+                  f"creative can push the controls down after load")
 
     # ---- THE DAILY IS NOT THE CAMPAIGN -------------------------------------
     #

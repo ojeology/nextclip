@@ -213,6 +213,66 @@ ADSTERRA_DISPLAY_BAND = (
     '</aside>'
 )
 
+# --- GAME BAND: a banner for the play pages ---------------------------------
+# WHY THIS EXISTS
+# The game pages were earning from the social bar and the site-wide top unit
+# only, because the injector refuses to put a prose native band anywhere under
+# /play/ - and it is right to refuse: those bands are placed by paragraph index,
+# so on a game page they land between the question and the answer buttons, and
+# a mistimed tap on a letter becomes an accidental ad click. That is the exact
+# pattern networks refuse sites for.
+#
+# So this is a different shape of ad, written for a control surface:
+#
+#   1. IT SITS AT THE FOOT OF THE GAME, below the controls. Never between the
+#      question and the answers, never beside the wheel, never in the tap path
+#      of a letter.
+#   2. IT RESERVES ITS HEIGHT BEFORE THE CREATIVE ARRIVES. This is the part that
+#      matters most. Adsterra units do not hold their space while loading, so a
+#      banner that appears late pushes everything below it down - and a player
+#      mid-tap lands on the ad instead of the button they aimed at. The slot has
+#      a fixed height from first paint, so the layout never moves under a thumb.
+#   3. IT IS NOT STICKY, NOT ANCHORED, NOT AN INTERSTITIAL. It scrolls away with
+#      the page. Nothing follows the player around the game.
+#   4. IT KEEPS THE LABEL. A unit a player cannot tell from the game is the one
+#      that gets the whole site punished.
+#
+# It renders only where a displayBanner unit is configured, so with no unit set
+# nothing appears and no space is taken.
+GAME_BAND_MARK = 'data-adband="game-display"'
+
+
+def game_band(display: dict) -> str:
+    """A foot-of-page banner sized and reserved for a game screen."""
+    w = display.get("width") or 300
+    h = display.get("height") or 250
+    return (
+        '<aside class="adband-game" ' + GAME_BAND_MARK +
+        ' aria-label="' + LABEL + '">'
+        '<style>'
+        # The reserved box. Height is set here, not by the creative, so the
+        # control row above it can never be pushed under a thumb.
+        '.adband-game{margin:22px 0 0;padding:0;display:block}'
+        '.adband-game .adband-in{max-width:1100px;margin:0 auto;padding:0 20px}'
+        '.adband-game .adband-label{display:block;font:500 10px/1 ui-sans-serif,system-ui,'
+        '-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;'
+        'text-transform:uppercase;color:#8a8578;margin:0 0 8px;text-align:center}'
+        '.adband-game .adband-slot-game{margin:0 auto;max-width:100%;border:0;display:block;'
+        'overflow:hidden}'
+        '.adband-game:has(.adband-slot-game:empty){display:none}'
+        '</style>'
+        '<div class="adband-in">'
+        '<span class="adband-label">' + LABEL + '</span>'
+        '<div class="adband-slot adband-slot-game" data-ad-kind="display" '
+        'data-ad-src="https://{host}/{key}/invoke.js" data-ad-key="{key}" '
+        'data-ad-format="' + str(display.get("format") or "iframe") + '" '
+        'style="width:' + str(w) + 'px;height:' + str(h) + 'px;max-width:100%">'
+        '</div>'
+        '</div>'
+        '</aside>'
+    ).replace("{host}", display.get("host") or "").replace("{key}", display.get("key") or "")
+
+
 ADSTERRA_SOCIAL_MARK = 'data-adband="adsterra-social"'
 
 REVERT_RES = (
@@ -224,6 +284,8 @@ REVERT_RES = (
     re.compile(r'<script async data-cfasync="false" src="https://[^"]+/invoke\.js"></script>'),
     re.compile(r'<div data-adband="adsterra-social"[^>]*></div>'),
     re.compile(r'<aside class="adband-display" ' + ADSTERRA_DISPLAY_MARK +
+               r'[\s\S]*?</aside>'),
+    re.compile(r'<aside class="adband-game" ' + re.escape(GAME_BAND_MARK) +
                r'[\s\S]*?</aside>'),
     re.compile(r'<div ' + MONETAG_MARK + r'[^>]*></div>'),
     re.compile(r'<script src="/assets/monetag-loader\.js" defer></script>'),
@@ -544,10 +606,29 @@ def apply_page(t: str, state: dict, route: str = "") -> tuple[str, int]:
     # live unit from five indexable pages. The exemption is about placement, not
     # about switching the network off.
     if _is_game_route(route):
+        added = 0
         if LOADER_TAG.strip() and LOADER_TAG not in t and state.get("gate"):
             t = t.replace("</body>", LOADER_TAG + "\n</body>", 1)
-            return t, 1
-        return t, 0
+            added = 1
+
+        # ONE game band, at the foot of the game, never inside the tap path.
+        # It goes after the level map / controls block and before </main> so it
+        # is the last thing on the page: a player reaches it by scrolling past
+        # everything they came to use, and the reserved height means it cannot
+        # move a button under a finger.
+        display = state.get("display") or {}
+        if (display.get("key") and state.get("gate")
+                and GAME_BAND_MARK not in t):
+            band = game_band(display)
+            if "</main>" in t:
+                t = t.replace("</main>", band + "\n</main>", 1)
+            elif "</body>" in t:
+                t = t.replace("</body>", band + "\n</body>", 1)
+            else:
+                t += band
+            added += 1
+
+        return t, added
 
     """Insert every configured unit once; returns (new_text, bands_added).
 

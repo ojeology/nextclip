@@ -46,7 +46,33 @@
   // The question bank is deferred (see scripts/build-play.py): it is 558
   // questions for five pages' worth of game, so it is fetched rather than
   // shipped. resolveBank() fills it in before a round is dealt.
-  var BANK = D.clashBank || window.BRYME_CLASH_BANK || D.clash || [];
+  //
+  // THE LAST FALLBACK USED TO BREAK THE LEVELS.
+  //
+  // `D.clash` is the original 39-question deck. It was kept as a last-resort
+  // fallback so an old cache still played something - but 39 questions is
+  // non-empty, and `needsFetch` below only checks `!BANK.length`. So the
+  // deferred 498-question bank was never fetched, and every campaign level
+  // whose questions lived outside those 39 (1262 of 1313 slots) resolved to
+  // `undefined` and was filtered out of the round. The round then had fewer
+  // entries than ROUND, and the counter walked off the end.
+  //
+  // A bank is only usable if it actually contains the questions this level
+  // asks for, so that is the test - not emptiness. Kept as a function because
+  // the deferred file can land late.
+  var LEGACY_BANK = D.clash || [];
+
+  function bankForLevels(bank, levels) {
+    if (!bank || !bank.length || !levels || !levels.length) return false;
+    var have = {};
+    bank.forEach(function (q) { have[q.id] = true; });
+    return levels.every(function (lv) {
+      return lv.questions.every(function (id) { return have[id]; });
+    });
+  }
+
+  var BANK = D.clashBank || window.BRYME_CLASH_BANK || [];
+  if (!bankForLevels(BANK, LEVELS)) BANK = [];
 
   var levelParam = parseInt(params.get('level'), 10);
   var dailyParam = params.get('daily') === '1';
@@ -85,6 +111,20 @@
   // not the old 25s - the daily is the most relaxed entry point in the game.
   var SECONDS = LEVEL_MODE ? level.seconds : 35;
   var ROUND = LEVEL_MODE ? level.questions.length : 10;
+
+  /* PASS MARK.
+   *
+   * A level is cleared at 8 of 10 correct - four fifths - and 80% of any level
+   * that is not ten questions long. Before this, finishing a level recorded it
+   * as cleared whatever the score, so "Next level" was really "skip level" and
+   * the tiers meant nothing.
+   *
+   * The mark is a floor, not a ceiling: a player who scores 10 still gets the
+   * full XP, and a player who scores 7 keeps the XP they earned for the seven.
+   * Nothing is taken away for a failed attempt - they are only not advanced.
+   */
+  var PASS_FRACTION = 0.8;
+  function passMark(total) { return Math.ceil(total * PASS_FRACTION); }
 
   function bankById() {
     var byId = {};
@@ -160,7 +200,10 @@
     answered = false;
     explainEl.innerHTML = '';
     explainEl.style.display = 'none';
-    progressEl.textContent = (idx + 1) + ' / ' + ROUND;
+    // The chip carries the pass mark, so the bar is visible while playing
+    // rather than only discovered on the results card.
+    progressEl.textContent = (idx + 1) + ' / ' + ROUND
+      + (LEVEL_MODE ? ' \u00b7 ' + correct + '/' + passMark(ROUND) : '');
     streakEl.textContent = streak > 1 ? '🔥 ' + streak + ' streak' : '';
     scoreEl.textContent = score + ' pts';
 
@@ -309,17 +352,39 @@
     nb.type = 'button';
     nb.className = 'pl-btn primary';
     nb.textContent = idx + 1 < ROUND ? 'Next question' : 'See results';
-    nb.addEventListener('click', advance);
+    // NOTE: no direct `advance` binding here. It is added below together with
+    // the timer clear, because two handlers - one advancing and one clearing -
+    // advance twice when the player taps near the timeout.
     next.appendChild(nb);
     explainEl.appendChild(next);
 
-    // Auto-advance after a readable pause so a player who does not tap is not
-    // stuck, but long enough to actually read the explanation.
-    var wait = setTimeout(advance, right ? 3400 : 5200);
-    nb.addEventListener('click', function () { clearTimeout(wait); }, { once: true });
+    // Auto-advance after a readable pause, so a player who does not tap is not
+    // stuck - but long enough to actually read the explanation.
+    //
+    // THE PENDING ADVANCE BELONGS TO THIS QUESTION, NOT TO THE SCREEN.
+    //
+    // The first version of this guard compared against the live `idx`, which is
+    // exactly wrong: one advance changes `idx`, so the timer left over from the
+    // previous question no longer looked like a duplicate and fired again,
+    // skipping a question and running `idx` past the end of `round`. The index
+    // this timer was created for is captured here, and the timer does nothing
+    // if the player has already moved on.
+    var scheduledFor = idx;
+    pendingAdvance = window.setTimeout(function () {
+      pendingAdvance = 0;
+      if (idx === scheduledFor) advance();
+    }, right ? 3400 : 5200);
+
+    nb.addEventListener('click', function () {
+      if (pendingAdvance) { window.clearTimeout(pendingAdvance); pendingAdvance = 0; }
+      if (idx === scheduledFor) advance();
+    }, { once: true });
   }
 
+  var pendingAdvance = 0;
+
   function advance() {
+    if (idx + 1 > ROUND) return;          // never run past the round
     idx++;
     if (idx >= ROUND) { finish(); return; }
     render();
@@ -333,7 +398,8 @@
       window.BRYMEMomentum.mount(host);
       window.BRYMEMomentum.setGoal(Goal);
     }
-    Nib.mount(document.getElementById('cl-nib'));  // no yard: he stays put
+    Nib.mount(document.getElementById('cl-nib'),
+              { stage: document.getElementById('cl-yard') });
   }
 
   function finish() {
@@ -347,12 +413,22 @@
     st.clash.asked += total;
 
     var result;
+    var mark = passMark(total);
+    var passed = correct >= mark;
     if (LEVEL_MODE) {
       // Level XP pays by performance, on a first clear. completeLevel applies
       // the replay rule, so a level cannot be farmed.
       var perf = total ? correct / total : 0;
       var fullXP = Math.round(level.xp * perf);
-      result = B.completeLevel('clash', level.id, fullXP);
+      if (passed) {
+        result = B.completeLevel('clash', level.id, fullXP);
+      } else {
+        // A failed attempt still pays the XP it earned, but the level is not
+        // recorded as cleared, so "Continue" brings them back to it. That is
+        // what makes the tiers mean something.
+        B.addXP(fullXP, 'clash attempt');
+        result = { xp: fullXP, first: false, failed: true };
+      }
       B.recordBest('clash', level.id, score, 'bestByLevel');
       // the level record only counts as a daily completion in daily mode
     } else {
@@ -378,9 +454,15 @@
 
     // Round complete. A perfect round gets the full treatment; a normal finish
     // gets the level chime, because finishing is always worth acknowledging.
-    Snd.play(LEVEL_MODE ? 'level' : 'daily');
-    Snd.haptic('level');
-    Nib.cheer('win');
+    if (!LEVEL_MODE || passed) {
+      Snd.play(LEVEL_MODE ? 'level' : 'daily');
+      Snd.haptic('level');
+      Nib.cheer('win');
+    } else {
+      // A failed level is not a failure. It is a round that did not clear the
+      // bar, and it says so plainly without taking anything away.
+      Snd.play('daily');
+    }
     Feel.celebrate(document.querySelector('.pl-stage') || document.body);
 
     var bestForThis = LEVEL_MODE
@@ -393,12 +475,16 @@
     card.className = 'pl-card';
 
     var h = document.createElement('h2');
-    h.textContent = perfect ? 'Perfect round' : 'Round complete';
+    h.textContent = perfect ? 'Perfect round'
+      : (LEVEL_MODE && !passed) ? 'Not yet \u2014 ' + (mark - correct) + ' more to pass'
+      : 'Round complete';
     card.appendChild(h);
 
     var p = document.createElement('p');
     p.textContent = LEVEL_MODE
-      ? (level.tier + ' · Level ' + (levelIndex + 1) + ' of ' + LEVELS.length)
+      ? (level.tier + ' · Level ' + (levelIndex + 1) + ' of ' + LEVELS.length
+         + ' · ' + (passed ? 'passed'
+           : correct + ' of ' + mark + ' needed to pass'))
       : "Today's clash";
     card.appendChild(p);
 
@@ -491,7 +577,10 @@
     var ctl = document.createElement('div');
     ctl.className = 'pl-controls';
 
-    if (LEVEL_MODE && levelIndex + 1 < LEVELS.length) {
+    // Advancing is earned. Offering "Next level" on a failed attempt is the
+    // same bug as auto-clearing the level, just in the UI: it invites the
+    // player to skip the bar they did not clear.
+    if (LEVEL_MODE && passed && levelIndex + 1 < LEVELS.length) {
       var nl = document.createElement('button');
       nl.type = 'button';
       nl.className = 'pl-btn primary';
@@ -504,7 +593,7 @@
 
     var again = document.createElement('button');
     again.type = 'button';
-    again.className = 'pl-btn' + (LEVEL_MODE && levelIndex + 1 < LEVELS.length ? '' : ' primary');
+    again.className = 'pl-btn' + (LEVEL_MODE && passed && levelIndex + 1 < LEVELS.length ? '' : ' primary');
     again.textContent = LEVEL_MODE ? 'Replay' : 'Play again';
     again.addEventListener('click', function () { location.reload(); });
     ctl.appendChild(again);
@@ -640,7 +729,14 @@
     mount.setAttribute('data-loading', '1');
     window.BRYME_DEFS.load().then(function () {
       mount.removeAttribute('data-loading');
-      if (!BANK.length) BANK = window.BRYME_CLASH_BANK || [];
+      // Use the deferred bank only if it can actually cover the levels; the
+      // legacy 39-question deck is a real cache but a useless bank for them.
+      var deferred = window.BRYME_CLASH_BANK || [];
+      if (bankForLevels(deferred, LEVELS)) {
+        BANK = deferred;
+      } else if (!BANK.length) {
+        BANK = LEGACY_BANK;
+      }
       round = pickRound();
       idx = 0;
       intro();

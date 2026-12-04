@@ -346,9 +346,11 @@ def word_detective() -> str:
   <div class="pl-tag" id="dt-badge">Today&#39;s puzzle</div>
 
   <div id="dt-body">
-    <div class="pl-nib pl-nib-dt" id="dt-nib" aria-hidden="true"></div>
     <div class="pl-clues" id="dt-clues"></div>
     <div class="pl-attempts" id="dt-attempts" aria-label="Attempts remaining"></div>
+    <div class="pl-yard pl-yard-dt" id="dt-yard" aria-hidden="true">
+      <div class="pl-nib" id="dt-nib"></div>
+    </div>
 
     <div class="pl-input-row">
       <input class="pl-input" id="dt-input" type="text" inputmode="text"
@@ -403,7 +405,6 @@ def vocabulary_clash() -> str:
     <span class="pl-chip" id="cl-progress" style="min-width:52px;justify-content:center">1 / 10</span>
     <div class="pl-timer" id="cl-timer" aria-hidden="true"><i id="cl-timerfill"></i></div>
     <span class="pl-streak" id="cl-streak"></span>
-    <div class="pl-nib pl-nib-cl" id="cl-nib" aria-hidden="true"></div>
   </div>
 
   <p class="pl-reason">Ten questions on meaning, spelling, grammar and the right
@@ -411,6 +412,15 @@ def vocabulary_clash() -> str:
      is that you leave knowing something.</p>
 
   <p class="pl-question" id="cl-question"></p>
+
+  <!-- His yard sits directly under the question, above the four answers, so he
+       is beside the words the round is about - not in the header, and not
+       below the fold where the answers push him off screen. He reacts where
+       the player is already looking. -->
+  <div class="pl-yard" id="cl-yard" aria-hidden="true">
+    <div class="pl-nib" id="cl-nib"></div>
+  </div>
+
   <div class="pl-answers" id="cl-answers"></div>
   <div class="pl-explain" id="cl-explain" style="display:none"></div>
 

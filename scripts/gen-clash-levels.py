@@ -766,7 +766,7 @@ TIERS = [
     # measuring vocabulary and starts measuring tap speed, which the research
     # on this genre is explicit about.
     ("Master", 71, 91, 13, 22, (3, 3)),
-    ("Legend", 92, 112, 13, 20, (3, 3)),
+    ("Legend", 92, 121, 13, 20, (3, 3)),
 ]
 
 
