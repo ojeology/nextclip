@@ -50,13 +50,38 @@ window.BRYME_DEFS = (function () {
         return r.text();
       })
       .then(function (text) {
-        // The file assigns window.BRYME_PLAY_DETAILS. Evaluating it here rather
-        // than appending a <script> tag keeps the CSP story simple (script-src
-        // stays as it is) and lets us catch a broken payload.
-        var g = {};
-        // eslint-disable-next-line no-new-func
-        new Function('window', text)(g);
-        var payload = g.BRYME_PLAY_DETAILS || {};
+        // The file assigns window.BRYME_PLAY_DETAILS. It is read here without
+        // evaluating anything.
+        //
+        // IT USED TO USE `new Function(text)`, AND THAT SILENTLY BROKE
+        // PRODUCTION.
+        //
+        // The live site is served with
+        //   script-src 'self' https:
+        // which has no 'unsafe-eval'. `new Function` is eval: the browser threw
+        // an error, the trailing .catch() swallowed it and resolved to null,
+        // and every caller degraded quietly. Nothing looked broken - the page
+        // painted and the briefing appeared - but the deferred question bank
+        // never arrived, so Vocabulary Clash could only resolve the 39 legacy
+        // questions, a campaign round came out short, and the counter walked
+        // off the end of it.
+        //
+        // It could not be reproduced locally because the dev server sends no
+        // CSP at all. Parsing a data file must not require eval: the file is a
+        // single `window.BRYME_PLAY_DETAILS = {...};` assignment, so take the
+        // JSON after the marker and JSON.parse it.
+        var payload = {};
+        try {
+          var at = text.indexOf('BRYME_PLAY_DETAILS');
+          if (at !== -1) {
+            var json = text.slice(text.indexOf('=', at) + 1).trim();
+            if (json.charAt(json.length - 1) === ';') json = json.slice(0, -1);
+            payload = JSON.parse(json) || {};
+          }
+        } catch (e) {
+          payload = {};
+        }
+
         // Two shapes to support: the older flat word->detail map, and the
         // current { defs, detectivePool }. Normalise so callers never care.
         cache = payload.defs ? payload.defs : payload;
