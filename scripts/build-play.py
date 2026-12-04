@@ -18,6 +18,7 @@ server/server.js forbids inline script.
 """
 from __future__ import annotations
 
+import base64
 import json
 import pathlib
 import shutil
@@ -60,13 +61,31 @@ def page(*, title: str, description: str, route: str, body: str,
                "/assets/play-definitions.js", "/assets/play-defpanel.js"] + list(scripts)
     js = "".join(f'<script src="{s}" defer></script>' for s in scripts)
 
-    # Nib is inlined rather than fetched: one <svg> is a few hundred bytes, a
-    # separate request on a 3G connection is a round trip, and inlining keeps
-    # him in the first paint with the board. <template> means the markup is
-    # inert until play-nib.js clones it, so nothing renders twice.
-    nib_svg = (ROOT / "assets" / "nib.svg").read_text(encoding="utf-8")
-    nib_svg = nib_svg[nib_svg.index("<svg"):]
-    nib_template = ('<template id="nib-template">' + nib_svg + "</template>")
+    # THE CHARACTER IS INLINED AS A DATA URI, NOT FETCHED.
+    #
+    # He is the Biro Flick pupil from the-liars-game, rendered out of that
+    # repo's own schoolyard-player.glb and packed into one sprite sheet (see
+    # assets/play-nib.js). The sheet is 78 KB of PNG, which becomes about
+    # 104 KB of base64 — cheaper than the alternative by a factor of
+    # seventeen, because the source model is 1.75 MB. Base64 compresses back
+    # down to roughly its original size inside the page gzip, and inlining
+    # means he is in the first paint with the board, cannot be blocked by CSP
+    # img-src, and cannot 404 into an empty box.
+    def _data_uri(path: pathlib.Path) -> str:
+        raw = path.read_bytes()
+        if not raw:
+            raise SystemExit(f"build-play: {path} is empty")
+        return "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
+
+    sheet_path = ROOT / "assets" / "biro-sheet.png"
+    if not sheet_path.exists():
+        raise SystemExit("build-play: missing assets/biro-sheet.png")
+    biro_sheet = _data_uri(sheet_path)
+    nib_template = (
+        '<template id="nib-template">'
+        '<span data-biro="sheet" data-src="' + biro_sheet + '"></span>'
+        "</template>"
+    )
     # JSON-LD stays inline: it is a data block, not executable script, and CSP
     # script-src does not apply to type="application/ld+json". check-play.py
     # allows exactly this type and rejects every other inline <script>.
