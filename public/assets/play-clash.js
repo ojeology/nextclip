@@ -333,7 +333,7 @@
       window.BRYMEMomentum.mount(host);
       window.BRYMEMomentum.setGoal(Goal);
     }
-    Nib.mount(document.getElementById('cl-nib'));
+    Nib.mount(document.getElementById('cl-nib'));  // no yard: he stays put
   }
 
   function finish() {

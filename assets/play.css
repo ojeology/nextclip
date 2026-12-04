@@ -149,17 +149,14 @@
 .pl-wheel-row .pl-wheel-hold {
   margin: 0;
   /* Sized so wheel + gap + character always fit: 390 - 48 (page gutters) is
-     342; 264 + 8 + 70 = 342. */
+     the board keeps the page to itself and the pupil gets his own band. */
   width: min(56vw, 264px);
   max-height: 42vh;
 }
 
-.pl-wheel-row .pl-nib { width: 76px; height: auto; aspect-ratio: 80 / 140; }
-  /* The wheel is the game; it keeps its width and he takes what is left. */
 
 @media (min-width: 420px) {
   .pl-wheel-row .pl-wheel-hold { width: min(56vw, 300px); }
-  .pl-wheel-row .pl-nib { width: 88px; height: auto; aspect-ratio: 80 / 140; }
 }
 
 .pl-nib-hero {
@@ -204,6 +201,56 @@
   .pl-nib { width: 66px; height: auto; }
 }
 
+/* --------------------------------------------------------------- yard ---- */
+/* The pupil's band. An empty strip in the flow, drawn as the ground he stands
+   on, so he can pace across the page and never once cover a letter, a word,
+   the toast or a button. It is part of the layout, not an overlay: nothing can
+   be tapped through him and nothing hides behind him.
+
+   Height is fixed and modest - he is company, not the content. On a tall phone
+   the board gets the room; here he gets a lane. */
+.pl-yard {
+  position: relative;
+  height: 128px;
+  margin: 4px 0 0;
+  overflow: hidden;
+  /* A faint ground line, so he is standing somewhere rather than floating. */
+  border-bottom: 1px solid rgba(126, 82, 48, .10);
+}
+
+.pl-yard::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(to right,
+      transparent, rgba(126, 82, 48, .22) 15%, rgba(126, 82, 48, .22) 85%, transparent);
+}
+
+/* Inside the yard he is positioned by transform alone (translateX), so walking
+   never reflows the page: the compositor owns it. */
+.pl-yard .pl-nib {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 64px;
+  height: auto;
+  aspect-ratio: 64 / 112;
+  will-change: transform;
+}
+
+@media (min-width: 420px) {
+  .pl-yard { height: 148px; }
+  .pl-yard .pl-nib { width: 74px; }
+}
+
+@media (max-height: 700px) {
+  /* Short phones: he yields height to the board rather than pushing the
+     buttons off screen. */
+  .pl-yard { height: 108px; }
+  .pl-yard .pl-nib { width: 58px; }
+}
+
 /* --------------------------------------------------------------- Nib ----- */
 /* The character. Fixed slot in the flow, never an overlay: he cannot cover the
    board, cannot be tapped through, and cannot shift the layout when he moves
@@ -211,7 +258,7 @@
 .pl-nib {
   width: 90px;
   height: auto;
-  aspect-ratio: 80 / 140;   /* one sprite frame; never stretch him */
+  aspect-ratio: 64 / 112;   /* one sprite frame; never stretch him */
   flex: 0 0 auto;
   pointer-events: none;
   align-self: flex-end;
@@ -239,8 +286,9 @@
 .pl-nib .biro-body {
   width: 100%;
   height: 100%;
+  /* Mirrored by JS when he walks left; the transform-origin keeps it planted. */
   background-repeat: no-repeat;
-  background-size: 800% 400%;   /* 8 columns x 4 rows of 80x140 frames */
+  background-size: 800% 800%;   /* 8 columns x 8 rows of 64x112 frames */
   image-rendering: auto;
   transform-origin: 50% 100%;
   will-change: background-position;

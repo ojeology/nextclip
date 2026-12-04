@@ -117,7 +117,7 @@
       window.BRYMEMomentum.mount(host);
       window.BRYMEMomentum.setGoal(Goal);
     }
-    Nib.mount(document.getElementById('dt-nib'));
+    Nib.mount(document.getElementById('dt-nib'));  // no yard: he stays put
   }
 
   var solved = LEVEL_MODE ? false : !!(today && today.solved);

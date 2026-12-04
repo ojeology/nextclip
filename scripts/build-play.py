@@ -286,9 +286,14 @@ def word_connect() -> str:
 
   <div class="pl-wheel-row">
     <div class="pl-wheel-hold" id="wc-wheel"></div>
-    <div class="pl-nib" id="wc-nib" aria-hidden="true"></div>
   </div>
   <div class="pl-current" id="wc-current" aria-live="polite"></div>
+
+  <!-- His yard: an empty band under the board, in the flow, so he can pace
+       across the page without ever covering a letter, a word or a button. -->
+  <div class="pl-yard" id="wc-yard" aria-hidden="true">
+    <div class="pl-nib" id="wc-nib"></div>
+  </div>
 
   <div class="pl-controls">
     <button type="button" class="pl-btn" id="wc-shuffle">Shuffle</button>

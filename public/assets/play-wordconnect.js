@@ -1100,7 +1100,8 @@
     bind();
 
     mountMomentum();
-    Nib.mount(document.getElementById('wc-nib'));
+    Nib.mount(document.getElementById('wc-nib'),
+              { stage: document.getElementById('wc-yard') });
 
     var hintBtn = document.getElementById('wc-hint');
     hintBtn.textContent = 'Hint (' + level.hints + ')';
