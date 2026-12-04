@@ -210,13 +210,35 @@ def main() -> int:
         check('data-adband="adsterra-native"' not in t,
               f"public/play/{r}: a prose native band was injected into a game page")
 
-        # 1. at most one band, and only the game band
+        # 1. at most one in-flow band, and only the game band
         band_count = t.count('data-adband="game-display"')
         check(band_count <= 1,
               f"public/play/{r}: {band_count} game ad bands (at most one allowed)")
-        other_bands = t.count('data-adband="') - band_count
+        # The Social Bar marker is allowed. It is a hidden, zero-height div -
+        # `hidden aria-hidden="true"` with no reserved box - and the network
+        # script draws a floating widget from it. It cannot reflow the page and
+        # it cannot sit between a question and an answer, so it is not a band.
+        # It is however the one unit that actually renders on this site, and
+        # the game pages were the only pages missing it.
+        #
+        # Everything else stays banned: a prose native band placed by paragraph
+        # index is exactly what must never land on a control surface.
+        social_markers = t.count('data-adband="adsterra-social"')
+        check(social_markers <= 1,
+              f"public/play/{r}: {social_markers} social bar markers (at most one)")
+        other_bands = t.count('data-adband="') - band_count - social_markers
         check(other_bands == 0,
               f"public/play/{r}: {other_bands} other ad band(s) on a game page")
+
+        # 2b. the social marker must not reserve space. If it ever grows a
+        # width/height style it stops being a floating widget and becomes a
+        # band that can move the game under a thumb.
+        if social_markers:
+            m = re.search(r'<div data-adband="adsterra-social"[^>]*>', t)
+            check(m is not None and "hidden" in m.group(0),
+                  f"public/play/{r}: the social bar marker is not hidden")
+            check(m is not None and "style=" not in m.group(0),
+                  f"public/play/{r}: the social bar marker carries a style (it must reserve nothing)")
 
         if band_count == 1:
             # 3. it must come after the last control and the answers

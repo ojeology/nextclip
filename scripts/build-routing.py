@@ -249,6 +249,28 @@ def main() -> int:
             routes.add("/" + loc.split(ORIGIN + "/", 1)[1])
     al["version"] = 26
     al["routes"] = sorted(routes)
+    # reviewedAt is a DATE OF RECORD, and here it is copied out of the source
+    # allowlist. When the source stamp has been advanced past the tree's own
+    # date of record - which happens the moment someone runs the generator on a
+    # calendar day later than the last commit - this artifact disagrees with the
+    # sitemap <lastmod> that the same build writes, and `git diff --exit-code`
+    # in CI fails on this one file every single run. It is the only
+    # nondeterministic output in the build; everything else honours
+    # SOURCE_DATE_EPOCH.
+    #
+    # Publishing the source stamp in production is still correct - the live
+    # site is not pinned and should carry the real review date. Under a pin, the
+    # artifact must not claim a date later than the rest of the tree, or the
+    # build contradicts itself.
+    # Self-contained: the sitemap block below aliases os/datetime into _os2/_dt2,
+    # but that happens further down the function than this point.
+    import os as _os3, datetime as _dt3
+    _ep3 = _os3.environ.get("SOURCE_DATE_EPOCH", "")
+    if _ep3.isdigit():
+        _pin = _dt3.datetime.fromtimestamp(int(_ep3), _dt3.timezone.utc).date().isoformat()
+        _have = str(al.get("reviewedAt") or "")
+        if not _have or _have > _pin:
+            al["reviewedAt"] = _pin
     (ROOT / "content" / "index-allowlist.routed.json").write_text(
         json.dumps(al, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

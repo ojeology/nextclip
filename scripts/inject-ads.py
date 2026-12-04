@@ -620,13 +620,52 @@ def apply_page(t: str, state: dict, route: str = "") -> tuple[str, int]:
         if (display.get("key") and state.get("gate")
                 and GAME_BAND_MARK not in t):
             band = game_band(display)
-            if "</main>" in t:
+            # WHERE EXACTLY.
+            #
+            # Before the level map, not at the very foot of </main>. The map is
+            # a list of every level in the game and it is long - on a 390px
+            # phone the band landed 1.7 to 2.2 screens down, and on a page the
+            # player has already finished a level on, further still. A unit
+            # nobody scrolls to earns nothing, which is the same as not being
+            # there.
+            #
+            # This position is still outside the tap path by a wide margin: it
+            # is below the answers, below the explanation and below the note,
+            # and the reserved height means it cannot move any of them. What it
+            # is above is only the level map - a navigation list nobody taps
+            # mid-question.
+            _mm = re.search(r'\n[ \t]*<div class="pl-map"', t)
+            if _mm:
+                t = t[: _mm.start()] + "\n" + band + t[_mm.start():]
+            elif "</main>" in t:
                 t = t.replace("</main>", band + "\n</main>", 1)
             elif "</body>" in t:
                 t = t.replace("</body>", band + "\n</body>", 1)
             else:
                 t += band
             added += 1
+
+        # THE SOCIAL BAR BELONGS ON THE GAMES TOO.
+        #
+        # This branch used to return right here, so the only unit a game page
+        # ever received was the in-flow display band, and that band is at the
+        # foot of the page. The homepage - which runs the same loader - mounts
+        # the Social Bar as a floating widget and that is the ad a visitor
+        # actually sees on the games' sibling pages. Its absence here is why
+        # the games looked unmonetised next to the homepage while every
+        # placement check on our side passed.
+        #
+        # The marker div is hidden and the loader appends the network script
+        # under the consent gate; the widget draws itself. Nothing about it
+        # touches the tap path of the game - no reserved box, no reflow, no
+        # element between a question and its answers.
+        if state.get("social") and ADSTERRA_SOCIAL_MARK not in t:
+            block = ('<div ' + ADSTERRA_SOCIAL_MARK + ' data-ad-kind="social" '
+                     'data-ad-src="' + state["social"] +
+                     '" hidden aria-hidden="true"></div>')
+            if "</body>" in t:
+                t = t.replace("</body>", block + "</body>", 1)
+                added += 1
 
         return t, added
 

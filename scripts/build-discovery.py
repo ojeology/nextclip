@@ -6,6 +6,7 @@ import datetime as dt
 import email.utils
 import html
 import json
+import os
 import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -34,7 +35,24 @@ ROUTES = list(dict.fromkeys(POLICY["routes"]))
 # take only the route list from whichever file matches the tree shape.
 _SOURCE_AL = ROOT / "content/index-allowlist.json"
 _STAMP_DOC = json.loads((_SOURCE_AL if _SOURCE_AL.is_file() else _al).read_text(encoding="utf-8"))
-REVIEWED = max(dt.date.fromisoformat(_STAMP_DOC["reviewedAt"]), dt.datetime.now(dt.timezone.utc).date())
+# THE PIN WINS, OTHERWISE THE BUILD IS NOT REPRODUCIBLE.
+#
+# This used to be `max(stamp, today)`. Under CI's SOURCE_DATE_EPOCH pin that
+# meant the stamp in the source file beat the pin whenever someone had run the
+# allowlist generator on a later calendar day - and every date-derived output
+# (the feeds' lastBuildDate, every dateModified, the change log) then carried a
+# date the rest of the tree did not have. `git diff --exit-code` failed on
+# every CI run from that moment on, on files nobody had edited.
+#
+# Under a pin, `today` is the pin. Unpinned - which is production - the source
+# stamp still wins if it is ahead, so a genuinely bumped review date still takes
+# effect on the live site.
+_EPOCH = os.environ.get("SOURCE_DATE_EPOCH", "")
+_TODAY = (dt.datetime.fromtimestamp(int(_EPOCH), dt.timezone.utc).date()
+          if _EPOCH.isdigit() else dt.datetime.now(dt.timezone.utc).date())
+REVIEWED = max(dt.date.fromisoformat(_STAMP_DOC["reviewedAt"]), _TODAY)
+if _EPOCH.isdigit() and REVIEWED > _TODAY:
+    REVIEWED = _TODAY
 NEWS_POLICY = json.loads((ROOT / "content/news-allowlist.json").read_text(encoding="utf-8"))
 NEWS_ROUTES = set(NEWS_POLICY["routes"])
 
