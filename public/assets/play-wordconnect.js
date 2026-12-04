@@ -20,6 +20,14 @@
 
   var D = window.BRYME_PLAY_DATA;
   var B = window.BRYME;
+  // Sound and game-feel are optional: a page that forgot to load either file
+  // must still be fully playable, so both fall back to no-ops.
+  var Snd = window.BRYMESound || { play: function () {}, haptic: function () {} };
+  var Feel = window.BRYMEFeel || {
+    burst: function () {}, pop: function () {}, punch: function () {},
+    celebrate: function () {}, countTo: function () {}, setEnabled: function () {},
+  };
+  var Def = window.BRYMEDefPanel || { show: function () {}, hide: function () {}, prefetch: function () {} };
   if (!D || !B) return;
 
   var mount = document.getElementById('pl-connect');
@@ -56,7 +64,18 @@
   // Returns a 1-based level number, clamped into range.
   function clampLevel(n) {
     n = parseInt(n, 10) || 1;
-    return Math.max(1, Math.min(D.levels.length, n));
+    n = Math.max(1, Math.min(D.levels.length, n));
+    // THE GATE LIVES HERE, NOT ONLY IN THE MAP. Without this, the map can hide
+    // a locked level as a dead cell and a player can still reach it by editing
+    // ?level=80 - which makes "cannot skip" a decoration rather than a rule.
+    // The furthest unlockable level is the first one that has not been cleared,
+    // which is exactly what nextLevelPosition already computes.
+    if (!dailyMode) {
+      var order = D.levels.map(function (l) { return l.id; });
+      var furthest = B.nextLevelPosition('connect', order);
+      if (n > furthest) n = furthest;
+    }
+    return n;
   }
 
   /* ------------------------------------------------------------- layout -- */
@@ -141,12 +160,20 @@
     if (trail.indexOf(slot) !== -1) return;   // a letter is used at most once per word
     trail.push(slot);
     redraw();
+    // Selecting a letter is the most frequent action in the game - it happens
+    // dozens of times per level - so its feedback is deliberately minimal: a
+    // dry click and a 9 ms haptic. Anything louder becomes torture by the
+    // twentieth word.
+    Snd.play('tap');
+    Snd.haptic('tap');
+    if (nodes[slot]) Feel.punch(nodes[slot]);
   }
 
   function pop() {
     if (locked) return;
     trail.pop();
     redraw();
+    Snd.play('deselect');
   }
 
   function clearTrail() {
@@ -192,28 +219,55 @@
     if (!isTarget && !isBonus) {
       // Distinguish "not a word" from "a word, but not in this puzzle" - the
       // second case is encouraging, the first is a plain correction.
+      // A rejected word is the moment a player is most likely to give up, so
+      // the sound is a soft low thud rather than a buzzer, and it is short.
       if (WORDSET[word]) {
         nudge('“' + word + '” is a word, but not in this set.');
       } else {
         nudge('Not a word we know.');
       }
+      Snd.play('wrong');
+      Snd.haptic('wrong');
       var cur = document.getElementById('wc-current');
       cur.classList.add('shake');
       clearTrail();
       return;
     }
 
+    var gainedXP = 0;
+
     if (isTarget) {
       found.push(word);
-      B.addXP(4, 'word');
+      gainedXP = 4;
+      B.addXP(gainedXP, 'word');
       state.connect.wordsFound += 1;
       B.save();
       showWordCard(word, 'Found');
+      // Compliance: a required word. Confirmed, not celebrated - the
+      // celebration is reserved for finishing the level and for bonus finds.
+      Snd.play('correct');
+      Snd.haptic('correct');
+      var curEl = document.getElementById('wc-current');
+      Feel.punch(curEl, 'big');
+      Feel.burst(curEl, 'correct', 8);
+      Feel.pop(curEl, '+' + gainedXP, 'xp');
     } else {
       bonuses.push(word);
-      B.addXP(2, 'bonus');
+      gainedXP = 2;
+      B.addXP(gainedXP, 'bonus');
       state.connect.wordsFound += 1;
       B.save();
+      // A bonus word is the genuine delight in this genre: the player found
+      // something the board did not ask for. It gets a brighter sound, a
+      // warmer burst and a brass pop so it is unmistakably *better* than a
+      // required word, without being as loud as completing the level.
+      Snd.play('bonus');
+      Snd.haptic('bonus');
+      var curB = document.getElementById('wc-current');
+      Feel.punch(curB, 'big');
+      Feel.burst(curB, 'bonus', 11);
+      Feel.pop(curB, 'BONUS', 'gold');
+      showWordCard(word, 'Bonus');
     }
 
     B.checkAchievements();
@@ -222,17 +276,33 @@
     clearTrail();
     B.fire('xp');
 
+    // The slot that just filled animates as if the word was placed into it.
+    var slots = document.querySelectorAll('#wc-targets .pl-slot.found');
+    if (slots.length) {
+      var last = slots[slots.length - 1];
+      last.classList.add('just-found');
+      window.setTimeout(function () { last.classList.remove('just-found'); }, 380);
+    }
+
     if (found.length === level.answers.length) {
       complete();
     }
   }
 
+  // A found word opens the card: the word, its part of speech, its
+  // pronunciation, its meaning and - where one exists - an example sentence.
+  // This replaces a single line of toast text, which is what "Found: alto — a
+  // low female singing voice" used to be squeezed into.
   function showWordCard(word, label) {
-    var def = D.definitions[word];
-    if (!def) return;
+    var def = D.definitions[word] || '';
     var cur = document.getElementById('wc-current');
     cur.classList.add('good');
-    nudge(label + ': ' + word + ' — ' + def, 2600);
+    Def.show(word, {
+      def: def,
+      label: label,
+      kind: label === 'Bonus' ? 'bonus' : 'correct',
+      ms: label === 'Bonus' ? 3600 : 3000,
+    });
   }
 
   /* ------------------------------------------------------------- render -- */
@@ -353,6 +423,14 @@
       if (B.markDaily('connect', 20)) { B.addXP(20, 'daily connect'); xp += 20; }
     }
 
+    // ---- the one full celebration in a Connect level ----
+    // It fires once, on completion, and not on any individual word, which is
+    // what keeps it meaningful. The sound and the confetti are deliberately
+    // the loudest thing in the product.
+    Snd.play(isDaily ? 'daily' : 'level');
+    Snd.haptic('level');
+    Feel.celebrate(document.querySelector('.pl-stage') || document.body);
+
     var hasNext = levelIndex + 1 < D.levels.length && !dailyMode;
     var buttons = [];
     if (hasNext) {
@@ -367,9 +445,23 @@
       location.href = '/play/word-connect/#levels';
     }});
     buttons.push({ label: 'Share', action: function () {
-      B.share({ lines: ['BRYME Word Connect — level ' + (level.position || levelIndex + 1) + ' cleared',
-                        found.length + ' words + ' + bonuses.length + ' bonus',
-                        B.state().xp + ' XP total · ' + B.titleFor(B.state().xp)] });
+      // One square per required word, filled when found, plus every bonus as a
+      // brass square. No words, no answer - a friend can read the run at a
+      // glance and still play the level themselves.
+      var grid = level.answers.map(function (w) {
+        return found.indexOf(w) !== -1 ? '1' : '0';
+      }).join('');
+      var g = B.buildShareCard({
+        game: 'Word Connect',
+        grid: B.gridConnect(grid) + (bonuses.length ? ' ' + Array(bonuses.length + 1).join(B.SQ.bonus) : ''),
+        stats: [
+          'Level ' + (level.position || levelIndex + 1) + ' \u00b7 ' + found.length + '/' + level.answers.length + ' required'
+            + (bonuses.length ? ' + ' + bonuses.length + ' bonus' : ''),
+          score + ' points',
+        ],
+        streak: B.state().daily.streak,
+      });
+      B.share({ lines: g });
     }});
 
     var stats = [
@@ -479,13 +571,59 @@
       li.appendChild(w);
       if (item.def) {
         var d = document.createElement('span');
+        d.className = 'pl-word-def';
+        // The gloss is available immediately; part of speech and pronunciation
+        // are filled in below if the detail file has arrived.
         d.textContent = item.def;
         li.appendChild(d);
       }
+      // Stash the word so the enrichment pass can find each row without a
+      // second traversal that has to re-derive what it is looking at.
+      li.setAttribute('data-w', item.word);
       ul.appendChild(li);
     });
     sec.appendChild(ul);
     return sec;
+  }
+
+  /* Enrich the recap rows with POS, pronunciation and an example sentence.
+   *
+   * The recap is where the learner actually reads, so this is the one place
+   * worth spending the extra fetch. It is done in a single pass AFTER the
+   * overlay is on screen: the words and meanings are already readable, and the
+   * detail fades in. Nobody waits for a word list.
+   */
+  function enrichRecap(root) {
+    if (!window.BRYME_DEFS) return;
+    var rows = root.querySelectorAll('[data-w]');
+    if (!rows.length) return;
+    window.BRYME_DEFS.load().then(function (detail) {
+      if (!detail) return;
+      for (var i = 0; i < rows.length; i++) {
+        var w = rows[i].getAttribute('data-w').toLowerCase();
+        var d = detail[w];
+        if (!d) continue;
+        var b = rows[i].querySelector('b');
+        if (b && d.ipa) {
+          var ip = document.createElement('em');
+          ip.className = 'pl-word-ipa';
+          ip.textContent = d.ipa;
+          b.appendChild(ip);
+        }
+        if (d.pos) {
+          var ps = document.createElement('span');
+          ps.className = 'pl-word-pos';
+          ps.textContent = d.pos;
+          rows[i].insertBefore(ps, rows[i].querySelector('.pl-word-def') || null);
+        }
+        if (d.example) {
+          var ex = document.createElement('span');
+          ex.className = 'pl-word-ex';
+          ex.textContent = d.example;
+          rows[i].appendChild(ex);
+        }
+      }
+    });
   }
 
   function overlay(title, body, buttons, stats, words) {
@@ -508,7 +646,11 @@
       card.appendChild(row);
     }
 
-    if (words && words.length) card.appendChild(wordList(words));
+    if (words && words.length) {
+      var list = wordList(words);
+      card.appendChild(list);
+      enrichRecap(list);   // detail arrives after the list is already readable
+    }
 
     var ctl = document.createElement('div'); ctl.className = 'pl-controls';
     buttons.forEach(function (btn) {

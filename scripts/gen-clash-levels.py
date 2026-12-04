@@ -13,7 +13,8 @@ WHAT THIS BUILDS
         meaning, synonym, antonym, spelling, grammar, word usage,
         sentence construction, incorrect sentence, best expression
   * Levels, each with a fixed pool drawn from the bank, rising in difficulty
-  * A per-tier timer: Beginner 30s, Intermediate 25s, Advanced 20s, Expert 15s
+  * A per-tier timer: Beginner 45s, Intermediate 35s, Advanced 28s, Expert 22s
+    (rebalanced from 30/25/20/15 - see the note in TIERS)
   * No level reuses another level's exact question set
 
 QUESTIONS ARE AUTHORED, NOT GENERATED. A quiz question has a correct answer and
@@ -744,10 +745,21 @@ BANK += [
 TIERS = [
     # name, first level, last level, questions per round, seconds per question,
     #        difficulty band the questions are drawn from
-    ("Beginner", 1, 10, 8, 30, (1, 1)),
-    ("Intermediate", 11, 25, 8, 25, (1, 2)),
-    ("Advanced", 26, 45, 10, 20, (2, 2)),
-    ("Expert", 46, 70, 10, 15, (3, 3)),
+    # TIMERS WERE REBALANCED (Nov 2026). The original 30/25/20/15 ladder was
+    # reported as "too fast" and the research backs that up: a clock tight
+    # enough to force guessing destroys the learning value of a vocabulary
+    # quiz, which is the entire point of this game. Reading four options
+    # carefully takes 12-18s on its own, so 15s at Expert was measuring tap
+    # speed, not vocabulary.
+    #
+    # The new ladder raises every tier and changes what the tiers test: the
+    # clock stays humane and DIFFICULTY RISES WITH THE VOCABULARY and with the
+    # number of questions, not with panic. Expert still has the tightest clock,
+    # so the tier still means something.
+    ("Beginner", 1, 10, 8, 45, (1, 1)),
+    ("Intermediate", 11, 25, 8, 35, (1, 2)),
+    ("Advanced", 26, 45, 10, 28, (2, 2)),
+    ("Expert", 46, 70, 10, 22, (3, 3)),
 ]
 
 
@@ -897,11 +909,12 @@ def validate(questions, levels):
     for lv in levels:
         if not lv["questions"]:
             problems.append(f"{lv['id']}: no questions")
-        if lv["seconds"] not in (30, 25, 20, 15):
+        if lv["seconds"] not in (45, 35, 28, 22):
             problems.append(f"{lv['id']}: unexpected timer {lv['seconds']}")
 
-    # tiers must match the brief exactly
-    expect = {"Beginner": 30, "Intermediate": 25, "Advanced": 20, "Expert": 15}
+    # Tiers must match the rebalanced ladder exactly. The assertion is kept -
+    # it is what stopped the old values quietly surviving a regeneration.
+    expect = {"Beginner": 45, "Intermediate": 35, "Advanced": 28, "Expert": 22}
     for lv in levels:
         if lv["seconds"] != expect[lv["tier"]]:
             problems.append(f"{lv['id']}: {lv['tier']} should be {expect[lv['tier']]}s")

@@ -528,6 +528,41 @@
     return lines.join('\n') + '\n\n' + location.origin + '/play/';
   }
 
+  /* A spoiler-free result grid.
+   *
+   * WHY THIS SHAPE. The single most successful sharing mechanic in this genre
+   * is Wordle's grid of coloured squares, and the research is clear about why:
+   * it is legible with no explanation, it carries no answer so it can never
+   * spoil a friend's day, and it is plain Unicode, so it pastes perfectly into
+   * WhatsApp. That last point matters most for us - Nigeria shares on WhatsApp
+   * far more than anywhere else.
+   *
+   * Each game reports its own grid through buildGrid, so the format stays
+   * consistent while the content stays honest to what happened.
+   *   Connect    one square per required word, filled if found
+   *   Detective  one square per attempt, with the clue count
+   *   Clash      one square per question, right or wrong
+   *
+   * It deliberately contains no words and no answers.
+   */
+  var SQ = { hit: '\uD83D\uDFE8', miss: '\u2B1C', bonus: '\uD83D\uDFE1' };
+
+  function gridConnect(rows) {
+    return String(rows || '').split('').map(function (c) {
+      return c === '1' ? SQ.hit : SQ.miss;
+    }).join('');
+  }
+
+  function buildShareCard(o) {
+    o = o || {};
+    var lines = [];
+    lines.push('BRYME ' + (o.game || 'Word Games') + ' \u2014 ' + (o.day || dayKey()));
+    if (o.grid) lines.push(o.grid);
+    (o.stats || []).forEach(function (l) { if (l) lines.push(l); });
+    if (o.streak) lines.push('\uD83D\uDD25 ' + o.streak + '-day streak');
+    return lines;
+  }
+
   function share(data) {
     var text = shareText(data.lines || []);
     var url = location.origin + '/play/';
@@ -626,6 +661,9 @@
     },
     share: share,
     shareText: shareText,
+    buildShareCard: buildShareCard,
+    gridConnect: gridConnect,
+    SQ: SQ,
     fmt: fmt,
     el: el,
     seededShuffle: seededShuffle,

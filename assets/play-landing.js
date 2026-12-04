@@ -159,6 +159,15 @@
     });
     host.appendChild(ladder);
 
+    // A way through to the full profile. The summary above is deliberately
+    // compact; the profile page holds the achievements, the per-game detail
+    // and the words-learned list.
+    var more = document.createElement('a');
+    more.className = 'pl-prof-link';
+    more.href = '/play/profile/';
+    more.textContent = 'Open your full profile \u2192';
+    host.appendChild(more);
+
     // The facts, plainly stated.
     var stats = document.createElement('div');
     stats.className = 'pl-ach';

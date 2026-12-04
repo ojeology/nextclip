@@ -45,6 +45,12 @@ def page(*, title: str, description: str, route: str, body: str,
     # ad markup: the games are a play surface, so the in-body native placement
     # is excluded for the whole /play/ tree in inject-ads.py (GAME_TREES).
 
+    # Sound and game feel load on every play page, ahead of the game itself.
+    # Doing it here rather than in each page's script list is what stops the
+    # three games drifting apart on whether they have audio at all.
+    scripts = ["/assets/play-sound.js", "/assets/play-feel.js",
+               "/assets/play-soundui.js", "/assets/play-definitions.js",
+               "/assets/play-defpanel.js"] + list(scripts)
     js = "".join(f'<script src="{s}" defer></script>' for s in scripts)
     # JSON-LD stays inline: it is a data block, not executable script, and CSP
     # script-src does not apply to type="application/ld+json". check-play.py
@@ -85,6 +91,7 @@ def page(*, title: str, description: str, route: str, body: str,
   <header class="pl-mast">
     <a class="pl-brand" href="/">THE BRYME<span>PLAY</span></a>
     <div class="pl-hud" id="pl-hud"></div>
+<div class="pl-sound-host" data-pl-sound></div>
   </header>
   <main id="main">
 {body}
@@ -409,6 +416,77 @@ def daily_challenge() -> str:
     )
 
 
+
+def profile_page() -> str:
+    """The shared BRYME profile.
+
+    WHY A PAGE AND NOT A MODAL. The brief asks for one identity across three
+    games with combined stats, personal bests, achievements and progress
+    history. That is more than a panel can hold without becoming a wall of
+    tiny type, and it needs a URL so a player can return to it.
+
+    NO ACCOUNT. Progress is already local, versioned and migrated; this page
+    reads the same store. It adds no registration step and no server, which the
+    brief requires. It says so plainly on the page rather than implying a
+    login exists.
+    """
+    body = """
+<section class="pl-hero">
+  <span class="pl-kicker">Your profile</span>
+  <h1>One <em>BRYME</em> identity.</h1>
+  <p>Everything across the three word games in one place: XP, levels, words
+     learned and the runs you are proudest of. Saved in this browser, on this
+     device - no account, no sign-in.</p>
+</section>
+<section class="pl-profile" id="pl-profile-page">
+  <div class="pl-prof-top">
+    <div class="pl-prof-rank">
+      <span class="pl-kicker">Rank</span>
+      <b id="pf-title">Beginner</b>
+      <small id="pf-next"></small>
+    </div>
+    <div class="pl-prof-xp">
+      <span class="pl-kicker">Total XP</span>
+      <b id="pf-xp">0</b>
+      <div class="pl-prof-bar" aria-hidden="true"><i id="pf-bar"></i></div>
+    </div>
+  </div>
+
+  <div class="pl-prof-games" id="pf-games"></div>
+
+  <h2>Words you have learned</h2>
+  <div class="pl-prof-stats" id="pf-stats"></div>
+
+  <h2>Achievements</h2>
+  <div class="pl-ach" id="pf-ach"></div>
+
+  <div class="pl-controls">
+    <a class="pl-btn" href="/play/">All games</a>
+    <button type="button" class="pl-btn" id="pf-share">Share profile</button>
+  </div>
+</section>
+"""
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Your BRYME profile",
+        "url": ORIGIN + "/play/profile/",
+        "description": "Your BRYME XP, level progress across Word Connect, Word Detective and Vocabulary Clash, words learned and achievements.",
+        "isPartOf": {"@type": "WebSite", "name": "BRYME Word Games", "url": ORIGIN + "/play/"},
+    }
+    return page(
+        title="Your profile | BRYME Word Games",
+        # Kept out of search results: it is a personal read-out with nothing
+        # for a stranger to find, and indexing it would only add thin pages.
+        description="Your BRYME profile: XP, levels cleared, words learned and achievements across the three word games. Saved on your device.",
+        route="/play/profile/",
+        body=body,
+        scripts=["/assets/play-profile.js"],
+        schema=schema,
+        noindex=True,
+    )
+
+
 def emit_data() -> None:
     """Regenerate assets/play-data.js from content/play/.
 
@@ -420,8 +498,10 @@ def emit_data() -> None:
     words = (cdir / "words.txt").read_text().split()
     payload = {}
     for fn, key in (("levels.json", "levels"), ("definitions.json", "definitions"),
+                    ("definitions-extra.json", "definitionsExtra"),
                     ("detective.json", "detective"), ("clash.json", "clash"),
                     ("detective-levels.json", "detectiveLevels"),
+                    ("detective-pool.json", "detectivePool"),  # -> detail file
                     ("clash-bank.json", "clashBank"),
                     ("clash-levels.json", "clashLevels")):
         payload[key] = json.loads((cdir / fn).read_text())
@@ -448,6 +528,11 @@ def emit_data() -> None:
                 reachable.add(v.lower())
     all_defs = payload["definitions"]
     payload["definitions"] = {w: g for w, g in all_defs.items() if w in reachable}
+    # Part of speech / pronunciation / example go into their OWN file, loaded
+    # only when a result screen opens. Inline they added 32 KB compressed to
+    # every play page, including pages that never show a definition.
+    extra = payload.pop("definitionsExtra", {}) or {}
+    payload["definitionsExtra"] = {w: v for w, v in extra.items() if w in reachable}
 
     lines = [
         "/* BRYME Play data. Generated by scripts/build-play.py - do not edit.",
@@ -458,16 +543,40 @@ def emit_data() -> None:
         # smaller on the wire and the whole file gzips to a few KB.
         "  words: JSON.parse('" + json.dumps(" ".join(words)) + "').trim().split(/\\s+/),",
     ]
-    for key in ("levels", "definitions", "detective", "detectiveLevels",
-                "clash", "clashBank", "clashLevels"):
+    for key in ("levels", "definitions", "detective",
+                "detectiveLevels", "clash", "clashBank", "clashLevels"):
         if key not in payload:
             continue
         lines.append(f"  {key}: " + json.dumps(payload[key], ensure_ascii=False,
                                              separators=(",", ":")) + ",")
     lines.append("};")
-    out = ROOT / "assets" / "play-data.js"
+    assets_dir = ROOT / "assets"
+    out = assets_dir / "play-data.js"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"  wrote assets/play-data.js ({out.stat().st_size:,} B; {len(words)} words)")
+
+    # The detail file. Same JSON, wrapped in an assignment so it can be fetched
+    # and evaluated without a <script> tag (see assets/play-definitions.js).
+    detail = assets_dir / "play-definitions-data.js"
+    # The detail file carries two things: the per-word detail (POS, IPA,
+    # example) and the Detective daily pool. Both are large and both are needed
+    # by only one page each, so neither belongs in the always-fetched payload.
+    detail_payload = {
+        "defs": payload["definitionsExtra"],
+        "detectivePool": payload.get("detectivePool", []),
+    }
+    detail.write_text(
+        "/* BRYME Play detail data. Generated - do not edit.\n"
+        "   Loaded on demand by assets/play-definitions.js. */\n"
+        "window.BRYME_PLAY_DETAILS = "
+        + json.dumps(detail_payload, ensure_ascii=False, sort_keys=True,
+                     separators=(",", ":"))
+        + ";\n",
+        encoding="utf-8",
+    )
+    print(f"  wrote {detail.relative_to(ROOT)} ({detail.stat().st_size:,} B; "
+          f"{len(payload['definitionsExtra'])} words, "
+          f"{len(payload.get('detectivePool', []))} daily puzzles)")
 
 
 PAGES = [
@@ -476,6 +585,7 @@ PAGES = [
     ("play/word-detective/index.html", word_detective),
     ("play/vocabulary-clash/index.html", vocabulary_clash),
     ("play/daily-challenge/index.html", daily_challenge),
+    ("play/profile/index.html", profile_page),
 ]
 
 
@@ -490,7 +600,13 @@ def stage_assets() -> None:
     """
     names = ["play.css", "play-data.js", "play-core.js",
              "play-wordconnect.js", "play-detective.js",
-             "play-clash.js", "play-landing.js", "play-map.js"]
+             "play-clash.js", "play-landing.js", "play-map.js",
+             # game feel: sound synthesis, particle/score-pop effects, and the
+             # shared sound-settings row. Kept as three small files so a page
+             # that needs only the controls does not pay for the synthesiser.
+             "play-sound.js", "play-feel.js", "play-soundui.js",
+             "play-definitions.js", "play-definitions-data.js",
+             "play-defpanel.js", "play-profile.js"]
     dest = PUB / "assets"
     dest.mkdir(parents=True, exist_ok=True)
     for n in names:

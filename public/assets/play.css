@@ -1161,13 +1161,34 @@
 }
 
 /* not yet unlocked - reachable, but flagged */
+/* A locked level is now inert rather than a dimmed link: it is a <span>, it
+   has no hover, no pointer cursor and no focus ring, because there is nothing
+   to activate. It reads as "not yet" rather than "click me and fail". */
 .pl-lv.locked {
-  opacity: .55;
+  opacity: .5;
   background: transparent;
   border-style: dashed;
+  cursor: default;
+  pointer-events: none;
+  filter: grayscale(.6);
 }
 
+.pl-lv.locked span { font-size: 15px; opacity: .8; }
+
 .pl-lv:hover, .pl-lv:focus-visible { border-color: var(--brass); }
+
+/* The current level is the one thing the eye must find instantly on a 100-cell
+   map. A soft brass halo plus a slow breathing pulse - the only looping
+   animation in the product, and it stops under prefers-reduced-motion. */
+.pl-lv.current {
+  box-shadow: 0 0 0 2px var(--brass), 0 0 0 6px rgba(126,82,48,.13);
+  animation: pl-current-breathe 3.4s ease-in-out infinite;
+}
+
+@keyframes pl-current-breathe {
+  0%, 100% { box-shadow: 0 0 0 2px var(--brass), 0 0 0 6px rgba(126,82,48,.10); }
+  50%      { box-shadow: 0 0 0 2px var(--brass), 0 0 0 9px rgba(126,82,48,.20); }
+}
 
 @media (max-width: 340px) {
   .pl-grid { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; padding: 4px 11px 14px; }
@@ -1276,3 +1297,660 @@
   text-transform: uppercase;
   color: var(--dim);
 }
+
+/* ============================================================ game feel === */
+/*
+ * The effects layer. Everything here is created and destroyed by play-feel.js;
+ * nothing is in the DOM when idle, so the cost of shipping it is a few hundred
+ * bytes of CSS rather than a permanently running animation loop.
+ *
+ * The global prefers-reduced-motion rule near the top of this file already
+ * collapses these animations to 0.01ms, and play-feel.js refuses to create the
+ * elements at all when reduced motion is on. Two independent guards, because
+ * this is the kind of thing that silently regresses.
+ */
+
+.pl-fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;          /* above the board, below the toast (80)? no - see note */
+  overflow: hidden;
+  contain: strict;
+}
+
+/* The toast sits at z-index 80 and must stay readable, but the FX layer is
+   pointer-events:none so it can safely sit above it; it never intercepts a
+   tap and it never covers text for longer than half a second. */
+.pl-fx { z-index: 95; }
+
+.pl-fx-dot {
+  position: absolute;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  animation: pl-dot-fly var(--dur, 420ms) cubic-bezier(.2,.7,.4,1) forwards;
+}
+
+@keyframes pl-dot-fly {
+  0%   { transform: translate3d(0,0,0) scale(1); opacity: 1; }
+  70%  { opacity: .9; }
+  100% { transform: translate3d(var(--dx,0), var(--dy,-40px), 0) scale(.35); opacity: 0; }
+}
+
+.pl-fx-dot.is-rain {
+  animation-name: pl-dot-rain;
+  animation-timing-function: cubic-bezier(.15,.6,.35,1);
+}
+
+@keyframes pl-dot-rain {
+  0%   { transform: translate3d(0,0,0) scale(.6); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translate3d(0, var(--dy,-120px), 0) scale(1); opacity: 0; }
+}
+
+.pl-fx-pop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: 800 20px/1 var(--display, Georgia, serif);
+  color: var(--brass, #7e5230);
+  text-shadow: 0 1px 0 rgba(255,255,255,.7);
+  white-space: nowrap;
+  animation: pl-pop-rise 900ms cubic-bezier(.2,.8,.3,1) forwards;
+}
+
+.pl-fx-pop.is-xp   { color: var(--ink, #252b29); }
+.pl-fx-pop.is-gold { color: #b8862a; font-size: 26px; }
+
+@keyframes pl-pop-rise {
+  0%   { transform: translate(-50%,-50%) scale(.6); opacity: 0; }
+  18%  { transform: translate(-50%,-64%) scale(1.14); opacity: 1; }
+  34%  { transform: translate(-50%,-70%) scale(1); }
+  100% { transform: translate(-50%,-150%) scale(1); opacity: 0; }
+}
+
+/* A punch, not a bounce: one quick scale-out and back. Used on the tile that
+   was just tapped and on a word that was just accepted. */
+.pl-punch { animation: pl-punch 220ms ease-out; }
+.pl-punch-big { animation: pl-punch-big 320ms cubic-bezier(.2,.8,.3,1); }
+
+@keyframes pl-punch {
+  0%   { transform: scale(1); }
+  38%  { transform: scale(1.09); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pl-punch-big {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.18); }
+  60%  { transform: scale(.98); }
+  100% { transform: scale(1); }
+}
+
+/* The victory panel arrives rather than appearing. 260ms is long enough to
+   read as motion and short enough that it never feels like waiting. */
+.pl-result.is-in { animation: pl-result-in 320ms cubic-bezier(.2,.8,.3,1); }
+
+@keyframes pl-result-in {
+  0%   { opacity: 0; transform: translateY(14px) scale(.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* A found word slot that just filled: it lifts as it settles, which reads as
+   the word having been *placed* rather than merely printed. */
+.pl-word.just-found { animation: pl-word-in 340ms cubic-bezier(.2,.8,.3,1); }
+
+@keyframes pl-word-in {
+  0%   { opacity: .25; transform: translateY(-6px) scale(.94); letter-spacing: .22em; }
+  55%  { opacity: 1; transform: translateY(1px) scale(1.03); }
+  100% { opacity: 1; transform: none; letter-spacing: inherit; }
+}
+
+/* Streak badge on a combo. Scale + a warm glow for one beat. */
+.pl-combo-hot { animation: pl-combo-hot 520ms ease-out; }
+
+@keyframes pl-combo-hot {
+  0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(216,169,58,.55); }
+  35%  { transform: scale(1.13); box-shadow: 0 0 0 10px rgba(216,169,58,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216,169,58,0); }
+}
+
+/* ========================================================== sound panel === */
+/*
+ * One row of small controls, not a settings modal. Three controls and a
+ * three-stop volume slider do not warrant a dialog, and a dialog would have to
+ * be dismissed before the player can start - which research on onboarding says
+ * costs first sessions.
+ */
+
+.pl-sound {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  flex-wrap: wrap;
+}
+
+.pl-snd-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--line, #d9dcd6);
+  background: var(--paper, #fffdf8);
+  color: var(--muted, #6b726d);
+  border-radius: 999px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  font: 600 12px/1 var(--sans, system-ui);
+  letter-spacing: .04em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.pl-snd-btn:hover { border-color: var(--brass, #7e5230); color: var(--brass, #7e5230); }
+
+.pl-snd-btn[aria-pressed="true"] {
+  background: var(--brass, #7e5230);
+  border-color: var(--brass, #7e5230);
+  color: #fffdf8;
+}
+
+.pl-snd-btn:focus-visible {
+  outline: 2px solid var(--brass, #7e5230);
+  outline-offset: 2px;
+}
+
+.pl-snd-btn .pl-snd-ico { font-size: 14px; line-height: 1; }
+
+.pl-snd-vol {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 74px;
+  height: 34px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pl-snd-vol::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line, #d9dcd6);
+}
+
+.pl-snd-vol::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--brass, #7e5230);
+  border: 2px solid var(--paper, #fffdf8);
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+}
+
+.pl-snd-vol::-moz-range-track {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line, #d9dcd6);
+}
+
+.pl-snd-vol::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--brass, #7e5230);
+  border: 2px solid var(--paper, #fffdf8);
+}
+
+.pl-snd-vol:focus-visible {
+  outline: 2px solid var(--brass, #7e5230);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* On very short screens the row compacts rather than disappearing. It must
+   never be removed wholesale: shipping sound with no way to mute it is a real
+   accessibility failure, and a landscape phone is exactly where a player is
+   most likely to want silence. The volume slider is the only part that goes,
+   and the two toggles keep a full 34px touch target. */
+@media (max-height: 620px) {
+  .pl-sound { gap: 4px; margin: 0; }
+  .pl-snd-vol { display: none; }
+  .pl-snd-btn { height: 30px; min-width: 30px; padding: 0 8px; font-size: 11px; }
+}
+
+/* ========================================================== word card === */
+/*
+ * The definition panel. A bottom sheet rather than a centred modal, because on
+ * a phone the thumb is already at the bottom of the screen and a sheet does not
+ * cover the board the player is looking at. It never takes focus and never
+ * traps taps: it is readable at a glance and dismissible by a tap anywhere on
+ * itself.
+ */
+
+.pl-defpanel {
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 140%);
+  width: min(420px, calc(100vw - 24px));
+  max-height: 46vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--paper, #fffdf8);
+  border: 1px solid var(--line, #d9dcd6);
+  border-left: 4px solid var(--brass, #7e5230);
+  border-radius: 14px;
+  box-shadow: 0 12px 34px rgba(30, 26, 20, .22);
+  padding: 13px 16px 15px;
+  z-index: 92;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .28s cubic-bezier(.2,.8,.3,1), opacity .22s ease;
+}
+
+.pl-defpanel.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The tint says why the card appeared, without a word of explanation. */
+.pl-defpanel.is-bonus  { border-left-color: #b8703c; }
+.pl-defpanel.is-wrong  { border-left-color: #b4472f; }
+.pl-defpanel.is-correct{ border-left-color: #3f9c74; }
+
+.pl-def-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 2px;
+}
+
+.pl-def-word {
+  font: 800 22px/1.15 var(--display, Georgia, serif);
+  letter-spacing: .01em;
+  color: var(--ink, #252b29);
+}
+
+.pl-def-pos {
+  font: 600 10px/1 var(--sans, system-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted, #6b726d);
+  border: 1px solid var(--line, #d9dcd6);
+  border-radius: 4px;
+  padding: 3px 5px;
+}
+
+.pl-def-tag {
+  font: 700 10px/1 var(--sans, system-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin-left: auto;
+}
+
+.pl-def-ipa {
+  font: 400 14px/1.5 var(--sans, system-ui);
+  color: var(--brass, #7e5230);
+  letter-spacing: .02em;
+  margin-bottom: 5px;
+}
+
+.pl-def-gloss {
+  font: 400 15px/1.5 var(--sans, system-ui);
+  color: var(--ink, #252b29);
+  margin: 0 0 6px;
+}
+
+.pl-def-ex {
+  font: 400 13.5px/1.5 var(--sans, system-ui);
+  font-style: italic;
+  color: var(--muted, #6b726d);
+  margin: 0;
+  padding-left: 9px;
+  border-left: 2px solid var(--line, #d9dcd6);
+}
+
+/* On a landscape phone the sheet would cover the board's controls; a narrower
+   card pinned to the right keeps both visible. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .pl-defpanel {
+    left: auto;
+    right: 10px;
+    transform: translate(0, 140%);
+    width: min(320px, 44vw);
+    max-height: 72vh;
+  }
+  .pl-defpanel.show { transform: translate(0, 0); }
+}
+
+/* ---- recap row detail: part of speech, pronunciation, example ---- */
+/* These three pieces are added after the overlay is already on screen, so they
+   must not shift the row layout when they arrive. Each is inline and each is
+   allowed to be absent. */
+.pl-word-pos {
+  font: 600 9.5px/1 var(--sans, system-ui);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted, #6b726d);
+  border: 1px solid var(--line, #d9dcd6);
+  border-radius: 3px;
+  padding: 2px 4px;
+  margin-right: 6px;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+
+.pl-word-ipa {
+  display: inline-block;
+  font: 400 12px/1.2 var(--sans, system-ui);
+  font-style: normal;
+  color: var(--brass, #7e5230);
+  margin-left: 7px;
+  letter-spacing: .01em;
+}
+
+.pl-word-ex {
+  display: block;
+  font: italic 400 12.5px/1.45 var(--sans, system-ui);
+  color: var(--muted, #6b726d);
+  margin-top: 3px;
+  padding-left: 8px;
+  border-left: 2px solid var(--line, #d9dcd6);
+}
+
+/* ==================================================== detective verdict === */
+/* The "feel clever" panel. A left rule and a warmer ground for a clean solve,
+   a neutral one otherwise. No colour is used to scold. */
+.dt-verdict {
+  margin: 10px 0 8px;
+  padding: 9px 12px;
+  font: 600 14px/1.45 var(--sans, system-ui);
+  color: var(--ink, #252b29);
+  background: rgba(126, 82, 48, .06);
+  border-left: 3px solid var(--brass, #7e5230);
+  border-radius: 0 7px 7px 0;
+}
+
+.dt-verdict.is-gold {
+  background: rgba(216, 169, 58, .14);
+  border-left-color: #b8862a;
+}
+
+/* A clue the player never unlocked is shown in the recap for completeness but
+   is visibly secondary - it was not part of their reasoning. */
+.pl-clue-recap.is-unseen { opacity: .45; }
+
+/* The recap rows are flex so the "decided it" tag can be pushed to the right
+   with margin-left:auto without a wrapper element. */
+.pl-clue-recap { display: flex; align-items: baseline; gap: 8px; }
+
+.dt-decisive {
+  margin-left: auto;
+  font: 700 9.5px/1 var(--sans, system-ui);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #fffdf8;
+  background: var(--brass, #7e5230);
+  border-radius: 3px;
+  padding: 3px 5px;
+  align-self: center;
+}
+
+.dt-path {
+  font: 500 13px/1.7 var(--sans, system-ui);
+  color: var(--muted, #6b726d);
+  word-spacing: .1em;
+}
+
+/* ================================================ clash: rule + misses === */
+/* The scoring rule, stated before the round. Quiet, so it informs without
+   competing with the Start button. */
+.cl-rule {
+  font: 400 12.5px/1.55 var(--sans, system-ui);
+  color: var(--muted, #6b726d);
+  background: rgba(126, 82, 48, .05);
+  border-radius: 7px;
+  padding: 9px 11px;
+  margin: 0 0 14px;
+  text-align: left;
+}
+
+.cl-miss-head {
+  font: 700 11px/1 var(--sans, system-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted, #6b726d);
+  margin: 4px 0 8px;
+  text-align: left;
+}
+
+.cl-miss-list {
+  max-height: 34vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  text-align: left;
+  margin-bottom: 14px;
+  padding-right: 2px;
+}
+
+.cl-miss {
+  padding: 10px 0 11px;
+  border-top: 1px solid var(--line, #d9dcd6);
+}
+
+.cl-miss:first-child { border-top: 0; padding-top: 2px; }
+
+.cl-miss-q {
+  font: 500 13.5px/1.45 var(--sans, system-ui);
+  color: var(--ink, #252b29);
+  margin-bottom: 5px;
+}
+
+/* The wrong choice is struck through rather than coloured red: the player
+   already knows they got it wrong, and a red word reads as a scolding. */
+.cl-miss-said {
+  font: 400 12.5px/1.4 var(--sans, system-ui);
+  color: var(--muted, #6b726d);
+  text-decoration: line-through;
+  text-decoration-color: rgba(180, 71, 47, .6);
+  margin-bottom: 2px;
+}
+
+.cl-miss-right {
+  font: 700 13.5px/1.4 var(--sans, system-ui);
+  color: #2f7d5c;
+  margin-bottom: 4px;
+}
+
+.cl-miss-right::before {
+  content: "\2713 ";
+  font-weight: 700;
+}
+
+.cl-miss-why {
+  font: 400 12.5px/1.55 var(--sans, system-ui);
+  color: var(--muted, #6b726d);
+}
+
+/* ============================================================= profile === */
+/*
+ * One identity across three games. Rows, bars and a two-up rank header - the
+ * same visual grammar as the level maps, so the profile reads as part of the
+ * same product rather than a separate dashboard.
+ */
+
+.pl-profile { max-width: 640px; margin: 0 auto; }
+
+.pl-prof-top {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 430px) {
+  .pl-prof-top { grid-template-columns: 1fr; }
+}
+
+.pl-prof-rank, .pl-prof-xp {
+  background: var(--paper, #fffdf8);
+  border: 1px solid var(--line, #d9dcd6);
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+
+.pl-prof-rank b, .pl-prof-xp b {
+  display: block;
+  font: 800 24px/1.1 var(--display, Georgia, serif);
+  color: var(--ink, #252b29);
+  margin: 3px 0 2px;
+}
+
+.pl-prof-rank small, .pl-prof-xp small {
+  font: 400 12px/1.4 var(--sans, system-ui);
+  color: var(--muted, #6b726d);
+}
+
+.pl-prof-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(126, 82, 48, .13);
+  overflow: hidden;
+  margin: 7px 0 0;
+}
+
+.pl-prof-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--brass, #7e5230);
+  transition: width .5s cubic-bezier(.2,.8,.3,1);
+}
+
+.pl-prof-game {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--paper, #fffdf8);
+  border: 1px solid var(--line, #d9dcd6);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-bottom: 9px;
+  transition: border-color .15s ease, transform .12s ease;
+}
+
+.pl-prof-game:hover { border-color: var(--brass, #7e5230); transform: translateY(-1px); }
+
+.pl-prof-game.is-new { border-style: dashed; opacity: .82; }
+
+.pl-prof-game-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pl-prof-game-head b {
+  font: 700 15px/1.2 var(--display, Georgia, serif);
+  color: var(--ink, #252b29);
+}
+
+.pl-prof-game-head span {
+  font: 700 13px/1 var(--sans, system-ui);
+  color: var(--brass, #7e5230);
+}
+
+.pl-prof-game small {
+  display: block;
+  font: 400 12px/1.4 var(--sans, system-ui);
+  color: var(--muted, #6b726d);
+  margin-top: 6px;
+}
+
+.pl-profile h2 {
+  font: 700 13px/1 var(--sans, system-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted, #6b726d);
+  margin: 22px 0 10px;
+}
+
+.pl-prof-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+@media (max-width: 400px) {
+  .pl-prof-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+.pl-ach-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #d9dcd6);
+  border-radius: 9px;
+  margin-bottom: 7px;
+  opacity: .55;
+}
+
+.pl-ach-row.is-on {
+  opacity: 1;
+  border-color: rgba(126, 82, 48, .35);
+  background: rgba(126, 82, 48, .04);
+}
+
+.pl-ach-mark {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 12px/1 var(--sans, system-ui);
+  background: var(--line, #d9dcd6);
+  color: var(--muted, #6b726d);
+}
+
+.pl-ach-row.is-on .pl-ach-mark {
+  background: var(--brass, #7e5230);
+  color: #fffdf8;
+}
+
+.pl-ach-row b {
+  display: block;
+  font: 700 13.5px/1.3 var(--sans, system-ui);
+  color: var(--ink, #252b29);
+}
+
+.pl-ach-row small {
+  display: block;
+  font: 400 12px/1.4 var(--sans, system-ui);
+  color: var(--muted, #6b726d);
+  margin-top: 1px;
+}
+
+/* A single quiet link from the landing summary through to the profile page.
+   Not a button: the summary is already useful, and this is an offer, not a
+   demand. */
+.pl-prof-link {
+  display: inline-block;
+  margin: 10px 0 4px;
+  font: 600 13px/1.4 var(--sans, system-ui);
+  color: var(--brass, #7e5230);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(126, 82, 48, .3);
+  padding-bottom: 1px;
+}
+
+.pl-prof-link:hover { border-bottom-color: var(--brass, #7e5230); }

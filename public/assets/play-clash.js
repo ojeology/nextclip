@@ -48,13 +48,28 @@
   var levelParam = parseInt(params.get('level'), 10);
   var dailyParam = params.get('daily') === '1';
   var LEVEL_MODE = !!LEVELS.length && levelParam > 0 && !dailyParam;
+  // Sequential gate: same rule as the other two games - the URL is not a way
+  // around a locked level.
+  if (LEVEL_MODE) {
+    var _order = LEVELS.map(function (l) { return l.id; });
+    var _furthest = B.nextLevelPosition('clash', _order);
+    if (levelParam > _furthest) levelParam = _furthest;
+  }
   var levelIndex = LEVEL_MODE ? Math.max(1, Math.min(LEVELS.length, levelParam)) - 1 : -1;
   var level = LEVEL_MODE ? LEVELS[levelIndex] : null;
 
   // The clock. In level mode it comes from the level's tier; in daily mode it
   // is the intermediate allowance, because the daily round mixes difficulties
   // and there is no single tier to take it from.
-  var SECONDS = LEVEL_MODE ? level.seconds : 25;
+  var Snd = window.BRYMESound || { play: function () {}, haptic: function () {} };
+  var Feel = window.BRYMEFeel || {
+    burst: function () {}, pop: function () {}, punch: function () {},
+    celebrate: function () {}, countTo: function () {}, setEnabled: function () {},
+  };
+
+  // Daily rounds mix difficulties, so they use the Intermediate allowance and
+  // not the old 25s - the daily is the most relaxed entry point in the game.
+  var SECONDS = LEVEL_MODE ? level.seconds : 35;
   var ROUND = LEVEL_MODE ? level.questions.length : 10;
 
   function bankById() {
@@ -103,6 +118,10 @@
   var score = 0;
   var streak = 0;
   var bestStreak = 0;
+  // Questions the player got wrong or ran out of time on. The end-of-round
+  // screen must explain these: the brief asks for it, and it is the whole
+  // educational point of a quiz that a miss is reviewed rather than forgotten.
+  var missed = [];
   var correct = 0;
   var incorrect = 0;
   var timeUsed = 0;      // seconds spent answering, across the round
@@ -201,14 +220,39 @@
       score += 10 + bonus;
       btn.classList.add('right');
       streakEl.textContent = '🔥 ' + streak + ' streak';
+
+      // Feedback on the answer itself, not on the screen. A correct answer is
+      // confirmed in place so the player's eye never has to move to read it.
+      Snd.play(streak >= 3 ? 'combo' : 'correct', streak - 1);
+      Snd.haptic('correct');
+      Feel.punch(btn);
+      Feel.burst(btn, 'correct', 8);
+      Feel.pop(btn, '+' + (10 + bonus), 'xp');
+
+      // A real combo gets one extra beat of acknowledgement - but only from
+      // three in a row, and it is a glow rather than a screen effect. Kahoot's
+      // punitive streak bonus is the cautionary tale here: our streak rewards
+      // accuracy and dies quietly on a miss, it never costs the player points.
+      if (streak >= 3) {
+        streakEl.classList.remove('pl-combo-hot');
+        void streakEl.offsetWidth;
+        streakEl.classList.add('pl-combo-hot');
+      }
     } else {
       streak = 0;
       incorrect++;
+      missed.push({ q: q, chose: q.options[choice] });
       streakEl.textContent = '';
       btn.classList.add('wrong');
       btns.forEach(function (b) {
         if (b.textContent === q.options[q.correct]) b.classList.add('right');
       });
+      Snd.play('wrong');
+      Snd.haptic('wrong');
+      // A 2px shake, not a jolt. The learning value of a wrong answer comes
+      // from the explanation that follows, so the sound must not make the
+      // player want to stop reading.
+      Feel.punch(btn);
     }
 
     scoreEl.textContent = score + ' pts';
@@ -284,6 +328,12 @@
 
     if (!LEVEL_MODE) B.markDaily('clash', 25);
 
+    // Round complete. A perfect round gets the full treatment; a normal finish
+    // gets the level chime, because finishing is always worth acknowledging.
+    Snd.play(LEVEL_MODE ? 'level' : 'daily');
+    Snd.haptic('level');
+    Feel.celebrate(document.querySelector('.pl-stage') || document.body);
+
     var bestForThis = LEVEL_MODE
       ? ((st.clash.bestByLevel && st.clash.bestByLevel[level.id]) || score)
       : st.clash.best;
@@ -345,6 +395,48 @@
         ? 'Replay — reduced XP (' + result.xp + ').'
         : 'Replay — this level no longer pays XP.';
       card.appendChild(note);
+    }
+
+    // ---- what was missed, and why ----
+    // Only the misses are listed. A player who scored 9/10 does not need the
+    // nine they knew explained again; they need the one they did not.
+    if (missed.length) {
+      var missHead = document.createElement('h3');
+      missHead.className = 'cl-miss-head';
+      missHead.textContent = missed.length === 1
+        ? 'The one you missed'
+        : 'The ' + missed.length + ' you missed';
+      card.appendChild(missHead);
+
+      var missList = document.createElement('div');
+      missList.className = 'cl-miss-list';
+      missed.forEach(function (m) {
+        var row = document.createElement('div');
+        row.className = 'cl-miss';
+
+        var qp = document.createElement('div');
+        qp.className = 'cl-miss-q';
+        qp.textContent = m.q.prompt;
+        row.appendChild(qp);
+
+        var yours = document.createElement('div');
+        yours.className = 'cl-miss-said';
+        yours.textContent = 'You chose: ' + m.chose;
+        row.appendChild(yours);
+
+        var right = document.createElement('div');
+        right.className = 'cl-miss-right';
+        right.textContent = m.q.options[m.q.correct];
+        row.appendChild(right);
+
+        var why = document.createElement('div');
+        why.className = 'cl-miss-why';
+        why.textContent = m.q.why;
+        row.appendChild(why);
+
+        missList.appendChild(row);
+      });
+      card.appendChild(missList);
     }
 
     var ctl = document.createElement('div');
@@ -421,6 +513,16 @@
       ? 'A fixed set of ' + ROUND + ' questions, so you can beat your own score next time.'
       : 'A fresh ten-question round from the whole bank.';
     card.appendChild(p);
+
+    // State the scoring rule before the round, not after. Players who do not
+    // know how points work assume the worst ("it is rewarding speed").
+    var rule = document.createElement('p');
+    rule.className = 'cl-rule';
+    rule.textContent = 'Ten points a correct answer, plus three for each in a row '
+      + '(up to five). The clock only limits how long you can think - there is '
+      + 'no bonus for answering fast, because reading the options carefully is '
+      + 'the point.';
+    card.appendChild(rule);
 
     var row = document.createElement('div');
     row.className = 'pl-stat-row';

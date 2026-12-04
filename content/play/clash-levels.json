@@ -3,7 +3,7 @@
   "id": "c01",
   "tier": "Beginner",
   "position": 1,
-  "seconds": 30,
+  "seconds": 45,
   "xp": 60,
   "questions": [
    63,
@@ -21,7 +21,7 @@
   "id": "c02",
   "tier": "Beginner",
   "position": 2,
-  "seconds": 30,
+  "seconds": 45,
   "xp": 60,
   "questions": [
    17,
@@ -39,7 +39,7 @@
   "id": "c03",
   "tier": "Beginner",
   "position": 3,
-  "seconds": 30,
+  "seconds": 45,
   "xp": 60,
   "questions": [
    16,
@@ -57,7 +57,7 @@
   "id": "c04",
   "tier": "Beginner",
   "position": 4,
-  "seconds": 30,
+  "seconds": 45,
   "xp": 60,
   "questions": [
    150,
@@ -75,7 +75,7 @@
   "id": "c05",
   "tier": "Beginner",
   "position": 5,
-  "seconds": 30,
+  "seconds": 45,
   "xp": 60,
   "questions": [
    39,
@@ -93,7 +93,7 @@
   "id": "c06",
   "tier": "Beginner",
   "position": 6,
-  "seconds": 30,
+  "seconds": 45,
   "xp": 60,
   "questions": [
    110,
@@ -111,7 +111,7 @@
   "id": "c07",
   "tier": "Beginner",
   "position": 7,
-  "seconds": 30,
+  "seconds": 45,
   "xp": 60,
   "questions": [
    75,
@@ -129,7 +129,7 @@
   "id": "c08",
   "tier": "Beginner",
   "position": 8,
-  "seconds": 30,
+  "seconds": 45,
   "xp": 60,
   "questions": [
    52,
@@ -147,7 +147,7 @@
   "id": "c09",
   "tier": "Beginner",
   "position": 9,
-  "seconds": 30,
+  "seconds": 45,
   "xp": 60,
   "questions": [
    98,
@@ -165,7 +165,7 @@
   "id": "c10",
   "tier": "Beginner",
   "position": 10,
-  "seconds": 30,
+  "seconds": 45,
   "xp": 60,
   "questions": [
    65,
@@ -183,7 +183,7 @@
   "id": "c11",
   "tier": "Intermediate",
   "position": 11,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    63,
@@ -201,7 +201,7 @@
   "id": "c12",
   "tier": "Intermediate",
   "position": 12,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    17,
@@ -219,7 +219,7 @@
   "id": "c13",
   "tier": "Intermediate",
   "position": 13,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    16,
@@ -237,7 +237,7 @@
   "id": "c14",
   "tier": "Intermediate",
   "position": 14,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    150,
@@ -255,7 +255,7 @@
   "id": "c15",
   "tier": "Intermediate",
   "position": 15,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    39,
@@ -273,7 +273,7 @@
   "id": "c16",
   "tier": "Intermediate",
   "position": 16,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    110,
@@ -291,7 +291,7 @@
   "id": "c17",
   "tier": "Intermediate",
   "position": 17,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    75,
@@ -309,7 +309,7 @@
   "id": "c18",
   "tier": "Intermediate",
   "position": 18,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    52,
@@ -327,7 +327,7 @@
   "id": "c19",
   "tier": "Intermediate",
   "position": 19,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    98,
@@ -345,7 +345,7 @@
   "id": "c20",
   "tier": "Intermediate",
   "position": 20,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    69,
@@ -363,7 +363,7 @@
   "id": "c21",
   "tier": "Intermediate",
   "position": 21,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    135,
@@ -381,7 +381,7 @@
   "id": "c22",
   "tier": "Intermediate",
   "position": 22,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    89,
@@ -399,7 +399,7 @@
   "id": "c23",
   "tier": "Intermediate",
   "position": 23,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    153,
@@ -417,7 +417,7 @@
   "id": "c24",
   "tier": "Intermediate",
   "position": 24,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    42,
@@ -435,7 +435,7 @@
   "id": "c25",
   "tier": "Intermediate",
   "position": 25,
-  "seconds": 25,
+  "seconds": 35,
   "xp": 80,
   "questions": [
    183,
@@ -453,7 +453,7 @@
   "id": "c26",
   "tier": "Advanced",
   "position": 26,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    67,
@@ -473,7 +473,7 @@
   "id": "c27",
   "tier": "Advanced",
   "position": 27,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    135,
@@ -493,7 +493,7 @@
   "id": "c28",
   "tier": "Advanced",
   "position": 28,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    91,
@@ -513,7 +513,7 @@
   "id": "c29",
   "tier": "Advanced",
   "position": 29,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    8,
@@ -533,7 +533,7 @@
   "id": "c30",
   "tier": "Advanced",
   "position": 30,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    181,
@@ -553,7 +553,7 @@
   "id": "c31",
   "tier": "Advanced",
   "position": 31,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    146,
@@ -573,7 +573,7 @@
   "id": "c32",
   "tier": "Advanced",
   "position": 32,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    54,
@@ -593,7 +593,7 @@
   "id": "c33",
   "tier": "Advanced",
   "position": 33,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    101,
@@ -613,7 +613,7 @@
   "id": "c34",
   "tier": "Advanced",
   "position": 34,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    68,
@@ -633,7 +633,7 @@
   "id": "c35",
   "tier": "Advanced",
   "position": 35,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    136,
@@ -653,7 +653,7 @@
   "id": "c36",
   "tier": "Advanced",
   "position": 36,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    92,
@@ -673,7 +673,7 @@
   "id": "c37",
   "tier": "Advanced",
   "position": 37,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    18,
@@ -693,7 +693,7 @@
   "id": "c38",
   "tier": "Advanced",
   "position": 38,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    182,
@@ -713,7 +713,7 @@
   "id": "c39",
   "tier": "Advanced",
   "position": 39,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    7,
@@ -733,7 +733,7 @@
   "id": "c40",
   "tier": "Advanced",
   "position": 40,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    55,
@@ -753,7 +753,7 @@
   "id": "c41",
   "tier": "Advanced",
   "position": 41,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    102,
@@ -773,7 +773,7 @@
   "id": "c42",
   "tier": "Advanced",
   "position": 42,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    69,
@@ -793,7 +793,7 @@
   "id": "c43",
   "tier": "Advanced",
   "position": 43,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    137,
@@ -813,7 +813,7 @@
   "id": "c44",
   "tier": "Advanced",
   "position": 44,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    123,
@@ -833,7 +833,7 @@
   "id": "c45",
   "tier": "Advanced",
   "position": 45,
-  "seconds": 20,
+  "seconds": 28,
   "xp": 110,
   "questions": [
    22,
@@ -853,7 +853,7 @@
   "id": "c46",
   "tier": "Expert",
   "position": 46,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    70,
@@ -873,7 +873,7 @@
   "id": "c47",
   "tier": "Expert",
   "position": 47,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    171,
@@ -893,7 +893,7 @@
   "id": "c48",
   "tier": "Expert",
   "position": 48,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    36,
@@ -913,7 +913,7 @@
   "id": "c49",
   "tier": "Expert",
   "position": 49,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    156,
@@ -933,7 +933,7 @@
   "id": "c50",
   "tier": "Expert",
   "position": 50,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    188,
@@ -953,7 +953,7 @@
   "id": "c51",
   "tier": "Expert",
   "position": 51,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    119,
@@ -973,7 +973,7 @@
   "id": "c52",
   "tier": "Expert",
   "position": 52,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    59,
@@ -993,7 +993,7 @@
   "id": "c53",
   "tier": "Expert",
   "position": 53,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    105,
@@ -1013,7 +1013,7 @@
   "id": "c54",
   "tier": "Expert",
   "position": 54,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    71,
@@ -1033,7 +1033,7 @@
   "id": "c55",
   "tier": "Expert",
   "position": 55,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    138,
@@ -1053,7 +1053,7 @@
   "id": "c56",
   "tier": "Expert",
   "position": 56,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    93,
@@ -1073,7 +1073,7 @@
   "id": "c57",
   "tier": "Expert",
   "position": 57,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    157,
@@ -1093,7 +1093,7 @@
   "id": "c58",
   "tier": "Expert",
   "position": 58,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    189,
@@ -1113,7 +1113,7 @@
   "id": "c59",
   "tier": "Expert",
   "position": 59,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    147,
@@ -1133,7 +1133,7 @@
   "id": "c60",
   "tier": "Expert",
   "position": 60,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    60,
@@ -1153,7 +1153,7 @@
   "id": "c61",
   "tier": "Expert",
   "position": 61,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    106,
@@ -1173,7 +1173,7 @@
   "id": "c62",
   "tier": "Expert",
   "position": 62,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    72,
@@ -1193,7 +1193,7 @@
   "id": "c63",
   "tier": "Expert",
   "position": 63,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    139,
@@ -1213,7 +1213,7 @@
   "id": "c64",
   "tier": "Expert",
   "position": 64,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    94,
@@ -1233,7 +1233,7 @@
   "id": "c65",
   "tier": "Expert",
   "position": 65,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    158,
@@ -1253,7 +1253,7 @@
   "id": "c66",
   "tier": "Expert",
   "position": 66,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    190,
@@ -1273,7 +1273,7 @@
   "id": "c67",
   "tier": "Expert",
   "position": 67,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    148,
@@ -1293,7 +1293,7 @@
   "id": "c68",
   "tier": "Expert",
   "position": 68,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    61,
@@ -1313,7 +1313,7 @@
   "id": "c69",
   "tier": "Expert",
   "position": 69,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    107,
@@ -1333,7 +1333,7 @@
   "id": "c70",
   "tier": "Expert",
   "position": 70,
-  "seconds": 15,
+  "seconds": 22,
   "xp": 150,
   "questions": [
    73,

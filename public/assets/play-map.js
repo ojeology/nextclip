@@ -9,12 +9,20 @@
  * guarantee they drift - one gets a mobile fix, the others do not. It reads
  * only from BRYME_PLAY_DATA and BRYME, both of which are already loaded.
  *
- * LOCKING IS A GUIDANCE DEVICE, NOT A WALL. The "current" level is the first
- * one not yet cleared, and later levels are marked locked because a player who
- * jumps to level 80 has a worse time. But every level stays a working link:
- * getting stuck should not trap someone, and replaying an old level is always
- * allowed. The brief says "no premature unlocks", so the visual state is strict
- * even though the link is not.
+ * LOCKING IS NOW A REAL GATE. The brief is explicit that a player cannot skip
+ * a locked level, and the previous "guidance, not a wall" policy contradicted
+ * it. So a locked level is no longer a link: it renders as a <span> that is
+ * visibly dimmed, is not focusable, and cannot be opened by tapping it, by
+ * middle-clicking it, or by tabbing to it.
+ *
+ * THE PLAYER IS NEVER TRAPPED. The old policy existed for a real reason - a
+ * player stuck on level 12 should not be left with an empty screen - so the
+ * gate has a companion: every COMPLETED level stays fully replayable (at the
+ * decaying replay XP rate, so it cannot be farmed), and the current level is
+ * always one tap away. "Cannot skip" is satisfied without "cannot play".
+ *
+ * The ?level=N URL is also gated in each game's own script, because a gate
+ * that only exists in the map is defeated by typing the URL.
  */
 (function () {
   'use strict';
@@ -94,19 +102,29 @@
     grid.className = 'pl-grid';
 
     tier.items.forEach(function (lv) {
-      var a = document.createElement('a');
-      a.className = 'pl-lv';
-      a.href = conf.url + '?level=' + lv.position;
       var isDone = done.indexOf(lv.id) !== -1;
+      var isLocked = !isDone && lv.position > currentPos;
+
+      // A locked level is NOT an anchor. Using a <span> means there is no href
+      // to copy, no link to open in a new tab, and nothing for the keyboard to
+      // land on - which is what "cannot skip" has to mean if it means anything.
+      var a = document.createElement(isLocked ? 'span' : 'a');
+      a.className = 'pl-lv';
+      if (!isLocked) a.href = conf.url + '?level=' + lv.position;
       if (isDone) a.classList.add('done');
       if (lv.position === currentPos && !isDone) a.classList.add('current');
-      else if (!isDone && lv.position > currentPos) a.classList.add('locked');
+      if (isLocked) {
+        a.classList.add('locked');
+        a.setAttribute('aria-disabled', 'true');
+      }
 
       var num = document.createElement('span');
-      num.textContent = lv.position;
+      num.textContent = isLocked ? '\u{1F512}' : lv.position;
+      if (isLocked) num.setAttribute('aria-hidden', 'true');
       a.appendChild(num);
 
-      var best = (bag.best && bag.best[lv.id]) || (bag.bestByLevel && bag.bestByLevel[lv.id]) || 0;
+      var best = isLocked ? 0
+        : ((bag.best && bag.best[lv.id]) || (bag.bestByLevel && bag.bestByLevel[lv.id]) || 0);
       if (best) {
         var sm = document.createElement('small');
         sm.textContent = 'best ' + best;
@@ -125,8 +143,11 @@
     mount.appendChild(det);
   });
 
+  // This caption used to promise that unreached levels were "still playable",
+  // which was true of the old soft-lock and is now a lie. A player reading it
+  // would tap a locked cell and conclude the page was broken.
   sub.textContent = cleared + ' of ' + conf.levels.length + ' levels cleared. ' +
-    'Levels you have not reached are marked but still playable.';
+    'Clear a level to open the next. Levels you have already cleared can always be replayed.';
   }
 
   paint();

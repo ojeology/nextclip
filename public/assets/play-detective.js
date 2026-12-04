@@ -49,10 +49,28 @@
   // always been and what a bookmark to /play/word-detective/ should give.
   var levelParam = parseInt(params.get('level'), 10);
   var LEVEL_MODE = !!LEVELS.length && levelParam > 0;
+  // Sequential gate: a locked level cannot be opened by URL either. The map
+  // hides the link and this refuses the parameter, so "cannot skip" holds no
+  // matter how the player tries to get there.
+  if (LEVEL_MODE) {
+    var _order = LEVELS.map(function (l) { return l.id; });
+    var _furthest = B.nextLevelPosition('detective', _order);
+    if (levelParam > _furthest) levelParam = _furthest;
+  }
   var levelIndex = LEVEL_MODE ? Math.max(1, Math.min(LEVELS.length, levelParam)) - 1 : -1;
 
   var dayKey = B.dayKey();
-  var puzzle = LEVEL_MODE ? LEVELS[levelIndex] : D.detective[B.dayIndex() % D.detective.length];
+
+  // THE DAILY IS NOW A LONG ROTATION, NOT 55 PUZZLES ON A LOOP.
+  //
+  // The hand-written 55 are the best clues we have, so they come first; the
+  // generated pool follows. That gives 455 unique daily puzzles - well over a
+  // year before anything repeats - which is what "the daily must offer
+  // something genuinely new" requires. Both lists are deterministic and fixed,
+  // so every player in the world gets the same puzzle on the same day.
+  var DAILY_ROTA = (D.detective || []).slice();
+  var puzzle = LEVEL_MODE ? LEVELS[levelIndex] : DAILY_ROTA[B.dayIndex() % DAILY_ROTA.length];
+
   if (!puzzle) return;
 
   var MAX_ATTEMPTS = LEVEL_MODE ? (puzzle.attempts || 3) : 4;
@@ -65,7 +83,16 @@
   var today = LEVEL_MODE ? null : (state.detective.played[dayKey] || null);
 
   var cluesShown = LEVEL_MODE ? 1 : Math.max(1, (today && today.clues) || 1);
+  // Words guessed that were not the answer, in order. Kept so the reveal can
+  // show the player's actual reasoning path rather than just a score.
+  var wrongGuesses = [];
   var attemptsUsed = LEVEL_MODE ? 0 : ((today && today.tries) || 0);
+  var Snd = window.BRYMESound || { play: function () {}, haptic: function () {} };
+  var Feel = window.BRYMEFeel || {
+    burst: function () {}, pop: function () {}, punch: function () {},
+    celebrate: function () {}, countTo: function () {}, setEnabled: function () {},
+  };
+
   var solved = LEVEL_MODE ? false : !!(today && today.solved);
   var finished = LEVEL_MODE ? false : (solved || attemptsUsed >= MAX_ATTEMPTS);
 
@@ -138,6 +165,35 @@
     head.textContent = wasSolved ? '\u2713 ' + puzzle.answer : 'The word was \u201c' + puzzle.answer + '\u201d';
     box.appendChild(head);
 
+    // ---- THE VERDICT. This is the part that makes a player feel clever, and
+    // the shipped reveal did not have it: it printed the answer and a score and
+    // left the player to work out whether they had done well.
+    // A clean solve is one where they did not burn clues AND did not need the
+    // last attempt - the two things this game actually measures.
+    var verdict = document.createElement('div');
+    verdict.className = 'dt-verdict';
+    if (wasSolved) {
+      var clean = (cluesShown === 1) && (attemptsUsed === 1);
+      var sharp = (cluesShown === 1) && (attemptsUsed <= 2);
+      if (clean) {
+        verdict.textContent = 'First try, no extra clues. That was a clean read.';
+        verdict.classList.add('is-gold');
+      } else if (sharp) {
+        verdict.textContent = 'One clue, and you got there on the '
+          + (attemptsUsed === 2 ? 'second' : 'third') + ' guess.';
+        verdict.classList.add('is-gold');
+      } else if (cluesShown === 1) {
+        verdict.textContent = 'Solved from the opening clue alone.';
+      } else {
+        verdict.textContent = 'Solved with ' + cluesShown + ' of '
+          + puzzle.clues.length + ' clues. The later clues did the work.';
+      }
+    } else {
+      verdict.textContent = 'Not solved this time. The answer is above - and the '
+        + 'clue that gave it away is marked below.';
+    }
+    box.appendChild(verdict);
+
     var meaning = document.createElement('div');
     meaning.textContent = puzzle.meaning;
     box.appendChild(meaning);
@@ -179,17 +235,45 @@
     clueHead.style.fontWeight = '700';
     clueHead.textContent = 'The clues you had';
     box.appendChild(clueHead);
+    // The clues the player actually SAW, then - if they stopped early - the
+    // last one they unlocked, called out, because that is usually the clue that
+    // turned the puzzle. Showing all clues unmarked would be a wall of text.
+    var decidedIndex = Math.min(cluesShown, puzzle.clues.length) - 1;
     puzzle.clues.forEach(function (c, i) {
       var row = document.createElement('div');
       row.className = 'pl-clue-recap';
+      var seen = i < cluesShown;
+      if (!seen) row.classList.add('is-unseen');
       var n = document.createElement('b');
       n.textContent = String(i + 1);
       row.appendChild(n);
       var t = document.createElement('span');
       t.textContent = c;
       row.appendChild(t);
+      if (seen && i === decidedIndex && wasSolved && cluesShown > 1) {
+        var tag = document.createElement('em');
+        tag.className = 'dt-decisive';
+        tag.textContent = 'decided it';
+        row.appendChild(tag);
+      }
       box.appendChild(row);
     });
+
+    // ---- 4. The player's own path. Wrong guesses are the interesting part of
+    // a deduction story and they were previously thrown away. Shown only when
+    // there were any, so a clean solve stays clean.
+    if (wrongGuesses.length) {
+      var pathHead = document.createElement('div');
+      pathHead.style.marginTop = '10px';
+      pathHead.style.fontWeight = '700';
+      pathHead.textContent = wrongGuesses.length === 1 ? 'Your wrong guess'
+                                                       : 'Your wrong guesses';
+      box.appendChild(pathHead);
+      var path = document.createElement('div');
+      path.className = 'dt-path';
+      path.textContent = wrongGuesses.join('  \u00b7  ');
+      box.appendChild(path);
+    }
 
     document.getElementById('dt-body').appendChild(box);
 
@@ -290,16 +374,37 @@
       persist();
       B.checkAchievements();
       render();
+      // A correct solve is the emotional peak of this game - the player
+      // deduced it. Full celebration, gold burst, and a rising sound that is
+      // distinct from the Connect level chime so each game keeps a personality.
+      Snd.play(LEVEL_MODE ? 'level' : 'daily');
+      Snd.haptic('level');
+      var solvedEl = document.getElementById('dt-result') || document.body;
+      Feel.celebrate(document.querySelector('.pl-stage') || document.body);
+      Feel.pop(solvedEl, '+' + result.xp + ' XP', 'gold');
       showMsg('Correct \u2014 +' + result.xp + ' XP', 'good');
       reveal(true, result);
     } else {
+      if (wrongGuesses.indexOf(guess) === -1) wrongGuesses.push(guess);
       persist();
       if (attemptsUsed >= MAX_ATTEMPTS) {
         finished = true;
         render();
+        // Deliberately quiet: failing should end the round, not scold the
+        // player. A harsh failure sound measurably reduces return visits.
+        Snd.play('wrong');
+        Snd.haptic('wrong');
         reveal(false);
       } else {
         render();
+        Snd.play('wrong');
+        Snd.haptic('wrong');
+        if (input) {
+          input.classList.remove('shake');
+          void input.offsetWidth;
+          input.classList.add('shake');
+          window.setTimeout(function () { input.classList.remove('shake'); }, 340);
+        }
         showMsg('Not it. ' + (MAX_ATTEMPTS - attemptsUsed) + ' attempt(s) left.');
       }
     }
@@ -330,4 +435,45 @@
   clueBtn.addEventListener('click', nextClue);
 
   render();
+
+  /* ---------------------------------------------------------- late pool --- */
+  /*
+   * The extended daily pool is fetched rather than shipped inline (it is 100 KB
+   * of JSON for one puzzle a day). It therefore arrives AFTER first paint.
+   *
+   * Swapping the puzzle at that point is only safe under strict conditions, all
+   * of which are checked here: this is the daily, nothing has been answered,
+   * the reveal is not on screen, and the candidate is genuinely a different
+   * word. If any fails we keep the hand-written puzzle we already rendered -
+   * a repeated daily is a much smaller problem than a puzzle changing under a
+   * player's hands.
+   */
+  if (!LEVEL_MODE && !finished && attemptsUsed === 0 && !solved
+      && window.BRYME_DEFS) {
+    window.BRYME_DEFS.load().then(function () {
+      var pool = window.BRYME_DETECTIVE_POOL;
+      if (!pool || !pool.length) return;
+      if (attemptsUsed > 0 || solved || finished) return;
+      var rota = DAILY_ROTA.concat(pool);
+      var candidate = rota[B.dayIndex() % rota.length];
+      if (!candidate || candidate.answer === puzzle.answer) return;
+
+      puzzle = candidate;
+      MAX_ATTEMPTS = 4;
+      cluesShown = 1;
+      // Re-draw the clue list and the attempt pips against the new puzzle.
+      clueBox.innerHTML = '';
+      var row = document.createElement('div');
+      row.className = 'pl-clue';
+      var n = document.createElement('b');
+      n.textContent = '1';
+      row.appendChild(n);
+      var t = document.createElement('span');
+      t.textContent = puzzle.clues[0] || '';
+      row.appendChild(t);
+      clueBox.appendChild(row);
+      if (clueBtn) clueBtn.disabled = puzzle.clues.length <= 1;
+      render();
+    });
+  }
 })();
