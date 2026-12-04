@@ -149,22 +149,23 @@
 .pl-wheel-row .pl-wheel-hold {
   margin: 0;
   /* Sized so wheel + gap + character always fit: 390 - 48 (page gutters) is
-     342; 264 + 10 + 62 = 336. */
+     342; 264 + 8 + 70 = 342. */
   width: min(56vw, 264px);
   max-height: 42vh;
 }
 
-.pl-wheel-row .pl-nib { width: 62px; height: auto; aspect-ratio: 126 / 201; }
+.pl-wheel-row .pl-nib { width: 76px; height: auto; aspect-ratio: 80 / 140; }
+  /* The wheel is the game; it keeps its width and he takes what is left. */
 
 @media (min-width: 420px) {
   .pl-wheel-row .pl-wheel-hold { width: min(56vw, 300px); }
-  .pl-wheel-row .pl-nib { width: 74px; height: auto; aspect-ratio: 126 / 201; }
+  .pl-wheel-row .pl-nib { width: 88px; height: auto; aspect-ratio: 80 / 140; }
 }
 
 .pl-nib-hero {
-  width: 96px;
+  width: 112px;
   height: auto;
-  aspect-ratio: 126 / 201;
+  aspect-ratio: 80 / 140;
   margin: 0 auto;
 }
 
@@ -186,7 +187,7 @@
 
 @media (max-width: 460px) {
   .pl-hero-row { gap: 8px; }
-  .pl-nib-hero { width: 68px; height: auto; }
+  .pl-nib-hero { width: 84px; height: auto; }
 }
 
 .pl-nib-dt { margin: 0 0 6px; }
@@ -194,13 +195,13 @@
 .pl-nib-cl { margin-left: auto; align-self: flex-end; }
 
 @media (min-width: 520px) {
-  .pl-nib { width: 92px; height: auto; }
+  .pl-nib { width: 104px; height: auto; }
 }
 
 @media (max-width: 359px) {
   /* On the smallest phones the character yields to the board rather than
      squeezing it: the wheel is the game, he is the company. */
-  .pl-nib { width: 52px; height: auto; }
+  .pl-nib { width: 66px; height: auto; }
 }
 
 /* --------------------------------------------------------------- Nib ----- */
@@ -208,9 +209,9 @@
    board, cannot be tapped through, and cannot shift the layout when he moves
    because his box is sized once and the transforms stay inside it. */
 .pl-nib {
-  width: 74px;
+  width: 90px;
   height: auto;
-  aspect-ratio: 126 / 201;   /* one sprite frame; never stretch him */
+  aspect-ratio: 80 / 140;   /* one sprite frame; never stretch him */
   flex: 0 0 auto;
   pointer-events: none;
   align-self: flex-end;
@@ -239,7 +240,7 @@
   width: 100%;
   height: 100%;
   background-repeat: no-repeat;
-  background-size: 500% 200%;   /* 5 columns x 2 rows of 126x201 frames */
+  background-size: 800% 400%;   /* 8 columns x 4 rows of 80x140 frames */
   image-rendering: auto;
   transform-origin: 50% 100%;
   will-change: background-position;

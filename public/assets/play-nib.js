@@ -58,85 +58,100 @@ window.BRYMENib = (function () {
     }
   } catch (err) {}
 
-  /* Frame geometry. One frame is 126 x 201; the strip is five columns by two
-   * rows. The element is sized in CSS and background-size stretches the whole
-   * strip to 500% x 200%, so the same download serves a 52px phone slot and a
-   * 96px hero slot. */
-  var FW = 126;
-  var FH = 201;
+  /* Frame geometry. One frame is 80 x 140; the sheet is 8 columns by 4 rows.
+   * The element is sized in CSS and background-size stretches the whole sheet
+   * to 800% x 400%, so the same download serves a 68px phone slot and a 96px
+   * hero slot without a second file. Cells are addressed in PERCENTAGES: with
+   * background-size scaling the sheet before positioning, a pixel offset would
+   * be wrong by the scale factor. */
+  var FW = 80;
+  var FH = 140;
+  var COLS = 8;
+  var ROWS = 4;
 
-  /* Cell map. [row, column] into the strip. Idle is the top row; the bottom
-   * row holds one representative frame from each of the action clips. A single
-   * frame per clip is deliberate: at 62-96 CSS pixels the poses read clearly
-   * and the four-frame cycles cost 60 KB more for motion nobody can see at
-   * that size. The cycles live in the CSS transition between cells instead. */
-  var CELLS = {
-    idle:    [[0, 0], [0, 1], [0, 2], [0, 3]],
-    victory: [[1, 0]],
-    jump:    [[1, 1]],
-    hit:     [[1, 2]],
-    defeat:  [[1, 3]],
-    pickup:  [[1, 4]],
+  /* THE CLIPS, AS REAL FRAME SEQUENCES.
+   *
+   * The first version of this shipped ONE frame per clip, which is why it
+   * looked like nothing was happening: a single frame cannot animate. A word
+   * landed, he snapped to a pose, held it, snapped back. This is the actual
+   * motion sampled out of the Biro Flick model.
+   *
+   *   Idle        4 frames, ping-ponged    slow breathing sway
+   *   Victory     8 frames                 arms swing up and come down
+   *   Jump        6 frames                 crouch, leave the ground, land
+   *   RecieveHit  4 frames                 a flinch
+   *
+   * Timing is per clip in ms per frame, taken from the clip durations in the
+   * .glb (Victory 1.88 s over 8 frames, Jump 1.04 s over 6, and so on) so the
+   * speed on screen matches the speed in the game the character came from. */
+  var CLIPS = {
+    Idle:       { row: 0, n: 4, ms: 340, loop: true },
+    Victory:    { row: 1, n: 8, ms: 235, loop: false },
+    Jump:       { row: 2, n: 6, ms: 175, loop: false },
+    RecieveHit: { row: 3, n: 4, ms: 155, loop: false },
   };
 
   var src = '';
   var root = null;
   var body = null;
+  var timer = 0;
+  var seq = 0;            // bumping this cancels any running sequence
   var lastMood = '';
   var sameCount = 0;
-  var timer = 0;
-  var idleStep = 0;
 
-  /* A cell is expressed in PERCENTAGES, not pixels.
-   *
-   * background-size is 500% x 200%, which means the strip is scaled to the
-   * element's box before positioning — so a background-position in strip
-   * pixels is wrong by a factor of five. A position of 100% shows the last
-   * column flush right, 0% the first flush left, and the columns in between
-   * divide the slack evenly. That is the standard sprite-grid trick, and it
-   * means nothing here has to measure the element, so resizing the slot (a
-   * 52px phone slot, a 96px hero) needs no JS at all. */
-  var COLS = 5;
-  var ROWS = 2;
-
-  function cell(name, i) {
-    var list = CELLS[name] || CELLS.idle;
-    var c = list[(i || 0) % list.length];
-    var x = COLS > 1 ? (c[1] / (COLS - 1)) * 100 : 0;
-    var y = ROWS > 1 ? (c[0] / (ROWS - 1)) * 100 : 0;
+  function cellPos(row, col) {
+    var x = COLS > 1 ? (col / (COLS - 1)) * 100 : 0;
+    var y = ROWS > 1 ? (row / (ROWS - 1)) * 100 : 0;
     return x + '% ' + y + '%';
   }
 
-  function paint(name) {
+  function paint(clip, frame) {
     if (!body) return;
-    body.style.backgroundPosition = cell(name, 0);
+    var c = CLIPS[clip];
+    body.style.backgroundPosition = cellPos(c.row, frame % c.n);
   }
 
-  function toIdle() {
-    window.clearTimeout(timer);
-    if (!body) return;
-    root.classList.add('biro-idle');
-    idleStep = 0;
-    paint('idle');
-    if (reduced) return;
-    (function tick() {
+  /* Play one clip frame by frame, then hand control to `then` (or idle).
+   * The sequence token makes a new cheer cancel the old one mid-flight, which
+   * is what you want when words come faster than the animation. */
+  function play(clip, opts) {
+    var c = CLIPS[clip];
+    if (!body || !c) return;
+    var token = ++seq;
+    var i = 0;
+    paint(clip, 0);
+    if (reduced) return;                 // hold frame 0, no motion at all
+
+    (function step() {
       timer = window.setTimeout(function () {
-        idleStep = (idleStep + 1) % CELLS.idle.length;
-        if (body) body.style.backgroundPosition = cell('idle', idleStep);
-        tick();
-      }, 340);
+        if (token !== seq) return;       // superseded
+        i++;
+        if (i < c.n) {
+          paint(clip, i);
+          step();
+        } else if (c.loop) {
+          i = 0;
+          paint(clip, 0);
+          step();
+        } else {
+          if (opts && opts.then) {
+            play(opts.then, opts.next);
+          } else {
+            play('Idle');
+          }
+        }
+      }, opts && opts.ms ? opts.ms : c.ms);
     })();
   }
 
-  /* One celebration, then back to breathing. Each mood is a DIFFERENT pose,
-   * which is what makes a run feel like it builds. The host gets a short CSS
-   * lift on top so the pose change has some weight. */
+  /* One celebration, then back to breathing. Each mood is a DIFFERENT clip,
+   * which is what makes a run feel like it builds. */
   var MOOD = {
-    word:  ['victory', 'jump'],
-    bonus: ['victory', 'pickup'],   // nothing lands on the same cell twice
-    combo: ['jump', 'victory'],
-    win:   ['victory', 'jump'],
-    miss:  ['hit', 'defeat'],
+    word:  ['Victory', 'Jump'],
+    bonus: ['Victory'],
+    combo: ['Jump', 'Victory'],
+    win:   ['Victory'],
+    miss:  ['RecieveHit'],
   };
 
   function cheer(kind) {
@@ -153,28 +168,20 @@ window.BRYMENib = (function () {
     sameCount = (pick === lastMood) ? sameCount + 1 : 1;
     lastMood = pick;
 
-    window.clearTimeout(timer);
-    root.classList.remove('biro-idle');
-    paint(pick);
+    if (kind === 'win') {
+      // The whole run of it: victory, then he leaves the ground.
+      play('Victory', { then: 'Jump' });
+    } else {
+      play(pick);
+    }
 
-    // The lift is a transform on the host element: its box never changes, so
-    // nothing around him can reflow when he jumps.
+    // A short lift on the host sells the jump; the element's box never
+    // changes, so nothing around him can reflow.
     if (!reduced) {
       root.classList.remove('biro-lift');
       void root.offsetWidth;
       root.classList.add('biro-lift');
     }
-
-    var hold = kind === 'win' ? 760 : kind === 'miss' ? 520 : kind === 'combo' ? 620 : 560;
-    timer = window.setTimeout(function () {
-      if (kind === 'win') {
-        // Victory settles into Jump before he goes back to breathing.
-        paint('jump');
-        timer = window.setTimeout(toIdle, 420);
-      } else {
-        toIdle();
-      }
-    }, hold);
   }
 
   function mount(el, opts) {
@@ -197,7 +204,7 @@ window.BRYMENib = (function () {
     el.appendChild(body);
     root = el;
     root.classList.add('biro-ready');
-    toIdle();
+    play('Idle');
     return root;
   }
 

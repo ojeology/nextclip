@@ -71,21 +71,27 @@ def page(*, title: str, description: str, route: str, body: str,
     # down to roughly its original size inside the page gzip, and inlining
     # means he is in the first paint with the board, cannot be blocked by CSP
     # img-src, and cannot 404 into an empty box.
-    def _data_uri(path: pathlib.Path) -> str:
+    def _data_uri(path: pathlib.Path, mime: str) -> str:
         raw = path.read_bytes()
         if not raw:
-            raise SystemExit(f"build-play: {path} is empty")
-        return "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
+            raise SystemExit(f"build-play: {path.name} is empty")
+        return "data:" + mime + ";base64," + base64.b64encode(raw).decode("ascii")
 
-    sheet_path = ROOT / "assets" / "biro-sheet.png"
+    sheet_path = ROOT / "assets" / "biro-sheet.webp"
     if not sheet_path.exists():
-        raise SystemExit("build-play: missing assets/biro-sheet.png")
-    biro_sheet = _data_uri(sheet_path)
+        raise SystemExit(
+            "build-play: missing assets/biro-sheet.webp. The character is the "
+            "Biro Flick pupil rendered from the-liars-game's "
+            "schoolyard-player.glb; without this file he cannot be drawn and "
+            "the build must not publish a page that silently has no character."
+        )
+    biro_sheet = _data_uri(sheet_path, "image/webp")
     nib_template = (
         '<template id="nib-template">'
         '<span data-biro="sheet" data-src="' + biro_sheet + '"></span>'
         "</template>"
     )
+
     # JSON-LD stays inline: it is a data block, not executable script, and CSP
     # script-src does not apply to type="application/ld+json". check-play.py
     # allows exactly this type and rejects every other inline <script>.
