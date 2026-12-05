@@ -203,13 +203,29 @@
     bus.connect(master);
   }
 
-  function setVolume(v) {
-    if (!bus) return;
-    var t = ctx.currentTime;
-    bus.gain.cancelScheduledValues(t);
-    bus.gain.setValueAtTime(bus.gain.value, t);
-    bus.gain.linearRampToValueAtTime(Math.max(0, Math.min(1, v)), t + 0.15);
+  /* `level` is the player's music volume, owned by play-sound.js. Every fade
+   * has to be multiplied by it: the start() fade used to ramp the bus to 1
+   * regardless, so a player who had set music to 20% got a burst at 100% the
+   * moment the first bar began. */
+  var level = 1;
+
+  function setLevel(v) {
+    level = Math.max(0, Math.min(1, Number(v) || 0));
+    if (isFinite(level)) applyGain(level);
   }
+
+  function applyGain(mult) {
+    if (!bus || !ctx) return;
+    var t = ctx.currentTime;
+    var target = Math.max(0, Math.min(1, level * mult));
+    try {
+      bus.gain.cancelScheduledValues(t);
+      bus.gain.setValueAtTime(bus.gain.value, t);
+      bus.gain.linearRampToValueAtTime(target, t + 0.15);
+    } catch (e) {}
+  }
+
+  function setVolume(v) { applyGain(v); }
 
   // One shaped voice. `harmonic` selects the timbre, which is what stops every
   // layer sounding like the same instrument.
@@ -442,9 +458,11 @@
     running = true;
     lastMelody = null;
     bar = 0;
-    // Fade the bus in rather than starting at full level, which is jarring.
-    setVolume(0);
-    setVolume(1);
+    // Fade the bus in rather than starting at full level, which is jarring -
+    // and fade to the PLAYER'S level, not to 1.
+    bus.gain.cancelScheduledValues(ctx.currentTime);
+    bus.gain.setValueAtTime(0.0001, ctx.currentTime);
+    applyGain(1);
     playBar();
     var th = THEMES[theme];
     timer = window.setInterval(playBar, (60 / th.bpm) * 4 * 1000);
@@ -453,6 +471,7 @@
 
   function stop() {
     running = false;
+    wasPlayingBeforeHide = false;
     if (timer) { window.clearInterval(timer); timer = null; }
     if (bus && ctx) {
       var t = ctx.currentTime;
@@ -462,6 +481,39 @@
         bus.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
       } catch (e) {}
     }
+  }
+
+  /* WHEN THE TAB IS HIDDEN THE MUSIC MUST STOP.
+   *
+   * "Sound doesn't stop until you close the tab" is exactly right: nothing ever
+   * told the score to stop when the page went to the background, so a player
+   * who switched tabs or apps kept hearing it, and on a phone that is the
+   * difference between a game and a nuisance. Browsers throttle timers in a
+   * background tab rather than muting it, so it genuinely kept going.
+   *
+   * pause() is separate from stop() on purpose: it remembers that the score was
+   * playing, so coming back resumes it without the player having to notice.
+   */
+  var wasPlayingBeforeHide = false;
+
+  function pause() {
+    if (!running) return;
+    wasPlayingBeforeHide = true;
+    running = false;
+    if (timer) { window.clearInterval(timer); timer = null; }
+    if (bus && ctx) {
+      try {
+        bus.gain.cancelScheduledValues(ctx.currentTime);
+        bus.gain.setValueAtTime(bus.gain.value, ctx.currentTime);
+        bus.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+      } catch (e) {}
+    }
+  }
+
+  function resume() {
+    if (running || !wasPlayingBeforeHide) return false;
+    wasPlayingBeforeHide = false;
+    return start(theme, null, null, 1);
   }
 
   // Called when the page becomes visible again: a suspended context means the
@@ -485,6 +537,9 @@
       if (was && ctx) start(n, ctx, master, 1);
     },
     isPlaying: function () { return running; },
+    pause: pause,
+    resume: resume,
+    setLevel: setLevel,
     currentTheme: function () { return theme; },
     themes: Object.keys(THEMES),
     resumeIfNeeded: resumeIfNeeded,

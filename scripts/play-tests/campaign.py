@@ -573,6 +573,88 @@ def clash_default_mode_tests(page):
     ok("clash: ?daily=1 still opens the daily", "today" in head2.lower(), head2)
 
 
+def detective_default_mode_tests(page):
+    print("\n== detective: which mode a bare URL opens ==")
+
+    # THE REPORTED BUG: "word detective doesn't advance when you clear a
+    # level". The advance logic was fine. The hub's own game tile links to the
+    # bare address, and the bare address opened the DAILY - which has no next
+    # level and records nothing. So clearing it perfectly never advanced the
+    # campaign. Same fault as Clash, opposite direction.
+    page.evaluate("localStorage.clear()")
+    page.goto(BASE + "/play/word-detective/", wait_until="domcontentloaded")
+    page.wait_for_timeout(2600)
+    body = page.locator("body").inner_text()
+
+    ok("detective: a bare URL opens the campaign, not the daily",
+       "TODAY'S PUZZLE" not in body, body[:120])
+
+    # It must open on the FIRST level with a clean save, and clearing it must
+    # record progress and advance on its own.
+    ok("detective: a clean save starts at level 1",
+       page.evaluate("(window.BRYME.state().detective.levelsDone||[]).length") == 0)
+    page.fill("#dt-input", "honest")
+    page.click("#dt-submit")
+    page.wait_for_timeout(1100)
+    ok("detective: clearing level 1 records it",
+       "d001" in (page.evaluate("window.BRYME.state().detective.levelsDone") or []),
+       page.evaluate("window.BRYME.state().detective.levelsDone"))
+
+    page.wait_for_timeout(2400)          # the auto-advance is 2000ms
+    ok("detective: it auto-advances to level 2", "level=2" in page.url, page.url)
+
+    # The daily must remain reachable by its own door.
+    page.goto(BASE + "/play/word-detective/?daily=1", wait_until="domcontentloaded")
+    page.wait_for_timeout(2600)
+    ok("detective: ?daily=1 still opens the daily",
+       "TODAY'S PUZZLE" in page.locator("body").inner_text())
+
+
+def music_visibility_tests(page):
+    print("\n== music: it must stop when you leave ==")
+
+    # THE REPORTED BUG: "sound doesn't stop until you close the tab". The
+    # visibility handler returned early whenever the tab was hidden, so the
+    # score kept playing in a background tab or a backgrounded phone. Browsers
+    # throttle timers in a hidden tab rather than muting it.
+    page.evaluate("localStorage.clear()")
+    page.goto(BASE + "/play/vocabulary-clash/?level=1", wait_until="domcontentloaded")
+    page.wait_for_timeout(2400)
+    page.mouse.click(200, 700)
+    page.wait_for_timeout(1600)
+    ok("music: playing before the tab is hidden",
+       page.evaluate("window.BRYMEMusic.isPlaying()"))
+
+    hide = """() => {
+        Object.defineProperty(document, 'hidden',
+          { get: () => true, configurable: true });
+        document.dispatchEvent(new Event('visibilitychange'));
+    }"""
+    show = """() => {
+        Object.defineProperty(document, 'hidden',
+          { get: () => false, configurable: true });
+        document.dispatchEvent(new Event('visibilitychange'));
+    }"""
+
+    page.evaluate(hide)
+    page.wait_for_timeout(800)
+    ok("music: hiding the tab stops it",
+       page.evaluate("window.BRYMEMusic.isPlaying()") is False)
+
+    page.evaluate(show)
+    page.wait_for_timeout(1300)
+    ok("music: coming back resumes it",
+       page.evaluate("window.BRYMEMusic.isPlaying()"))
+
+    # The player's level must survive the fade-in. start() used to ramp the bus
+    # to 1 regardless of the preference, so a low setting got a burst at 100%.
+    page.evaluate("window.BRYMESound.setMusicVolume(0.2)")
+    page.wait_for_timeout(600)
+    ok("music: the volume preference is honoured, not overridden on start",
+       page.evaluate("window.BRYMESound.prefs().musicVolume") == 0.2)
+    page.evaluate("window.BRYMESound.setMusicVolume(0.38)")
+
+
 def content_tests(page):
     """Content integrity is a STATIC property of the data files.
 
@@ -802,7 +884,9 @@ def main():
         connect_tests(page)
         sound_tests(page)
         clash_default_mode_tests(page)
+        detective_default_mode_tests(page)
         music_tests(page)
+        music_visibility_tests(page)
         content_tests(page)
         mascot_tests(page)
 

@@ -213,7 +213,10 @@ def main():
         # ------------------------------------------- detective verdict ---
         page.goto(f"{BASE}/play/word-detective/", wait_until="domcontentloaded")
         page.evaluate("localStorage.clear()")
-        page.goto(f"{BASE}/play/word-detective/", wait_until="domcontentloaded")
+        # This block computes the DAILY's answer, so it must enter by ?daily=1.
+        # It used the bare URL, which only worked while the bare URL wrongly
+        # opened the daily; the bare URL is now the campaign.
+        page.goto(f"{BASE}/play/word-detective/?daily=1", wait_until="domcontentloaded")
         page.wait_for_timeout(2200)
         answer = page.evaluate("""() => {
             const B = window.BRYME, D = window.BRYME_PLAY_DATA;
@@ -234,7 +237,10 @@ def main():
            "zzzznotaword" in page.locator(".dt-path").inner_text().lower())
 
         # --------------------------------------------- clash round end ---
-        page.goto(f"{BASE}/play/vocabulary-clash/", wait_until="domcontentloaded")
+        # This solves a whole round and expects the daily's result card, so it
+        # enters by ?daily=1. The bare URL is now the campaign, whose card ends
+        # in a Next level button and an auto-advance instead.
+        page.goto(f"{BASE}/play/vocabulary-clash/?daily=1", wait_until="domcontentloaded")
         page.wait_for_timeout(500)
         rule = page.locator(".cl-rule").inner_text()
         ok("clash states the scoring rule up front",
@@ -272,7 +278,9 @@ def main():
         fresh = browser.new_context(viewport={"width": 390, "height": 844})
         ctx_page = page          # keep the original for later checks
         page = fresh.new_page()
-        page.goto(f"{BASE}/play/word-detective/", wait_until="domcontentloaded")
+        # ?daily=1 because the pool it waits for is the DAILY pool; the bare
+        # URL now opens the campaign, which never fetches it.
+        page.goto(f"{BASE}/play/word-detective/?daily=1", wait_until="domcontentloaded")
         # Wait for the deferred pool to actually arrive rather than guessing a
         # delay. It is a separate fetch, and a fixed sleep is a flaky test.
         try:

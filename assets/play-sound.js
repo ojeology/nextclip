@@ -449,7 +449,8 @@
     var M = musicEngine();
     if (!M || !ensureContext()) return false;
     if (!unlock()) return false;
-    var ok = M.start(pref.theme || detectTheme(), ctx, musicBus, 1);
+    if (typeof M.setLevel === 'function') M.setLevel(pref.musicVolume);
+    var ok = M.start(pref.theme || detectTheme(), ctx, musicBus, pref.musicVolume);
     return ok;
   }
 
@@ -574,14 +575,34 @@
     events.forEach(function (e) {
       document.addEventListener(e, once, { capture: true, passive: true });
     });
-    // Coming back from the background can leave the context interrupted.
+    /* LEAVING THE PAGE SILENCES IT.
+     *
+     * This handler used to return immediately when the tab was hidden, so the
+     * score carried on playing in a background tab or a backgrounded phone -
+     * "sound doesn't stop until you close the tab". Now hiding pauses it and
+     * coming back resumes it, so nobody has to be told to close anything.
+     *
+     * pagehide covers the harder case the visibility API misses: actually
+     * navigating away or closing, where a fade-out would otherwise be cut off
+     * mid-note. */
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) return;
-      if (ctx && ctx.state !== 'running') resumeIfNeeded();
-      // A backgrounded tab throttles timers, so the score can stall. Tell the
-      // engine to pick up rather than waiting for the next interval.
       var M = window.BRYMEMusic;
-      if (M) { M.resumeIfNeeded(); if (pref.music && !M.isPlaying()) startMusic(); }
+      if (!M) return;
+      if (document.hidden) {
+        if (typeof M.pause === 'function') M.pause();
+        return;
+      }
+      if (ctx && ctx.state !== 'running') resumeIfNeeded();
+      // A backgrounded tab throttles timers, so the score can stall. Resume it
+      // rather than waiting for the next interval.
+      if (typeof M.resume === 'function' && M.resume()) return;
+      M.resumeIfNeeded();
+      if (pref.music && !M.isPlaying()) startMusic();
+    });
+
+    window.addEventListener('pagehide', function () {
+      var M = window.BRYMEMusic;
+      if (M) M.stop();
     });
   }
 

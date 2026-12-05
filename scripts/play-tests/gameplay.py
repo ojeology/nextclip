@@ -119,7 +119,11 @@ with sync_playwright() as pw:
     ok("storage: XP survives navigation", xp_now >= xp_after_first, xp_now)
 
     # ---------- detective ----------
-    page.goto(serve("play/word-detective/"), wait_until="load")
+    # This block asserts "4 attempt dots" and spends clues, both of which are
+    # DAILY-mode values (campaign levels start at 2-3 clues and take their
+    # attempts from the level). Enter by the daily door, not the bare URL -
+    # the bare URL is now the campaign.
+    page.goto(serve("play/word-detective/?daily=1"), wait_until="load")
     page.wait_for_selector("#dt-clues .pl-clue", timeout=5000)
     ok("dt: one clue shown at start", page.locator("#dt-clues .pl-clue").count() == 1)
     ok("dt: 4 attempt dots", page.locator("#dt-attempts i").count() == 4)

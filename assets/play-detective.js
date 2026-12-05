@@ -44,10 +44,32 @@
   var params = new URLSearchParams(location.search);
   var LEVELS = D.detectiveLevels || [];
 
-  // Which mode are we in? An explicit ?level=N means levels; ?daily=1 or no
-  // parameter at all means the daily challenge, which is what the page has
-  // always been and what a bookmark to /play/word-detective/ should give.
+  /* WHICH MODE A PLAIN URL OPENS - THE THIRD TIME THIS BIT US.
+   *
+   * This used to be: an explicit ?level=N means campaign, anything else means
+   * daily. The consequence was that the hub's own game tile - which links to
+   * the bare address - dropped you into the daily every single time. Clear the
+   * daily perfectly and nothing advances, because a daily has no next level
+   * and records no progress. That is the "detective doesn't advance when you
+   * clear a level" report, word for word.
+   *
+   * Vocabulary Clash had exactly the same fault in the opposite direction and
+   * was fixed the same way. Word Connect already did this correctly. All three
+   * now agree on one rule:
+   *
+   *     plain URL     -> campaign, at the furthest level you have unlocked
+   *     ?level=N      -> that campaign level
+   *     ?daily=1      -> the daily
+   *
+   * The daily has not gone anywhere; it just takes an explicit door now, which
+   * is what the hub's dedicated "today" row already links to.
+   */
   var levelParam = parseInt(params.get('level'), 10);
+  var dailyParam = params.get('daily') === '1';
+  if (!dailyParam && !(levelParam > 0) && LEVELS.length) {
+    var _order0 = LEVELS.map(function (l) { return l.id; });
+    levelParam = B.nextLevelPosition('detective', _order0);
+  }
   var LEVEL_MODE = !!LEVELS.length && levelParam > 0;
   // Sequential gate: a locked level cannot be opened by URL either. The map
   // hides the link and this refuses the parameter, so "cannot skip" holds no
