@@ -120,7 +120,33 @@
   }
 
   var SECONDS = LEVEL_MODE ? level.seconds : 35;
-  var ROUND = LEVEL_MODE ? level.questions.length : 10;
+  /* TEN QUESTIONS, ALWAYS.
+   *
+   * Levels used to carry eight, ten or thirteen assigned questions and ROUND
+   * was whatever the level happened to hold - so the pass mark moved with it
+   * (8 of 13 is 61%, 8 of 10 is 80%) and the rule the player was told was not
+   * the rule that was applied. The brief fixes the round at ten and the mark at
+   * eight, so ROUND is now a constant and the mark is always 8.
+   *
+   * Every tier pool holds at least 80 verified questions, so ten is always
+   * available; drawFrom() would return a short round rather than failing if a
+   * pool were ever trimmed below ten, and the results screen reports the real
+   * total it was given.
+   */
+  var ROUND = 10;
+  // Fresh per page load and per retry, so option positions differ between
+  // attempts but never mid-question.
+  var attemptSalt = Math.floor(Math.random() * 100000);
+
+  /* murmur3-style finaliser: avalanches the input so that adjacent seeds land
+     far apart. Returns a positive 31-bit integer. */
+  function mix32(x) {
+    x = x | 0;
+    x = Math.imul(x ^ (x >>> 16), 0x45d9f3b);
+    x = Math.imul(x ^ (x >>> 16), 0x45d9f3b);
+    x = x ^ (x >>> 16);
+    return x & 0x7fffffff;
+  }
 
   /* PASS MARK.
    *
@@ -146,13 +172,156 @@
     return byId;
   }
 
-  // In level mode the questions are fixed and known. In daily mode a round is
-  // built fresh: easiest first, hardest last, so it ramps.
-  function pickRound() {
-    if (LEVEL_MODE) {
-      var byId = bankById();
-      return level.questions.map(function (id) { return byId[id]; }).filter(Boolean);
+  /* ======================================================================
+   * ROUND SELECTION - the large-pool draw.
+   * ======================================================================
+   *
+   * WHAT WAS HERE
+   *
+   * A level owned a FIXED list of question ids - eight, ten or thirteen of them
+   * - and every attempt replayed that same list in that same order. Across 121
+   * levels that meant 1,313 assigned slots over a bank of 498 questions, and
+   * each individual level had only its own handful. A player retrying a level
+   * met the identical questions in the identical order. There was nothing to
+   * learn from a second attempt and nothing to keep a returning player curious.
+   *
+   * WHAT REPLACES IT
+   *
+   * Every attempt draws ten questions afresh from a POOL built for the level's
+   * tier, then orders them easy-to-hard. The level's own assigned questions
+   * stay in the pool (so the authored intent is preserved and no content is
+   * thrown away), and the rest of the tier's verified questions join them.
+   *
+   *   tier       pool   drawn   spare after ten
+   *   Beginner    80      10         70
+   *   Intermediate 120     10        110
+   *   Advanced    158     10        148
+   *   Expert      103     10         93
+   *   Master      103     10         93
+   *   Legend      103     10         93
+   *
+   * So every level has a pool of at least 80 verified questions, and at least
+   * 70 that the player has not just been asked. We are NOT inventing content
+   * to reach a number: the bank is the bank, and it is reported as it is.
+   *
+   * WHY THE TIER POOL AND NOT THE WHOLE BANK
+   *
+   * The bank is tiered by difficulty (Beginner 1, Intermediate 1, Advanced 2,
+   * Expert/Master/Legend 3). Drawing from all 498 for level 1 would hand a
+   * first-time player Expert questions. Drawing from the tier keeps the
+   * difficulty curve the campaign was authored around.
+   */
+
+  // Which tiers may draw from a common pool. Expert, Master and Legend share
+  // one pool in the source data - their assigned question sets are identical -
+  // so they are listed together rather than pretending to a distinction the
+  // content does not make.
+  var TIER_GROUP = {
+    Beginner:     ['Beginner'],
+    Intermediate: ['Intermediate'],
+    Advanced:     ['Advanced'],
+    Expert:       ['Expert', 'Master', 'Legend'],
+    Master:       ['Expert', 'Master', 'Legend'],
+    Legend:       ['Expert', 'Master', 'Legend'],
+  };
+
+  var poolCache = null;
+
+  function tierPool(tier) {
+    if (!poolCache) poolCache = {};
+    var key = (TIER_GROUP[tier] || [tier]).join('|');
+    if (poolCache[key]) return poolCache[key];
+
+    var names = TIER_GROUP[tier] || [tier];
+    var byId = bankById();
+    var pool = [];
+    var seen = {};
+
+    // Start with THIS level's authored questions, in order, so a level always
+    // contains what it was written to contain.
+    level.questions.forEach(function (id) {
+      if (byId[id] && !seen[id]) { seen[id] = 1; pool.push(byId[id]); }
+    });
+
+    // Then everything else verified for the tier.
+    LEVELS.forEach(function (lv) {
+      if (names.indexOf(lv.tier) === -1) return;
+      lv.questions.forEach(function (id) {
+        if (byId[id] && !seen[id]) { seen[id] = 1; pool.push(byId[id]); }
+      });
+    });
+
+    poolCache[key] = pool;
+    return pool;
+  }
+
+  /* A draw must never repeat a question inside one attempt, so the shuffle is
+     a Fisher-Yates over a copy and the first `n` are taken. Every candidate is
+     checked for valid answer data before it can be drawn: an option list that
+     does not contain `correct` would render a question nobody can answer, and
+     that must be impossible rather than unlikely. */
+  function usable(q) {
+    return q && q.options && q.options.length >= 2
+      && typeof q.correct === 'number'
+      && q.correct >= 0 && q.correct < q.options.length
+      && typeof q.prompt === 'string' && q.prompt.length > 0;
+  }
+
+  function drawFrom(pool, n) {
+    var ok = pool.filter(usable);
+    // Fisher-Yates on a copy - the pool itself is cached and order-stable.
+    for (var i = ok.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = ok[i]; ok[i] = ok[j]; ok[j] = t;
     }
+    return ok.slice(0, Math.max(0, Math.min(n, ok.length)));
+  }
+
+  /* ORDER WITHIN THE ROUND: easy first, hardest last, so a round ramps instead
+     of opening on its hardest question. Ties are broken randomly, because
+     `sort` on equal difficulty would otherwise keep pool order and make the
+     sequence predictable between attempts. */
+  function rampOrder(list) {
+    return list.map(function (q) {
+      return { q: q, k: Math.random() };
+    }).sort(function (a, b) {
+      var da = a.q.difficulty || 1, db = b.q.difficulty || 1;
+      if (da !== db) return da - db;
+      return a.k - b.k;
+    }).map(function (x) { return x.q; });
+  }
+
+  // Canonical ids of the previous attempt in this page life, so a retry does
+  // not redraw the same ten where alternatives exist.
+  var lastDraw = '';
+
+  function drawRound() {
+    var pool = tierPool(level.tier);
+    var want = ROUND;
+    var picked = rampOrder(drawFrom(pool, want));
+
+    // RETRY: avoid handing back the exact same attempt. With pools this size a
+    // collision is vanishingly unlikely, but "unlikely" is not "impossible",
+    // and a retry that shows the identical ten questions undermines the whole
+    // point of a fresh draw. Two redraws are attempted; if the pool somehow
+    // cannot produce a different set, the attempt proceeds rather than
+    // failing - a round is never blocked by this.
+    var sig = function (l) {
+      return l.map(function (q) { return q.id; }).join(',');
+    };
+    if (lastDraw && pool.filter(usable).length > want) {
+      for (var tries = 0; tries < 2 && sig(picked) === lastDraw; tries++) {
+        picked = rampOrder(drawFrom(pool, want));
+      }
+    }
+    lastDraw = sig(picked);
+    return picked;
+  }
+
+  // In level mode a round is drawn fresh from the tier pool. In daily mode it
+  // stays the fixed world-shared ten, so the day is the same for everyone.
+  function pickRound() {
+    if (LEVEL_MODE) return drawRound();
     return pickDailyRound();
   }
 
@@ -214,10 +383,14 @@
     answered = false;
     explainEl.innerHTML = '';
     explainEl.style.display = 'none';
-    // The chip carries the pass mark, so the bar is visible while playing
-    // rather than only discovered on the results card.
-    progressEl.textContent = (idx + 1) + ' / ' + ROUND
-      + (LEVEL_MODE ? ' \u00b7 ' + correct + '/' + passMark(ROUND) : '');
+    /* THE CHIP CARRIES THREE THINGS: where you are, how many you have, and
+     * what you need.
+     *
+     * "Question 4 of 10" reads unambiguously at a glance; "4 / 10" could as
+     * easily be a score. The running correct count and the pass mark sit
+     * alongside it so the player never has to remember the bar mid-round. */
+    progressEl.textContent = 'Question ' + (idx + 1) + ' of ' + ROUND
+      + (LEVEL_MODE ? ' \u00b7 ' + correct + ' correct \u00b7 need ' + passMark(ROUND) : '');
     streakEl.textContent = streak > 1 ? '🔥 ' + streak + ' streak' : '';
     scoreEl.textContent = score + ' pts';
 
@@ -225,9 +398,49 @@
     questionEl.textContent = q.prompt;
     answersEl.innerHTML = '';
 
-    // Deterministic per question: same option order every time it is seen, so
-    // the correct answer is not always in the same position.
-    var order = B.seededShuffle(q.options.map(function (_, i) { return i; }), q.id + 7);
+    /* A READ-ONLY TEST HOOK.
+     *
+     * The suite has to prove things that are invisible from the rendered DOM:
+     * that the round came from the tier pool, that no question repeats inside
+     * an attempt, that the correct-answer mapping survived the option shuffle.
+     * Reading those off screen furniture is guesswork; the old test tried to
+     * and had to click every option and watch which one glowed.
+     *
+     * So the live question is published here. It is a reference to the same
+     * object the game is using, not a copy, and nothing reads it back. It
+     * carries no personal data - just the question the player is looking at. */
+    window.__clashQ__ = q;
+    window.__clashRound__ = round;
+
+    /* OPTION ORDER.
+     *
+     * This was seeded on q.id, which is stable - so the correct answer sat in
+     * the SAME position every time that question was ever asked, across every
+     * attempt and every player. That is exactly the pattern a player learns by
+     * accident, and it turns a vocabulary quiz into a memory test for
+     * positions.
+     *
+     * The seed now includes a per-attempt salt, so positions are reshuffled on
+     * each attempt. It stays a seeded shuffle rather than Math.random() so that
+     * a single attempt is internally consistent (nothing re-orders mid-question
+     * if render runs twice) while different attempts differ.
+     */
+    /* MIX THE SEED, DO NOT JUST ADD TO IT.
+     *
+     * seededShuffle is a linear congruential generator and it takes `s % (i+1)`
+     * at each step, which reads the LOW bits of the state - the weakest bits an
+     * LCG has. Feeding it `q.id + 7 + salt` means consecutive salts differ only
+     * in those low bits, and the shuffles they produce are nowhere near uniform:
+     * measured over 200 salts, the correct answer for one question occupied only
+     * three of the four possible slots, never the second one. A player who
+     * noticed would have a free 1-in-3 guess.
+     *
+     * So the salt is avalanched through an integer hash first, which spreads a
+     * one-bit change across the whole word. Cheap (a few multiplies and shifts)
+     * and it makes the option order actually vary.
+     */
+    var seed = mix32(q.id * 2654435761 + 7 + attemptSalt * 40503);
+    var order = B.seededShuffle(q.options.map(function (_, i) { return i; }), seed);
     order.forEach(function (origIndex) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -414,6 +627,81 @@
     }
     Nib.mount(document.getElementById('cl-nib'),
               { stage: document.getElementById('cl-yard') });
+  }
+
+  /* ------------------------------------------------------- AUTO-ADVANCE ------
+   *
+   * A passed level continues into the next one by itself, two seconds after
+   * the results card is complete.
+   *
+   * Same contract as the Detective version, and deliberately the same shape -
+   * a player should learn this transition once and recognise it in both games:
+   *
+   *   passed          -> results, celebration, next level in 2.0s
+   *   failed          -> results, retry, and NO timer runs at all
+   *   last level      -> results, no timer (nowhere to go)
+   *   player clicks    -> the timer is cancelled and their choice wins
+   *
+   * The guard is a latch, not a flag on the round result: `advanceArmed` can
+   * only go false->true once per page life, so a duplicated finish() call, a
+   * double-click on the last answer, or a re-entrant render cannot start two
+   * timers or navigate twice.
+   */
+  var ADVANCE_MS = 2000;
+  var advanceTimer = null;
+  var advanceArmed = false;
+
+  function cancelAdvance() {
+    if (advanceTimer) { window.clearTimeout(advanceTimer); advanceTimer = null; }
+    var chip = document.getElementById('cl-advance');
+    if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
+    advanceArmed = false;
+  }
+  window.addEventListener('pagehide', cancelAdvance);
+
+  function armAdvance(card, nextHref) {
+    if (advanceArmed || !nextHref || !card) return;
+    advanceArmed = true;
+
+    var chip = document.createElement('div');
+    chip.className = 'dt-advance cl-advance';
+    chip.id = 'cl-advance';
+    chip.setAttribute('role', 'status');
+    chip.setAttribute('aria-live', 'polite');
+
+    var label = document.createElement('span');
+    label.className = 'dt-advance-txt';
+    label.textContent = 'Next level loading\u2026';
+    chip.appendChild(label);
+
+    var stay = document.createElement('button');
+    stay.type = 'button';
+    stay.className = 'dt-advance-stay';
+    stay.textContent = 'Stay here';
+    stay.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      cancelAdvance();
+      label.textContent = 'Staying put. Use "Next level" when you are ready.';
+      chip.appendChild(label);
+    });
+    chip.appendChild(stay);
+
+    if (!(window.BRYMENib && window.BRYMENib.isReduced && window.BRYMENib.isReduced())) {
+      var bar = document.createElement('i');
+      bar.className = 'dt-advance-bar';
+      bar.style.animationDuration = ADVANCE_MS + 'ms';
+      chip.appendChild(bar);
+    }
+
+    // Above the controls, so it is seen before the buttons it is racing.
+    var ctl = card.querySelector('.pl-controls');
+    if (ctl) card.insertBefore(chip, ctl); else card.appendChild(chip);
+
+    advanceTimer = window.setTimeout(function () {
+      advanceTimer = null;
+      window.location.href = nextHref;
+    }, ADVANCE_MS);
   }
 
   function finish() {
@@ -622,13 +910,18 @@
     // Advancing is earned. Offering "Next level" on a failed attempt is the
     // same bug as auto-clearing the level, just in the UI: it invites the
     // player to skip the bar they did not clear.
-    if (LEVEL_MODE && passed && levelIndex + 1 < LEVELS.length) {
+    var nextHref = (LEVEL_MODE && passed && levelIndex + 1 < LEVELS.length)
+      ? '/play/vocabulary-clash/?level=' + (levelIndex + 2)
+      : null;
+
+    if (nextHref) {
       var nl = document.createElement('button');
       nl.type = 'button';
       nl.className = 'pl-btn primary';
       nl.textContent = 'Next level';
       nl.addEventListener('click', function () {
-        location.href = '/play/vocabulary-clash/?level=' + (levelIndex + 2);
+        cancelAdvance();
+        location.href = nextHref;
       });
       ctl.appendChild(nl);
     }
@@ -637,7 +930,13 @@
     again.type = 'button';
     again.className = 'pl-btn' + (LEVEL_MODE && passed && levelIndex + 1 < LEVELS.length ? '' : ' primary');
     again.textContent = LEVEL_MODE ? 'Replay' : 'Play again';
-    again.addEventListener('click', function () { location.reload(); });
+    // A retry reloads, which re-runs pickRound() and therefore draws a NEW ten
+    // from the pool with a new option salt. That is the whole retry behaviour:
+    // no state has to be reset by hand, because the round is built fresh.
+    again.addEventListener('click', function () {
+      cancelAdvance();
+      location.reload();
+    });
     ctl.appendChild(again);
 
     if (LEVEL_MODE) {
@@ -646,6 +945,7 @@
       all.className = 'pl-btn';
       all.textContent = 'All levels';
       all.addEventListener('click', function () {
+        cancelAdvance();
         location.href = '/play/vocabulary-clash/#levels';
       });
       ctl.appendChild(all);
@@ -672,6 +972,12 @@
     card.appendChild(ctl);
     wrap.appendChild(card);
     document.body.appendChild(wrap);
+
+    // Armed last: the score, the pass/fail verdict, the XP and every button are
+    // already painted, so the two seconds are spent looking at a finished
+    // result rather than a half-built one. `passed` gates it, so a failed round
+    // never starts a timer - it sits on its result with a Retry button.
+    armAdvance(card, nextHref);
   }
 
   /* The clock is announced BEFORE the round. A player should never discover a
@@ -689,10 +995,29 @@
     card.appendChild(h);
 
     var p = document.createElement('p');
+    // This used to promise "a fixed set of N questions, so you can beat your
+    // own score next time" - which described the old behaviour and is now
+    // false: each attempt draws a fresh ten. Saying so is also good news for
+    // the player, so it is stated plainly rather than quietly dropped.
     p.textContent = LEVEL_MODE
-      ? 'A fixed set of ' + ROUND + ' questions, so you can beat your own score next time.'
+      ? 'Ten questions drawn fresh for this attempt from a pool of '
+        + tierPool(level.tier).length + ' for the ' + level.tier + ' tier.'
       : 'A fresh ten-question round from the whole bank.';
     card.appendChild(p);
+
+    /* THE PASS RULE, STATED BEFORE THE ROUND.
+     *
+     * The brief is explicit that a player must know the bar before they start.
+     * The pass mark is ceil(0.8 x total) = 8 of 10, and it is derived from the
+     * same passMark() the results screen uses, so the promise and the verdict
+     * can never drift apart. */
+    if (LEVEL_MODE) {
+      var pace = document.createElement('p');
+      pace.className = 'cl-pass-rule';
+      pace.innerHTML = 'You need <b>' + passMark(ROUND) + ' of ' + ROUND
+        + '</b> correct to pass and unlock the next level.';
+      card.appendChild(pace);
+    }
 
     // State the scoring rule before the round, not after. Players who do not
     // know how points work assume the worst ("it is rewarding speed").

@@ -19,3 +19,4 @@ export PLAY_BASE="http://127.0.0.1:$PORT"
 python3 scripts/play-tests/gameplay.py
 python3 scripts/play-tests/mobile.py
 python3 scripts/play-tests/experience.py
+python3 scripts/play-tests/campaign.py

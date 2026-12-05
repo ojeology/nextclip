@@ -179,7 +179,11 @@ with sync_playwright() as pw:
     ok("cl: four answers", page.locator(".pl-answer").count() == 4,
        page.locator(".pl-answer").count())
     prog = page.locator("#cl-progress").inner_text()
-    ok("cl: progress starts at question 1", prog.strip().startswith("1 /"), prog)
+    # The chip reads "Question 1 of 10 · 0 correct · need 8" now. The old
+    # assertion expected the bare "1 / 10" ratio, which the brief replaced
+    # because "4 / 10" is ambiguous between position and score.
+    ok("cl: progress starts at question 1",
+       "Question 1 of 10" in prog, prog)
     # answer all ten correctly, asserting the explanation appears each time
     for i in range(10):
         page.wait_for_selector(".pl-answer", timeout=5000)

@@ -1,23 +1,23 @@
 {
- "date": "2026-12-03",
- "dateHuman": "3 December",
+ "date": "2026-12-05",
+ "dateHuman": "5 December",
  "route": "/submit-today/",
- "publication": "Adi Magazine",
- "call": "Again column",
- "pay": "$300",
+ "publication": "Condé Nast Traveler",
+ "call": "Travel features, essays and service",
+ "pay": "From $300 for 500–600 words",
  "verified": "2026-08-19",
  "why": "Open right now. Picked on rotation, so every open market in the record gets its day and no market repeats inside a week.",
- "genre": "Again column",
- "who": "The official submissions page does not list countries…",
- "method": "Email pitch (AGAIN PITCH)",
+ "genre": "Travel features, essays and service",
+ "who": "No country list. Preference on destination guides is given to writers based in the city they cover, or who spend notable time…",
+ "method": "Email the named section editor — firstname_lastname@condenast.com",
  "needs": [
-  "Email admin@adimagazine.com",
-  "Subject: AGAIN PITCH",
-  "Book title + max 2-paragraph summary",
-  "1–2 links to previous work"
+  "Pitch only",
+  "One editor",
+  "Disclose sponsored travel",
+  "Their online form"
  ],
  "deadline": "",
  "free": true,
- "nextDate": "2026-12-04",
- "nextPublication": "Condé Nast Traveler"
+ "nextDate": "2026-12-06",
+ "nextPublication": "Narratively (The Personals)"
 }

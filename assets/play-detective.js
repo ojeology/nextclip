@@ -95,7 +95,24 @@
   // the shared levelsDone list, so the two never overwrite each other.
   var today = LEVEL_MODE ? null : (state.detective.played[dayKey] || null);
 
-  var cluesShown = LEVEL_MODE ? 1 : Math.max(1, (today && today.clues) || 1);
+  /* CLUE BUDGET.
+   *
+   * The beginner campaign introduces the mechanic with three clues; every
+   * level after it opens with two, and the third becomes an earned hint.
+   *
+   * Why not "show three everywhere", which is what the data already holds:
+   * a beginner needs the extra scaffolding and a Master player does not. The
+   * third clue is still written for every level (all 250 carry three) and is
+   * still reachable through the Next clue button - so nothing was deleted and
+   * no content was invented. It is simply not handed over unasked once the
+   * player knows how the game works.
+   *
+   * The daily puzzle keeps its own saved clue count, which was and remains the
+   * player's choice of how many they have spent.
+   */
+  var START_CLUES = (LEVEL_MODE && puzzle.tier !== 'Beginner') ? 2 : 3;
+  var cluesShown = LEVEL_MODE ? START_CLUES
+                              : Math.max(1, (today && today.clues) || 1);
   // Words guessed that were not the answer, in order. Kept so the reveal can
   // show the player's actual reasoning path rather than just a score.
   var wrongGuesses = [];
@@ -121,7 +138,12 @@
   // guess costs an attempt inside the puzzle, and breaking a combo on top of
   // that would punish the same mistake twice. The chain breaks when a puzzle is
   // finished unsolved, which is the honest boundary.
-  var Nib = window.BRYMENib || { mount: function () {}, cheer: function () {} };
+  // Lazy binding, like Snd above: the sprite module is a deferred script, so a
+  // direct reference at IIFE time can capture a fallback and lose the mascot
+  // for the whole session.
+  var Nib = window.BRYMENib || {
+    mount: function () {}, cheer: function () {}, think: function () {},
+  };
   var Mom = B.momentum();
   var Goal = B.session(5);
   function mountMomentum() {
@@ -164,9 +186,24 @@
       attemptsBox.appendChild(dot);
     }
 
+    /* WHEN THERE IS NOTHING MORE TO GIVE, THE BUTTON SHOULD NOT PRETEND.
+     *
+     * The beginner tier opens with all three of its clues, so on a beginner
+     * level there is never a "next" one - the button said "No more clues" and
+     * sat there disabled for the whole of the first twenty levels. That reads
+     * as a broken control, not as a satisfied state.
+     *
+     * It is now hidden in that case rather than shown dead, and the reason is
+     * stated once in its place: the player learns that clue count is a
+     * difficulty dial, which is exactly what it is.
+     *
+     * On every tier after Beginner the button is live, because those levels
+     * open with two of three clues and the third is an earned hint.
+     */
     var more = cluesShown < puzzle.clues.length;
-    clueBtn.textContent = more ? 'Next clue' : 'No more clues';
+    clueBtn.textContent = more ? 'Next clue (\u201315)' : 'No more clues';
     clueBtn.disabled = !more || finished;
+    clueBtn.hidden = !more;
 
     // Show which puzzle this is. In level mode the player needs to know where
     // they are in the progression; in daily mode the day is the identity.
@@ -191,6 +228,21 @@
    * answer, meaning, example and synonym but dropped the clues and the attempt
    * count, and offered no next level. */
   function reveal(wasSolved, info) {
+    /* REBUILDING THE BOX CANCELS A PENDING ADVANCE.
+     *
+     * reveal() is not called once. The solve path runs render() -> which
+     * reveals, because `finished` is already true -> and then calls
+     * reveal(true, result) itself to add the score. The first reveal armed the
+     * advance and put the countdown chip inside the box; the second reveal
+     * removed that box, chip and all, and the arm-latch then refused to start
+     * a second timer. Net effect: the page navigated on time but the player
+     * never saw why.
+     *
+     * Cancelling here means every rebuild starts from a clean slate, and the
+     * LAST reveal - the one that actually stays on screen - is the one that
+     * arms the timer.
+     */
+    cancelAdvance();
     var existing = document.getElementById('dt-result');
     if (existing) existing.remove();
     // any control row left over from an earlier reveal
@@ -347,16 +399,26 @@
     }
 
     var canAdvance = LEVEL_MODE && wasSolved && levelIndex + 1 < LEVELS.length;
+    var nextHref = canAdvance
+      ? '/play/word-detective/?level=' + (levelIndex + 2)
+      : null;
+
+    // Every manual control cancels the pending auto-advance first. If the
+    // player reaches for Replay or All levels, they have made a choice and a
+    // timer that yanks them onwards a moment later would be rude.
     if (canAdvance) {
       addBtn(ctl, 'Next level', 'primary', function () {
-        location.href = '/play/word-detective/?level=' + (levelIndex + 2);
+        cancelAdvance();
+        location.href = nextHref;
       });
     }
     if (LEVEL_MODE) {
       addBtn(ctl, 'Replay', canAdvance ? '' : 'primary', function () {
+        cancelAdvance();
         location.reload();
       });
       addBtn(ctl, 'All levels', '', function () {
+        cancelAdvance();
         location.href = '/play/word-detective/#levels';
       });
     }
@@ -380,6 +442,13 @@
     // the "already revealed" guard only checks for #dt-result - so a second
     // render() pass appended a second set of buttons under the first.
     box.appendChild(ctl);
+
+    // Arm the auto-advance LAST, once the answer, the meaning, the XP and the
+    // buttons are all on screen. The player therefore always has the full two
+    // seconds looking at a finished result, never at a half-painted one.
+    // `wasSolved` - the actual outcome - is what gates it, so a failed attempt
+    // sits on its result screen with no timer running.
+    if (LEVEL_MODE) armAdvance(nextHref, wasSolved);
   }
 
   function addBtn(parent, label, cls, fn) {
@@ -393,6 +462,102 @@
 
   function normalise(s) {
     return String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+  }
+
+  /* ------------------------------------------------------- AUTO-ADVANCE ------
+   *
+   * THE COMPLAINT, IN THE PLAYER'S WORDS: solve a Detective level and nothing
+   * happens. The reveal appears, and the only way onward is to notice a "Next
+   * level" button and click it. The campaign stops feeling like a campaign.
+   *
+   * The brief is specific about the sequence and the timing, so this is built
+   * to it rather than as a bare redirect:
+   *
+   *   1. the answer and its meaning are revealed   (already happens, in reveal())
+   *   2. XP and the completion reward are paid      (already happens, in submit())
+   *   3. a short success animation plays            (celebration + countdown ring)
+   *   4. the next unlocked level loads              (after 2.0s)
+   *
+   * Two seconds, not five and not zero: long enough to read the word you just
+   * earned, short enough that the campaign keeps its momentum.
+   *
+   * THREE THINGS THIS MUST NOT DO, all of which are tested:
+   *
+   *   - It must not advance after a FAILED attempt. `wasSolved` gates it, so
+   *     the same flag that decides the button decides the redirect.
+   *   - It must not fire twice. `advanceArmed` latches on the first call; the
+   *     timer is also cleared if the player clicks a control first.
+   *   - It must not steal control. The player can cancel it, and any manual
+   *     navigation cancels it, so the auto-advance never fights the player.
+   *
+   * Reduced motion gets the same delay and the same information, just without
+   * the travelling ring, because a countdown the player cannot perceive is
+   * worse than no countdown.
+   */
+  var ADVANCE_MS = 2000;
+  var advanceTimer = null;
+  var advanceArmed = false;
+
+  function cancelAdvance() {
+    if (advanceTimer) { window.clearTimeout(advanceTimer); advanceTimer = null; }
+    var chip = document.getElementById('dt-advance');
+    if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
+    advanceArmed = false;
+    window.removeEventListener('pagehide', cancelAdvance);
+  }
+  window.addEventListener('pagehide', cancelAdvance);
+
+  function armAdvance(nextHref, solvedForReal) {
+    if (advanceArmed) return;          // a second call cannot start a second timer
+    if (!solvedForReal) return;        // failing never advances
+    if (!nextHref) return;             // last level of the campaign
+    advanceArmed = true;
+
+    var box = document.getElementById('dt-result');
+    if (!box) return;
+
+    // The countdown lives inside the result box, under the answer, so the
+    // player's eye is already there when it appears.
+    var chip = document.createElement('div');
+    chip.className = 'dt-advance';
+    chip.id = 'dt-advance';
+    chip.setAttribute('role', 'status');
+    chip.setAttribute('aria-live', 'polite');
+
+    var label = document.createElement('span');
+    label.className = 'dt-advance-txt';
+    label.textContent = 'Next level loading\u2026';
+    chip.appendChild(label);
+
+    var stay = document.createElement('button');
+    stay.type = 'button';
+    stay.className = 'dt-advance-stay';
+    stay.textContent = 'Stay here';
+    stay.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      cancelAdvance();
+      label.textContent = 'Staying put. Use "Next level" when you are ready.';
+      chip.appendChild(label);
+    });
+    chip.appendChild(stay);
+
+    // The travelling bar is the only motion, and it doubles as the honest
+    // indicator of how long is left. It is suppressed under reduced motion;
+    // the text and the delay remain, so the behaviour is identical.
+    if (!(window.BRYMENib && window.BRYMENib.isReduced && window.BRYMENib.isReduced())) {
+      var bar = document.createElement('i');
+      bar.className = 'dt-advance-bar';
+      bar.style.animationDuration = ADVANCE_MS + 'ms';
+      chip.appendChild(bar);
+    }
+
+    box.appendChild(chip);
+
+    advanceTimer = window.setTimeout(function () {
+      advanceTimer = null;
+      window.location.href = nextHref;
+    }, ADVANCE_MS);
   }
 
   function scoreFor() {
@@ -497,6 +662,12 @@
           window.setTimeout(function () { input.classList.remove('shake'); }, 340);
         }
         showMsg('Not it. ' + (MAX_ATTEMPTS - attemptsUsed) + ' attempt(s) left.');
+        // A wrong guess is not the end of the round, so this is the moment the
+        // player returns to reasoning. He mirrors it: no cheer, no bounce - he
+        // settles into his thinking pose, which is what an investigator looks
+        // like with the notebook open. The pair of calls is the whole point:
+        // a wince first (it WAS wrong), then thoughtfulness.
+        Nib.think();
       }
     }
   }

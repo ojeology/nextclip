@@ -2328,3 +2328,107 @@
 }
 
 .pl-prof-link:hover { border-bottom-color: var(--brass, #7e5230); }
+
+/* ---------------------------------------------------- detective auto-advance --
+ * Shown under a SOLVED Detective level, inside the result box, for the two
+ * seconds before the next level loads.
+ *
+ * It exists because an automatic redirect with no visible reason reads as the
+ * page misbehaving. The player should be able to see (a) that something is
+ * about to happen, (b) what, and (c) how long - and have a way to stop it.
+ *
+ * The bar is the only animation. Under prefers-reduced-motion it is removed
+ * entirely (the JS does not create it) and the text carries the meaning, so no
+ * information is motion-only.
+ */
+.dt-advance{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+  margin-top:12px;padding:10px 14px;
+  border:1px solid var(--line);border-radius:10px;
+  background:var(--paper-2,#f6f3ec);
+  font:600 12.5px/1.3 var(--sans);
+  color:var(--muted);
+}
+.dt-advance-txt{flex:1 1 auto;min-width:0}
+.dt-advance-stay{
+  flex:0 0 auto;
+  min-height:32px;padding:0 12px;
+  border:1px solid var(--line);border-radius:999px;
+  background:transparent;color:inherit;cursor:pointer;
+  font:700 11px/1 var(--sans);letter-spacing:.04em;
+}
+.dt-advance-stay:hover{border-color:var(--brass);color:var(--ink)}
+.dt-advance-stay:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+/* Sits on the chip's bottom edge and drains left to right - the same shutter
+   metaphor as the Clash timer, so "time is passing" looks the same sitewide. */
+.dt-advance-bar{
+  position:absolute;left:0;bottom:0;height:3px;width:100%;
+  background:var(--brass);
+  transform-origin:left center;
+  animation-name:dt-advance-drain;
+  animation-timing-function:linear;
+  animation-fill-mode:forwards;
+}
+@keyframes dt-advance-drain{
+  from{transform:scaleX(1)}
+  to{transform:scaleX(0)}
+}
+@media (prefers-reduced-motion: reduce){
+  /* The bar is not created under reduced motion; this is belt and braces for
+     a browser that re-evaluates the media query after mount. */
+  .dt-advance-bar{display:none}
+}
+
+/* ------------------------------------------------------- clash pass rule ----
+ * The bar the player must clear, stated on the briefing card before the round
+ * starts rather than discovered on the results screen after it.
+ */
+.cl-pass-rule{
+  margin:2px 0 8px;
+  padding:9px 13px;
+  border-left:3px solid var(--brass);
+  border-radius:0 8px 8px 0;
+  background:var(--paper-2,#f6f3ec);
+  font:600 13px/1.45 var(--sans);
+  color:var(--ink);
+}
+.cl-pass-rule b{color:var(--brass);font-weight:800}
+
+/* The Clash auto-advance reuses the Detective chip wholesale (.dt-advance) so
+   the transition looks identical in both games - one pattern, learned once.
+   Only the insertion point differs, which the JS handles. */
+.cl-advance{margin:0 0 12px}
+
+/* ------------------------------------------- the mascot and the overlays ----
+ * THE BUG THIS FIXES.
+ *
+ * The briefing, results and "level complete" cards are full-screen overlays at
+ * z-index 90. `.pl-nib` had no z-index at all, so it painted ABOVE them - and
+ * because the scrim is translucent (rgba .55 + blur) he was fully visible,
+ * standing on top of the card. On Clash he landed directly over the Start
+ * button: nib 458-570px, Start 539-585px, a 31px overlap on a 390px screen.
+ * A decorative character sitting on the primary control of the game is the
+ * exact thing the brief says must never happen.
+ *
+ * The fix is not to hide him permanently - he should be visible while the game
+ * is the thing on screen. It is to have the page tell him when a modal is up.
+ * The script below sets `data-card="open"` on <html> whenever an overlay
+ * exists, and the mascot fades out rather than blinking.
+ *
+ * `visibility` rather than `display` so the yard keeps its height and nothing
+ * below him jumps when the card closes.
+ */
+html[data-card="open"] .pl-nib {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .18s ease, visibility 0s linear .18s;
+}
+.pl-nib {
+  transition: opacity .18s ease, visibility 0s linear 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Same end state, no fade - the character simply is not there. */
+  html[data-card="open"] .pl-nib { transition: none; }
+  .pl-nib { transition: none; }
+}

@@ -304,12 +304,42 @@ window.BRYMENib = (function () {
   /* YOU did something. He stops and reacts, from wherever he happens to be
    * standing — no teleporting back to a corner first, because that reads as a
    * cut rather than a reaction. */
+  /* REACTION VOCABULARY.
+   *
+   * Eight sprite clips exist (Idle, Walk, Run, Victory, Jump, RecieveHit, Roll,
+   * Punch) and they are fixed - the sheet is pre-rendered art, not a live rig.
+   * So a game's personality cannot come from new body movements. It comes from
+   * which movement it chooses, how big it is, and how often.
+   *
+   * Each game therefore gets its own dial rather than a shared one:
+   *
+   *   Word Connect      chatty. He reacts to nearly every word, because words
+   *                     arrive every few seconds and each one is a small win.
+   *   Word Detective    considered. He reacts to a solve and to a miss, and
+   *                     otherwise he is THINKING - a detective who bounces
+   *                     about while you reason is a bad partner.
+   *   Vocabulary Clash  theatrical. A quiz host: a tick for every correct
+   *                     answer, a wince for every wrong one, and both are
+   *                     short so they never delay the next question.
+   *
+   * `right` and `wrong` are the per-answer reactions the two quiz-shaped games
+   * were missing; `think` is the long-form mood. All of them resolve to clips
+   * that already existed, so this costs no new art and no new bytes.
+   */
   var CHEER = {
     word:  ['Victory', 'Punch'],
     bonus: ['Jump', 'Roll'],
     combo: ['Punch', 'Victory'],
     win:   ['Victory', 'Jump'],
     miss:  ['RecieveHit'],
+    // per-answer ticks - deliberately the smallest clips, so they read as a
+    // nod rather than a celebration and do not interrupt the rhythm
+    right: ['Jump', 'Punch'],
+    wrong: ['RecieveHit'],
+    // an idle "I am working on it" beat for the investigative game
+    think: ['Idle'],
+    // a short, self-contained dance for a run of good answers
+    streak: ['Roll', 'Punch', 'Victory'],
   };
 
   function cheer(kind) {
@@ -321,9 +351,14 @@ window.BRYMENib = (function () {
     }
     lastDance = pick;
 
+    // `win` is the full celebration (twice through, then a jump). The
+    // per-answer ticks are deliberately single-shot and land straight back in
+    // Idle: in a ten-question round a two-cycle celebration on every correct
+    // answer would be exhausting and would visibly lag the next question.
+    var big = kind === 'win';
     play(pick, {
-      cycles: kind === 'win' ? 2 : 1,
-      then: kind === 'win' ? 'Jump' : null,
+      cycles: big ? 2 : 1,
+      then: big ? 'Jump' : null,
       end: function () { play('Idle'); ponder(); },
     });
 
@@ -391,10 +426,28 @@ window.BRYMENib = (function () {
     return host;
   }
 
+  /* ------------------------------------------------------------------ think -- */
+  /* The investigative mood: he stands, faces the player and idles, rather than
+   * pacing or dancing. Used by Word Detective while a puzzle is unsolved, so
+   * the two seconds a player spends re-reading a clue are two seconds the
+   * character spends thinking too.
+   *
+   * It is not a new animation - there is no head-scratch clip in the sheet -
+   * but it is a genuinely different behaviour: it suppresses the wander timer
+   * for one beat and re-asserts Idle, which is the calmest state he has.
+   */
+  function think() {
+    if (!host || !body || !alive) return;
+    if (pose !== 'Idle') return;          // never cut a cheer short
+    play('Idle');
+    ponder();
+  }
+
   return {
     mount: mount,
     cheer: cheer,
     focus: focus,
+    think: think,
     isReduced: function () { return reduced; },
   };
 })();

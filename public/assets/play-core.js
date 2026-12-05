@@ -868,13 +868,42 @@
 
   // A tiny deterministic shuffle so a level's letters are scrambled the same
   // way for everyone who loads it (server-render and client must agree).
+  /* A SEEDED SHUFFLE THAT IS ACTUALLY UNIFORM.
+   *
+   * The original was a raw LCG taking `s % (i+1)` each pass. That reads the LOW
+   * bits of the state, which are the worst bits an LCG has: for a four-element
+   * array the index is `s % 4`, and an LCG's low two bits cycle with a very
+   * short period. Measured on real data, the correct answer of a Clash question
+   * landed in only two of four positions across 400 seeds, and one position
+   * never came up at all.
+   *
+   * For WORD CONNECT the old function is fine - it shuffles letters and a
+   * slightly biased letter order is harmless, even characterful. For an answer
+   * position it is not fine: a predictable slot is a free guess, and it is the
+   * kind of bias a player learns unconsciously and cannot unlearn.
+   *
+   * So the generator is now mulberry32 - a small, well-known 32-bit PRNG with
+   * good avalanche - and, critically, the index is taken from the HIGH bits
+   * (multiply-shift) rather than the low ones. Output for a given seed is still
+   * deterministic, so an individual question behaves consistently within an
+   * attempt; different seeds now genuinely differ.
+   *
+   * No library, no global randomness, ~10 lines. shuffleOrder() below is the
+   * entry point for anything where fairness matters.
+   */
   function seededShuffle(arr, seed) {
     var a = arr.slice();
-    var s = seed || 1;
+    var s = (seed || 1) >>> 0;
+    function next() {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
     for (var i = a.length - 1; i > 0; i--) {
-      s = (s * 1103515245 + 12345) & 0x7fffffff;
-      var j = s % (i + 1);
-      var t = a[i]; a[i] = a[j]; a[j] = t;
+      var j = Math.floor(next() * (i + 1));
+      var t2 = a[i]; a[i] = a[j]; a[j] = t2;
     }
     return a;
   }
@@ -985,8 +1014,70 @@
     track(name, params);
   }
 
+  /* ===================================================== CARD OPEN STATE ====
+   *
+   * The briefing / results / completion cards are full-screen overlays at
+   * z-index 90. The mascot had no z-index, so he painted over them and stood
+   * on top of the card - on Clash, directly on the Start button.
+   *
+   * Rather than give the mascot a z-index and let the two fight, the document
+   * publishes one fact: is a modal card on screen? CSS does the rest, and every
+   * game gets it without each one having to remember to hide him.
+   *
+   * A MutationObserver on <body>, because the overlays are created and removed
+   * ad hoc by three separate game files and asking all of them to notify a
+   * shared flag would be three chances to forget. Cheap: childList only, no
+   * subtree walking, and it disconnects itself if the document goes away.
+   */
+  var cardSync = null;
+  (function watchCards() {
+    if (typeof document === 'undefined') return;
+    var root = document.documentElement;
+
+    function sync() {
+      var open = !!document.querySelector('.pl-overlay');
+      if (open === (root.getAttribute('data-card') === 'open')) return;
+      if (open) root.setAttribute('data-card', 'open');
+      else root.removeAttribute('data-card');
+    }
+
+    function start() {
+      sync();
+      var mo = new MutationObserver(sync);
+      mo.observe(document.body, { childList: true });
+      // The overlay is usually inserted into <body> directly, so a body-level
+      // childList observer catches every open and every close. `subtree` is
+      // deliberately off - these cards are not nested deeper than that, and
+      // watching the whole tree for a boolean is wasted work on a phone.
+      window.addEventListener('pagehide', function () { mo.disconnect(); });
+    }
+
+    /* TIMING: WHY THIS CANNOT SIMPLY RUN ONCE AT DEFINITION TIME.
+     *
+     * The Clash briefing card is created during DOMContentLoaded, in the same
+     * burst as these deferred scripts, so whether it exists when this line
+     * executes depends on script order - and it did not exist, which is why the
+     * first version of this watcher never fired a single time.
+     *
+     * So: sync immediately, sync again on DOMContentLoaded and load (by which
+     * point every game module has run its first paint), and then let the
+     * observer handle everything after. Three cheap checks instead of a
+     * dependency on load order.
+     */
+    cardSync = sync;
+    if (document.body) start();
+    else document.addEventListener('DOMContentLoaded', start);
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', sync);
+    }
+    document.addEventListener('DOMContentLoaded', sync);
+  })();
+
   window.BRYME = {
     repairDuplicates: repairDuplicates,
+    // Called by a game after it inserts a modal card, so the mascot can step
+    // out of the way immediately rather than waiting for the observer tick.
+    cardSync: function () { if (cardSync) cardSync(); },
     track: track,
     trackOnce: trackOnce,
     dayKey: dayKey,
@@ -1049,5 +1140,9 @@
     seededShuffle: seededShuffle,
     on: on,
     fire: fire,
+    // Let a game announce "a card just appeared" without waiting for the
+    // observer to notice, for the one case where the card is inserted into an
+    // element the observer is not watching.
+    cardSync: function () { if (cardSync) cardSync(); },
   };
 })();
