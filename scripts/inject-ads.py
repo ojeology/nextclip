@@ -123,7 +123,7 @@ ADSENSE_BAND = (
     '<style>'
     '.adband{margin:0;padding:24px 0 0}'
     '.adband-in{max-width:1100px;margin:0 auto;padding:0 20px}'
-    '.adband-label{display:block;font:500 10px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;'
+    '.adband-label{display:block;font:500 11.5px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;'
     'letter-spacing:.14em;text-transform:uppercase;color:#8a8578;margin:0 0 10px}'
     '.adband .adsbygoogle{display:block;min-height:280px}'
     '.adband::before{content:"";display:block;max-width:1100px;margin:0 auto 24px;'
@@ -149,7 +149,7 @@ ADSTERRA_BAND = (
     '.adband-native{margin:0;padding:26px 0 0}'
     '.adband-native[data-placement="top"]{padding:14px 0 0}'
     '.adband-native .adband-in{max-width:1100px;margin:0 auto;padding:0 20px;overflow:hidden}'
-    '.adband-native .adband-label{display:block;font:500 10px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;'
+    '.adband-native .adband-label{display:block;font:500 11.5px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;'
     'letter-spacing:.14em;text-transform:uppercase;color:#8a8578;margin:0 0 10px}'
     '.adband-native .adband-slot{margin:0 auto;max-width:100%;min-height:0}'
     # Containment (2026-11-23): the band is its own stacking context, so a creative
@@ -195,7 +195,7 @@ ADSTERRA_DISPLAY_BAND = (
     '<style>'
     '.adband-display{margin:0;padding:26px 0 0}'
     '.adband-display .adband-in{max-width:1100px;margin:0 auto;padding:0 20px;overflow:hidden}'
-    '.adband-display .adband-label{display:block;font:500 10px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;'
+    '.adband-display .adband-label{display:block;font:500 11.5px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;'
     'letter-spacing:.14em;text-transform:uppercase;color:#8a8578;margin:0 0 10px}'
     '.adband-display .adband-slot-display{margin:0 auto;max-width:100%;border:0}'
     '.adband-display{isolation:isolate}'
@@ -254,7 +254,7 @@ def game_band(display: dict) -> str:
         # control row above it can never be pushed under a thumb.
         '.adband-game{margin:22px 0 0;padding:0;display:block}'
         '.adband-game .adband-in{max-width:1100px;margin:0 auto;padding:0 20px}'
-        '.adband-game .adband-label{display:block;font:500 10px/1 ui-sans-serif,system-ui,'
+        '.adband-game .adband-label{display:block;font:500 11.5px/1 ui-sans-serif,system-ui,'
         '-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;'
         'text-transform:uppercase;color:#8a8578;margin:0 0 8px;text-align:center}'
         '.adband-game .adband-slot-game{margin:0 auto;max-width:100%;border:0;display:block;'
@@ -641,6 +641,37 @@ def apply_page(t: str, state: dict, route: str = "") -> tuple[str, int]:
                 t = t.replace("</main>", band + "\n</main>", 1)
             elif "</body>" in t:
                 t = t.replace("</body>", band + "\n</body>", 1)
+            else:
+                t += band
+            added += 1
+
+        # THE NATIVE BANNER THAT ALREADY FILLS ELSEWHERE.
+        #
+        # The owner's report was specific: the native placement earns on the
+        # homepage and the games were running only the display unit, which
+        # underperforms. Same zone, same key, same script, same loader - this
+        # is the `top` placement from site.config.json, not a new zone.
+        #
+        # WHERE IT GOES, and why not the top:
+        #   A game page's first screen is the game. A native band inserted
+        #   above it is the one arrangement where a player taps an ad by
+        #   accident while reaching for a letter, and that is the pattern
+        #   networks punish sites for. So it goes at the natural break BELOW
+        #   the play surface - directly after the game section, before the
+        #   level map - which is where a player has stopped playing and is
+        #   choosing what to do next.
+        #
+        # ONE instance per page. The marker makes a second run a no-op, and
+        # check-play asserts the count.
+        _natives = state.get("natives") or {}
+        if (_natives.get("top") and state.get("gate")
+                and ADSTERRA_MARK not in t):
+            band = native_block("top", _natives["top"], state.get("gate"))
+            _anchor = re.search(r'\n[ \t]*<div class="pl-map"', t)
+            if _anchor:
+                t = t[: _anchor.start()] + "\n" + band + t[_anchor.start():]
+            elif "</main>" in t:
+                t = t.replace("</main>", band + "\n</main>", 1)
             else:
                 t += band
             added += 1

@@ -4,6 +4,10 @@
 #
 #   npm run build && bash scripts/play-tests/run.sh
 #
+# experience.py IS included now. It proves the layer AROUND the rules - the
+# sound gate, reduced motion, the definition card and the level lock - and it
+# was written but never wired in, so the suite had been reporting green while
+# that entire area went untested.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 PORT=8899
@@ -11,5 +15,7 @@ PORT=8899
 SRV=$!
 trap 'kill $SRV 2>/dev/null || true' EXIT
 sleep 2
+export PLAY_BASE="http://127.0.0.1:$PORT"
 python3 scripts/play-tests/gameplay.py
 python3 scripts/play-tests/mobile.py
+python3 scripts/play-tests/experience.py

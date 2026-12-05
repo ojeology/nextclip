@@ -156,14 +156,23 @@ def main():
            page.locator(".pl-overlay .pl-controls .pl-btn").first.is_visible())
 
         # -------------------------------------------------- sequential gate ---
-        for slug, total, key in (("word-connect", 100, "connect"),
-                                 ("word-detective", 93, "detective"),
-                                 ("vocabulary-clash", 70, "clash")):
+        # Level totals come from the page, not from this file.
+        #
+        # These were hardcoded at 100/93/70 - the counts from before the
+        # campaign expansion - so the moment the games grew to 250/250/121 this
+        # block reported "every level rendered" as a failure on three healthy
+        # pages. A test that restates a constant the app already knows is a test
+        # that will rot. Read the real length and the assertions stay true.
+        for slug, deck, key in (("word-connect", "levels", "connect"),
+                                ("word-detective", "detectiveLevels", "detective"),
+                                ("vocabulary-clash", "clashLevels", "clash")):
             page.goto(f"{BASE}/play/{slug}/", wait_until="networkidle")
             page.evaluate("localStorage.clear()")
             page.goto(f"{BASE}/play/{slug}/", wait_until="networkidle")
             page.wait_for_selector(".pl-lv", timeout=8000)
             page.wait_for_timeout(250)
+            total = page.evaluate(
+                "deck => (window.BRYME_PLAY_DATA[deck] || []).length", deck)
             counts = page.evaluate("""() => {
                 const c = [...document.querySelectorAll('.pl-lv')];
                 return {
@@ -174,7 +183,8 @@ def main():
                   href: c.filter(x => x.classList.contains('locked') && x.hasAttribute('href')).length,
                 };
             }""")
-            ok(f"{key}: every level rendered", counts["total"] == total, str(counts))
+            ok(f"{key}: every level rendered ({total})", counts["total"] == total,
+               f"rendered {counts['total']} of {total}")
             ok(f"{key}: exactly one current level", counts["current"] == 1, str(counts))
             ok(f"{key}: all others locked", counts["locked"] == total - 1, str(counts))
             ok(f"{key}: locked cells are inert spans",

@@ -571,24 +571,114 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visib
 }
 
 /* ------------------------------------------------------- destination band --
- * Added for the three-destination relaunch (2026-11): BRYME Flagship,
- * BRYME Articles, BRYME Word Games. The flagship card is deliberately the
- * widest and loudest; gaming is the smallest of the three by design, per the
- * owner's brief that games must not overshadow the writing desk.
+ * THE THREE DOORS.
+ *
+ * Owner decision 2026-12-04, superseding the 2026-11 note that made the games
+ * the smallest card: all three destinations carry EQUAL weight. A first-time
+ * visitor should be able to pick any of the three without the layout telling
+ * them one is an afterthought.
+ *
+ * They are still visually distinct, because "equal" is about prominence, not
+ * sameness. Each door owns a colour and a mood:
+ *
+ *   1. Flagship  - deep forest. Professional, steady, the writing desk.
+ *   2. Articles  - warm brass/parchment. Editorial, human, inviting.
+ *   3. Games     - ink blue with a brass accent. Playful, energetic, alive.
+ *
+ * Equal thirds from 760px up; stacked full-width on a phone, in reading order,
+ * with the same internal rhythm so no card is taller than its neighbours at
+ * desktop widths (align-items:stretch + a flexible body).
  */
-.dest-band{display:grid;gap:10px;margin:0 auto 26px;grid-template-columns:1fr}
-@media(min-width:620px){.dest-band{grid-template-columns:1.6fr 1fr 1fr}}
-.dest-card{display:flex;flex-direction:column;gap:5px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:14px;background:var(--sheet);text-decoration:none;color:inherit;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
-.dest-card:hover,.dest-card:focus-visible{transform:translateY(-2px);border-color:var(--brass-deco);box-shadow:0 12px 30px rgba(38,53,47,.10)}
-.dest-k{font:700 9px/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--brass);margin-bottom:3px}
-.dest-card b{font:800 17px/1.2 var(--display,Georgia,serif);letter-spacing:-.01em;color:var(--ink)}
-.dest-card small{font:400 12.5px/1.5 var(--sans);color:var(--muted)}
-.dest-go{margin-top:8px;font:700 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
-.dest-flagship{background:linear-gradient(155deg,var(--forest) 0%,var(--forest-deep) 100%);border-color:var(--forest-deep)}
-.dest-flagship b{color:var(--sheet);font-size:21px}
-.dest-flagship small{color:#c4cec7}
-.dest-flagship .dest-k,.dest-flagship .dest-go{color:var(--brass-deco)}
-@media(max-width:619px){.dest-flagship b{font-size:19px}}
+/* The band sits directly after the hero's action row, and with the cards
+   lifting on hover it read as though the buttons were sliding under them. A
+   clear 18px of air separates the two without pushing the doors below the
+   fold. */
+/* `.wrap` sets `margin:0 auto` and is emitted in the page's inline <style>,
+   which comes AFTER this file - equal specificity, later wins, so a bare
+   `.dest-band` margin was silently discarded and the doors butted straight up
+   against the hero buttons. The compound selector outranks it. */
+.wrap.dest-band{display:grid;gap:12px;margin:18px auto 26px;grid-template-columns:1fr}
+@media(min-width:760px){.dest-band{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.dest-card{
+  display:flex;flex-direction:column;gap:8px;
+  padding:20px 20px 18px;
+  border:1px solid var(--line);border-radius:16px;
+  background:var(--sheet);text-decoration:none;color:inherit;
+  position:relative;overflow:hidden;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.dest-card:hover,.dest-card:focus-visible{
+  transform:translateY(-3px);
+  border-color:var(--brass-deco);
+  box-shadow:0 16px 36px rgba(38,53,47,.13);
+}
+/* A hairline of the door's own colour along the top edge - enough to give each
+   card an identity at a glance without a full colour block that would fight
+   the paper texture. */
+.dest-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--dest-accent,var(--brass));opacity:.85}
+.dest-k{
+  display:flex;align-items:center;gap:7px;
+  font:700 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--brass);margin-bottom:1px;
+}
+.dest-n{
+  display:inline-grid;place-items:center;width:18px;height:18px;flex:0 0 18px;
+  border:1px solid currentColor;border-radius:50%;
+  font:700 10px/1 ui-monospace,monospace;letter-spacing:0;
+}
+.dest-card b{
+  font:800 20px/1.15 var(--display,Georgia,serif);
+  letter-spacing:-.015em;color:var(--ink);text-wrap:balance;
+}
+.dest-card small{
+  font:400 13px/1.55 var(--sans);color:var(--muted);
+  /* Pushes the CTA to the bottom so all three buttons sit on one line even
+     when the descriptions differ in length. */
+  flex:1 1 auto;
+}
+.dest-go{
+  margin-top:4px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:0 16px;
+  border-radius:999px;
+  font:700 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;
+  background:var(--dest-accent,var(--brass));color:#fffdf8;
+  transition:filter .16s ease;
+}
+.dest-card:hover .dest-go,.dest-card:focus-visible .dest-go{filter:brightness(1.08)}
+
+/* Door 1 - the writing desk. Darkest, steadiest. */
+.dest-flagship{
+  --dest-accent:var(--brass-deco);
+  background:linear-gradient(158deg,var(--forest) 0%,var(--forest-deep) 100%);
+  border-color:var(--forest-deep);
+}
+.dest-flagship b{color:var(--sheet)}
+.dest-flagship small{color:#c6d0c9}
+.dest-flagship .dest-k{color:var(--brass-deco)}
+.dest-flagship .dest-go{color:var(--forest-deep)}
+
+/* Door 2 - the editorial shelf. Warm, papery, human. */
+.dest-articles{
+  --dest-accent:#a8752a;
+  background:linear-gradient(158deg,#fffdf7 0%,#f6efe0 100%);
+}
+.dest-articles .dest-go{color:#fffdf8}
+
+/* Door 3 - the games. Brightest of the three, because play should look like
+   play; still one family with the other two. */
+.dest-play{
+  --dest-accent:#1f4e79;
+  background:linear-gradient(158deg,#f3f7fb 0%,#e4eef7 100%);
+}
+.dest-play .dest-go{color:#f6fbff}
+
+@media(max-width:759px){
+  /* Stacked: give the Lead card of each door a touch less padding so three
+     full-height cards do not make the front page feel endless on a phone. */
+  .dest-card{padding:18px 17px 16px}
+  .dest-card b{font-size:19px}
+}
 /* masthead Play affordance - quiet, brass, never competing with Flagship */
 .mast-play{font:800 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:999px}
 .mast-play:hover{color:var(--brass);background:var(--paper-2)}

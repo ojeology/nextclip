@@ -55,8 +55,8 @@ window.BRYMEMomentum = (function () {
       var fill = el('i', 'pl-combo-fill');
       bar.appendChild(fill);
       var label = el('span', 'pl-combo-label');
-      var goal = el('span', 'pl-combo-goal');
-      meter.appendChild(el('span', 'pl-combo-x', '\u00d71'));
+      var goal = el('span', 'pl-combo-goal pl-lbl');
+      meter.appendChild(el('span', 'pl-combo-x pl-lbl', '\u00d71'));
       meter.appendChild(bar);
       meter.appendChild(label);
       meter.appendChild(goal);

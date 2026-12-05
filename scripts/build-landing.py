@@ -534,6 +534,19 @@ def submit_today_feature() -> str:
 
 SUBMIT_TODAY_STRIP = submit_today_feature()
 
+# The GA4 head block, from the same module every other generator uses.
+#
+# It used to be hand-written here, without the comment header that
+# scripts/inject-analytics.py anchors its strip on - so the injected snippet
+# was added ON TOP of the hand-written pair, and the homepage loaded gtag.js
+# and gtag-init twice. That doubled every page_view and every event on the
+# front door. One source of truth removes the possibility.
+try:
+    import analytics_head
+    GA_HEAD = analytics_head.ga_head(ROOT)
+except Exception:  # pragma: no cover - analytics is never allowed to break a build
+    GA_HEAD = ''
+
 HTML = f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -550,9 +563,7 @@ HTML = f"""<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <meta name="google-adsense-account" content="ca-pub-1881426210393009">
-<script src="/assets/canonical-redirect.js"></script>
-<script src="/assets/gtag-init.js"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0KEKJH9960"></script>
+{GA_HEAD}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1881426210393009" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/bryme-v2.css">
 <script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"WebSite","@id":"https://thebryme.com/#website","url":"https://thebryme.com/","name":"THE BRYME","inLanguage":"en","description":"A house that reads the fine print so you don't have to. BRYME Writers — {N_MARKETS} paying markets checked by hand, {N_GUIDES} guides, {N_TOOLS} browser tools, dated, sourced, no pop-up windows.","publisher":{{"@id":"https://thebryme.com/#org"}},"potentialAction":{{"@type":"SearchAction","target":{{"@type":"EntryPoint","urlTemplate":"https://thebryme.com/writers/search/?q={{search_term_string}}"}},"query-input":"required name=search_term_string"}}}},{{"@type":"Organization","@id":"https://thebryme.com/#org","name":"THE BRYME","url":"https://thebryme.com/","foundingDate":"2026"}}]}}</script>
@@ -721,24 +732,30 @@ html[data-theme=dark] .kicker{{background:#1a212c;color:#d0aa52;border-color:rgb
     <a class="btn secondary" href="{H("/play/")}">Play word games</a>
     <button type="button" class="btn secondary" data-house-open-palette><span>Find anything</span><kbd style="display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--line);border-radius:4px;font:700 10px/1 ui-monospace,monospace">K</kbd></button>
   </div>
-<section class="wrap dest-band" aria-label="BRYME destinations">
+<section class="wrap dest-band" aria-label="The three BRYME destinations">
   <a class="dest-card dest-flagship" href="{H("/writers/")}">
-    <span class="dest-k">BRYME Flagship</span>
-    <b>Learn the trade. Get paid for the words.</b>
-    <small>{N_MARKETS} paying markets checked by hand, {N_GUIDES} craft guides, {N_TOOLS} browser tools.</small>
-    <span class="dest-go">Enter the desk →</span>
+    <span class="dest-k"><span class="dest-n" aria-hidden="true">1</span> BRYME Flagship</span>
+    <b>Write. Grow. Get Paid.</b>
+    <small>Explore {N_MARKETS} paying markets checked by hand, learn how to earn from
+      your writing with {N_GUIDES} craft and pitching guides, and use {N_TOOLS} private
+      browser tools to price the work and get the invoice out.</small>
+    <span class="dest-go">Explore Writing Opportunities →</span>
   </a>
   <a class="dest-card dest-articles" href="{H("/writers/articles/")}">
-    <span class="dest-k">BRYME Articles</span>
-    <b>Reporting on the world of work and money.</b>
-    <small>Longer reads on people, pricing and how the industry actually runs.</small>
-    <span class="dest-go">Read the articles →</span>
+    <span class="dest-k"><span class="dest-n" aria-hidden="true">2</span> BRYME Articles</span>
+    <b>Stories About Life, People and Africa.</b>
+    <small>Thoughtful, human writing on living in Africa: how people behave, what
+      society and relationships actually look like, and the ambition and struggle
+      inside ordinary days. {N_ARTICLES} reported stories and {N_ESSAYS} essays.</small>
+    <span class="dest-go">Explore BRYME Articles →</span>
   </a>
   <a class="dest-card dest-play" href="{H("/play/")}">
-    <span class="dest-k">BRYME Word Games</span>
-    <b>Play with words. Sharpen your mind.</b>
-    <small>Three games and a daily challenge. Free, no account.</small>
-    <span class="dest-go">Play now →</span>
+    <span class="dest-k"><span class="dest-n" aria-hidden="true">3</span> BRYME Word Games</span>
+    <b>Play. Relax. Exercise Your Mind.</b>
+    <small>Word Connect, Word Detective and Vocabulary Clash. Find hidden words,
+      crack clues one at a time, and learn new vocabulary as you go - a proper
+      mental break that leaves you sharper than it found you.</small>
+    <span class="dest-go">Play Word Games →</span>
   </a>
 </section>
 

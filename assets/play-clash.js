@@ -109,6 +109,16 @@
 
   // Daily rounds mix difficulties, so they use the Intermediate allowance and
   // not the old 25s - the daily is the most relaxed entry point in the game.
+  /* GA4: one game_start per visit, then level_start once per level entered. */
+  if (window.BRYME) {
+    window.BRYME.trackOnce('game_start', 'clash',
+      { game: 'clash', mode: LEVEL_MODE ? 'campaign' : 'daily' });
+    window.BRYME.trackOnce('level_start',
+      'clash:' + (LEVEL_MODE ? level.id : B.dayKey()),
+      { game: 'clash', level: LEVEL_MODE ? levelIndex + 1 : 0,
+        mode: LEVEL_MODE ? 'campaign' : 'daily' });
+  }
+
   var SECONDS = LEVEL_MODE ? level.seconds : 35;
   var ROUND = LEVEL_MODE ? level.questions.length : 10;
 
@@ -124,6 +134,10 @@
    * Nothing is taken away for a failed attempt - they are only not advanced.
    */
   var PASS_FRACTION = 0.8;
+  // A failed level pays this fraction of what it earned, halving on each
+  // further failure of the same level. Enough to be fair on a first miss,
+  // small enough that grinding a level you cannot pass is never the move.
+  var FAIL_PAY = 0.5;
   function passMark(total) { return Math.ceil(total * PASS_FRACTION); }
 
   function bankById() {
@@ -423,13 +437,37 @@
       if (passed) {
         result = B.completeLevel('clash', level.id, fullXP);
       } else {
-        // A failed attempt still pays the XP it earned, but the level is not
-        // recorded as cleared, so "Continue" brings them back to it. That is
-        // what makes the tiers mean something.
-        B.addXP(fullXP, 'clash attempt');
-        result = { xp: fullXP, first: false, failed: true };
+        // A failed attempt still pays for what it earned - but not the same
+        // amount every time, or failing becomes the most efficient way to
+        // farm XP: it is quicker than clearing the level, it never stops
+        // paying, and nothing caps it.
+        //
+        // Three rules, applied in order:
+        //   1. A failed attempt pays a fraction of its performance value,
+        //      because it did not advance anything.
+        //   2. Each further failure on the SAME level pays half the last,
+        //      so the reward decays toward zero and grinding stops being worth
+        //      it.
+        //   3. The best attempt still pays more than the last one did, so
+        //      genuine improvement is never punished.
+        //
+        // The player keeps every point they earned; they just cannot re-earn
+        // the same points indefinitely by resetting.
+        if (!st.clash.attempts) st.clash.attempts = {};
+        var tries = Math.max(0, parseInt(st.clash.attempts[level.id], 10) || 0);
+        st.clash.attempts[level.id] = tries + 1;
+        var attemptXP = Math.round(fullXP * FAIL_PAY * Math.pow(0.5, tries));
+        if (attemptXP > 0) B.addXP(attemptXP, 'clash attempt');
+        result = { xp: attemptXP, first: false, failed: true };
       }
       B.recordBest('clash', level.id, score, 'bestByLevel');
+      if (window.BRYME) {
+        window.BRYME.track(passed ? 'level_complete' : 'level_failed', {
+          game: 'clash', level: levelIndex + 1, mode: 'campaign',
+          correct: correct, total: total, score: score,
+          xp: result.xp || 0, seconds: Math.round(timeUsed),
+        });
+      }
       // the level record only counts as a daily completion in daily mode
     } else {
       var globalBest = score > st.clash.best;
@@ -450,7 +488,11 @@
       Feel.celebrate(document.querySelector('.pl-stage') || document.body);
     }
 
-    if (!LEVEL_MODE) B.markDaily('clash', 25);
+    if (!LEVEL_MODE) {
+      B.markDaily('clash', 25);
+      if (window.BRYME) window.BRYME.track('daily_challenge_complete',
+        { game: 'clash', correct: correct, total: total, score: score });
+    }
 
     // Round complete. A perfect round gets the full treatment; a normal finish
     // gets the level chime, because finishing is always worth acknowledging.

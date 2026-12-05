@@ -72,9 +72,21 @@ window.BRYME_DEFS = (function () {
         // JSON after the marker and JSON.parse it.
         var payload = {};
         try {
-          var at = text.indexOf('BRYME_PLAY_DETAILS');
+          // ANCHOR ON THE ASSIGNMENT, NOT ON THE NAME.
+          //
+          // The first version of this searched for the bare string
+          // 'BRYME_PLAY_DETAILS' - and the generated file mentions that name in
+          // its own header COMMENT, which comes before the real assignment.
+          // indexOf found the comment, the '=' search ran past the end of it,
+          // and JSON.parse was handed a fragment of prose. The catch below
+          // swallowed it, load() resolved to {}, and every definition card
+          // silently lost its part of speech, its pronunciation and its
+          // example - while the gloss line kept working, so nothing looked
+          // broken enough to notice.
+          var at = text.search(/BRYME_PLAY_DETAILS\s*=/);
           if (at !== -1) {
-            var json = text.slice(text.indexOf('=', at) + 1).trim();
+            var eq = text.indexOf('=', at);
+            var json = text.slice(eq + 1).trim();
             if (json.charAt(json.length - 1) === ';') json = json.slice(0, -1);
             payload = JSON.parse(json) || {};
           }

@@ -64,6 +64,28 @@ CURRENT_BLOCK = re.compile(
     r'<script async src="https://www\.googletagmanager\.com/gtag/js\?id=[^"]+"></script>\n'
 )
 
+# THE HEADERLESS SHAPE - and the reason this script used to double-track the
+# homepage.
+#
+# build-landing.py writes its own <head> and emitted the gtag pair WITHOUT the
+# "Google tag (gtag.js)" comment that both patterns above anchor on. So neither
+# regex matched, the hand-written pair survived the strip, and the snippet was
+# inserted ahead of it. The result: / loaded gtag.js twice and gtag-init twice,
+# so every page_view on the front door was counted twice and every GA4 event
+# fired on that page was duplicated. No other page was affected, because no
+# other page hand-writes its head.
+#
+# These two lines make the strip independent of the comment. They run after the
+# commented forms so the ordered shapes still win, and they are deliberately
+# narrow: a bare gtag-init script tag, or a bare gtag.js loader tag, on its own
+# line. Removing them is always safe - the snippet that replaces them is the
+# single canonical block.
+BARE_INIT = re.compile(r'[ \t]*<script src="/assets/gtag-init\.js"></script>\n')
+BARE_LOADER = re.compile(
+    r'[ \t]*<script async src="https://www\.googletagmanager\.com/gtag/js\?id=[^"]+">'
+    r'</script>\n'
+)
+
 
 def html_files() -> list[Path]:
     out = []
@@ -112,6 +134,9 @@ def main() -> int:
         rel = f.relative_to(ROOT)
         text = f.read_text(encoding="utf-8")
         clean = CURRENT_BLOCK.sub("", LEGACY_BLOCK.sub("", text))
+        # Then the headerless pair, so a hand-built <head> converges instead of
+        # keeping its own copy alongside the one we are about to add.
+        clean = BARE_INIT.sub("", BARE_LOADER.sub("", clean))
         m = ADSENSE_LOADER.search(clean)
         if m:
             at = m.start()

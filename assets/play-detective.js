@@ -71,6 +71,19 @@
   var DAILY_ROTA = (D.detective || []).slice();
   var puzzle = LEVEL_MODE ? LEVELS[levelIndex] : DAILY_ROTA[B.dayIndex() % DAILY_ROTA.length];
 
+  /* GA4: must come AFTER `puzzle` exists. Placed above it, this dereferenced an
+     undefined and threw on every locked-level URL - which is exactly the path a
+     player takes when they try to skip ahead, so the failure hit the people
+     most likely to bounce. */
+  if (window.BRYME && puzzle) {
+    window.BRYME.trackOnce('game_start', 'detective',
+      { game: 'detective', mode: LEVEL_MODE ? 'campaign' : 'daily' });
+    window.BRYME.trackOnce('level_start',
+      'detective:' + (LEVEL_MODE ? puzzle.id : B.dayKey()),
+      { game: 'detective', level: LEVEL_MODE ? levelIndex + 1 : 0,
+        mode: LEVEL_MODE ? 'campaign' : 'daily' });
+  }
+
   if (!puzzle) return;
 
   var MAX_ATTEMPTS = LEVEL_MODE ? (puzzle.attempts || 3) : 4;
@@ -310,13 +323,37 @@
     ctl.className = 'pl-controls';
     ctl.style.marginTop = '14px';
 
-    if (LEVEL_MODE && levelIndex + 1 < LEVELS.length) {
+    // ADVANCING IS EARNED.
+    //
+    // This used to test only "is there a level after this one", so a player who
+    // burned all four attempts and failed still got a prominent Next level
+    // button - offering to skip the puzzle they had just lost. completeLevel()
+    // was never called, so it did not actually advance their progress, but the
+    // interface said otherwise, and a button that contradicts the save is worse
+    // than no button.
+    //
+    // `wasSolved` is the outcome passed down from the guess handler, so the
+    // button and the record can no longer disagree.
+    if (window.BRYME) {
+      if (LEVEL_MODE) {
+        window.BRYME.track(wasSolved ? 'level_complete' : 'level_failed', {
+          game: 'detective', level: levelIndex + 1, mode: 'campaign',
+          attempts: attemptsUsed, clues: cluesShown,
+        });
+      } else if (wasSolved) {
+        window.BRYME.track('daily_challenge_complete',
+          { game: 'detective', attempts: attemptsUsed, clues: cluesShown });
+      }
+    }
+
+    var canAdvance = LEVEL_MODE && wasSolved && levelIndex + 1 < LEVELS.length;
+    if (canAdvance) {
       addBtn(ctl, 'Next level', 'primary', function () {
         location.href = '/play/word-detective/?level=' + (levelIndex + 2);
       });
     }
     if (LEVEL_MODE) {
-      addBtn(ctl, 'Replay', LEVEL_MODE && levelIndex + 1 >= LEVELS.length ? 'primary' : '', function () {
+      addBtn(ctl, 'Replay', canAdvance ? '' : 'primary', function () {
         location.reload();
       });
       addBtn(ctl, 'All levels', '', function () {

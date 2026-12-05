@@ -207,8 +207,14 @@ def main() -> int:
         # 2. no prose native band, no AdSense zone, on any game page ever
         check("data-ad-zone" not in t,
               f"public/play/{r}: an AdSense zone was injected into a game page")
-        check('data-adband="adsterra-native"' not in t,
-              f"public/play/{r}: a prose native band was injected into a game page")
+        # ONE native band is allowed, and it is the placement that earns
+        # elsewhere. A PROSE band is still banned: those are placed by
+        # paragraph index and land between a question and its answers. This one
+        # is pinned below the play surface, above the level map, so the
+        # distinction that matters is position, not count.
+        native_count = t.count('data-adband="adsterra"')
+        check(native_count <= 1,
+              f"public/play/{r}: {native_count} native bands (at most one allowed)")
 
         # 1. at most one in-flow band, and only the game band
         band_count = t.count('data-adband="game-display"')
@@ -226,9 +232,20 @@ def main() -> int:
         social_markers = t.count('data-adband="adsterra-social"')
         check(social_markers <= 1,
               f"public/play/{r}: {social_markers} social bar markers (at most one)")
-        other_bands = t.count('data-adband="') - band_count - social_markers
+        other_bands = (t.count('data-adband="') - band_count
+                       - social_markers - native_count)
         check(other_bands == 0,
               f"public/play/{r}: {other_bands} other ad band(s) on a game page")
+
+        # 3. the native band must sit BELOW the last control, never above the
+        # play surface. This is the rule that keeps an accidental tap off it.
+        if native_count:
+            nat = t.find('data-adband="adsterra"')
+            last_ctl = max(t.find(x) for x in
+                           ('id="wc-submit"', 'id="wc-hint"', 'id="cl-answers"',
+                            'id="dt-input"', 'id="dt-guess"', 'pl-controls'))
+            check(last_ctl < 0 or nat > last_ctl,
+                  f"public/play/{r}: the native band sits above the game controls")
 
         # 2b. the social marker must not reserve space. If it ever grows a
         # width/height style it stops being a floating widget and becomes a

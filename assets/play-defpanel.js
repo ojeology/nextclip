@@ -87,6 +87,15 @@
       el.className = 'pl-defpanel show' + (opts.kind ? ' is-' + opts.kind : '');
     }
 
+    // GA4: a definition card is the clearest signal that a player is reading
+    // the vocabulary rather than only the board. Counted per open, because
+    // "how often do people open these" is the question - not just whether.
+    // No word is sent: a list of words a person looked up is closer to a
+    // reading history than to a gameplay metric.
+    if (window.BRYME && window.BRYME.track) {
+      window.BRYME.track('definitions_opened', { surface: 'panel' });
+    }
+
     // Immediate paint from what we already have, then enrich.
     paint(D ? D[word.toLowerCase()] : null);
     if (!D && window.BRYME_DEFS) {

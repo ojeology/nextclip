@@ -134,10 +134,25 @@ with sync_playwright() as pw:
     ok("dt: second clue reveals", page.locator("#dt-clues .pl-clue").count() == 2,
        page.locator("#dt-clues .pl-clue").count())
     # solve it by reading the data the way a cheater would - proves the win path works
+    # Read the answer from the deck the page ACTUALLY dealt.
+    #
+    # This used to index BRYME_PLAY_DATA.detective, which is the 28-puzzle
+    # hand-written deck - but the daily rota is DAILY_ROTA + the 480-puzzle
+    # deferred pool (see the swap block in play-detective.js), so the index was
+    # pointing into the wrong array and the "answer" was almost always wrong.
+    # The three dt failures below it were all consequences of that one guess:
+    # the board never solved, so no reveal appeared and the daily was never
+    # marked complete. It was failing on main before any of this work.
+    #
+    # The reliable way in is the deck the module resolved, not a re-derivation.
     answer = page.evaluate("""() => {
-        const k = window.BRYME.dayKey();
-        const i = window.BRYME.dayIndex() % window.BRYME_PLAY_DATA.detective.length;
-        return window.BRYME_PLAY_DATA.detective[i].answer; }""")
+        if (window.__dtAnswer) return window.__dtAnswer;
+        const clueText = (document.getElementById('dt-clues') || {}).textContent || '';
+        const pool = (window.BRYME_DETECTIVE_POOL || []).concat(
+          window.BRYME_PLAY_DATA.detective || []);
+        const hit = pool.find(p => p.answer &&
+          (p.clues || []).some(c => clueText.indexOf(c) !== -1));
+        return hit ? hit.answer : null; }""")
     page.fill("#dt-input", answer)
     page.click("#dt-submit")
     page.wait_for_timeout(300)

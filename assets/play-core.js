@@ -29,7 +29,7 @@
   'use strict';
 
   var KEY = 'bryme.play.v1';
-  var VERSION = 2;
+  var VERSION = 3;
 
   /* ---------------------------------------------------------------- time -- */
 
@@ -65,11 +65,20 @@
       // per-game
       connect: { level: 1, bestLevel: 1, wordsFound: 0, levelsDone: [],
                  best: {},           // levelId -> best score achieved
+                 // levelId -> how many times it has been finished in total.
+                 // Separate from levelsDone on purpose: that array answers
+                 // "how many levels have you cleared", this answers "how much
+                 // have you replayed", and conflating them caused the duplicate
+                 // count bug.
+                 replays: {},
                  played: 0 },        // levels finished, replays included
       detective: { played: {}, solved: 0, attemptsTotal: 0,
-                   levelsDone: [], best: {}, played_count: 0 },
+                   levelsDone: [], best: {}, played_count: 0, replays: {} },
       clash: { best: 0, rounds: 0, correct: 0, asked: 0,
-               levelsDone: [], bestByLevel: {}, timeUsedBest: {} },
+               levelsDone: [], bestByLevel: {}, timeUsedBest: {}, replays: {},
+               // levelId -> failed attempts. Drives the tapering payout on a
+               // failed round; see FAIL_PAY in play-clash.js.
+               attempts: {} },
       // daily + retention
       daily: { done: {}, streak: 0, longest: 0, lastDay: null,
                // Per-game personal bests for the DAILY, keyed YYYY-MM-DD.
@@ -284,19 +293,25 @@
     var storedVersion = (raw && typeof raw === 'object') ? raw.v : null;
 
     state = migrate(raw);
+    // Clear out level ids duplicated by the pre-fix completeLevel, recovering
+    // the real replay counts on the way. Runs before the write-back below, so
+    // the repaired array is what gets stored.
+    var repaired = repairDuplicates();
 
     // WRITE THE UPGRADE BACK IMMEDIATELY. A migration that only exists in
     // memory is not a migration: the player would be re-migrated on every page
     // load, and any bug in the upgrade path would keep being hit. Saving once,
     // at load, also means the next version can trust that what is in storage
     // matches the version stamp.
-    if (storedVersion !== VERSION) {
+    if (storedVersion !== VERSION || repaired) {
       try {
         window.localStorage.setItem(KEY, JSON.stringify(state));
       } catch (e) {
         storeWorks = false;
       }
     }
+    // A save that existed before this page loaded is a returning player.
+    if (raw) trackReturning();
     return state;
   }
 
@@ -389,21 +404,75 @@
 
   // Pay XP for finishing a level, honouring the replay rule and recording the
   // completion. Returns { xp, first, replayBonus }.
+  /* One-time repair for saves written before the duplicate fix.
+   *
+   * Every replay used to append another copy of the level id, so a player who
+   * replayed a lot has a levelsDone array far longer than the number of levels
+   * they actually cleared. Rebuilding the replay counters from the duplicate
+   * counts recovers the real numbers instead of throwing them away, and the
+   * de-duplicated array is what every screen reads. Runs once per save, and is
+   * a no-op for anyone who never replayed.
+   */
+  function repairDuplicates() {
+    var changed = false;
+    ['connect', 'detective', 'clash'].forEach(function (game) {
+      var bag = state[game];
+      if (!bag || !Array.isArray(bag.levelsDone)) return;
+      var seen = {};
+      var out = [];
+      bag.levelsDone.forEach(function (id) {
+        if (seen[id]) { seen[id] += 1; return; }
+        seen[id] = 1;
+        out.push(id);
+      });
+      if (out.length === bag.levelsDone.length) return;
+      // Recover replay counts: total appearances minus the first one.
+      if (!bag.replays || typeof bag.replays !== 'object') bag.replays = {};
+      Object.keys(seen).forEach(function (id) {
+        var prior = num(bag.replays[id], 0, 100000, 0);
+        var fromArray = seen[id] - 1;
+        if (fromArray > prior) bag.replays[id] = fromArray;
+      });
+      bag.levelsDone = out;
+      if (typeof bag.played === 'number') bag.played = out.length;
+      changed = true;
+    });
+    // Deliberately no save() here. This runs inside load(), while `state` is
+    // still being built; writing now would re-enter the loader. load() already
+    // writes back whenever the version changed, and this ships with a version
+    // bump, so the repair is persisted by the caller.
+    return changed;
+  }
+
   function completeLevel(game, levelId, fullXP) {
     load();
     var bag = state[game];
     if (!bag) return { xp: 0, first: false };
     if (!Array.isArray(bag.levelsDone)) bag.levelsDone = [];
 
+    // A LEVEL IS RECORDED ONCE, HOWEVER OFTEN IT IS PLAYED.
+    //
+    // This used to push first and ask afterwards: `indexOf` set `already`, then
+    // the id was pushed unconditionally, so replaying a level appended a second
+    // copy of the same id. levelsDone.length is the completed-level count on
+    // the landing page, the profile and the progress bars, so every replay
+    // inflated the player's total, and the "how many times before" loop below
+    // counted the duplicate it had just added.
+    //
+    // Replay STATISTICS still matter, so they are tracked separately and
+    // honestly: bag.replays maps levelId -> number of repeat finishes. That is
+    // a different question from "how many levels have you cleared", and
+    // conflating them is what produced the bug.
     var already = bag.levelsDone.indexOf(levelId) !== -1;
-    bag.levelsDone.push(levelId);
+    if (!already) bag.levelsDone.push(levelId);
     if (bag.levelsDone.length > 999) bag.levelsDone = bag.levelsDone.slice(-999);
 
-    // how many times this exact level has been finished before
-    var times = 0;
-    for (var i = 0; i < bag.levelsDone.length - 1; i++) {
-      if (bag.levelsDone[i] === levelId) times++;
-    }
+    // How many times this exact level had been finished BEFORE now. Read from
+    // the replay counter, not from the array, so the answer is the same whether
+    // or not the level is already recorded.
+    if (!bag.replays || typeof bag.replays !== 'object') bag.replays = {};
+    var times = num(bag.replays[levelId], 0, 100000, 0);
+    bag.replays[levelId] = times + 1;
 
     var xp = replayXP(levelId, fullXP, times);
     if (xp) {
@@ -824,7 +893,102 @@
     return orderedIds.length;   // everything cleared: the last level is current
   }
 
+
+  /* ------------------------------------------------------- analytics --- */
+
+  /* RETURNING PLAYER.
+   *
+   * Fired once per browser session, on the first play page a returning player
+   * opens. "Returning" means the save already held progress when this page
+   * loaded - a first visit creates the save during load, so it cannot count
+   * itself. This is the only signal in the whole set that answers "do people
+   * come back", and it is what makes the daily-challenge question answerable.
+   *
+   * Kept in sessionStorage rather than a module flag so it is once per TAB
+   * session, not once per page: a player who moves from Connect to Clash in one
+   * visit is one returning session, not two.
+   */
+  function trackReturning() {
+    try {
+      if (!window.sessionStorage) return;
+      if (window.sessionStorage.getItem('bryme.ret.1')) return;
+      window.sessionStorage.setItem('bryme.ret.1', '1');
+    } catch (e) { return; }
+    var games = 0, levels = 0, vocab = 0;
+    try {
+      games = ['connect', 'detective', 'clash'].reduce(function (n, g) {
+        var b = state[g];
+        return n + (b && Array.isArray(b.levelsDone) ? b.levelsDone.length : 0);
+      }, 0);
+      vocab = Object.keys(state.vocab || {}).length;
+      levels = state.xp || 0;
+    } catch (e) { /* a corrupt save still fires the event, with zeroes */ }
+    track('returning_player', {
+      levels_cleared: games, words_learned: vocab, xp: levels,
+      streak: (state.daily && state.daily.streak) || 0,
+    });
+  }
+
+
+  /*
+   * GA4 GAMEPLAY EVENTS.
+   *
+   * These answer questions the page_view cannot: which game people open, how
+   * far they get, and where they stop. They ride the existing GA4 tag that is
+   * already on every page - this adds no library, no request and no cookie.
+   *
+   * Two rules, both deliberate:
+   *
+   *   1. NEVER THROW. Analytics must not be able to break a game. Every call
+   *      is wrapped; a blocked tag, a missing gtag or a privacy extension that
+   *      eats the function degrades to nothing and the game plays on.
+   *
+   *   2. NO PERSONAL DATA. Game name, level number, mode, outcome, counts and
+   *      elapsed seconds only. No word lists, no free text, no identifiers -
+   *      a level number says nothing about a person, and the daily streak is
+   *      already summarised as a number.
+   *
+   * The event budget is small on purpose: eight events, each fired once per
+   * meaningful transition, because GA4 gives every event a row in reporting
+   * and a flood of near-duplicates makes the data harder to read, not easier.
+   */
+  var TRACKED = {};
+
+  function track(name, params) {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      var body = {};
+      if (params) {
+        for (var k in params) {
+          if (Object.prototype.hasOwnProperty.call(params, k)) {
+            var v = params[k];
+            if (v === undefined || v === null) continue;
+            body[k] = typeof v === 'number' ? Math.round(v) : String(v);
+          }
+        }
+      }
+      window.gtag('event', name, body);
+    } catch (e) { /* analytics never breaks a game */ }
+  }
+
+  /* Fire-once-per-key guard.
+   *
+   * A level can be entered twice in one page (retry, or a second round after a
+   * result card) and the module re-initialises on some navigations. Without
+   * this, level_start fires on every render and the funnel percentages become
+   * nonsense. Keyed by event + subject so a genuinely new subject still fires.
+   */
+  function trackOnce(name, key, params) {
+    var k = name + '|' + key;
+    if (TRACKED[k]) return;
+    TRACKED[k] = 1;
+    track(name, params);
+  }
+
   window.BRYME = {
+    repairDuplicates: repairDuplicates,
+    track: track,
+    trackOnce: trackOnce,
     dayKey: dayKey,
     dayIndex: dayIndex,
     daysBetween: daysBetween,

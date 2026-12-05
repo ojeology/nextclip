@@ -133,6 +133,18 @@
   // before boot(). Everything below reads `level`, never the deck, so the rest
   // of the module does not care where it came from.
   var requested = parseInt(params.get('level'), 10);
+  var _trackedBoot = false;
+  function trackBoot() {
+    if (_trackedBoot || !window.BRYME) return;
+    _trackedBoot = true;
+    window.BRYME.trackOnce('game_start', 'connect',
+      { game: 'connect', mode: dailyMode ? 'daily' : 'campaign' });
+    window.BRYME.trackOnce('level_start',
+      'connect:' + (dailyMode ? B.dayKey() : level.id),
+      { game: 'connect', level: dailyMode ? 0 : levelIndex + 1,
+        mode: dailyMode ? 'daily' : 'campaign' });
+  }
+
   var levelIndex = 0;
   var level = null;
   var dailyPuzzle = null;
@@ -352,10 +364,24 @@
 
     var gainedXP = 0;
 
+    // XP FOR A WORD IS PAID ONCE, EVER.
+    //
+    // These awards used to fire on every find, and the board can be replayed,
+    // so the same word paid out again on every pass - the cleanest XP farm in
+    // the suite: replay level 1 forever, collect the same 4 points per word.
+    // `discover()` already kept a per-word record and already de-duplicated;
+    // it just was not consulted for the reward. Now it is: the first time a
+    // player ever finds a word it pays full, and refinding it pays nothing in
+    // XP while still registering as found for the level and the recap, which
+    // is what the board actually needs.
+    //
+    // The level's own completion reward is separate and still applies, with the
+    // normal replay decay in completeLevel().
     if (isTarget) {
       found.push(word);
-      gainedXP = 4;
-      B.addXP(gainedXP, 'word');
+      var firstFind = B.discover(word);
+      gainedXP = firstFind ? 4 : 0;
+      if (gainedXP) B.addXP(gainedXP, 'word');
       state.connect.wordsFound += 1;
       B.save();
       showWordCard(word, 'Found');
@@ -370,8 +396,9 @@
       Feel.pop(curEl, '+' + gainedXP, 'xp');
     } else {
       bonuses.push(word);
-      gainedXP = 2;
-      B.addXP(gainedXP, 'bonus');
+      var firstBonus = B.discover(word);
+      gainedXP = firstBonus ? 2 : 0;
+      if (gainedXP) B.addXP(gainedXP, 'bonus');
       state.connect.wordsFound += 1;
       B.save();
       // A bonus word is the genuine delight in this genre: the player found
@@ -476,6 +503,7 @@
     document.getElementById('wc-level').textContent = dailyMode
       ? "Today's set"
       : 'Level ' + (levelIndex + 1) + ' of ' + D.levels.length;
+    trackBoot();
     document.getElementById('wc-progress').textContent = found.length + '/' + level.answers.length;
   }
 
@@ -684,6 +712,19 @@
       xp = result.xp;
       levelXP = xp;
       isBest = B.recordBest('connect', level.id, score);
+
+      if (window.BRYME) {
+        window.BRYME.track('level_complete', {
+          game: 'connect', level: levelIndex + 1, mode: 'campaign',
+          words: found.length, bonus: bonuses.length,
+          score: score, xp: levelXP, replay: !result.first,
+        });
+        window.BRYME.track('words_discovered', {
+          game: 'connect', level: levelIndex + 1,
+          required: found.length, bonus: bonuses.length,
+          total: found.length + bonuses.length,
+        });
+      }
 
       // The level pointer is derived, never trusted from the store: positions
       // moved when the 100-level tiers landed.

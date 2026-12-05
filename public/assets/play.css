@@ -1772,6 +1772,14 @@
   flex-wrap: wrap;
 }
 
+/* 44px, not 34px.
+ *
+ * Apple's HIG says 44x44 and Google's says 48x48; 34px was under both, and the
+ * mobile suite has been reporting it. On a phone these are the smallest
+ * controls on the page - a pill-shaped sound toggle and a volume slider - so
+ * they were also the easiest to miss. The extra 10px costs nothing visually:
+ * the row already reserves the height.
+ */
 .pl-snd-btn {
   -webkit-appearance: none;
   appearance: none;
@@ -1779,9 +1787,9 @@
   background: var(--paper, #fffdf8);
   color: var(--muted, #6b726d);
   border-radius: 999px;
-  height: 34px;
-  min-width: 34px;
-  padding: 0 10px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
   font: 600 12px/1 var(--sans, system-ui);
   letter-spacing: .04em;
   cursor: pointer;
@@ -1810,7 +1818,7 @@
   -webkit-appearance: none;
   appearance: none;
   width: 62px;
-  height: 34px;
+  height: 44px;   /* same touch-target floor as the toggles beside it */
   background: transparent;
   cursor: pointer;
 }
@@ -1862,12 +1870,16 @@
 /* On very short screens the row compacts rather than disappearing. It must
    never be removed wholesale: shipping sound with no way to mute it is a real
    accessibility failure, and a landscape phone is exactly where a player is
-   most likely to want silence. The volume slider is the only part that goes,
-   and the two toggles keep a full 34px touch target. */
+   most likely to want silence. The volume slider is the only part that goes.
+   
+   The toggles do NOT shrink below 44px here. They used to drop to 30px on
+   short screens, which is below every published touch-target guideline - and
+   a short screen is a phone in landscape, where thumbs are already imprecise.
+   Saving 14px of vertical space is not worth a control a player cannot hit. */
 @media (max-height: 620px) {
   .pl-sound { gap: 4px; margin: 0; }
   .pl-snd-vol { width: 46px; }
-  .pl-snd-btn { height: 30px; min-width: 30px; padding: 0 7px; font-size: 11px; }
+  .pl-snd-btn { padding: 0 8px; }
 }
 
 /* Below 360px the labels go and the glyphs stay: the state is still carried by
@@ -2301,6 +2313,12 @@
    demand. */
 .pl-prof-link {
   display: inline-block;
+  /* A text link, but still a tap target: 20px of line box was below the 44px
+     floor the rest of these screens hold to. Padding to the floor keeps the
+     typography identical and makes it reachable with a thumb. */
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 12px 0;
   margin: 10px 0 4px;
   font: 600 13px/1.4 var(--sans, system-ui);
   color: var(--brass, #7e5230);

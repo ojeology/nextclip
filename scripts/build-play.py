@@ -61,22 +61,26 @@ def page(*, title: str, description: str, route: str, body: str,
                "/assets/play-definitions.js", "/assets/play-defpanel.js"] + list(scripts)
     js = "".join(f'<script src="{s}" defer></script>' for s in scripts)
 
-    # THE CHARACTER IS INLINED AS A DATA URI, NOT FETCHED.
+    # THE CHARACTER IS A SHARED ASSET, NOT A DATA URI.
     #
     # He is the Biro Flick pupil from the-liars-game, rendered out of that
     # repo's own schoolyard-player.glb and packed into one sprite sheet (see
-    # assets/play-nib.js). The sheet is 78 KB of PNG, which becomes about
-    # 104 KB of base64 — cheaper than the alternative by a factor of
-    # seventeen, because the source model is 1.75 MB. Base64 compresses back
-    # down to roughly its original size inside the page gzip, and inlining
-    # means he is in the first paint with the board, cannot be blocked by CSP
-    # img-src, and cannot 404 into an empty box.
-    def _data_uri(path: pathlib.Path, mime: str) -> str:
-        raw = path.read_bytes()
-        if not raw:
-            raise SystemExit(f"build-play: {path.name} is empty")
-        return "data:" + mime + ";base64," + base64.b64encode(raw).decode("ascii")
-
+    # assets/play-nib.js).
+    #
+    # This used to inline the sheet as base64 in EVERY play page: 89,436 bytes
+    # of WebP, which is 119,248 bytes of base64 text, on five pages. Verified
+    # byte-identical to assets/biro-sheet.webp (same sha256), so the inline
+    # copy was pure duplication - roughly 119 KB of HTML per page, downloaded
+    # and parsed before a game could start, for an image the browser can fetch
+    # once and reuse from cache across every other play page.
+    #
+    # The inlining argument was first paint and CSP immunity. Both still hold
+    # if the sprite is fetched at the same priority as the board: it is a
+    # same-origin file, it is the ONLY image the games use, and it is now
+    # preloaded in the head so the fetch starts before the deferred game
+    # scripts even run. If the fetch fails, play-nib.js already degrades to a
+    # drawn placeholder rather than an empty box.
+    sheet_rel = "/assets/biro-sheet.webp"
     sheet_path = ROOT / "assets" / "biro-sheet.webp"
     if not sheet_path.exists():
         raise SystemExit(
@@ -85,7 +89,18 @@ def page(*, title: str, description: str, route: str, body: str,
             "schoolyard-player.glb; without this file he cannot be drawn and "
             "the build must not publish a page that silently has no character."
         )
-    biro_sheet = _data_uri(sheet_path, "image/webp")
+    # Copy it into the published tree next to the other play assets.
+    published = ROOT / "public" / "assets" / "biro-sheet.webp"
+    published.parent.mkdir(parents=True, exist_ok=True)
+    if not published.exists() or published.read_bytes() != sheet_path.read_bytes():
+        published.write_bytes(sheet_path.read_bytes())
+
+    biro_sheet = sheet_rel
+    # Start the sprite fetch in the head, not when the deferred game scripts
+    # mount the character. Same-origin, one file, reused from cache on every
+    # other play page - and it is the only image the games use.
+    BIRO_PRELOAD = ('<link rel="preload" as="image" href="' + sheet_rel + '" '
+                    'fetchpriority="high">')
     nib_template = (
         '<template id="nib-template">'
         '<span data-biro="sheet" data-src="' + biro_sheet + '"></span>'
@@ -123,6 +138,7 @@ def page(*, title: str, description: str, route: str, body: str,
 <script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/bryme-r3.css">
 <link rel="stylesheet" href="/assets/play.css">
+{BIRO_PRELOAD}
 {schema_tag}
 </head>
 <body class="pl-body">
@@ -626,17 +642,24 @@ def emit_data() -> None:
     payload["definitions"] = {w: g for w, g in all_defs.items()
                               if w in reachable}
     daily_gloss = {w: all_defs[w] for w in daily_words if w in all_defs}
+    # POS / IPA / example: the deferred detail file carries EVERY word a player
+    # can reach - campaign (required + bonus), the daily deck, and the puzzle
+    # answers - because that file is fetched on demand by the pages that show a
+    # definition, not paid for by every visitor.
+    #
+    # THIS WAS BROKEN, AND IT MADE EVERY DEFINITION CARD THIN.
+    #
+    # The two filters used to run back to back:
+    #     keep only words that are in daily_words AND NOT in reachable
+    #     then keep only words that ARE in reachable
+    # Those conditions are mutually exclusive, so the second pass always
+    # emptied the result. The file shipped `"defs":{}` - 0 entries - and every
+    # card lost its part of speech, its pronunciation and its example while the
+    # plain gloss (a different map, untouched) kept working. Nothing looked
+    # broken enough to notice, which is exactly why it survived.
+    _detail = payload.get("definitionsExtra", {})
     payload["definitionsExtra"] = {
-        w: v for w, v in payload.get("definitionsExtra", {}).items()
-        if w in daily_words and w not in reachable
-    }
-    # Part of speech / pronunciation / example go into their OWN file, loaded
-    # only when a result screen opens. Inline they added 32 KB compressed to
-    # every play page, including pages that never show a definition.
-    # (daily-only detail was collected above, before this trim, so nothing a
-    # daily card needs is lost here)
-    payload["definitionsExtra"] = {
-        w: v for w, v in payload["definitionsExtra"].items() if w in reachable
+        w: v for w, v in _detail.items() if w in reachable or w in daily_words
     }
 
     lines = [

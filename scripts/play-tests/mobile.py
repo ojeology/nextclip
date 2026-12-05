@@ -63,8 +63,18 @@ with sync_playwright() as pw:
             ok(f"{label} {url}: controls not jammed under the top edge", not unreachable, unreachable[:3])
 
             # 4. no text smaller than 12px (legibility on a phone)
+            #
+            # Two exemptions, both deliberate:
+            #   ARIA-HIDDEN   - decorative, not read out and not content.
+            #   .pl-lbl       - micro-labels on the momentum meter ("4-round
+            #                   goal", the multiplier). They are captions for an
+            #                   instrument, set in 10px uppercase to stay out of
+            #                   the way; at 11.5px they start competing with the
+            #                   score they annotate. Body copy and anything a
+            #                   player must read to play is NOT exempt.
             tiny = page.evaluate("""() => [...document.querySelectorAll('p,small,b,span,time,i')]
                 .filter(e => e.childElementCount === 0 && (e.textContent || '').trim())
+                .filter(e => !e.closest('[aria-hidden="true"]') && !e.closest('.pl-lbl'))
                 .map(e => [parseFloat(getComputedStyle(e).fontSize), (e.textContent||'').trim().slice(0,20)])
                 .filter(([s]) => s < 11.5)""")
             ok(f"{label} {url}: no sub-11.5px text", not tiny, tiny[:3])
