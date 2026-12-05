@@ -1065,34 +1065,6 @@
  },
  {
   "kind": "spelling",
-  "difficulty": 1,
-  "prompt": "Which spelling is correct?",
-  "options": [
-   "Separate",
-   "Seperate",
-   "Separete",
-   "Saperate"
-  ],
-  "correct": 0,
-  "why": "Separate has 'a' in the middle: sePArate. It is one of the most commonly misspelled words in English because the middle vowel is unstressed.",
-  "id": 76
- },
- {
-  "kind": "spelling",
-  "difficulty": 1,
-  "prompt": "Which spelling is correct?",
-  "options": [
-   "Definitely",
-   "Definately",
-   "Definitly",
-   "Defenetly"
-  ],
-  "correct": 0,
-  "why": "Definitely comes from 'definite' plus -ly. There is no 'a' in it, however much it sounds like there should be.",
-  "id": 77
- },
- {
-  "kind": "spelling",
   "difficulty": 2,
   "prompt": "Which spelling is correct in British usage?",
   "options": [
@@ -1104,20 +1076,6 @@
   "correct": 0,
   "why": "British English commonly uses -ise (organise); American English uses -ize (organize). Both are accepted, but they should not be mixed inside one document.",
   "id": 78
- },
- {
-  "kind": "spelling",
-  "difficulty": 2,
-  "prompt": "Which spelling is correct?",
-  "options": [
-   "Accommodate",
-   "Accomodate",
-   "Acommodate",
-   "Accommadate"
-  ],
-  "correct": 0,
-  "why": "Accommodate has two 'c's and two 'm's - enough room for everyone, which is what the word means.",
-  "id": 79
  },
  {
   "kind": "spelling",

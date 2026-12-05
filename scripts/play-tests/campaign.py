@@ -393,6 +393,170 @@ def clash_tests(page):
 
 
 # --------------------------------------------------------------------------
+# Word Connect: it must advance like the other two
+# --------------------------------------------------------------------------
+
+WC = BASE + "/play/word-connect/"
+
+
+def connect_tests(page):
+    print("\n== word connect: auto-advance and the level gate ==")
+
+    page.goto(WC + "?level=1", wait_until="domcontentloaded")
+    page.wait_for_selector(".pl-node", timeout=8000)
+    page.wait_for_timeout(600)
+    page.evaluate("localStorage.clear()")
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_selector(".pl-node", timeout=8000)
+    page.wait_for_timeout(800)
+
+    # Clear level 1 through the engine, which is what finding every required
+    # word does, then check the game takes the player onward by itself.
+    info = page.evaluate("""() => {
+        const B = window.BRYME, D = window.BRYME_PLAY_DATA;
+        const lv = D.levels[0];
+        lv.answers.forEach(w => B.discover(w));
+        B.completeLevel('connect', lv.id, lv.xp);
+        return { done: B.state().connect.levelsDone.slice(),
+                 next: B.nextLevelPosition('connect', D.levels.map(l => l.id)) };
+    }""")
+    ok("wc: clearing a level records it", info["done"] == ["w01"], info)
+    ok("wc: the next level unlocks", info["next"] == 2, info)
+
+    # The anti-skip gate must hold: a URL asking for a far level lands on the
+    # furthest playable one, and the player is TOLD, rather than silently
+    # finding themselves somewhere other than the URL said.
+    page.goto(WC + "?level=40", wait_until="domcontentloaded")
+    page.wait_for_selector(".pl-node", timeout=8000)
+    page.wait_for_timeout(1200)
+    hud = page.locator("#wc-level").inner_text()
+    ok("wc: a locked level cannot be URL-skipped", "Level 2 of" in hud, hud)
+    body = page.locator("body").inner_text()
+    ok("wc: the clamp explains itself", "not open yet" in body,
+       body[:160])
+
+
+# --------------------------------------------------------------------------
+# Sound: it must work on the FIRST gesture, not the second
+# --------------------------------------------------------------------------
+
+def sound_tests(page):
+    print("\n== sound: first-gesture unlock ==")
+
+    page.goto(BASE + "/play/vocabulary-clash/?level=1", wait_until="domcontentloaded")
+    page.wait_for_timeout(2500)
+    page.evaluate("localStorage.clear()")
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_timeout(2200)
+
+    ok("sound: silent until a gesture", not page.evaluate("window.BRYMESound.isReady()"))
+
+    # Count oscillators actually created, which is the only honest measure of
+    # "did a sound play" - isReady() only reports that the context opened.
+    page.evaluate("""() => {
+        window.__osc = 0;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const oc = AC.prototype.createOscillator;
+        AC.prototype.createOscillator = function () {
+          window.__osc += 1; return oc.apply(this, arguments); };
+    }""")
+
+    # ONE tap: the Start button. This is the gesture.
+    page.locator(".pl-card .pl-btn.primary").first.click()
+    page.wait_for_timeout(800)
+    ok("sound: the FIRST gesture unlocks audio",
+       page.evaluate("window.BRYMESound.isReady()"))
+
+    # The very next graded answer must be audible. This is the reported bug:
+    # it used to take a second gesture (the off/on toggle) to hear anything.
+    page.wait_for_selector(".pl-answer", timeout=8000)
+    q = page.evaluate("""() => { const q = window.__clashQ__;
+        return { correct: q.correct, options: q.options,
+                 shown: [...document.querySelectorAll('.pl-answer')].map(b => b.textContent) }; }""")
+    before = page.evaluate("window.__osc")
+    page.locator(".pl-answer").nth(q["shown"].index(q["options"][q["correct"]])).click()
+    page.wait_for_timeout(600)
+    after = page.evaluate("window.__osc")
+    ok("sound: the first answer after the first tap is audible", after > before,
+       f"oscillators {before} -> {after}")
+
+
+# --------------------------------------------------------------------------
+# Content: no blank definitions, no duplicate questions
+# --------------------------------------------------------------------------
+
+def content_tests(page):
+    """Content integrity is a STATIC property of the data files.
+
+    This used to read the Clash bank out of the browser, which meant waiting on
+    a deferred fetch that the Detective page never triggers - so the test
+    reported 39 phantom "dangling" ids (the whole legacy fallback bank) and then
+    failed outright once the wait was tightened. The bank is a file on disk; the
+    honest place to check it is there.
+    """
+    print("\n== content integrity (files) ==")
+    import json as _json
+    import os as _os
+
+    root = _os.path.dirname(_os.path.dirname(_os.path.dirname(
+        _os.path.abspath(__file__))))
+    play = _os.path.join(root, "content", "play")
+
+    def load(name):
+        with open(_os.path.join(play, name), encoding="utf-8") as f:
+            return _json.load(f)
+
+    det = load("detective-levels.json")
+    defs = load("definitions.json")
+    extra = load("definitions-extra.json")
+    bank = load("clash-bank.json")
+    levels = load("clash-levels.json")
+
+    # --- every Detective answer must have a dictionary entry ---------------
+    # 69 of 250 had none: the puzzle reveal worked (it reads the level's own
+    # meaning) but the definition card came up blank.
+    known = {k.lower() for k in defs} | {k.lower() for k in extra}
+    missing_defs = [l["answer"] for l in det if l["answer"].lower() not in known]
+    ok("content: every Detective answer has a definition",
+       len(missing_defs) == 0, missing_defs[:8])
+
+    # --- no duplicate Clash questions --------------------------------------
+    import re
+    norm = lambda x: re.sub(r"\s+", " ", str(x).lower().strip())
+    seen, dupes = {}, []
+    for q in bank:
+        key = (norm(q["prompt"]), norm(q["options"][q["correct"]]))
+        if key in seen:
+            dupes.append((seen[key], q["id"]))
+        else:
+            seen[key] = q["id"]
+    ok("content: no duplicate Clash questions", len(dupes) == 0, dupes[:5])
+
+    # --- every level reference must resolve --------------------------------
+    ids = {q["id"] for q in bank}
+    dangling = [(l["id"], i) for l in levels
+                for i in l.get("questions", []) if i not in ids]
+    ok("content: no Clash level references a missing question",
+       len(dangling) == 0, dangling[:5])
+
+    # --- every question must be answerable --------------------------------
+    bad = [q["id"] for q in bank
+           if not (isinstance(q.get("correct"), int)
+                   and 0 <= q["correct"] < len(q.get("options") or []))]
+    ok("content: every Clash answer index is valid", len(bad) == 0, bad[:5])
+
+    # --- no question has two identical options ----------------------------
+    amb = [q["id"] for q in bank
+           if len({o.lower() for o in q["options"]}) < len(q["options"])]
+    ok("content: no Clash question has duplicate options", len(amb) == 0, amb[:5])
+
+    # --- the bank must still be large enough to draw ten per tier ---------
+    ok("content: the Clash bank is at least 400 verified questions",
+       len(bank) >= 400, len(bank))
+
+
+# --------------------------------------------------------------------------
 # The mascot
 # --------------------------------------------------------------------------
 
@@ -548,6 +712,9 @@ def main():
 
         detective_tests(page)
         clash_tests(page)
+        connect_tests(page)
+        sound_tests(page)
+        content_tests(page)
         mascot_tests(page)
 
         ok("no uncaught page errors", len(errors) == 0, errors[:3])

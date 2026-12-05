@@ -185,6 +185,9 @@
   var dragging = false;
   var hintsUsed = 0;
   var locked = false;
+  // Set when clampLevel() had to pull the requested level back, so the page can
+  // explain itself instead of appearing to ignore the URL.
+  var clampedFrom = 0;
 
   // Returns a 1-based level number, clamped into range.
   function clampLevel(n) {
@@ -198,7 +201,16 @@
     if (!dailyMode) {
       var order = D.levels.map(function (l) { return l.id; });
       var furthest = B.nextLevelPosition('connect', order);
-      if (n > furthest) n = furthest;
+      if (n > furthest) {
+        // A CLAMP IS SILENT, AND SILENT LOOKS BROKEN.
+        //
+        // A player who asks for level 40 with 12 cleared is correctly sent to
+        // level 13 - but the page used to do that without a word, so the URL
+        // said 40, the screen said 13, and the reasonable conclusion was that
+        // the game was stuck. Say so once, on arrival, and say what unlocks it.
+        clampedFrom = n;
+        n = furthest;
+      }
     }
     return n;
   }
@@ -505,6 +517,18 @@
       : 'Level ' + (levelIndex + 1) + ' of ' + D.levels.length;
     trackBoot();
     document.getElementById('wc-progress').textContent = found.length + '/' + level.answers.length;
+
+    // If the URL asked for a level the player has not reached, say so - once,
+    // on arrival - instead of quietly showing a different level than the URL
+    // named. Done here because renderHud runs on every board paint, and the
+    // flag is cleared the moment it is used.
+    if (clampedFrom && !dailyMode) {
+      var asked = clampedFrom;
+      clampedFrom = 0;
+      nudge('Level ' + asked + ' is not open yet \u2014 clear level '
+            + (levelIndex + 1) + ' first. Opening the furthest level you can play.',
+            4200);
+    }
   }
 
   var toastTimer = null;
@@ -759,22 +783,27 @@
     Feel.celebrate(document.querySelector('.pl-stage') || document.body);
 
     var hasNext = !dailyMode && levelIndex + 1 < D.levels.length;
+    var nextHref = hasNext ? '/play/word-connect/?level=' + (levelIndex + 2) : null;
     var buttons = [];
     if (hasNext) {
       buttons.push({ label: 'Next level', primary: true, action: function () {
-        location.href = '/play/word-connect/?level=' + (levelIndex + 2);
+        cancelAdvance();
+        location.href = nextHref;
       }});
     }
     buttons.push({ label: 'Replay', primary: !hasNext, action: function () {
+      cancelAdvance();
       location.reload();
     }});
     // "All levels" only makes sense for the campaign; on the daily the useful
     // destination is the daily hub.
     buttons.push(dailyMode
       ? { label: 'Daily hub', action: function () {
+          cancelAdvance();
           location.href = '/play/daily-challenge/';
         }}
       : { label: 'All levels', action: function () {
+          cancelAdvance();
           location.href = '/play/word-connect/#levels';
         }});
     buttons.push({ label: 'Share', action: function () {
@@ -811,7 +840,7 @@
       : (levelXP ? 'Replay — reduced level XP (' + levelXP + ').'
                  : 'Replay — this level no longer pays level XP.');
 
-    overlay(
+    var card = overlay(
       dailyMode ? "Today's set cleared"
                 : 'Level ' + (level.position || levelIndex + 1) + ' cleared',
       (found.length === level.answers.length
@@ -822,6 +851,11 @@
       stats,
       wordSummary()
     );
+
+    // Armed last, once the card is fully painted, so the two seconds are spent
+    // looking at a finished result. `nextHref` is null on the daily and on the
+    // final level, so neither starts a timer.
+    armAdvance(card, nextHref);
   }
 
   /* Every word found, required and bonus, with its definition. This is the
@@ -960,6 +994,81 @@
     });
   }
 
+  /* ------------------------------------------------------- AUTO-ADVANCE ------
+   *
+   * THIS IS THE "STUCK ON LEVEL 1" BUG.
+   *
+   * Connect was the only one of the three games that did not continue by
+   * itself. Completing a level showed a card with a "Next level" button and
+   * waited. Meanwhile clampLevel() - the anti-skip gate - refuses any ?level=
+   * beyond the furthest cleared one, so a player who finished level 1, tapped
+   * "All levels", and picked anything landed back on level 1. The level was
+   * recorded correctly; the game simply never took them anywhere.
+   *
+   * Same contract as Detective and Clash, and deliberately the same shape so
+   * the transition is learned once across all three games:
+   *
+   *   cleared      -> results, celebration, next level in 2.0s
+   *   daily        -> no timer (there is no next daily)
+   *   last level   -> no timer (nowhere to go)
+   *   player taps  -> timer cancelled, their choice wins
+   */
+  var ADVANCE_MS = 2000;
+  var advanceTimer = null;
+  var advanceArmed = false;
+
+  function cancelAdvance() {
+    if (advanceTimer) { window.clearTimeout(advanceTimer); advanceTimer = null; }
+    var chip = document.getElementById('wc-advance');
+    if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
+    advanceArmed = false;
+  }
+  window.addEventListener('pagehide', cancelAdvance);
+
+  function armAdvance(card, nextHref) {
+    if (advanceArmed || !nextHref || !card) return;
+    advanceArmed = true;
+
+    var chip = document.createElement('div');
+    chip.className = 'dt-advance';
+    chip.id = 'wc-advance';
+    chip.setAttribute('role', 'status');
+    chip.setAttribute('aria-live', 'polite');
+
+    var label = document.createElement('span');
+    label.className = 'dt-advance-txt';
+    label.textContent = 'Next level loading\u2026';
+    chip.appendChild(label);
+
+    var stay = document.createElement('button');
+    stay.type = 'button';
+    stay.className = 'dt-advance-stay';
+    stay.textContent = 'Stay here';
+    stay.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      cancelAdvance();
+      label.textContent = 'Staying put. Use "Next level" when you are ready.';
+      chip.appendChild(label);
+    });
+    chip.appendChild(stay);
+
+    if (!(window.BRYMENib && window.BRYMENib.isReduced && window.BRYMENib.isReduced())) {
+      var bar = document.createElement('i');
+      bar.className = 'dt-advance-bar';
+      bar.style.animationDuration = ADVANCE_MS + 'ms';
+      chip.appendChild(bar);
+    }
+
+    var ctl = card.querySelector('.pl-controls');
+    if (ctl) card.insertBefore(chip, ctl); else card.appendChild(chip);
+
+    advanceTimer = window.setTimeout(function () {
+      advanceTimer = null;
+      window.location.href = nextHref;
+    }, ADVANCE_MS);
+  }
+
   function overlay(title, body, buttons, stats, words) {
     var wrap = document.createElement('div');
     wrap.className = 'pl-overlay';
@@ -998,6 +1107,7 @@
     card.appendChild(ctl);
     wrap.appendChild(card);
     document.body.appendChild(wrap);
+    return card;
   }
 
   /* ------------------------------------------------------------- wiring -- */

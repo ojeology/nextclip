@@ -123,14 +123,51 @@
     } catch (e) {}
   }
 
+  /* UNLOCK, PROPERLY.
+   *
+   * THE BUG THIS FIXES, reported as "sound doesn't play automatically, I have
+   * to switch it off and on again":
+   *
+   * `ctx.resume()` returns a PROMISE. The old code called it and immediately
+   * read `ctx.state`, which is still 'suspended' at that instant because the
+   * resume has not settled. So on the very first gesture `unlocked` stayed
+   * false, `ready` stayed false, and every sound after it was dropped by the
+   * `if (!ready) return` guard in tone().
+   *
+   * The second gesture worked, because by then the resume had completed in the
+   * background and ctx.state genuinely was 'running'. That is exactly the
+   * reported symptom: it is silent until you toggle something, and the toggle
+   * is not what fixed it - the SECOND gesture was.
+   *
+   * The fix is to wait for the resume to settle. The gesture requirement is
+   * satisfied by the fact that the call happens INSIDE a gesture handler; the
+   * await does not need to be synchronous, only the request does.
+   */
   function unlock() {
     if (!ensureContext()) return false;
-    resumeIfNeeded();
-    if (ctx.state === 'running') {
-      primeSilently();
-      unlocked = true;
-      ready = true;
+    if (unlocked) return true;
+
+    function finish() {
+      if (ctx && ctx.state === 'running') {
+        primeSilently();
+        unlocked = true;
+        ready = true;
+      }
+      return unlocked;
     }
+
+    if (ctx.state === 'running') return finish();
+
+    // Resume returns a promise on every modern browser. Wait for it, and also
+    // re-check on the following tick as a belt-and-braces for Safari, which
+    // has been known to report 'running' one microtask later than it acts.
+    try {
+      var p = ctx.resume();
+      if (p && typeof p.then === 'function') {
+        p.then(finish).catch(function () {});
+      }
+    } catch (e) {}
+    finish();
     return unlocked;
   }
 
@@ -141,7 +178,30 @@
   // One shaped note. `type` is a waveform, `f` the frequency, `at` the offset
   // in seconds from now, `dur` the length, `peak` the loudness at attack.
   function tone(o) {
-    if (!ready || !pref.sound || !ctx) return;
+    if (!pref.sound || !ctx) return;
+
+    /* A SOUND ASKED FOR BEFORE THE FIRST TAP.
+     *
+     * The page fires cues while it is being set up - the briefing card opening,
+     * a music sting, the level chime on arrival. Before the first gesture the
+     * audio context is not allowed to run, and the old `if (!ready) return`
+     * dropped those cues forever. Worse, it did not RETRY: the context stayed
+     * un-primed, so the next cue after the gesture was the first one anybody
+     * heard.
+     *
+     * Now a cue arriving early asks for an unlock instead of vanishing. On a
+     * browser that allows it (Chrome/Firefox after any prior interaction, and
+     * any context already resumed) the sound plays; on one that genuinely
+     * requires a gesture it is still dropped, because there is nothing honest
+     * to do about it - but the context is primed so the NEXT cue is heard.
+     *
+     * This is not autoplay: no sound is invented, and nothing plays that the
+     * game did not already ask for.
+     */
+    if (!ready) {
+      unlock();
+      if (!ready) return;
+    }
     if (ctx.state === 'suspended') resumeIfNeeded();
     var t0 = now() + (o.at || 0);
     var osc = ctx.createOscillator();
