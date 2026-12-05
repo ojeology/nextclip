@@ -486,6 +486,93 @@ def sound_tests(page):
 # Content: no blank definitions, no duplicate questions
 # --------------------------------------------------------------------------
 
+def music_tests(page):
+    print("\n== music: it must actually play ==")
+
+    # THE BUG THIS COVERS: music never started on its own. The unlock handler
+    # referenced an undeclared `musicTimer`, threw a ReferenceError, and the
+    # auto-start path died silently - so the score only ever played if the
+    # player found the Music toggle. Combined with music defaulting to OFF,
+    # most players never heard it at all.
+    page.goto(BASE + "/play/vocabulary-clash/?level=1", wait_until="domcontentloaded")
+    page.wait_for_timeout(2400)
+    page.evaluate("localStorage.clear()")
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_timeout(2300)
+
+    ok("music: defaults on", page.evaluate("window.BRYMESound.prefs().music") is True)
+    ok("music: silent before a gesture",
+       page.evaluate("window.BRYMEMusic.isPlaying()") is False)
+
+    page.evaluate("""() => {
+        window.__osc = 0;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const o = AC.prototype.createOscillator;
+        AC.prototype.createOscillator = function () {
+          window.__osc += 1; return o.apply(this, arguments); };
+    }""")
+
+    page.mouse.click(200, 700)
+    page.wait_for_timeout(3200)
+
+    ok("music: starts on the first gesture, without the toggle",
+       page.evaluate("window.BRYMEMusic.isPlaying()"))
+    ok("music: notes are actually being synthesised",
+       page.evaluate("window.__osc") > 8, page.evaluate("window.__osc"))
+    ok("music: the Clash page plays the Clash theme",
+       page.evaluate("window.BRYMEMusic.currentTheme()") == "clash",
+       page.evaluate("window.BRYMEMusic.currentTheme()"))
+
+    themes = {}
+    for slug, want in [("word-connect", "connect"),
+                       ("word-detective", "detective"),
+                       ("vocabulary-clash", "clash")]:
+        page.goto(BASE + "/play/" + slug + "/?level=1", wait_until="domcontentloaded")
+        page.wait_for_timeout(2000)
+        themes[want] = page.evaluate("window.BRYMEMusic.currentTheme()")
+    ok("music: each game has its own theme", themes == {k: k for k in themes}, themes)
+
+    page.goto(BASE + "/play/vocabulary-clash/?level=1", wait_until="domcontentloaded")
+    page.wait_for_timeout(2000)
+    page.evaluate("window.BRYMESound.setMusic(false)")
+    page.wait_for_timeout(500)
+    ok("music: the toggle stops it",
+       page.evaluate("window.BRYMEMusic.isPlaying()") is False)
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_timeout(2200)
+    page.mouse.click(200, 700)
+    page.wait_for_timeout(1500)
+    ok("music: an explicit off survives a reload",
+       page.evaluate("window.BRYMEMusic.isPlaying()") is False)
+    page.evaluate("window.BRYMESound.setMusic(true)")
+
+
+def clash_default_mode_tests(page):
+    print("\n== clash: which mode a bare URL opens ==")
+
+    # THE REPORTED BUG: "clash still doesn't move to the next level". Clash was
+    # the only game whose bare URL opened the DAILY rather than the campaign.
+    # A daily has no next level and records nothing, so a player who reached
+    # Clash by its plain address could clear it perfectly, forever, and the
+    # campaign never advanced once - levelsDone stayed empty.
+    page.evaluate("localStorage.clear()")
+    page.goto(BASE + "/play/vocabulary-clash/", wait_until="domcontentloaded")
+    page.wait_for_selector(".pl-card", timeout=8000)
+    page.wait_for_timeout(400)
+    head = page.locator(".pl-card h2").first.inner_text()
+
+    ok("clash: a bare URL opens the campaign, not the daily",
+       "today" not in head.lower(), head)
+    ok("clash: the campaign opens on a numbered level", "level" in head.lower(), head)
+
+    page.goto(BASE + "/play/vocabulary-clash/?daily=1", wait_until="domcontentloaded")
+    page.wait_for_selector(".pl-card", timeout=8000)
+    page.wait_for_timeout(400)
+    head2 = page.locator(".pl-card h2").first.inner_text()
+    ok("clash: ?daily=1 still opens the daily", "today" in head2.lower(), head2)
+
+
 def content_tests(page):
     """Content integrity is a STATIC property of the data files.
 
@@ -714,6 +801,8 @@ def main():
         clash_tests(page)
         connect_tests(page)
         sound_tests(page)
+        clash_default_mode_tests(page)
+        music_tests(page)
         content_tests(page)
         mascot_tests(page)
 

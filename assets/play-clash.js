@@ -74,8 +74,32 @@
   var BANK = D.clashBank || window.BRYME_CLASH_BANK || [];
   if (!bankForLevels(BANK, LEVELS)) BANK = [];
 
-  var levelParam = parseInt(params.get('level'), 10);
+  /* WHICH MODE DOES A BARE URL OPEN?
+   *
+   * THIS WAS BACKWARDS, AND IT IS WHY THE CAMPAIGN FELT STUCK.
+   *
+   * Word Connect treats a bare /play/word-connect/ as the campaign; its daily
+   * is opt-in with ?daily=1. Word Detective needs ?level= for the campaign too.
+   * Clash was the only one inverted: a bare URL meant THE DAILY, and the
+   * campaign only opened if the URL already carried ?level=.
+   *
+   * So a player who tapped "Vocabulary Clash" on the play hub, or opened the
+   * game from a bookmark, landed on the daily. They could clear it perfectly -
+   * "Perfect round" - and the campaign never moved, because a daily has no next
+   * level and does not record one. levelsDone stayed empty forever. From the
+   * outside that is exactly "it does not advance after I clear a level".
+   *
+   * Now: a bare URL opens the campaign at the furthest unlocked level, which is
+   * what "continue" means everywhere else on the site. The daily keeps the
+   * explicit ?daily=1 door the hub already links to.
+   */
   var dailyParam = params.get('daily') === '1';
+  var levelParam = parseInt(params.get('level'), 10);
+  if (!dailyParam && !(levelParam > 0) && LEVELS.length) {
+    // Continue where the player left off, rather than always at level 1.
+    var _ids = LEVELS.map(function (l) { return l.id; });
+    levelParam = B.nextLevelPosition('clash', _ids);
+  }
   var LEVEL_MODE = !!LEVELS.length && levelParam > 0 && !dailyParam;
   // Sequential gate: same rule as the other two games - the URL is not a way
   // around a locked level.

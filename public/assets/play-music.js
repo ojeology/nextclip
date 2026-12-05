@@ -55,7 +55,11 @@
   var running = false;
 
   // Volume is deliberately low. These are relative to a 0..1 master.
-  var MIX = { melody: 0.075, bass: 0.055, pad: 0.026 };
+  /* LEVELS. Rising the melody a little and the pad a little, because the
+   * percussion adds energy that the sustained voices have to balance against;
+   * without this the shaker reads as a click track sitting ON the music rather
+   * than in it. Everything is still far below the effects. */
+  var MIX = { melody: 0.085, bass: 0.060, pad: 0.030 };
 
   /* ------------------------------------------------------------- theory -- */
   // Semitone offsets from the root.
@@ -98,6 +102,24 @@
    *   menu      F major, slowest - the landing page should feel like a room
    *             rather than a game already in progress.
    */
+  /* EACH THEME IS NOW TWO SECTIONS, NOT ONE LOOP.
+   *
+   * The old score had a single eight-bar progression per game and cycled it
+   * forever. The layers above it were generative, so no two bars were identical
+   * - but the HARMONY still came back to the same eight chords every ~25
+   * seconds, and that is the part the ear latches onto. Eight bars is about the
+   * point where a loop becomes a countdown.
+   *
+   * So each theme now has an A and a B section. A is the home progression; B
+   * is a related but different one that starts from where A left off. They
+   * alternate every sixteen bars, so the full harmonic cycle is ~100 seconds
+   * before anything repeats, and the B section gives the music somewhere to go.
+   *
+   * `percussion` is a per-theme flag, not a global: a shaker suits a quiz and
+   * would ruin the Detective's study. `swing` pushes the off-beats slightly late
+   * for the two faster themes, which is most of the difference between "notes
+   * in time" and "a groove".
+   */
   var THEMES = {
     connect: {
       key: 'D',
@@ -106,8 +128,16 @@
         ['D', 'maj'], ['A', 'sus4'], ['B', 'min'], ['G', 'maj7'],
         ['D', 'maj'], ['A', 'sus2'], ['G', 'maj'], ['A', 'sus4'],
       ],
+      // B section: starts on the relative minor, lifts through F#m, resolves
+      // back to D. Same key, different place.
+      progressionB: [
+        ['B', 'min'], ['G', 'maj7'], ['D', 'maj'], ['A', 'sus2'],
+        ['F#', 'min'], ['G', 'maj'], ['A', 'sus4'], ['D', 'maj'],
+      ],
       melodyLow: 62, melodyHigh: 79,   // D4..G5
       bassOct: -24, padOct: 0,
+      percussion: 'soft',
+      swing: 0.03,
     },
     detective: {
       key: 'D',
@@ -116,8 +146,16 @@
         ['D', 'min'], ['B', 'min7'], ['G', 'min'], ['A', 'min7'],
         ['D', 'min'], ['F', 'maj'], ['G', 'min'], ['A', 'sus4'],
       ],
+      // B section: the same darkness, one step further out - a flat-VII
+      // (C major) is the classic noir move and it never appears in A.
+      progressionB: [
+        ['D', 'min'], ['C', 'maj'], ['B', 'min7'], ['A', 'min7'],
+        ['G', 'min'], ['D', 'min'], ['E', 'dim'], ['A', 'sus4'],
+      ],
       melodyLow: 60, melodyHigh: 74,
       bassOct: -24, padOct: 0,
+      percussion: 'none',        // a study, not a dancefloor
+      swing: 0,
     },
     clash: {
       key: 'A',
@@ -126,8 +164,16 @@
         ['A', 'min'], ['F', 'maj'], ['C', 'maj'], ['G', 'maj'],
         ['A', 'min'], ['F', 'maj'], ['D', 'min'], ['E', 'maj'],
       ],
+      // B section: the lift you hear in quiz shows - it pushes to the relative
+      // major (C) and ends on the dominant so A feels like a return.
+      progressionB: [
+        ['F', 'maj'], ['C', 'maj'], ['G', 'maj'], ['A', 'min'],
+        ['D', 'min'], ['E', 'maj'], ['F', 'maj'], ['E', 'maj'],
+      ],
       melodyLow: 64, melodyHigh: 81,
       bassOct: -24, padOct: 0,
+      percussion: 'full',
+      swing: 0.02,
     },
     menu: {
       key: 'F',
@@ -136,8 +182,14 @@
         ['F', 'maj7'], ['D', 'min7'], ['B', 'maj'], ['C', 'add9'],
         ['F', 'maj7'], ['A', 'min7'], ['B', 'maj'], ['C', 'sus4'],
       ],
+      progressionB: [
+        ['D', 'min7'], ['G', 'min7'], ['C', 'add9'], ['F', 'maj7'],
+        ['B', 'maj'], ['C', 'add9'], ['D', 'min7'], ['C', 'sus4'],
+      ],
       melodyLow: 65, melodyHigh: 77,
       bassOct: -24, padOct: 0,
+      percussion: 'none',
+      swing: 0,
     },
   };
 
@@ -184,6 +236,25 @@
     }
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + o.dur);
 
+    /* OVERTONE. A bare sine is pure but thin - it has no body, which is why
+     * the melody sat on top of the mix rather than in it. Adding one quiet
+     * partial an octave up at -14 dB gives the note a reed-like warmth without
+     * turning it into a synth lead or costing a second audible voice. Only the
+     * timbres that ask for it get it. */
+    if (o.overtone) {
+      var h2 = ctx.createOscillator();
+      var g2 = ctx.createGain();
+      h2.type = 'sine';
+      h2.frequency.value = o.f * 2;
+      g2.gain.setValueAtTime(0.0001, t0);
+      g2.gain.exponentialRampToValueAtTime(peak * o.overtone, t0 + (o.attack || 0.02));
+      g2.gain.exponentialRampToValueAtTime(0.0001, t0 + o.dur);
+      h2.connect(filt);
+      g2.connect(g);
+      h2.start(t0);
+      h2.stop(t0 + o.dur + 0.05);
+    }
+
     osc.connect(filt);
     filt.connect(g);
     g.connect(bus);
@@ -221,6 +292,46 @@
     return pool[Math.floor(Math.random() * window_)];
   }
 
+  /* ---------------------------------------------------------- percussion -- */
+  /* Noise burst, filtered. A shaker is just filtered noise with a fast decay,
+   * so it costs one buffer and no samples - still zero download bytes.
+   *
+   * This is what the score was missing most. Bass, pad and melody are all
+   * sustained voices, so without a transient the music had no pulse and no
+   * sense of tempo, which is most of why it read as "background hum" rather
+   * than music. */
+  var noiseBuf = null;
+  function noise() {
+    if (!ctx) return null;
+    if (noiseBuf) return noiseBuf;
+    var len = Math.floor(ctx.sampleRate * 0.25);
+    noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = noiseBuf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return noiseBuf;
+  }
+
+  function perc(o) {
+    if (!ctx || ctx.state !== 'running') return;
+    var buf = noise();
+    if (!buf) return;
+    var t0 = ctx.currentTime + (o.at || 0);
+    var src = ctx.createBufferSource();
+    src.buffer = buf;
+    var filt = ctx.createBiquadFilter();
+    filt.type = o.type || 'highpass';
+    filt.frequency.value = o.freq || 3000;
+    filt.Q.value = o.q || 0.7;
+    var g = ctx.createGain();
+    var peak = Math.max(0.0001, o.gain);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + (o.dur || 0.09));
+    src.connect(filt); filt.connect(g); g.connect(bus);
+    src.start(t0);
+    src.stop(t0 + (o.dur || 0.09) + 0.02);
+  }
+
   /* ----------------------------------------------------------------- bar -- */
 
   function playBar() {
@@ -228,7 +339,19 @@
     if (ctx.state !== 'running') return;      // suspended; the tick will retry
 
     var th = THEMES[theme] || THEMES.connect;
-    var step = th.progression[bar % th.progression.length];
+
+    /* WHICH SECTION ARE WE IN?
+     *
+     * Sixteen bars of A, sixteen of B, alternating. Sixteen rather than eight
+     * because eight is exactly the length of a progression - switching at the
+     * seam would feel arbitrary. Sixteen lets the ear settle into A before B
+     * arrives, which is what makes the change feel like a move rather than a
+     * mistake.
+     */
+    var SECTION_BARS = 16;
+    var inB = Math.floor(bar / SECTION_BARS) % 2 === 1;
+    var prog = (inB && th.progressionB) ? th.progressionB : th.progression;
+    var step = prog[bar % prog.length];
     var root = rootMidi(th.key) + (NOTE[step[0]] - NOTE[th.key]);
     var shape = CHORD[step[1]] || CHORD.maj;
     var chordTones = shape.map(function (s) { return root + s; });
@@ -258,12 +381,42 @@
     hits.forEach(function (b) {
       var n = pickMelody(chordTones, th.melodyLow, th.melodyHigh);
       lastMelody = n;
+      // SWING: an off-beat melody note lands slightly late. It is a few tens of
+      // milliseconds and it is the whole difference between a metronome and a
+      // player. Applied only to notes that fall off the half-beat, so the
+      // downbeat stays rock solid.
+      var off = (b % 1 !== 0) ? (th.swing || 0) : 0;
       voice({
         f: hz(n), dur: beat * (Math.random() < 0.3 ? 0.9 : 1.4),
         gain: MIX.melody * (0.8 + Math.random() * 0.4),
-        at: b * beat, attack: 0.015, type: 'sine', cutoff: 3400,
+        at: b * beat + off, attack: 0.015, type: 'triangle', cutoff: 3400,
+        overtone: 0.20,
       });
     });
+
+    /* --- percussion: the pulse the score did not have ---
+     * `soft` is a shaker on the off-beats only, which is the least intrusive
+     * thing that still implies tempo. `full` adds a soft kick on 1 and 3 and a
+     * shaker on every eighth. Neither is loud enough to compete with the sound
+     * effects - the mix for both sits below the pad. */
+    if (th.percussion === 'soft') {
+      for (var s8 = 0; s8 < 4; s8++) {
+        perc({ at: s8 * beat + beat * 0.5, gain: 0.014, freq: 5200, dur: 0.045 });
+      }
+    } else if (th.percussion === 'full') {
+      // shaker on every eighth, accenting the off-beats
+      for (var s9 = 0; s9 < 8; s9++) {
+        perc({
+          at: s9 * beat * 0.5 + ((s9 % 2) ? beat * 0.06 : 0),
+          gain: (s9 % 2) ? 0.018 : 0.011, freq: 5600, dur: 0.04,
+        });
+      }
+      // a soft kick on 1 and 3: a low sine thump, not a dance kick
+      [0, 2].forEach(function (b2) {
+        voice({ f: 58, dur: 0.16, gain: 0.05, attack: 0.004,
+                type: 'sine', cutoff: 220 });
+      });
+    }
 
     // --- a soft chime an octave up every fourth bar: a tiny bit of sparkle
     //     that marks the phrase without becoming a hook ---

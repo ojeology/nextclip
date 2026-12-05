@@ -55,7 +55,22 @@
   // a defect, not a neutral default), but it cannot actually make a noise
   // until a gesture, so defaulting on never surprises anyone with audio on
   // page load.
-  var pref = { sound: true, music: false, volume: 0.7, musicVolume: 0.5 };
+  /* MUSIC IS NOW ON BY DEFAULT.
+   *
+   * It shipped off, so the overwhelming majority of players never heard the
+   * score at all - which makes "the music is not good" impossible to answer,
+   * because for most people there was no music. A game that has a score should
+   * play it.
+   *
+   * It still cannot start by itself: the engine only unlocks inside a real
+   * gesture, so the first tap (the Start button) begins the music. Anyone who
+   * does not want it turns it off once, and that choice is remembered in
+   * bryme.sound.v1 forever - an explicit "off" is never overridden.
+   *
+   * A lower default music volume goes with this: the score sits under the
+   * effects rather than opening at the level someone would pick deliberately.
+   */
+  var pref = { sound: true, music: true, volume: 0.7, musicVolume: 0.38 };
 
   function readPref() {
     try {
@@ -544,7 +559,16 @@
         events.forEach(function (e) { document.removeEventListener(e, once, true); });
         // If music was left on from a previous session, honour it now that we
         // are allowed to make sound.
-        if (pref.music && !musicTimer) startMusic();
+        // THE BUG: this read `musicTimer`, which was never declared anywhere.
+        // Referencing it threw a ReferenceError inside the unlock handler, so
+        // the whole auto-start path died silently - meaning music NEVER began
+        // on a first gesture. It only ever played if the player found the
+        // Music toggle and pressed it, which takes a different code path.
+        //
+        // Ask the engine whether it is already running instead of consulting a
+        // variable that does not exist.
+        var _M = musicEngine();
+        if (pref.music && _M && !_M.isPlaying()) startMusic();
       }
     }
     events.forEach(function (e) {

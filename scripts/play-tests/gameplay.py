@@ -167,7 +167,11 @@ with sync_playwright() as pw:
        page.locator("#daily-detective").inner_text())
 
     # ---------- vocabulary clash ----------
-    page.goto(serve("play/vocabulary-clash/"), wait_until="load")
+    # This block plays the DAILY and then asserts the daily was marked, so it
+    # must enter by ?daily=1. It used to use the bare URL, which only worked
+    # because the bare URL wrongly opened the daily - the bug this suite now
+    # guards against elsewhere. The campaign door is a numbered level.
+    page.goto(serve("play/vocabulary-clash/?daily=1"), wait_until="load")
     # The round now opens on a briefing card that states the clock before the
     # first question. Dismiss it before the questions exist.
     page.wait_for_selector(".pl-card .pl-btn.primary", timeout=5000)
