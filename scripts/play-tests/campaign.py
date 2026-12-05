@@ -148,8 +148,10 @@ def detective_tests(page):
        page.locator("#dt-advance").count() == 0)
     ok("dt: failure offers no Next level button",
        page.locator("#dt-result .pl-btn", has_text="Next level").count() == 0)
+    # The failure button reads "Try again" now, not "Replay": on a lost puzzle
+    # the sentence a player wants is an invitation to attempt it again.
     ok("dt: failure still offers a retry",
-       page.locator("#dt-result .pl-btn", has_text="Replay").count() == 1)
+       page.locator("#dt-result .pl-btn", has_text="Try again").count() == 1)
     done = page.evaluate(
         "() => window.BRYME.state().detective.levelsDone.slice()")
     ok("dt: failure does not record completion", len(done) == 0, done)
@@ -485,6 +487,76 @@ def sound_tests(page):
 # --------------------------------------------------------------------------
 # Content: no blank definitions, no duplicate questions
 # --------------------------------------------------------------------------
+
+def detective_failure_tests(page):
+    print("\n== detective: failing must not hand over the answer ==")
+
+    # THE REPORT: "word detective shouldn't give answers freely instead it
+    # should tell them to try again". A failed round used to print the word,
+    # the meaning, the example, the synonym, AND every clue the player had not
+    # unlocked - one of which states the length and first letter. There was
+    # nothing left to work out on a retry.
+    levels = page.evaluate("() => window.BRYME_PLAY_DATA.detectiveLevels")
+    ids = [lv["id"] for lv in levels]
+    hard = levels[20]                       # a non-Beginner level: 2 of 3 clues
+    answer, locked_clue = hard["answer"], hard["clues"][2]
+
+    page.evaluate("""(ids) => {
+        const s = JSON.parse(localStorage.getItem('bryme.play.v1') || '{}');
+        s.detective = s.detective || {};
+        s.detective.levelsDone = ids.slice(0, 20);
+        localStorage.setItem('bryme.play.v1', JSON.stringify(s));
+    }""", ids)
+
+    page.goto(BASE + "/play/word-detective/?level=21", wait_until="domcontentloaded")
+    page.wait_for_timeout(2400)
+
+    ok("detective: a harder level withholds one clue",
+       page.locator("#dt-clues .pl-clue").count() == 2,
+       page.locator("#dt-clues .pl-clue").count())
+
+    for _ in range(5):                      # burn every attempt
+        if not page.evaluate(
+            "!document.getElementById('dt-input') || !document.getElementById('dt-input').disabled"):
+            break
+        page.fill("#dt-input", "zzzzz")
+        page.click("#dt-submit")
+        page.wait_for_timeout(380)
+    page.wait_for_timeout(700)
+
+    box = page.locator("#dt-result").inner_text()
+    low = box.lower()
+
+    ok("detective: a FAILED round never prints the answer",
+       answer.lower() not in low, low[:120])
+    ok("detective: a failed round withholds clues never unlocked",
+       locked_clue.lower()[:30] not in low, locked_clue)
+    ok("detective: a failed round withholds the dictionary block",
+       "also means" not in low and "\u201c" not in low, low[:120])
+    ok("detective: it says how many clues remain locked",
+       "more clue" in low, low[:120])
+    ok("detective: it tells the player to try again",
+       "try again" in low or "another go" in low, low[:120])
+    ok("detective: the retry button is present and primary",
+       page.locator("#dt-result .pl-btn.primary", has_text="Try again").count() == 1)
+    # The 20 levels seeded as already-cleared are legitimately in the record;
+    # what must not be there is the one that was just failed.
+    ok("detective: failing does not record the level that failed",
+       hard["id"] not in (page.evaluate("window.BRYME.state().detective.levelsDone") or []),
+       hard["id"])
+
+    # A SOLVE must still teach the word - the reward is the whole point.
+    page.goto(BASE + "/play/word-detective/?level=1", wait_until="domcontentloaded")
+    page.wait_for_timeout(2200)
+    page.fill("#dt-input", levels[0]["answer"])
+    page.click("#dt-submit")
+    page.wait_for_timeout(1000)
+    solved_box = page.locator("#dt-result").inner_text().lower()
+    ok("detective: a SOLVE still reveals the word",
+       levels[0]["answer"].lower() in solved_box)
+    ok("detective: a solve still shows the meaning and synonym",
+       "also means" in solved_box)
+
 
 def music_tests(page):
     print("\n== music: it must actually play ==")
@@ -885,6 +957,7 @@ def main():
         sound_tests(page)
         clash_default_mode_tests(page)
         detective_default_mode_tests(page)
+        detective_failure_tests(page)
         music_tests(page)
         music_visibility_tests(page)
         content_tests(page)

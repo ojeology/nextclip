@@ -276,8 +276,23 @@
     box.className = 'pl-word-def';
     box.id = 'dt-result';
 
+    /* A FAILED ROUND MUST NOT HAND OVER THE ANSWER.
+     *
+     * This used to print "The word was \u201c<answer>\u201d" the moment you ran out
+     * of attempts - and then also printed the meaning, the example sentence,
+     * the synonym, and every clue you had NOT unlocked. One of those clues
+     * states the length and the first letter outright ("It has 6 letters and
+     * begins with H"), so a failed round was not a lesson, it was the answer
+     * sheet. There was no reason to try again, because there was nothing left
+     * to work out - which is the opposite of what a deduction game is for.
+     *
+     * The word is now only ever shown to a player who EARNED it. Failing gets
+     * an honest "not this time" and a way straight back into the same puzzle.
+     */
     var head = document.createElement('b');
-    head.textContent = wasSolved ? '\u2713 ' + puzzle.answer : 'The word was \u201c' + puzzle.answer + '\u201d';
+    head.textContent = wasSolved
+      ? '\u2713 ' + puzzle.answer
+      : 'Not this time \u2014 have another go';
     box.appendChild(head);
 
     // ---- THE VERDICT. This is the part that makes a player feel clever, and
@@ -304,25 +319,34 @@
           + puzzle.clues.length + ' clues. The later clues did the work.';
       }
     } else {
-      verdict.textContent = 'Not solved this time. The answer is above - and the '
-        + 'clue that gave it away is marked below.';
+      // Name what the attempt cost and point at the next try, without a word of
+      // the answer. Specific enough to be useful, silent on what to type.
+      verdict.textContent = 'You used all ' + MAX_ATTEMPTS + ' attempts. '
+        + 'Read the clues again \u2014 ' + (MAX_ATTEMPTS - 0)
+        + ' fresh attempts are waiting.';
     }
     box.appendChild(verdict);
 
-    var meaning = document.createElement('div');
-    meaning.textContent = puzzle.meaning;
-    box.appendChild(meaning);
+    /* The dictionary block is the answer in another form: "Also means: truthful,
+     * candid" tells you the word as surely as printing it does. So it is shown
+     * to a solver, and withheld from a player who still has a puzzle in front
+     * of them. They get it the moment they solve it. */
+    if (wasSolved) {
+      var meaning = document.createElement('div');
+      meaning.textContent = puzzle.meaning;
+      box.appendChild(meaning);
 
-    var ex = document.createElement('div');
-    ex.style.marginTop = '6px';
-    ex.style.fontStyle = 'italic';
-    ex.textContent = '\u201c' + puzzle.example + '\u201d';
-    box.appendChild(ex);
+      var ex = document.createElement('div');
+      ex.style.marginTop = '6px';
+      ex.style.fontStyle = 'italic';
+      ex.textContent = '\u201c' + puzzle.example + '\u201d';
+      box.appendChild(ex);
 
-    var syn = document.createElement('div');
-    syn.style.marginTop = '6px';
-    syn.textContent = 'Also means: ' + puzzle.synonym;
-    box.appendChild(syn);
+      var syn = document.createElement('div');
+      syn.style.marginTop = '6px';
+      syn.textContent = 'Also means: ' + puzzle.synonym;
+      box.appendChild(syn);
+    }
 
     // score line
     var scoreRow = document.createElement('div');
@@ -344,28 +368,39 @@
     });
     box.appendChild(scoreRow);
 
-    // all the clues, so the reasoning is on the page
+    /* THE CLUE RECAP STOPS AT WHAT THE PLAYER ACTUALLY SAW.
+     *
+     * This used to print ALL of a puzzle's clues, marking the ones the player
+     * never unlocked as "is-unseen". On a solve that is a nice recap. On a
+     * FAILURE it is a giveaway, because the locked clues are the specific ones
+     * - "It has 6 letters and begins with H" - and a player who has just failed
+     * could read the answer straight off them and replay for a perfect score.
+     *
+     * The recap now shows the clues that were on screen during the round. Extra
+     * clues the player never paid for are not echoed back to them.
+     */
+    var seenCount = Math.min(cluesShown, puzzle.clues.length);
     var clueHead = document.createElement('div');
     clueHead.style.marginTop = '10px';
     clueHead.style.fontWeight = '700';
-    clueHead.textContent = 'The clues you had';
+    clueHead.textContent = wasSolved
+      ? 'The clues you had'
+      : 'The clues you saw (' + seenCount + ' of ' + puzzle.clues.length + ')';
     box.appendChild(clueHead);
-    // The clues the player actually SAW, then - if they stopped early - the
-    // last one they unlocked, called out, because that is usually the clue that
-    // turned the puzzle. Showing all clues unmarked would be a wall of text.
-    var decidedIndex = Math.min(cluesShown, puzzle.clues.length) - 1;
-    puzzle.clues.forEach(function (c, i) {
+
+    // The last clue the player had is usually the one that turned the puzzle,
+    // so it gets called out on a solve.
+    var decidedIndex = seenCount - 1;
+    puzzle.clues.slice(0, seenCount).forEach(function (c, i) {
       var row = document.createElement('div');
       row.className = 'pl-clue-recap';
-      var seen = i < cluesShown;
-      if (!seen) row.classList.add('is-unseen');
       var n = document.createElement('b');
       n.textContent = String(i + 1);
       row.appendChild(n);
       var t = document.createElement('span');
       t.textContent = c;
       row.appendChild(t);
-      if (seen && i === decidedIndex && wasSolved && cluesShown > 1) {
+      if (i === decidedIndex && wasSolved && cluesShown > 1) {
         var tag = document.createElement('em');
         tag.className = 'dt-decisive';
         tag.textContent = 'decided it';
@@ -373,6 +408,17 @@
       }
       box.appendChild(row);
     });
+
+    // Be honest about the rest rather than pretending the puzzle had no more to
+    // give, without wording any of them.
+    if (!wasSolved && puzzle.clues.length > seenCount) {
+      var more = document.createElement('div');
+      more.style.marginTop = '6px';
+      more.style.opacity = '0.75';
+      more.textContent = (puzzle.clues.length - seenCount)
+        + ' more clue(s) were still locked.';
+      box.appendChild(more);
+    }
 
     // ---- 4. The player's own path. Wrong guesses are the interesting part of
     // a deduction story and they were previously thrown away. Shown only when
@@ -435,7 +481,18 @@
       });
     }
     if (LEVEL_MODE) {
-      addBtn(ctl, 'Replay', canAdvance ? '' : 'primary', function () {
+      /* AFTER A FAILURE THE ONE THING OFFERED IS "TRY AGAIN", AND IT IS THE
+       * PRIMARY BUTTON.
+       *
+       * It reloads the level with the same puzzle, all attempts restored, and
+       * the clue list back to its opening count - so the player gets another
+       * honest go rather than a scroll past an answer they were never shown.
+       * It says "Try again" rather than "Replay" because that is the sentence
+       * a person wants to read after losing, and because "Replay" implies
+       * watching something back rather than attempting it properly.
+       */
+      var retryLabel = (!wasSolved && !canAdvance) ? 'Try again' : 'Replay';
+      addBtn(ctl, retryLabel, canAdvance ? '' : 'primary', function () {
         cancelAdvance();
         location.reload();
       });
