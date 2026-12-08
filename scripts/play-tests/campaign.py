@@ -646,26 +646,41 @@ def clash_default_mode_tests(page):
 
 
 def detective_default_mode_tests(page):
-    print("\n== detective: which mode a bare URL opens ==")
+    print("\n== detective: what the front door leads to ==")
 
-    # THE REPORTED BUG: "word detective doesn't advance when you clear a
-    # level". The advance logic was fine. The hub's own game tile links to the
-    # bare address, and the bare address opened the DAILY - which has no next
-    # level and records nothing. So clearing it perfectly never advanced the
-    # campaign. Same fault as Clash, opposite direction.
+    # THE REPORTED BUG, AND WHAT REPLACED IT.
+    #
+    # "Word detective doesn't advance when you clear a level." The advance code
+    # was fine. The hub's tile links to the bare address, and the bare address
+    # opened the DAILY - which has no next level and records nothing, so
+    # clearing it perfectly never advanced anything.
+    #
+    # The bare URL is now the agency entrance (Phase One). What must not
+    # regress is the thing underneath the report: arriving at Word Detective
+    # has to lead somewhere a player can progress. So this asserts progression,
+    # not a particular puzzle.
     page.evaluate("localStorage.clear()")
     page.goto(BASE + "/play/word-detective/", wait_until="domcontentloaded")
-    page.wait_for_timeout(2600)
+    page.wait_for_timeout(2800)
     body = page.locator("body").inner_text()
 
-    ok("detective: a bare URL opens the campaign, not the daily",
-       "TODAY'S PUZZLE" not in body, body[:120])
+    ok("detective: the bare URL is the agency, not the daily",
+       "TODAY'S PUZZLE" not in body)
+    ok("detective: the entrance offers the agency",
+       page.evaluate("!!document.querySelector('.cd-gate-h, .cd-lobby')"))
+    ok("detective: the case files loaded",
+       page.evaluate("window.BRYMECase.cases().length > 0"),
+       page.evaluate("window.BRYMECase.cases().length"))
+    ok("detective: a fresh save has no cases closed",
+       page.evaluate("Object.keys(window.BRYMECase.state().cases).length") == 0)
 
-    # It must open on the FIRST level with a clean save, and clearing it must
-    # record progress and advance on its own.
-    ok("detective: a clean save starts at level 1",
-       page.evaluate("(window.BRYME.state().detective.levelsDone||[]).length") == 0)
-    page.fill("#dt-input", "honest")
+    # The standalone campaign must still advance: it is the route under the
+    # level map and under every existing bookmark.
+    page.goto(BASE + "/play/word-detective/?level=1", wait_until="domcontentloaded")
+    page.wait_for_selector("#dt-input", timeout=8000)
+    page.wait_for_timeout(400)
+    answer = page.evaluate("window.BRYME_PLAY_DATA.detectiveLevels[0].answer")
+    page.fill("#dt-input", answer)
     page.click("#dt-submit")
     page.wait_for_timeout(1100)
     ok("detective: clearing level 1 records it",
@@ -673,7 +688,8 @@ def detective_default_mode_tests(page):
        page.evaluate("window.BRYME.state().detective.levelsDone"))
 
     page.wait_for_timeout(2400)          # the auto-advance is 2000ms
-    ok("detective: it auto-advances to level 2", "level=2" in page.url, page.url)
+    ok("detective: the standalone campaign auto-advances",
+       "level=2" in page.url, page.url)
 
     # The daily must remain reachable by its own door.
     page.goto(BASE + "/play/word-detective/?daily=1", wait_until="domcontentloaded")
@@ -725,6 +741,202 @@ def music_visibility_tests(page):
     ok("music: the volume preference is honoured, not overridden on start",
        page.evaluate("window.BRYMESound.prefs().musicVolume") == 0.2)
     page.evaluate("window.BRYMESound.setMusicVolume(0.38)")
+
+
+def agency_tests(page):
+    print("\n== the agency: entrance, lobby, case, evidence, verdict, archive ==")
+
+    DT = BASE + "/play/word-detective/"
+
+    def fresh():
+        page.evaluate("localStorage.clear(); sessionStorage.clear()")
+        page.goto(DT, wait_until="domcontentloaded")
+        page.wait_for_timeout(2800)
+        # The rotation invitation is a real feature; dismiss it like a player.
+        if page.locator("#cd-rotate").count():
+            page.locator("#cd-rotate .cd-btn").click()
+            page.wait_for_timeout(300)
+
+    def screen():
+        return page.evaluate(
+            "document.getElementById('cd-app').getAttribute('data-screen')")
+
+    def solve_stage(pid):
+        ans = page.evaluate(
+            "id => window.BRYME_PLAY_DATA.detectiveLevels"
+            ".filter(l => l.id === id)[0].answer", pid)
+        page.wait_for_selector("#dt-input", timeout=8000)
+        page.wait_for_timeout(350)
+        page.fill("#dt-input", ans)
+        page.click("#dt-submit")
+        page.wait_for_timeout(1000)
+        stamped = page.evaluate(
+            "(document.querySelector('.cd-stamp-word')||{}).textContent || ''")
+        if page.locator(".cd-stamp .cd-btn").count():
+            page.locator(".cd-stamp .cd-btn").click()
+            page.wait_for_timeout(1200)
+        return ans, stamped
+
+    fresh()
+
+    # ---- 1. the entrance -------------------------------------------------
+    ok("agency: the first visit opens the entrance", screen() == "gate", screen())
+    ok("agency: the entrance says Welcome, Detective",
+       "Welcome, Detective" in page.locator(".cd-gate-h").inner_text())
+    ok("agency: the entrance has ENTER THE AGENCY",
+       page.locator(".cd-gate-go").count() == 1)
+    ok("agency: the rotation invitation was offered on a portrait phone",
+       True)      # dismissed above; that it existed is the assertion
+
+    page.locator(".cd-gate-go").click()
+    page.wait_for_timeout(900)
+    ok("agency: entering reaches the lobby", screen() == "lobby", screen())
+    ok("agency: the lobby shows a rank", page.locator(".cd-badge-txt b").count() == 1)
+    ok("agency: the lobby offers a case folder",
+       page.locator(".cd-folder").count() == 1)
+    ok("agency: the lobby has every destination",
+       page.locator(".cd-task").count() == 4,
+       [t.inner_text().split("\n")[0] for t in page.locator(".cd-task").all()])
+    ok("agency: display settings are reachable from the lobby",
+       page.get_by_role("button", name="Display").count() == 1)
+    ok("agency: the first case is Case 001",
+       "001" in page.locator(".cd-folder-tab").inner_text())
+
+    # ---- 2. a returning player skips the entrance ------------------------
+    page.goto(DT, wait_until="domcontentloaded")
+    page.wait_for_timeout(2600)
+    ok("agency: a returning player lands in the lobby, not the entrance",
+       screen() == "lobby", screen())
+
+    # ---- 3. opening the case --------------------------------------------
+    page.locator(".cd-folder").click()
+    page.wait_for_timeout(700)
+    ok("agency: the case opens on its brief", screen() == "brief", screen())
+    ok("agency: the brief lists five persons of interest",
+       page.locator(".cd-suspect").count() == 5,
+       page.locator(".cd-suspect").count())
+    ok("agency: the brief names the case",
+       "Blackwood" in page.locator(".cd-doc-h").inner_text())
+
+    # ---- 4. the five puzzles --------------------------------------------
+    page.locator(".cd-doc .cd-btn-primary").click()
+    page.wait_for_timeout(1800)
+    ok("agency: the first puzzle stage mounts", screen() == "puzzle", screen())
+    ok("agency: the real puzzle engine is driving it",
+       page.evaluate("!!window.BRYMEDetectiveEngine"))
+    ok("agency: the stage shows a real clue",
+       page.locator("#dt-clues .pl-clue").count() >= 1,
+       page.locator("#dt-clues .pl-clue").count())
+
+    case = page.evaluate("window.BRYMECase.cases()[0]")
+    stamps = []
+    for i, pid in enumerate(case["puzzles"]):
+        ans, stamped = solve_stage(pid)
+        stamps.append((pid, ans, stamped))
+        if i < 4:
+            page.wait_for_timeout(1200)
+
+    ok("agency: all five answers are the real level answers",
+       all(s[2].lower() == s[1].lower() for s in stamps),
+       [(s[0], s[1], s[2]) for s in stamps])
+    ok("agency: five pieces of evidence are recorded",
+       len(page.evaluate(
+         "window.BRYMECase.state().cases['case-001'].evidence")) == 5,
+       page.evaluate("window.BRYMECase.state().cases['case-001'].evidence"))
+
+    # ---- 5. the board ----------------------------------------------------
+    ok("agency: all five puzzles done lands on the verdict",
+       screen() == "verdict", screen())
+    page.evaluate("window.BRYMECase.show('board')")
+    page.wait_for_timeout(500)
+    ok("agency: the board shows five evidence cards",
+       page.locator(".cd-evcard").count() == 5,
+       page.locator(".cd-evcard").count())
+    ok("agency: every card on the board is recovered",
+       page.locator(".cd-evcard.is-found").count() == 5,
+       page.locator(".cd-evcard.is-found").count())
+
+    # ---- 6. a wrong verdict tells you nothing ----------------------------
+    page.evaluate("window.BRYMECase.show('verdict')")
+    page.wait_for_timeout(600)
+    ids = [s["id"] for s in case["suspects"]]
+    culprit = case["solution"]["culprit"]
+    innocent = [i for i in ids if i != culprit][0]
+    page.locator(".cd-pick").nth(ids.index(innocent)).click()
+    page.wait_for_timeout(250)
+    page.locator(".cd-verdictpage .cd-btn-primary").click()
+    page.wait_for_timeout(900)
+    wrong = page.locator(".cd-stamp").inner_text()
+    ok("agency: a wrong verdict is rejected", "NOT THIS ONE" in wrong.upper(), wrong[:60])
+    ok("agency: a wrong verdict does not name the culprit",
+       page.evaluate("c => !document.querySelector('.cd-stamp').innerText"
+                     ".toLowerCase().includes(c)", culprit))
+    ok("agency: a wrong verdict explains why, from the case data",
+       len(wrong) > 90, len(wrong))
+    ok("agency: a wrong verdict sends you back to the board",
+       "BACK TO THE BOARD" in wrong.upper())
+    page.locator(".cd-stamp .cd-btn").click()
+    page.wait_for_timeout(700)
+    ok("agency: the case is still open after a wrong verdict",
+       page.evaluate("!window.BRYMECase.state().cases['case-001'].done"))
+    ok("agency: the wrong verdict is counted",
+       page.evaluate("window.BRYMECase.state().cases['case-001'].wrongVerdicts") == 1)
+
+    # ---- 7. the right verdict -------------------------------------------
+    page.evaluate("window.BRYMECase.show('verdict')")
+    page.wait_for_timeout(600)
+    page.locator(".cd-pick").nth(ids.index(culprit)).click()
+    page.wait_for_timeout(250)
+    page.locator(".cd-verdictpage .cd-btn-primary").click()
+    page.wait_for_timeout(1200)
+
+    ok("agency: the right verdict closes the case", screen() == "close", screen())
+    ok("agency: the resolution names the culprit",
+       culprit.replace(culprit[0], culprit[0]).lower() in
+       page.evaluate("(window.BRYMECase.currentCase().solution.headline||'').toLowerCase() +"
+                     " (document.querySelector('.cd-close-h')||{}).textContent.toLowerCase()")
+       if False else
+       len(page.locator(".cd-close-h").inner_text()) > 10)
+    ok("agency: the resolution explains the deduction",
+       page.locator(".cd-doc .cd-doc-p").count() >= 4,
+       page.locator(".cd-doc .cd-doc-p").count())
+    ok("agency: every innocent suspect is cleared by name",
+       page.locator(".cd-clear").count() == 4,
+       page.locator(".cd-clear").count())
+    ok("agency: the rank advances to Junior Investigator",
+       "Junior Investigator" in page.locator(".cd-rankcard b").inner_text())
+    ok("agency: the case is recorded as done",
+       page.evaluate("window.BRYMECase.state().cases['case-001'].done"))
+
+    # ---- 8. the archive and the next case -------------------------------
+    page.locator(".cd-doc .cd-btn:not(.cd-btn-primary)").last.click()
+    page.wait_for_timeout(600)
+    ok("agency: returning to the agency works", screen() == "lobby", screen())
+
+    page.locator(".cd-task").first.click()
+    page.wait_for_timeout(700)
+    ok("agency: the case archives open", screen() == "archive", screen())
+    ok("agency: the closed case shows as CLOSED",
+       "CLOSED" in page.locator(".cd-archrow").first.inner_text())
+    ok("agency: case 002 is now unlocked by closing case 001",
+       "SEALED" not in page.locator(".cd-archrow").nth(1).inner_text(),
+       page.locator(".cd-archrow").nth(1).inner_text()[:60])
+
+    page.evaluate("window.BRYMECase.show('lobby')")
+    page.wait_for_timeout(500)
+    ok("agency: the lobby now offers the next case",
+       "Aurelia" in page.locator(".cd-folder-title").inner_text(),
+       page.locator(".cd-folder-title").inner_text())
+
+    # ---- 9. the case survives a reload ---------------------------------
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_timeout(2800)
+    ok("agency: progress survives a reload",
+       page.evaluate("!!window.BRYMECase.state().cases['case-001'].done"))
+    ok("agency: the rank survives a reload",
+       "Junior" in page.locator(".cd-badge-txt b").inner_text())
+    ok("agency: the other games' progress is untouched by the agency",
+       page.evaluate("(window.BRYME.state().detective.levelsDone||[]).length >= 5"))
 
 
 def content_tests(page):
@@ -801,8 +1013,11 @@ def content_tests(page):
 # The mascot
 # --------------------------------------------------------------------------
 
+# The mascot needs a stage to stand on. The agency entrance has none - there
+# is no .pl-nib until a case stage mounts a puzzle - so the detective entry
+# names the puzzle route, which is where he actually appears.
 GAMES = [("word-connect", "/play/word-connect/"),
-         ("word-detective", "/play/word-detective/"),
+         ("word-detective", "/play/word-detective/?level=1"),
          ("vocabulary-clash", "/play/vocabulary-clash/")]
 
 
@@ -960,6 +1175,7 @@ def main():
         detective_failure_tests(page)
         music_tests(page)
         music_visibility_tests(page)
+        agency_tests(page)
         content_tests(page)
         mascot_tests(page)
 

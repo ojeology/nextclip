@@ -44,6 +44,37 @@
   var params = new URLSearchParams(location.search);
   var LEVELS = D.detectiveLevels || [];
 
+  /* ---------------------------------------------------------------- CASES --
+   *
+   * The case engine (play-case.js) plays real levels from this same bank, but
+   * it owns the surrounding story: which level comes next, what happens after
+   * a solve, and what the player sees around the puzzle. It announces that by
+   * setting window.BRYMECaseCtx before injecting this script, which it does
+   * once per case stage. Three things below depend on it:
+   *
+   *   - the level is chosen by case stage, not by ?level=N
+   *   - a solve is handed back instead of auto-advancing to ?level=N+1,
+   *     which would navigate away from the case entirely
+   *   - the level map is never drawn (the case has its own progress)
+   */
+  var CASE = window.BRYMECaseCtx || null;
+  var CASE_LEVEL_ID = CASE && CASE.levelId ? CASE.levelId : null;
+
+  /* ONE ENGINE AT A TIME.
+   *
+   * A case stage starts a fresh engine per puzzle, so a retired instance can
+   * still be holding listeners on the previous stage's nodes. The current
+   * instance publishes a token here; any instance that finds itself replaced
+   * refuses to score. A standalone page never replaces itself, so this is a
+   * no-op there.
+   */
+  var ENGINE_TOKEN = {};
+  window.BRYMEDetectiveEngine = ENGINE_TOKEN;
+  function isCurrent() {
+    return !window.BRYMEDetectiveEngine ||
+           window.BRYMEDetectiveEngine === ENGINE_TOKEN;
+  }
+
   /* WHICH MODE A PLAIN URL OPENS - THE THIRD TIME THIS BIT US.
    *
    * This used to be: an explicit ?level=N means campaign, anything else means
@@ -66,7 +97,13 @@
    */
   var levelParam = parseInt(params.get('level'), 10);
   var dailyParam = params.get('daily') === '1';
-  if (!dailyParam && !(levelParam > 0) && LEVELS.length) {
+  if (CASE_LEVEL_ID) {
+    // A case names its level outright. No clamp: case stages are unlocked by
+    // the case's own progression, not by the standalone campaign's position.
+    for (var _k = 0; _k < LEVELS.length; _k++) {
+      if (LEVELS[_k].id === CASE_LEVEL_ID) { levelParam = _k + 1; break; }
+    }
+  } else if (!dailyParam && !(levelParam > 0) && LEVELS.length) {
     var _order0 = LEVELS.map(function (l) { return l.id; });
     levelParam = B.nextLevelPosition('detective', _order0);
   }
@@ -74,7 +111,7 @@
   // Sequential gate: a locked level cannot be opened by URL either. The map
   // hides the link and this refuses the parameter, so "cannot skip" holds no
   // matter how the player tries to get there.
-  if (LEVEL_MODE) {
+  if (LEVEL_MODE && !CASE_LEVEL_ID) {
     var _order = LEVELS.map(function (l) { return l.id; });
     var _furthest = B.nextLevelPosition('detective', _order);
     if (levelParam > _furthest) levelParam = _furthest;
@@ -466,7 +503,8 @@
       }
     }
 
-    var canAdvance = LEVEL_MODE && wasSolved && levelIndex + 1 < LEVELS.length;
+    var canAdvance = LEVEL_MODE && wasSolved && !CASE &&
+                     levelIndex + 1 < LEVELS.length;
     var nextHref = canAdvance
       ? '/play/word-detective/?level=' + (levelIndex + 2)
       : null;
@@ -480,7 +518,7 @@
         location.href = nextHref;
       });
     }
-    if (LEVEL_MODE) {
+    if (LEVEL_MODE && !CASE) {
       /* AFTER A FAILURE THE ONE THING OFFERED IS "TRY AGAIN", AND IT IS THE
        * PRIMARY BUTTON.
        *
@@ -527,7 +565,18 @@
     // seconds looking at a finished result, never at a half-painted one.
     // `wasSolved` - the actual outcome - is what gates it, so a failed attempt
     // sits on its result screen with no timer running.
-    if (LEVEL_MODE) armAdvance(nextHref, wasSolved);
+    /* IN A CASE, THE SOLVE IS HANDED BACK, NOT NAVIGATED PAST.
+     *
+     * The standalone campaign auto-advances to ?level=N+1, which inside the
+     * agency would throw the player out of the case and onto a bare puzzle
+     * page. The case engine decides what a solve means - it stamps the
+     * evidence and moves to the next stage itself. Here we only report.
+     */
+    if (CASE && typeof CASE.solved === 'function' && wasSolved) {
+      CASE.solved(puzzle.id, puzzle.answer);
+    } else if (LEVEL_MODE) {
+      armAdvance(nextHref, wasSolved);
+    }
   }
 
   function addBtn(parent, label, cls, fn) {
@@ -647,6 +696,7 @@
   }
 
   function submit() {
+    if (!isCurrent()) return;          // a retired engine must not score
     if (finished) return;
     var guess = normalise(input.value);
     if (guess.length < 2) { showMsg('Type a word first.'); return; }
@@ -764,6 +814,7 @@
   }
 
   function nextClue() {
+    if (!isCurrent()) return;
     if (cluesShown >= puzzle.clues.length) return;
     cluesShown++;
     persist();

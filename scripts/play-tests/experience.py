@@ -163,8 +163,11 @@ def main():
         # block reported "every level rendered" as a failure on three healthy
         # pages. A test that restates a constant the app already knows is a test
         # that will rot. Read the real length and the assertions stay true.
+        # THE BARE DETECTIVE URL IS NOW THE AGENCY, and the agency has no level
+        # map - it has cases. The map belongs to the standalone puzzle routes,
+        # so this check names one. The other two games are untouched.
         for slug, deck, key in (("word-connect", "levels", "connect"),
-                                ("word-detective", "detectiveLevels", "detective"),
+                                ("word-detective/?level=1", "detectiveLevels", "detective"),
                                 ("vocabulary-clash", "clashLevels", "clash")):
             page.goto(f"{BASE}/play/{slug}/", wait_until="networkidle")
             page.evaluate("localStorage.clear()")

@@ -4,8 +4,12 @@ from playwright.sync_api import sync_playwright
 
 import os
 BASE = os.environ.get("PLAY_BASE", "http://127.0.0.1:8899")
-PAGES = ["/play/", "/play/word-connect/", "/play/word-detective/",
-         "/play/vocabulary-clash/", "/play/daily-challenge/"]
+# The bare /play/word-detective/ is now the AGENCY (an entrance screen with no
+# puzzle input), so the puzzle-specific checks below have to name a puzzle.
+# ?level=1 is the standalone campaign door and is exactly what the hub links to.
+PAGES = ["/play/", "/play/word-connect/", "/play/word-detective/?level=1",
+         "/play/vocabulary-clash/", "/play/daily-challenge/",
+         "/play/word-detective/"]
 
 # Chromium engine covers Android Chrome; the WebKit profiles approximate the
 # iPhone Safari layout constraints (safe areas, 100vh, tap target minimums).
@@ -80,7 +84,7 @@ with sync_playwright() as pw:
             ok(f"{label} {url}: no sub-11.5px text", not tiny, tiny[:3])
 
             # 5. input font-size >= 16px or iOS Safari zooms the page on focus
-            if url == "/play/word-detective/":
+            if url == "/play/word-detective/?level=1":
                 fs = page.evaluate("parseFloat(getComputedStyle(document.getElementById('dt-input')).fontSize)")
                 ok(f"{label}: answer input is 16px+ (no iOS zoom)", fs >= 16, fs)
 

@@ -37,7 +37,8 @@ def cfg() -> dict:
 
 def page(*, title: str, description: str, route: str, body: str,
          scripts: list[str], schema: dict | None = None,
-         h1: str = "", noindex: bool = False) -> str:
+         h1: str = "", noindex: bool = False,
+         styles: list[str] | None = None, body_class: str = "") -> str:
     """The play shell: brand masthead, the game surface, the lane links."""
     # Analytics and the ad loader are injected by later build steps
     # (inject-analytics.py, inject-ads.py) on every indexable, non-stub page.
@@ -116,6 +117,8 @@ def page(*, title: str, description: str, route: str, body: str,
                       + json.dumps(schema, ensure_ascii=False, separators=(",", ":"))
                       .replace("</", "<\\/") + "</script>")
     robots = "noindex,follow" if noindex else "index,follow"
+    _extra_css = "".join(
+        f'<link rel="stylesheet" href="{c}">\n' for c in (styles or []))
 
     return f"""<!doctype html>
 <html lang="en">
@@ -138,10 +141,10 @@ def page(*, title: str, description: str, route: str, body: str,
 <script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/bryme-r3.css">
 <link rel="stylesheet" href="/assets/play.css">
-{BIRO_PRELOAD}
+{_extra_css}{BIRO_PRELOAD}
 {schema_tag}
 </head>
-<body class="pl-body">
+<body class="pl-body{(' ' + body_class) if body_class else ''}">
 <a class="skip-link" href="#main">Skip to content</a>
 {nib_template}
 <div class="pl-wrap">
@@ -350,17 +353,43 @@ def word_connect() -> str:
 
 # --------------------------------------------------------- word detective ---
 def word_detective() -> str:
-    body = """
-<section class="pl-stage" id="pl-detective">
-  <div class="pl-momentum" id="dt-momentum"></div>
-  <div class="pl-bar">
-    <a class="pl-back" href="/play/">← Word Games</a>
-  </div>
-  <h1 style="font:800 clamp(22px,5.6vw,30px)/1.05 var(--display,Georgia,serif);margin:0 0 2px;color:var(--ink)">Word Detective</h1>
-  <p class="pl-reason" id="dt-lead">One word, hidden behind up to three clues. You have four
-     attempts. Use fewer clues and fewer guesses and the word is worth more.</p>
-  <div class="pl-tag" id="dt-badge">Today&#39;s puzzle</div>
+    """The Word Detective page: the agency, and the puzzle engine it hosts.
 
+    ONE PAGE, TWO ENGINES.
+
+    The brief asks for an entrance, a lobby, a case, an investigation and an
+    archive - and forbids reloads between stages. Rather than build five routes
+    that would each lose the audio context and the player's place, the whole
+    experience is one document:
+
+      #cd-app        the case engine (play-case.js) draws every agency screen
+      #pl-detective  the existing puzzle engine, mounted inside a case stage
+
+    The puzzle engine keeps its own markup and its own behaviour, so the 250
+    existing levels are played by exactly the code that has always played them.
+    A case stage points it at a level id via window.BRYMECaseCtx.
+
+    The standalone puzzle routes are untouched: ?level=N and ?daily=1 still
+    render the old page below, which is why this function emits two shells and
+    lets the scripts decide.
+    """
+    # ---- the agency shell --------------------------------------------------
+    agency = """
+<div class="cd-app" id="cd-app" tabindex="-1" aria-label="BRYME Word Detective agency"></div>
+
+<!-- The template a case stage clones for each puzzle.
+     It is a <template>, not a live section, precisely so its ids never collide
+     with the ids of the stage the engine is actually driving - two elements
+     with id="dt-clues" made the DOM ambiguous and every query a coin toss. -->
+<template id="cd-stage-template">
+<section class="pl-stage cd-stage" id="pl-detective" hidden>
+  <div class="pl-momentum" id="dt-momentum"></div>
+  <h1 class="cd-sr-only">Word Detective puzzle</h1>
+  <!-- The tier badge, and the lead line under it. Both are written by the
+       engine (render()) and both are real information: the tier is what decides
+       whether the player opens with three clues or two. -->
+  <p class="pl-reason" id="dt-lead">One word, hidden behind up to three clues.</p>
+  <div class="pl-tag" id="dt-badge">Today&#39;s puzzle</div>
   <div id="dt-body">
     <div class="pl-clues" id="dt-clues"></div>
     <div class="pl-attempts" id="dt-attempts" aria-label="Attempts remaining"></div>
@@ -381,27 +410,31 @@ def word_detective() -> str:
 
     <p class="pl-note" id="dt-msg" role="status" aria-live="polite" style="min-height:20px"></p>
   </div>
-
-  <div class="pl-map" id="pl-map"></div>
 </section>
+</template>
 """
+
     schema = {
         "@context": "https://schema.org",
         "@type": "VideoGame",
         "name": "BRYME Word Detective",
         "url": ORIGIN + "/play/word-detective/",
-        "description": "A daily word-guessing puzzle. Three clues, four attempts, one hidden English word.",
-        "genre": ["Word game", "Puzzle", "Educational"],
+        "description": "Solve five word puzzles to uncover five pieces of evidence, then name the culprit. An original detective mystery game.",
+        "genre": ["Word game", "Puzzle", "Mystery", "Educational"],
         "gamePlatform": "Web browser",
         "playMode": "SinglePlayer",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
     }
     return page(
-        title="Word Detective — a daily word puzzle | BRYME Word Games",
-        description="Guess the hidden word from up to three clues. Fewer clues means a higher score. A fresh English word puzzle every day, free.",
+        title="Word Detective \u2014 the detective agency | BRYME Word Games",
+        description="Enter the agency. Solve five word puzzles to uncover the evidence, then name the culprit in a case built to be reasoned out. Free, and a fresh case to crack.",
         route="/play/word-detective/",
-        body=body,
-        scripts=["/assets/play-detective.js", "/assets/play-map.js"],
+        body=agency,
+        # play-map.js is NOT listed: the boot script injects it, in the one branch
+        # that has a level map to mount into. See play-case-boot.js.
+        scripts=["/assets/play-case.js", "/assets/play-case-boot.js"],
+        styles=["/assets/play-case.css"],
+        body_class="cd-body",
         schema=schema,
     )
 
@@ -604,7 +637,8 @@ def emit_data() -> None:
                     ("connect-daily.json", "connectDaily"),
                     ("clash-daily.json", "clashDaily"),  # -> detail file
                     ("clash-bank.json", "clashBank"),
-                    ("clash-levels.json", "clashLevels")):
+                    ("clash-levels.json", "clashLevels"),
+                    ("cases.json", "cases")):
         payload[key] = json.loads((cdir / fn).read_text())
 
     # Ship only the definitions a player can actually reach. definitions.json
@@ -720,6 +754,9 @@ def emit_data() -> None:
         # page, so it travels with the other deferred data instead of being
         # paid for by every visitor to the play hub.
         "clashBank": payload.get("clashBank", []),
+        # The case campaigns. Only the agency page needs them, so they travel
+        # with the other deferred data rather than in every visitor's payload.
+        "cases": payload.get("cases", {"cases": []}),
     }
     detail.write_text(
         "/* BRYME Play detail data. Generated - do not edit.\n"
@@ -764,7 +801,10 @@ def stage_assets() -> None:
              "play-sound.js", "play-music.js", "play-feel.js", "play-soundui.js",
              "play-momentum.js", "play-nib.js",
              "play-definitions.js", "play-definitions-data.js",
-             "play-defpanel.js", "play-profile.js"]
+             "play-defpanel.js", "play-profile.js",
+             # the Word Detective agency: the case engine, its stylesheet, and
+             # the mode switch that decides agency vs standalone puzzle.
+             "play-case.js", "play-case.css", "play-case-boot.js"]
     dest = PUB / "assets"
     dest.mkdir(parents=True, exist_ok=True)
     for n in names:

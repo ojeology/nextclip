@@ -20,3 +20,7 @@ python3 scripts/play-tests/gameplay.py
 python3 scripts/play-tests/mobile.py
 python3 scripts/play-tests/experience.py
 python3 scripts/play-tests/campaign.py
+# The rotation preference is a promise to the player: dismissible, and always
+# reopenable. It is tested separately because it is about a persisted
+# preference, not about solving a case.
+python3 scripts/play-tests/rotation.py

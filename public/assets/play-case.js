@@ -1,0 +1,1191 @@
+/* BRYME Word Detective — the case engine.
+ *
+ * WHAT THIS IS
+ *
+ * The agency: an entrance, a lobby, a case, five puzzles that each yield a piece
+ * of evidence, an investigation board, a verdict, an explanation, and an
+ * archive. It is ONE page and a state machine, not five routes, for three
+ * reasons that all matter:
+ *
+ *   1. No reloads between stages. The brief requires it, and a reload would
+ *      also restart the audio context and the music.
+ *   2. No new URLs to route, index, or break.
+ *   3. The mascot, the score and the player's place survive every transition.
+ *
+ * WHAT IT IS NOT
+ *
+ * It does not reimplement the word puzzle. Each case stage hands off to the
+ * real Word Detective engine (play-detective.js), which mounts a real level
+ * from the existing 250. This file only says which level, watches for the
+ * solve, and takes the answer as evidence. That is why no puzzle content is
+ * duplicated and why the content guarantees in check-play still cover what a
+ * case makes the player solve.
+ *
+ * STORAGE
+ *
+ * Case progress lives in its own key, `bryme.case.v1`, with its own defensive
+ * sanitiser. It reads `bryme.play.v1` for the level-completion record but
+ * never writes to it, so the other two games' progression and every existing
+ * save are untouched. Ranks are derived, never stored, never sold.
+ */
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------- constants -- */
+
+  var KEY = 'bryme.case.v1';
+  var SEEN_INTRO = 'bryme.case.intro.v1';
+  var LANDSCAPE_NOOK = 'bryme.case.landscape.dismissed';
+
+  // The five ranks the brief asks for, plus the entry rank. Thresholds are
+  // cases closed, because a detective is made of closed cases.
+  var RANKS = [
+    { at: 0, name: 'Rookie Detective', note: 'Badge issued. Desk assigned.' },
+    { at: 1, name: 'Junior Investigator', note: 'One case closed on your own.' },
+    { at: 3, name: 'Senior Detective', note: 'The city starts asking for you by name.' },
+    { at: 6, name: 'Master Investigator', note: 'Nothing in this office surprises you now.' },
+    { at: 10, name: 'Chief Detective', note: 'You run the floor.' },
+    { at: 15, name: 'Legendary Detective', note: 'They tell stories about your cases.' },
+  ];
+
+  /* --------------------------------------------------------------- storage -- */
+
+  function blank() {
+    return {
+      v: 1,
+      cases: {},        // caseId -> { done, stage, evidence:[], wrongVerdicts, started, finished, firstTry }
+      active: null,     // caseId currently open
+      lastSeen: 0,
+    };
+  }
+
+  function load() {
+    var out = blank();
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return out;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return out;
+
+      if (d.cases && typeof d.cases === 'object') {
+        Object.keys(d.cases).slice(0, 200).forEach(function (cid) {
+          if (!/^case-\d{3}$/.test(cid)) return;
+          var c = d.cases[cid] || {};
+          var rec = {
+            done: !!c.done,
+            stage: Math.max(0, Math.min(6, Number(c.stage) || 0)),
+            evidence: [],
+            wrongVerdicts: Math.max(0, Math.min(99, Number(c.wrongVerdicts) || 0)),
+            started: Number(c.started) || 0,
+            finished: Number(c.finished) || 0,
+            firstTry: !!c.firstTry,
+          };
+          if (Array.isArray(c.evidence)) {
+            rec.evidence = c.evidence.filter(function (x) {
+              return typeof x === 'string' && /^d\d{3}$/.test(x);
+            }).slice(0, 5);
+          }
+          // A case cannot be finished with holes in its evidence. If a save is
+          // corrupt in that direction, keep the completion but drop the lie.
+          if (rec.done) rec.stage = 6;
+          out.cases[cid] = rec;
+        });
+      }
+      if (typeof d.active === 'string' && /^case-\d{3}$/.test(d.active)) {
+        out.active = d.active;
+      }
+      out.lastSeen = Number(d.lastSeen) || 0;
+    } catch (e) { /* a broken save is a blank save, never a crash */ }
+    return out;
+  }
+
+  function save(st) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------------ data -- */
+
+  var DATA = null;      // window.BRYME_PLAY_DETAILS.cases, set by the builder
+  var LEVELS = {};      // id -> level, from the same payload
+  var state = blank();
+
+  function cases() {
+    if (Array.isArray(DATA)) return DATA;
+    var g = window.BRYME_CASES;
+    if (g && Array.isArray(g.cases)) return g.cases;
+    var D = window.BRYME_PLAY_DETAILS || {};
+    if (D.cases && Array.isArray(D.cases.cases)) return D.cases.cases;
+    return [];
+  }
+
+  function caseById(id) {
+    return cases().filter(function (c) { return c.id === id; })[0] || null;
+  }
+
+  function levelFor(id) {
+    if (LEVELS[id]) return LEVELS[id];
+    var D = window.BRYME_PLAY_DATA || {};
+    var list = D.detectiveLevels || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) { LEVELS[id] = list[i]; return list[i]; }
+    }
+    return null;
+  }
+
+  /* --------------------------------------------------------------- unlocks -- */
+
+  function record(cid) {
+    if (!state.cases[cid]) {
+      state.cases[cid] = { done: false, stage: 0, evidence: [],
+                           wrongVerdicts: 0, started: 0, finished: 0, firstTry: false };
+    }
+    return state.cases[cid];
+  }
+
+  function unlocked(c) {
+    if (!c) return false;
+    if (!c.requires) return true;
+    var req = state.cases[c.requires];
+    return !!(req && req.done);
+  }
+
+  /* The next case the player should be offered: the first in order that is
+   * unlocked and unfinished. If everything is done, the last case, so the
+   * button still leads somewhere sensible. */
+  function nextCase() {
+    var list = cases();
+    for (var i = 0; i < list.length; i++) {
+      if (unlocked(list[i]) && !(state.cases[list[i].id] || {}).done) return list[i];
+    }
+    return list[list.length - 1] || null;
+  }
+
+  function closedCount() {
+    return Object.keys(state.cases).filter(function (k) {
+      return state.cases[k].done;
+    }).length;
+  }
+
+  function rank() {
+    var n = closedCount();
+    var r = RANKS[0];
+    for (var i = 0; i < RANKS.length; i++) if (n >= RANKS[i].at) r = RANKS[i];
+    return r;
+  }
+
+  function nextRank() {
+    var n = closedCount();
+    for (var i = 0; i < RANKS.length; i++) {
+      if (n < RANKS[i].at) return { rank: RANKS[i], need: RANKS[i].at - n };
+    }
+    return null;
+  }
+
+  /* ------------------------------------------------------------------ view -- */
+
+  var root = null;
+  var screen = 'gate';          // gate | lobby | brief | puzzle | board | verdict | close | archive
+  var current = null;           // the case object being played
+  var stage = 0;                // 0..4 puzzles, 5 verdict, 6 case closed
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+
+  function sfx(name, arg) {
+    if (window.BRYMESound) { try { window.BRYMESound.play(name, arg); } catch (e) {} }
+  }
+
+  function track(name, params) {
+    if (window.BRYME && typeof window.BRYME.track === 'function') {
+      try { window.BRYME.track(name, params || {}); } catch (e) {}
+    }
+  }
+
+  // Every screen rebuild clears root, which is also what guarantees no stale
+  // listener survives a transition: handlers are attached to nodes that are
+  // thrown away with the screen.
+  function show(which) {
+    screen = which;
+    root.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    var built = null;
+    if (which === 'gate') built = buildGate();
+    else if (which === 'lobby') built = buildLobby();
+    else if (which === 'brief') built = buildBrief();
+    else if (which === 'puzzle') built = buildPuzzle();
+    else if (which === 'board') built = buildBoard();
+    else if (which === 'verdict') built = buildVerdict();
+    else if (which === 'close') built = buildClose();
+    else if (which === 'archive') built = buildArchive();
+    if (built) frag.appendChild(built);
+    root.appendChild(frag);
+    root.setAttribute('data-screen', which);
+    // The play surface is any screen that is part of a case. The CSS uses this
+    // to keep advertising furniture off the puzzle and the verdict.
+    var playing = which === 'puzzle' || which === 'board' ||
+                  which === 'verdict' || which === 'brief';
+    document.body.classList.toggle('is-playing', playing);
+    if (which === 'puzzle') attachPuzzle();
+    // A screen change is a navigation as far as a screen reader is concerned.
+    try { root.focus({ preventScroll: true }); } catch (e) {}
+    if (window.BRYMENib && which === 'puzzle') window.BRYMENib.think();
+  }
+
+  /* ------------------------------------------------------------------ gate -- */
+
+  function alreadyEntered() {
+    try { return window.sessionStorage.getItem(SEEN_INTRO) === '1'; }
+    catch (e) { return false; }
+  }
+
+  function markEntered() {
+    try { window.sessionStorage.setItem(SEEN_INTRO, '1'); } catch (e) {}
+  }
+
+  function buildGate() {
+    var wrap = el('div', 'cd-gate');
+
+    // The room. Built from CSS gradients and one inline SVG so it costs no
+    // image bytes - the whole detective identity is type, light and geometry.
+    var room = el('div', 'cd-room');
+    room.setAttribute('aria-hidden', 'true');
+    room.innerHTML =
+      '<div class="cd-room-glow"></div>' +
+      '<div class="cd-room-lamp"><i></i></div>' +
+      '<svg class="cd-room-lines" viewBox="0 0 400 300" preserveAspectRatio="none">' +
+      '<path d="M0 290 L400 250" /><path d="M40 0 L80 300"/><path d="M360 0 L330 300"/>' +
+      '</svg>' +
+      '<div class="cd-room-grain"></div>';
+    wrap.appendChild(room);
+
+    var card = el('div', 'cd-gate-card');
+    var kicker = el('p', 'cd-kicker', 'BRYME WORD DETECTIVE');
+    var h = el('h1', 'cd-gate-h', 'Welcome, Detective.');
+    var p1 = el('p', 'cd-gate-lede',
+      'Every mystery leaves a trail. Every clue has a story. Your job is to discover the truth.');
+    card.appendChild(kicker);
+    card.appendChild(h);
+    card.appendChild(p1);
+
+    var p2 = el('p', 'cd-gate-sub',
+      'Five words unlock each case. What you uncover decides who walks free.');
+    card.appendChild(p2);
+
+    var go = el('button', 'cd-btn cd-btn-primary cd-gate-go', 'ENTER THE AGENCY');
+    go.type = 'button';
+    go.addEventListener('click', function () {
+      markEntered();
+      sfx('ui');
+      // Landscape is OFFERED here and only here - inside the click, which is
+      // the only place a browser will honour a lock request. Every failure is
+      // swallowed: a phone that will not rotate is a phone that plays portrait.
+      offerLandscape();
+      enter();
+      // The invitation follows the entrance, never precedes it. Firing it on
+      // mount meant a portrait visitor's first sight of Word Detective was a
+      // full-screen demand to rotate with the entrance copy hidden behind it.
+      if (!window.BRYMECASE_STANDALONE) maybeInviteLandscape();
+    });
+    card.appendChild(go);
+
+    if (alreadyEntered()) {
+      var skip = el('button', 'cd-text-btn', 'Skip the introduction');
+      skip.type = 'button';
+      skip.addEventListener('click', function () {
+        enter();
+        if (!window.BRYMECASE_STANDALONE) maybeInviteLandscape();
+      });
+      card.appendChild(skip);
+    }
+
+    wrap.appendChild(card);
+    return wrap;
+  }
+
+  function offerLandscape() {
+    // Screen orientation lock is best-effort and never assumed. Chrome on
+    // Android supports it; iOS Safari has never shipped it. Both paths end in
+    // a working portrait layout, so this function cannot make anything worse.
+    try {
+      var so = window.screen && window.screen.orientation;
+      if (so && typeof so.lock === 'function' && window.innerWidth < window.innerHeight) {
+        var p = so.lock('landscape');
+        if (p && p.catch) p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function enter() {
+    state.active = state.active || (nextCase() && nextCase().id) || null;
+    save(state);
+    track('game_start', { game_name: 'word_detective', mode: 'agency' });
+    show('lobby');
+  }
+
+  /* ----------------------------------------------------------------- lobby -- */
+
+  function buildLobby() {
+    var wrap = el('div', 'cd-lobby');
+
+    // --- header: the badge and the rank -----------------------------------
+    var head = el('header', 'cd-head');
+    var badge = el('div', 'cd-badge');
+    var rk = rank();
+    badge.innerHTML =
+      '<svg viewBox="0 0 40 40" class="cd-badge-mark" aria-hidden="true">' +
+      '<circle cx="17" cy="17" r="10"/><path d="M24 24 L34 34"/></svg>';
+    var bt = el('div', 'cd-badge-txt');
+    bt.appendChild(el('b', null, rk.name));
+    var nr = nextRank();
+    bt.appendChild(el('small', null,
+      nr ? (nr.need === 1 ? 'One more case to ' + nr.rank.name
+                          : nr.need + ' more cases to ' + nr.rank.name)
+         : 'Top rank reached'));
+    badge.appendChild(bt);
+    head.appendChild(badge);
+
+    var closed = el('div', 'cd-tally');
+    closed.appendChild(el('b', null, String(closedCount())));
+    closed.appendChild(el('small', null, closedCount() === 1 ? 'case closed' : 'cases closed'));
+    head.appendChild(closed);
+    wrap.appendChild(head);
+
+    // --- the desk: the next case, given the weight it deserves ------------
+    var nx = nextCase();
+    var desk = el('section', 'cd-desk');
+    if (nx) {
+      var rec = state.cases[nx.id] || null;
+      var started = !!(rec && rec.stage > 0 && !rec.done);
+      var folder = el('button', 'cd-folder');
+      folder.type = 'button';
+      folder.appendChild(el('span', 'cd-folder-tab',
+        'CASE ' + String(nx.number).padStart(3, '0')));
+      folder.appendChild(el('span', 'cd-folder-stamp', started ? 'IN PROGRESS' : 'UNOPENED'));
+      folder.appendChild(el('h2', 'cd-folder-title', nx.title));
+      folder.appendChild(el('p', 'cd-folder-lede', nx.logline));
+      var meta = el('div', 'cd-folder-meta');
+      meta.appendChild(el('span', null, nx.kind.replace('-', ' ')));
+      meta.appendChild(el('span', null, '5 puzzles'));
+      meta.appendChild(el('span', null, nx.difficulty));
+      folder.appendChild(meta);
+      folder.appendChild(el('span', 'cd-folder-cta',
+        started ? 'Resume the case' : 'Open the case'));
+      folder.addEventListener('click', function () {
+        sfx('ui');
+        openCase(nx);
+      });
+      desk.appendChild(folder);
+    }
+
+    // --- the three destinations that are not the next case ----------------
+    var row = el('nav', 'cd-taskbar');
+    row.appendChild(taskBtn('Cases', 'archive', 'The closed cases, and what you found in them', 'archive'));
+    row.appendChild(taskBtn('Board', 'board', 'The evidence wall for this case', 'board'));
+    row.appendChild(taskBtn('Puzzles', null, 'The standalone puzzle archive', 'puzzles'));
+    row.appendChild(taskBtn('Display', null,
+      'Rotation and screen settings', 'display'));
+    desk.appendChild(row);
+    wrap.appendChild(desk);
+
+    return wrap;
+  }
+
+  /* Display settings.
+   *
+   * The rotation invitation is a full-screen veil, and a player who dismissed
+   * it has no way back to it - which was a real trap: the invitation is the
+   * only thing that tells you the game is designed for landscape, and once it
+   * is gone the player never learns that. The dismissal has to remain a
+   * preference, not a decision, so it is reopened here.
+   *
+   * Portrait remains fully playable. This opens a choice, never a gate. */
+  function openDisplay() {
+    var veil = el('div', 'cd-rotate');
+    veil.id = 'cd-display';
+    veil.setAttribute('role', 'dialog');
+    veil.setAttribute('aria-modal', 'true');
+    veil.setAttribute('aria-label', 'Display settings');
+    veil.innerHTML =
+      '<div class="cd-rotate-phone" aria-hidden="true"><i></i></div>' +
+      '<h2>DISPLAY</h2>' +
+      '<p>Word Detective plays in portrait, and reads best sideways. ' +
+      'This is a preference - either way works.</p>';
+
+    var invite = el('button', 'cd-btn', 'Show the rotation prompt again');
+    invite.type = 'button';
+    invite.addEventListener('click', function () {
+      try { window.localStorage.removeItem(LANDSCAPE_NOOK); } catch (e) {}
+      close();
+      sfx('ui');
+      toast('Rotation prompt restored.');
+      maybeInviteLandscape();
+    });
+    veil.appendChild(invite);
+
+    var close2 = el('button', 'cd-btn', 'cd-btn-ghost', 'Keep playing in portrait');
+    close2.type = 'button';
+    close2.addEventListener('click', close);
+    veil.appendChild(close2);
+
+    var restoreFocus = document.activeElement;
+    function close() {
+      veil.parentNode && veil.parentNode.removeChild(veil);
+      if (restoreFocus && restoreFocus.focus) restoreFocus.focus();
+    }
+    document.addEventListener('keydown', onKey);
+    function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); close(); } }
+
+    document.body.appendChild(veil);
+    invite.focus();
+  }
+
+  function taskBtn(label, screenName, hint, kind) {
+    var b = el('button', 'cd-task');
+    b.type = 'button';
+    b.appendChild(el('b', null, label));
+    b.appendChild(el('small', null, hint));
+    b.addEventListener('click', function () {
+      sfx('tap');
+      if (kind === 'puzzles') { location.href = '/play/word-detective/?level=1'; return; }
+      if (kind === 'display') { openDisplay(); return; }
+      if (kind === 'board') {
+        var active = state.active ? caseById(state.active) : null;
+        if (!active) { toast('Open a case first - the board follows the case you are on.'); return; }
+        current = active;
+        show('board');
+        return;
+      }
+      track('archive_opened', { game_name: 'word_detective' });
+      show('archive');
+    });
+    return b;
+  }
+
+  /* ------------------------------------------------------------------ case -- */
+
+  function openCase(c) {
+    current = c;
+    var rec = record(c.id);
+    if (!rec.started) {
+      rec.started = Date.now();
+      track('case_start', { game_name: 'word_detective', case_id: c.id,
+                            difficulty: c.difficulty });
+    }
+    state.active = c.id;
+    save(state);
+    if (rec.stage === 0) show('brief');
+    else if (rec.stage >= 5) { show(rec.done ? 'close' : 'verdict'); }
+    else show('puzzle');
+  }
+
+  function buildBrief() {
+    var c = current;
+    var wrap = el('div', 'cd-page cd-brief');
+    wrap.appendChild(topBar('CASE ' + String(c.number).padStart(3, '0'), 'lobby'));
+
+    var doc = el('article', 'cd-doc');
+    doc.appendChild(el('h1', 'cd-doc-h', c.title));
+    doc.appendChild(el('p', 'cd-doc-log', c.logline));
+    (c.intro || []).forEach(function (p) { doc.appendChild(el('p', 'cd-doc-p', p)); });
+
+    var sg = el('h2', 'cd-sub-h', 'Persons of interest');
+    doc.appendChild(sg);
+    var ul = el('ul', 'cd-suspects');
+    c.suspects.forEach(function (s) {
+      var li = el('li', 'cd-suspect');
+      li.appendChild(el('b', null, s.name));
+      li.appendChild(el('small', null, s.role));
+      li.appendChild(el('p', null, s.profile));
+      ul.appendChild(li);
+    });
+    doc.appendChild(ul);
+
+    var go = el('button', 'cd-btn cd-btn-primary', 'BEGIN THE FIRST PUZZLE');
+    go.type = 'button';
+    go.addEventListener('click', function () { show('puzzle'); });
+
+    /* THE BRIEF IS 1,565 PIXELS TALL AND THE CTA SITS AT 1,449.
+     *
+     * A 390x844 phone therefore meets a case introduction with five long
+     * suspect profiles and no visible way to begin - the button is 600px below
+     * the fold, past the entire cast. A first-time player reads three screens
+     * of text and asks "what do I do next", which is the exact dead end the
+     * acceptance review was looking for.
+     *
+     * The fix keeps the document as the primary read and pins the one action
+     * to the bottom of the viewport. It is sticky rather than fixed so it stays
+     * inside the page flow, never covers the suspect the player is reading
+     * against their will, and collapses to a normal in-flow button in the
+     * landscape layout where there is no room to spare. */
+    var bar = el('div', 'cd-brief-actions');
+    bar.appendChild(el('span', 'cd-brief-hint', 'Read the file, then open evidence 1 of 5'));
+    bar.appendChild(go);
+    doc.appendChild(bar);
+    wrap.appendChild(doc);
+    return wrap;
+  }
+
+  function topBar(label, backTo) {
+    var bar = el('div', 'cd-top');
+    var b = el('button', 'cd-back', '\u2190 Agency');
+    b.type = 'button';
+    b.addEventListener('click', function () { sfx('tap'); show(backTo || 'lobby'); });
+    bar.appendChild(b);
+    bar.appendChild(el('span', 'cd-top-label', label));
+    return bar;
+  }
+
+  /* ---------------------------------------------------------------- puzzle -- */
+
+  function buildPuzzle() {
+    var c = current;
+    var rec = record(c.id);
+    var idx = Math.max(0, Math.min(4, rec.stage));
+    var pid = c.puzzles[idx];
+    var lv = levelFor(pid);
+    var wrap = el('div', 'cd-page cd-puzzlepage');
+
+    // progress: five marks, filled for evidence already in hand
+    var prog = el('div', 'cd-progress');
+    for (var i = 0; i < 5; i++) {
+      var m = el('i', 'cd-progress-dot');
+      if (i < idx) m.className += ' is-done';
+      if (i === idx) m.className += ' is-now';
+      prog.appendChild(m);
+    }
+    wrap.appendChild(prog);
+    wrap.appendChild(el('p', 'cd-puzzle-kicker',
+      'EVIDENCE ' + (idx + 1) + ' OF 5 \u00b7 ' + c.title));
+
+    // The file card that frames the puzzle as a document being opened.
+    var file = el('div', 'cd-file');
+    file.appendChild(el('span', 'cd-file-tab', 'CASE FILE ' + c.id.replace('case-', '')));
+    file.appendChild(el('h2', 'cd-file-h',
+      (c.evidence[pid] && c.evidence[pid].label) || 'A new lead'));
+    file.appendChild(el('p', 'cd-file-p',
+      'Solve the word behind the clues. Whatever it is, it goes on the board.'));
+    wrap.appendChild(file);
+
+    // The real engine mounts here, by moving the existing #pl-detective
+    // section into this slot. It is MOVED, not rebuilt: play-detective.js
+    // resolved its DOM nodes once at load time, so a fresh copy would be a
+    // fresh set of element references the engine knows nothing about.
+    var host = el('div', 'cd-stage-host');
+    host.id = 'cd-puzzle-host';
+    host.setAttribute('data-case-stage', String(idx));
+    host.setAttribute('data-level-id', pid);
+    wrap.appendChild(host);
+
+    // The evidence already recovered, so the player can see the case filling.
+    var bench = el('div', 'cd-bench');
+    bench.appendChild(el('span', 'cd-bench-label', 'ON THE BOARD'));
+    if (!rec.evidence.length) {
+      bench.appendChild(el('span', 'cd-bench-empty', 'Nothing yet.'));
+    } else {
+      rec.evidence.forEach(function (eid) {
+        var ev = c.evidence[eid];
+        var chip = el('button', 'cd-chip cd-chip-ev');
+        chip.type = 'button';
+        chip.appendChild(el('b', null, (ev && ev.label) || eid));
+        chip.addEventListener('click', function () { show('board'); });
+        bench.appendChild(chip);
+      });
+    }
+    wrap.appendChild(bench);
+
+    if (!lv) {
+      // A missing level must not dead-end the case. Say so plainly and offer
+      // the only honest options.
+      wrap.appendChild(el('p', 'cd-warn',
+        'This puzzle could not be loaded. The case is saved where you left it.'));
+      var back = el('button', 'cd-btn', 'Back to the agency');
+      back.type = 'button';
+      back.addEventListener('click', function () { show('lobby'); });
+      wrap.appendChild(back);
+      return wrap;
+    }
+
+    return wrap;
+  }
+
+  /* Called by the puzzle engine when the mounted level is solved. The engine
+   * passes the level id and its answer; this turns the answer into evidence. */
+  function onStageSolved(levelId, answer) {
+    var c = current;
+    if (!c) return;
+    var rec = record(c.id);
+    var idx = rec.stage;
+    if (idx < 0 || idx > 4) return;
+    if (c.puzzles[idx] !== levelId) return;      // not this stage; ignore
+
+    if (rec.evidence.indexOf(levelId) === -1) rec.evidence.push(levelId);
+    rec.stage = idx + 1;
+    if (rec.stage > 5) rec.stage = 5;
+    save(state);
+
+    track('evidence_discovered', {
+      game_name: 'word_detective', case_id: c.id, level_number: idx + 1,
+      evidence: levelId,
+    });
+
+    var ev = c.evidence[levelId];
+    stampEvidence(ev, answer, function () {
+      if (rec.stage >= 5) {
+        track('investigation_started', { game_name: 'word_detective', case_id: c.id });
+        show('verdict');
+      } else {
+        show('puzzle');
+      }
+    });
+  }
+
+  /* The discovery moment: a file is stamped, the word is revealed. This is the
+   * beat the whole game is built around, so it gets a beat of its own rather
+   * than a toast. */
+  function stampEvidence(ev, answer, done) {
+    var veil = el('div', 'cd-veil');
+    var card = el('div', 'cd-stamp');
+    card.appendChild(el('span', 'cd-stamp-k', 'EVIDENCE RECOVERED'));
+    card.appendChild(el('b', 'cd-stamp-word', (answer || '').toUpperCase()));
+    if (ev) {
+      card.appendChild(el('span', 'cd-stamp-label', ev.label));
+      card.appendChild(el('p', 'cd-stamp-detail', ev.detail));
+    }
+    var go = el('button', 'cd-btn cd-btn-primary', 'Add to the board');
+    go.type = 'button';
+    go.addEventListener('click', function () {
+      if (veil.parentNode) veil.parentNode.removeChild(veil);
+      done();
+    });
+    card.appendChild(go);
+    veil.appendChild(card);
+    document.body.appendChild(veil);
+    sfx('bonus');
+    if (window.BRYMENib) window.BRYMENib.cheer('bonus');
+    if (window.BRYMEFeel) { try { window.BRYMEFeel.celebrate(card); } catch (e) {} }
+    window.setTimeout(function () { if (go) go.focus(); }, 30);
+  }
+
+  /* ---------------------------------------------------------------- puzzle -- */
+  /* Hand the engine a level and let it run.
+   *
+   * The engine checks this context once, at load, to choose its mode. It reads
+   * it again at solve time to decide whether to auto-advance or report back.
+   * Both are the same object, so it is set once here and replaced - never
+   * mutated - when the case moves on. */
+  function attachPuzzle() {
+    var c = current;
+    if (!c) return;
+    var rec = record(c.id);
+    var idx = Math.max(0, Math.min(4, rec.stage));
+    var pid = c.puzzles[idx];
+    var host = document.getElementById('cd-puzzle-host');
+    var tpl = document.getElementById('cd-stage-template');
+    if (!host || !tpl) return;
+
+    // The case owns the next step; the engine only reports the solve.
+    window.BRYMECaseCtx = {
+      levelId: pid,
+      caseId: c.id,
+      stage: idx,
+      solved: function (levelId, answer) {
+        window.setTimeout(function () { onStageSolved(levelId, answer); }, 260);
+      },
+    };
+
+    /* A FRESH ENGINE PER STAGE.
+     *
+     * play-detective.js is an IIFE that resolves its level, its DOM nodes and
+     * its counters exactly once, at load. That is the right shape for a page
+     * that plays one puzzle and navigates away. It is the wrong shape for five
+     * puzzles in one document.
+     *
+     * The alternative was to rewrite 859 lines of a working engine into a
+     * re-entrant one, risking the standalone campaign that thousands of
+     * existing bookmarks point at, to save a few hundred milliseconds of
+     * script execution. Not worth it. So a case stage builds a clean copy of
+     * the stage markup and runs a fresh engine against it.
+     *
+     * The cost is honest: the engine is a 36 KB file already in the browser's
+     * cache after the first stage, so stages 2-5 re-execute from cache, not
+     * from the network.
+     */
+    // Retire whatever stage was mounted before this one.
+    var old = document.getElementById('pl-detective');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+
+    var fresh = document.importNode(tpl.content, true).querySelector('section');
+    fresh.hidden = false;
+    host.appendChild(fresh);
+
+    if (window.BRYME_PLAY_DATA && window.BRYME) {
+      var s = document.createElement('script');
+      s.src = '/assets/play-detective.js';
+      s.async = false;
+      s.setAttribute('data-cd-stage', String(idx));
+      document.body.appendChild(s);
+    }
+  }
+
+  /* The stage markup, byte-identical to the shell's, so the engine finds every
+   * node it expects. Kept here rather than fetched: it is 700 bytes and a fetch
+   * would be a second round trip to draw a form. */
+  var STAGE_MARKUP = [
+    '<div class="pl-momentum" id="dt-momentum"></div>',
+    '<h1 class="cd-sr-only">Word Detective puzzle</h1>',
+    '<div id="dt-body">',
+    '  <div class="pl-clues" id="dt-clues"></div>',
+    '  <div class="pl-attempts" id="dt-attempts" aria-label="Attempts remaining"></div>',
+    '  <div class="pl-yard pl-yard-dt" id="dt-yard" aria-hidden="true">',
+    '    <div class="pl-nib" id="dt-nib"></div>',
+    '  </div>',
+    '  <div class="pl-input-row">',
+    '    <input class="pl-input" id="dt-input" type="text" inputmode="text"',
+    '           autocomplete="off" autocorrect="off" autocapitalize="none"',
+    '           spellcheck="false" placeholder="Your answer" aria-label="Your answer">',
+    '    <button type="button" class="pl-btn primary" id="dt-submit">Guess</button>',
+    '  </div>',
+    '  <div class="pl-controls" style="margin-top:12px">',
+    '    <button type="button" class="pl-btn" id="dt-clue">Next clue</button>',
+    '  </div>',
+    '  <p class="pl-note" id="dt-msg" role="status" aria-live="polite" style="min-height:20px"></p>',
+    '</div>',
+  ].join('\n');
+
+  /* ----------------------------------------------------------------- board -- */
+
+  function buildBoard() {
+    var c = current || (state.active && caseById(state.active));
+    var wrap = el('div', 'cd-page cd-boardpage');
+    wrap.appendChild(topBar('INVESTIGATION BOARD', 'lobby'));
+    if (!c) {
+      wrap.appendChild(el('p', 'cd-warn', 'No case is open. The board follows the case you are on.'));
+      return wrap;
+    }
+    var rec = record(c.id);
+
+    wrap.appendChild(el('h1', 'cd-doc-h', c.title));
+    wrap.appendChild(el('p', 'cd-doc-log',
+      rec.evidence.length + ' of 5 pieces of evidence recovered.'));
+
+    var board = el('div', 'cd-board');
+    c.puzzles.forEach(function (pid) {
+      var has = rec.evidence.indexOf(pid) !== -1;
+      var card = el('div', 'cd-evcard' + (has ? ' is-found' : ' is-empty'));
+      if (has) {
+        var ev = c.evidence[pid];
+        card.appendChild(el('span', 'cd-evcard-lab', ev.label));
+        card.appendChild(el('b', 'cd-evcard-word',
+          (levelFor(pid) || {}).answer ? levelFor(pid).answer.toUpperCase() : ''));
+        card.appendChild(el('p', 'cd-evcard-det', ev.detail));
+        card.appendChild(el('p', 'cd-evcard-wt', ev.weight));
+      } else {
+        card.appendChild(el('span', 'cd-evcard-lab', 'Not yet recovered'));
+        card.appendChild(el('p', 'cd-evcard-det',
+          'Solve the next puzzle to bring this piece to the board.'));
+      }
+      board.appendChild(card);
+    });
+    wrap.appendChild(board);
+
+    var cta = el('button', 'cd-btn cd-btn-primary',
+      rec.evidence.length >= 5 ? 'GO TO THE VERDICT' :
+      (rec.done ? 'CASE CLOSED' : 'CONTINUE THE CASE'));
+    cta.type = 'button';
+    cta.addEventListener('click', function () {
+      if (rec.done) { show('close'); return; }
+      if (rec.evidence.length >= 5) show('verdict');
+      else show('puzzle');
+    });
+    wrap.appendChild(cta);
+    return wrap;
+  }
+
+  /* --------------------------------------------------------------- verdict -- */
+
+  function buildVerdict() {
+    var c = current;
+    var rec = record(c.id);
+    var wrap = el('div', 'cd-page cd-verdictpage');
+    wrap.appendChild(topBar('THE VERDICT', 'board'));
+
+    wrap.appendChild(el('h1', 'cd-doc-h', 'Who is responsible?'));
+    wrap.appendChild(el('p', 'cd-doc-log',
+      'Five words, five suspects. Choose carefully - you can try again, but the ' +
+      'case remembers how many times you did.'));
+
+    var chosen = null;
+    var list = el('div', 'cd-picklist');
+    var buttons = [];
+    c.suspects.forEach(function (s) {
+      var b = el('button', 'cd-pick');
+      b.type = 'button';
+      b.appendChild(el('b', null, s.name));
+      b.appendChild(el('small', null, s.role));
+      b.appendChild(el('p', null, s.profile));
+      b.appendChild(el('span', 'cd-pick-tag', 'Motive: ' + s.motive));
+      b.appendChild(el('span', 'cd-pick-tag', 'That evening: ' + s.alibi));
+      b.addEventListener('click', function () {
+        chosen = s.id;
+        buttons.forEach(function (x) { x.classList.remove('is-picked'); });
+        b.classList.add('is-picked');
+        submit.disabled = false;
+        sfx('tap');
+      });
+      buttons.push(b);
+      list.appendChild(b);
+    });
+    wrap.appendChild(list);
+
+    var submit = el('button', 'cd-btn cd-btn-primary', 'SUBMIT THE VERDICT');
+    submit.type = 'button';
+    submit.disabled = true;
+    submit.addEventListener('click', function () { if (chosen) judge(chosen); });
+    wrap.appendChild(submit);
+
+    var msg = el('p', 'cd-note', '');
+    msg.id = 'cd-verdict-msg';
+    msg.setAttribute('role', 'status');
+    wrap.appendChild(msg);
+    return wrap;
+  }
+
+  function judge(sid) {
+    var c = current;
+    var rec = record(c.id);
+    var right = sid === c.solution.culprit;
+
+    track('verdict_submitted', {
+      game_name: 'word_detective', case_id: c.id,
+      result: right ? 'correct' : 'wrong',
+      attempt_number: rec.wrongVerdicts + 1,
+    });
+
+    if (right) {
+      rec.done = true;
+      rec.stage = 6;
+      rec.finished = Date.now();
+      rec.firstTry = rec.wrongVerdicts === 0;
+      save(state);
+      track('case_completed', {
+        game_name: 'word_detective', case_id: c.id,
+        result: 'solved', attempt_number: rec.wrongVerdicts + 1,
+      });
+      show('close');
+      if (window.BRYME && !rec.firstTry) { /* no extra XP for a retried verdict */ }
+      return;
+    }
+
+    /* WRONG VERDICT.
+     *
+     * The brief is explicit: say it is wrong, let them try again, never lock
+     * them out. What it must NOT do is name the culprit, and it must not say
+     * "try the doctor" either - the point is to send them back to the board
+     * with one honest observation, not to solve it for them.
+     */
+    rec.wrongVerdicts += 1;
+    save(state);
+    sfx('wrong');
+
+    var suspect = c.suspects.filter(function (s) { return s.id === sid; })[0];
+    var why = (c.solution.whyNot || {})[sid];
+    showVerdictWrong(suspect, why);
+  }
+
+  function showVerdictWrong(suspect, why) {
+    var veil = el('div', 'cd-veil');
+    var card = el('div', 'cd-stamp cd-stamp-bad');
+    card.appendChild(el('span', 'cd-stamp-k', 'NOT THIS ONE'));
+    card.appendChild(el('b', 'cd-stamp-word', suspect ? suspect.name : ''));
+    card.appendChild(el('p', 'cd-stamp-detail',
+      why || 'The evidence does not put this person in the frame.'));
+    card.appendChild(el('p', 'cd-stamp-wt',
+      'Go back to the board. One of the five pieces rules this out - find it.'));
+    var go = el('button', 'cd-btn cd-btn-primary', 'BACK TO THE BOARD');
+    go.type = 'button';
+    go.addEventListener('click', function () {
+      if (veil.parentNode) veil.parentNode.removeChild(veil);
+      show('board');
+    });
+    card.appendChild(go);
+    veil.appendChild(card);
+    document.body.appendChild(veil);
+    if (window.BRYMENib) window.BRYMENib.cheer('miss');
+  }
+
+  /* ----------------------------------------------------------------- close -- */
+
+  function buildClose() {
+    var c = current;
+    var rec = record(c.id);
+    var sol = c.solution;
+    var culprit = c.suspects.filter(function (s) { return s.id === sol.culprit; })[0];
+    var wrap = el('div', 'cd-page cd-closepage');
+
+    var hero = el('div', 'cd-close-hero');
+    hero.appendChild(el('span', 'cd-close-k', 'CASE CLOSED'));
+    hero.appendChild(el('h1', 'cd-close-h', sol.headline));
+    if (culprit) hero.appendChild(el('p', 'cd-close-role', culprit.role));
+    wrap.appendChild(hero);
+
+    if (rec.firstTry) {
+      wrap.appendChild(el('p', 'cd-honour', 'Solved on the first verdict, with no wrong turns.'));
+    } else {
+      wrap.appendChild(el('p', 'cd-honour',
+        'Solved after ' + rec.wrongVerdicts + ' wrong verdict' +
+        (rec.wrongVerdicts === 1 ? '' : 's') + '.'));
+    }
+
+    var body = el('article', 'cd-doc');
+    body.appendChild(el('h2', 'cd-sub-h', 'How the evidence gives it away'));
+    (sol.reasoning || []).forEach(function (r) {
+      body.appendChild(el('p', 'cd-doc-p', r));
+    });
+
+    body.appendChild(el('h2', 'cd-sub-h', 'Why it was not the others'));
+    c.suspects.forEach(function (s) {
+      if (s.id === sol.culprit) return;
+      var why = (sol.whyNot || {})[s.id];
+      if (!why) return;
+      var blk = el('div', 'cd-clear');
+      blk.appendChild(el('b', null, s.name));
+      blk.appendChild(el('p', null, why));
+      body.appendChild(blk);
+    });
+
+    body.appendChild(el('p', 'cd-doc-closing', c.closing));
+
+    var rankNow = rank();
+    var rc = el('div', 'cd-rankcard');
+    rc.appendChild(el('span', 'cd-rank-k', 'DETECTIVE RECOGNITION'));
+    rc.appendChild(el('b', null, rankNow.name));
+    rc.appendChild(el('small', null, rankNow.note));
+    body.appendChild(rc);
+
+    var nx = nextCase();
+    if (nx && nx.id !== c.id) {
+      var next = el('button', 'cd-btn cd-btn-primary', 'OPEN CASE ' + String(nx.number).padStart(3, '0'));
+      next.type = 'button';
+      next.addEventListener('click', function () {
+        if (!unlocked(nx)) {
+          toast('That case is still sealed. Close this one properly first.');
+          return;
+        }
+        sfx('ui');
+        openCase(nx);
+      });
+      body.appendChild(next);
+    }
+
+    var back = el('button', 'cd-btn', 'RETURN TO THE AGENCY');
+    back.type = 'button';
+    back.addEventListener('click', function () { sfx('ui'); show('lobby'); });
+    body.appendChild(back);
+
+    wrap.appendChild(body);
+    if (window.BRYMENib) window.BRYMENib.cheer('win');
+    return wrap;
+  }
+
+  /* --------------------------------------------------------------- archive -- */
+
+  function buildArchive() {
+    var wrap = el('div', 'cd-page cd-archivepage');
+    wrap.appendChild(topBar('CASE ARCHIVES', 'lobby'));
+    var list = el('div', 'cd-archive');
+
+    cases().forEach(function (c) {
+      var rec = state.cases[c.id] || null;
+      var open = unlocked(c);
+      var done = !!(rec && rec.done);
+      var row = el('button', 'cd-archrow' +
+        (done ? ' is-done' : open ? ' is-open' : ' is-locked'));
+      row.type = 'button';
+      row.appendChild(el('span', 'cd-arch-no',
+        'CASE ' + String(c.number).padStart(3, '0')));
+      row.appendChild(el('b', 'cd-arch-title', c.title));
+      row.appendChild(el('span', 'cd-arch-state',
+        done ? 'CLOSED' : open ? (rec && rec.stage > 0 ? 'IN PROGRESS' : 'UNOPENED') : 'SEALED'));
+      row.appendChild(el('small', 'cd-arch-kind', c.kind.replace('-', ' ')));
+      if (done && rec) {
+        row.appendChild(el('small', 'cd-arch-meta',
+          'Verdict: ' + ((c.suspects.filter(function (s) {
+            return s.id === c.solution.culprit;
+          })[0] || {}).name || '') +
+          (rec.firstTry ? ' \u00b7 first try' : ' \u00b7 ' + rec.wrongVerdicts + ' wrong')));
+      }
+      row.addEventListener('click', function () {
+        if (!open) { toast('Case sealed. Close the cases before it first.'); return; }
+        sfx('tap');
+        openCase(c);
+      });
+      list.appendChild(row);
+    });
+
+    wrap.appendChild(list);
+
+    var foot = el('div', 'cd-archive-foot');
+    var rk = rank();
+    foot.appendChild(el('b', null, rk.name));
+    foot.appendChild(el('small', null, closedCount() + ' cases closed'));
+    wrap.appendChild(foot);
+    return wrap;
+  }
+
+  /* ------------------------------------------------------------------ util -- */
+
+  var toastTimer = null;
+  function toast(text) {
+    var t = document.getElementById('cd-toast');
+    if (!t) {
+      t = el('div', 'cd-toast');
+      t.id = 'cd-toast';
+      t.setAttribute('role', 'status');
+      document.body.appendChild(t);
+    }
+    t.textContent = text;
+    t.classList.add('is-up');
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { t.classList.remove('is-up'); }, 3200);
+  }
+
+  /* Landscape invitation. It is a full-screen overlay, it is dismissible, and
+   * the dismissal is remembered - a player who cannot rotate their phone must
+   * be able to make it go away permanently. */
+  function maybeInviteLandscape() {
+    var store = window.localStorage;
+    try { if (store.getItem(LANDSCAPE_NOOK) === '1') return; } catch (e) { return; }
+    if (window.innerWidth > window.innerHeight) return;         // already landscape
+    if (Math.min(window.innerWidth, window.innerHeight) > 820) return;  // a tablet/desktop
+    if (document.getElementById('cd-rotate')) return;
+
+    var veil = el('div', 'cd-rotate');
+    veil.id = 'cd-rotate';
+    veil.setAttribute('role', 'dialog');
+    veil.setAttribute('aria-label', 'Rotate your phone');
+    veil.innerHTML =
+      '<div class="cd-rotate-phone"><i></i></div>' +
+      '<h2>ROTATE YOUR PHONE</h2>' +
+      '<p>For the full detective experience, turn your device sideways.</p>';
+    // Two exits, and they mean different things. "Continue in portrait" is a
+    // choice and it is remembered. "Not now" closes the veil without recording
+    // a preference, because a player who has not decided should not be
+    // remembered as having decided.
+    var keep = el('button', 'cd-btn', 'Continue in portrait');
+    keep.type = 'button';
+    keep.addEventListener('click', function () {
+      try { store.setItem(LANDSCAPE_NOOK, '1'); } catch (e) {}
+      veil.parentNode && veil.parentNode.removeChild(veil);
+    });
+    var later = el('button', 'cd-btn cd-btn-ghost', 'Not now');
+    later.type = 'button';
+    later.addEventListener('click', function () {
+      veil.parentNode && veil.parentNode.removeChild(veil);
+    });
+    veil.appendChild(keep);
+    veil.appendChild(later);
+    document.body.appendChild(veil);
+
+    function done() {
+      if (window.innerWidth > window.innerHeight && veil.parentNode) {
+        veil.parentNode.removeChild(veil);
+      }
+    }
+    window.addEventListener('resize', done);
+    window.addEventListener('orientationchange', done);
+  }
+
+  /* ------------------------------------------------------------------ mount -- */
+
+  function mount() {
+    root = document.getElementById('cd-app');
+    if (!root) return false;
+    state = load();
+
+    /* THE CASE DATA ARRIVES ASYNCHRONOUSLY.
+     *
+     * cases.json travels in the deferred detail file (play-definitions-data.js)
+     * because only this page needs it and it must not be paid for by every
+     * visitor to the play hub. So the first paint happens immediately - the
+     * gate is static text and needs no data - and the lobby is redrawn when the
+     * data lands.
+     *
+     * If the fetch fails, the gate still works, entering shows an honest
+     * "could not open the case files" screen, and the standalone puzzle routes
+     * are unaffected. A dead network must never mean a blank page.
+     */
+    var entered = alreadyEntered();
+    show(entered ? 'lobby' : 'gate');
+    // The rotation invitation belongs to the agency. On a standalone puzzle
+    // route this engine has been stood down before mount, so this line is
+    // never reached there - but guard anyway, because a puzzle page that
+    // throws up a full-screen dialog over the answer input would be worse
+    // than the thing it was inviting you to.
+    // The invitation is fired from the entrance button (see buildGate), not
+    // here: on mount the player has not read anything yet, and a re-entering
+    // player has a session flag but no fresh context. Covering the entrance
+    // with a demand to rotate made the game introduce itself by hiding.
+
+    var ready = (window.BRYME_DEFS && typeof window.BRYME_DEFS.load === 'function')
+      ? window.BRYME_DEFS.load().catch(function () { return null; })
+      : Promise.resolve(window.BRYME_PLAY_DETAILS || null);
+
+    ready.then(function () {
+      DATA = (window.BRYME_CASES && window.BRYME_CASES.cases) ||
+             ((window.BRYME_PLAY_DETAILS || {}).cases || {}).cases || [];
+
+      // Re-render whatever is on screen now that the cases exist.
+      var params = new URLSearchParams(location.search);
+      var want = params.get('case');
+      var c = want && caseById(want);
+      if (c && unlocked(c)) {
+        current = c;
+        openCase(c);
+      } else if (screen === 'puzzle' && current) {
+        show('puzzle');
+      } else if (screen === 'gate') {
+        // the gate is static; leave the player's first impression alone
+      } else {
+        show(screen === 'lobby' ? 'lobby' : screen);
+      }
+    }).catch(function () {
+      toast('The case files could not be opened. Check your connection.');
+    });
+
+    return true;
+  }
+
+  /* ------------------------------------------------------------------------------ */
+  /* PUBLIC INTERFACE                                                                */
+  /*                                                                                 */
+  /* The puzzle engine calls stageSolved() when a case stage is cleared. Nothing      */
+  /* else outside this file needs to touch case state.                               */
+  /* ------------------------------------------------------------------------------ */
+
+  window.BRYMECase = {
+    mount: mount,
+    stageSolved: onStageSolved,
+    show: show,
+    state: function () { state = load(); return state; },
+    rank: rank,
+    cases: cases,
+    nextCase: nextCase,
+    currentCase: function () { return current; },
+    // Reset is deliberately NOT exposed in the UI. It exists for tests and for
+    // a player who clears storage by hand.
+    _reset: function () {
+      try { window.localStorage.removeItem(KEY); } catch (e) {}
+      state = blank();
+    },
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();

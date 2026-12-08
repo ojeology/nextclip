@@ -102,6 +102,10 @@ window.BRYME_DEFS = (function () {
         if (payload.dailyGloss) window.BRYME_DAILY_GLOSS = payload.dailyGloss;
         if (payload.clashDaily) window.BRYME_CLASH_DAILY = payload.clashDaily;
         if (payload.clashBank) window.BRYME_CLASH_BANK = payload.clashBank;
+        // The case campaigns ride in the same deferred file. Only the agency
+        // page wants them, which is exactly why they are deferred - but they
+        // are parked on their own global so a caller never has to know that.
+        if (payload.cases) window.BRYME_CASES = payload.cases;
         return cache;
       })
       .catch(function () {

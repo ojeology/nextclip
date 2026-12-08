@@ -1,0 +1,1219 @@
+/* BRYME Word Detective — the agency.
+ *
+ * SCOPED. Every selector is under .cd-. Nothing here touches the rest of the
+ * site, and nothing here is loaded on any page except /play/word-detective/.
+ *
+ * The identity is built from light and type, not from image files: no
+ * atmosphere here costs a download byte. The room is gradients, one inline SVG
+ * of wall lines, a lamp bloom, and a grain overlay. On a metered Nigerian
+ * mobile connection that matters more than any amount of texture.
+ *
+ * Palette: deep navy-black, charcoal, warm gold, aged paper. The site's own
+ * tokens (--ink, --paper, --brass) are the light theme and are deliberately
+ * overridden only inside .cd-, because the detective world is always dark.
+ */
+
+/* THE PALETTE LIVES ON THE BODY CLASS, NOT JUST ON .cd-app.
+ *
+ * Three things are appended to <body> rather than into #cd-app: the rotation
+ * invitation, the evidence stamp, and the toast. Custom properties do not
+ * inherit sideways, so when these were only declared on .cd-app the overlays
+ * rendered with no gold and no visible phone - which is exactly how it looked
+ * the first time it was screenshotted.
+ */
+.cd-body,
+.cd-app {
+  --cd-night: #0a0f16;
+  --cd-night-2: #0d141d;
+  --cd-study: #111a24;
+  --cd-charcoal: #1a222c;
+  --cd-gold: #d8a55c;
+  --cd-gold-dim: #a97c3f;
+  --cd-paper: #e8dfcd;
+  --cd-paper-2: #d8cdb6;
+  --cd-ink: #12181f;
+  --cd-muted: #93a0ad;
+  --cd-danger: #b4553f;
+  --cd-ok: #6f9c74;
+}
+
+/* The tokens above are the palette; these are the page. Kept separate so the
+ * body class carries colour but never inherits a 100dvh min-height. */
+.cd-app {
+  position: relative;
+  min-height: 100dvh;
+  background: var(--cd-night);
+  color: var(--cd-paper);
+  font-family: var(--sans, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* The overlays sit on the body, so they need the type and the dark ground too. */
+.cd-body { background: var(--cd-night); }
+
+/* THE AGENCY HIDES THE SITE MASTHEAD.
+ *
+ * The play shell gives every page a "THE BRYME PLAY" brand bar and a row of
+ * sound/music pills, sized for a light game page. The agency has its own
+ * badge header, and the two stacked on a 390px phone pushed the rank line and
+ * the case count into each other - "CASES CLOSED" was clipped mid-word.
+ *
+ * Hiding it here is safe: the sound and music controls are not lost, they are
+ * re-handed to the player from the agency header, and the brand is in the
+ * gate and in the page title.
+ */
+/* Inside a case stage the badge and the lead line are redundant - the case
+ * card above already names the evidence and the story. They still exist in the
+ * markup because the standalone route uses them, and the engine writes into
+ * them either way. */
+/* THE PUZZLE GOES DARK INSIDE THE AGENCY.
+ *
+ * play.css is built on the site's light-theme tokens (paper, ink, brass). On
+ * every other play page that is correct. Inside the detective world it put a
+ * white paper form in the middle of a night-time office, which looked less like
+ * a case file and more like a bug - because it was one.
+ *
+ * The site already ships a full dark palette (bryme-r3.css sets it under
+ * prefers-color-scheme: dark and [data-theme="dark"]), so this re-declares the
+ * same tokens for the stage only. No new colours are invented, and nothing
+ * outside .cd-stage-host is touched.
+ */
+.cd-stage-host {
+  --paper: #0d141d;
+  --paper-2: #111a24;
+  --ink: #ede7da;
+  --ink-2: #cfc8b9;
+  --muted: #a7b0a9;
+  --line: rgba(237, 231, 218, .14);
+  --line-strong: rgba(237, 231, 218, .3);
+  --brass: #d8a55c;
+  --brass-deco: rgba(216, 165, 92, .35);
+  --sheet: #0d141d;
+  --forest: #d8a55c;
+
+  background: transparent;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.cd-stage-host .pl-stage {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* The engine writes an <h1> purely for screen readers; it must not paint. */
+.cd-sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The skip link belongs to the site chrome, which the agency hides. */
+.cd-body .skip-link:not(:focus) { display: none; }
+
+.cd-stage-host #dt-badge,
+.cd-stage-host #dt-lead { display: none; }
+
+/* The ad bands are page furniture, not case furniture. While a case stage is
+ * on screen they stay out of the way entirely: the brief forbids an ad over
+ * puzzle input, evidence or verdict, and the cleanest possible reading of that
+ * is that they are not on the play surface at all. They remain in the DOM, so
+ * the existing ad loading, zone IDs and checks are untouched; they simply sit
+ * below the agency once the player returns to the lobby. */
+.cd-body.is-playing [data-adband="game-display"],
+.cd-body.is-playing [data-adband="adsterra"] {
+  display: none;
+}
+
+.cd-body .pl-mast { display: none; }
+.cd-body .pl-wrap { padding: 0; max-width: none; }
+.cd-body .pl-toast { display: none; }
+
+/* The room: a soft pool of lamp light from above, wall lines, and grain.
+ * position:fixed so it does not scroll away from the content. */
+.cd-room {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #1d2a38 0%, #0f1620 42%, #080c11 100%);
+}
+
+.cd-room-glow {
+  position: absolute;
+  left: 50%;
+  top: -14vh;
+  width: min(70vw, 620px);
+  height: min(70vw, 620px);
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(216, 165, 92, .19) 0%,
+                              rgba(216, 165, 92, .05) 40%, transparent 70%);
+  filter: blur(6px);
+}
+
+.cd-room-lamp {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 16vh;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(216, 165, 92, .55), transparent);
+}
+
+.cd-room-lamp i {
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe3b0, #d8a55c 55%, transparent 72%);
+  box-shadow: 0 0 26px 9px rgba(216, 165, 92, .34);
+}
+
+.cd-room-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .16;
+}
+.cd-room-lines path {
+  fill: none;
+  stroke: var(--cd-gold);
+  stroke-width: .6;
+}
+.cd-room-grain {
+  position: absolute;
+  inset: 0;
+  opacity: .05;
+  background-image: repeating-linear-gradient(
+    0deg, rgba(255,255,255,.5) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+
+/* ------------------------------------------------------------------ gate -- */
+
+.cd-gate {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.cd-gate-card {
+  width: min(100%, 520px);
+  text-align: center;
+  animation: cd-rise .7s cubic-bezier(.16,.84,.32,1) both;
+}
+
+@keyframes cd-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 11.5px is the site's floor for real text (see the mobile acceptance suite,
+ * which fails any visible type below it). Small caps type can look smaller
+ * than it measures, so this sits at the floor rather than under it. */
+.cd-kicker {
+  margin: 0 0 18px;
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--cd-gold);
+  opacity: .9;
+}
+
+.cd-gate-h {
+  margin: 0 0 16px;
+  font: 800 clamp(32px, 9vw, 54px)/1.02 var(--display, Georgia, serif);
+  letter-spacing: -.02em;
+  color: #fdf7ec;
+  text-shadow: 0 2px 40px rgba(216, 165, 92, .22);
+}
+
+.cd-gate-lede {
+  margin: 0 auto 12px;
+  max-width: 34ch;
+  font: 400 clamp(15px, 4.2vw, 18px)/1.6 var(--display, Georgia, serif);
+  color: #d8d2c4;
+}
+
+.cd-gate-sub {
+  margin: 0 auto 30px;
+  max-width: 32ch;
+  font: 400 13px/1.6 var(--sans, system-ui);
+  color: var(--cd-muted);
+}
+
+.cd-gate-go {
+  width: min(100%, 340px);
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------------ button -- */
+
+.cd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 1px solid rgba(216, 165, 92, .34);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .03);
+  color: var(--cd-paper);
+  font: 700 13px/1 var(--sans, system-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .18s, border-color .18s, transform .12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.cd-btn:hover { background: rgba(216, 165, 92, .1); border-color: rgba(216, 165, 92, .6); }
+.cd-btn-ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, .14);
+  color: var(--cd-muted);
+}
+.cd-btn-ghost:hover { color: #f2ecdf; border-color: rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .04); }
+.cd-btn:active { transform: scale(.985); }
+.cd-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.cd-btn-primary {
+  background: linear-gradient(180deg, #e3b673, #c8954c);
+  border-color: #e3b673;
+  color: #1a1408;
+  box-shadow: 0 10px 30px -12px rgba(216, 165, 92, .7);
+}
+.cd-btn-primary:hover { background: linear-gradient(180deg, #edc384, #d3a25a); }
+
+.cd-text-btn {
+  margin-top: 14px;
+  background: none;
+  border: 0;
+  color: var(--cd-muted);
+  font: 500 12px/1 var(--sans, system-ui);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+/* ----------------------------------------------------------------- lobby -- */
+
+/* A BORDER-BOX PAGE.
+ *
+ * `width: min(100%, 720px)` plus 18px of side padding is 36px wider than the
+ * screen on a 390px phone, because the default content-box adds padding on top
+ * of the width. That produced 20px of horizontal overflow on every agency
+ * screen. box-sizing is the fix, and it is the same fix the rest of the site
+ * already applies.
+ */
+.cd-lobby, .cd-page {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 20px 18px calc(40px + env(safe-area-inset-bottom, 0px));
+}
+
+.cd-app *, .cd-app *::before, .cd-app *::after,
+.cd-body .cd-gate *, .cd-veil *, .cd-rotate *, .cd-toast {
+  box-sizing: border-box;
+}
+
+.cd-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 0 20px;
+  border-bottom: 1px solid rgba(216, 165, 92, .16);
+  margin-bottom: 22px;
+}
+
+.cd-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.cd-badge-mark {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  fill: none;
+  stroke: var(--cd-gold);
+  stroke-width: 1.6;
+}
+.cd-badge-txt { min-width: 0; }
+.cd-badge-txt b {
+  display: block;
+  font: 700 14px/1.2 var(--display, Georgia, serif);
+  color: #f2ecdf;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cd-badge-txt small {
+  display: block;
+  margin-top: 3px;
+  font: 400 12px/1.3 var(--sans, system-ui);
+  color: var(--cd-muted);
+}
+
+.cd-tally {
+  text-align: right;
+  flex: none;
+  min-width: 84px;
+}
+.cd-tally b {
+  display: block;
+  font: 800 24px/1 var(--display, Georgia, serif);
+  color: var(--cd-gold);
+}
+.cd-tally small {
+  font: 400 12px/1.4 var(--sans, system-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--cd-muted);
+}
+
+/* The case folder is the primary object on the desk. It is a button, so it
+ * is focusable and activates with Enter - a folder that only responds to a
+ * mouse would be decoration. */
+.cd-folder {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 22px 22px 18px;
+  border: 1px solid rgba(216, 165, 92, .28);
+  border-radius: 4px 12px 12px 12px;
+  background:
+    linear-gradient(180deg, rgba(26, 34, 44, .96), rgba(16, 23, 31, .98));
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 24px 60px -30px #000, inset 0 1px 0 rgba(255, 255, 255, .04);
+  transition: border-color .2s, transform .16s;
+}
+.cd-folder:hover { border-color: rgba(216, 165, 92, .6); transform: translateY(-2px); }
+.cd-folder:active { transform: none; }
+
+.cd-folder-tab {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  padding: 4px 10px;
+  background: var(--cd-gold);
+  color: #1a1408;
+  font: 800 12px/1 var(--sans, system-ui);
+  letter-spacing: .16em;
+  border-radius: 3px;
+}
+.cd-folder-stamp {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .18em;
+  color: var(--cd-gold);
+  border: 1px solid rgba(216, 165, 92, .45);
+  border-radius: 3px;
+  padding: 4px 7px;
+  transform: rotate(-3deg);
+  opacity: .85;
+}
+.cd-folder-title {
+  margin: 22px 0 6px;
+  font: 800 clamp(20px, 5.4vw, 27px)/1.1 var(--display, Georgia, serif);
+  color: #fdf7ec;
+}
+.cd-folder-lede {
+  margin: 0 0 14px;
+  font: 400 13px/1.55 var(--sans, system-ui);
+  color: #b9c0c8;
+  max-width: 46ch;
+}
+.cd-folder-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.cd-folder-meta span {
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  font: 500 12px/1 var(--sans, system-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--cd-muted);
+}
+.cd-folder-cta {
+  display: inline-block;
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cd-gold);
+}
+
+.cd-taskbar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+@media (max-width: 460px) {
+  .cd-taskbar { grid-template-columns: repeat(2, 1fr); }
+}
+.cd-task {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 12px;
+  min-height: 76px;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .025);
+  color: inherit;
+  cursor: pointer;
+  transition: background .18s, border-color .18s;
+}
+.cd-task:hover { background: rgba(216, 165, 92, .07); border-color: rgba(216, 165, 92, .3); }
+.cd-task b { font: 700 13px/1.2 var(--display, Georgia, serif); color: #f2ecdf; }
+.cd-task small { font: 400 12px/1.35 var(--sans, system-ui); color: var(--cd-muted); }
+
+/* ---------------------------------------------------------------- top bar -- */
+
+.cd-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.cd-back {
+  min-height: 44px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: var(--cd-gold);
+  font: 600 12px/1 var(--sans, system-ui);
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+.cd-top-label {
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--cd-muted);
+  margin-left: auto;
+}
+
+/* -------------------------------------------------------------------- doc -- */
+
+.cd-doc {
+  padding: 24px 20px;
+  border: 1px solid rgba(216, 165, 92, .2);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(20, 27, 36, .94), rgba(13, 19, 26, .96));
+  box-shadow: 0 30px 70px -40px #000;
+}
+
+.cd-doc-h {
+  margin: 0 0 8px;
+  font: 800 clamp(22px, 6vw, 32px)/1.08 var(--display, Georgia, serif);
+  color: #fdf7ec;
+  letter-spacing: -.01em;
+}
+.cd-doc-log {
+  margin: 0 0 18px;
+  font: 400 13px/1.55 var(--sans, system-ui);
+  color: var(--cd-gold);
+  opacity: .9;
+}
+/* The brief's one action must be reachable without scrolling past five
+   suspect profiles.
+   ---------------------------------------------------------------------------
+   Sticky was tried first and silently did nothing: .cd-app carries
+   overflow-x: hidden, which makes it a scroll container, so a sticky child has
+   no sticky range inside it and just sits where it was put - still 600px below
+   the fold. This is fixed to the viewport instead, centred to the same 720px
+   measure as .cd-page, and the brief reserves matching bottom padding so the
+   last suspect can always be scrolled clear of it.
+   Nothing is hidden: the bar is translucent, the text scrolls under it, and
+   the whole thing is removed in landscape where the document fits. */
+.cd-brief-actions {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 40;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(100%, 720px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(216, 165, 92, .26);
+  background: linear-gradient(180deg, rgba(13, 19, 26, .93), rgba(10, 15, 22, .995));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 -18px 40px -24px #000;
+}
+.cd-brief-hint {
+  font: 400 12px/1.3 var(--sans, system-ui);
+  color: var(--cd-muted);
+  text-align: center;
+}
+.cd-brief-actions .cd-btn { width: 100%; }
+/* room to scroll the last suspect out from under the bar */
+.cd-brief { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+@media (orientation: landscape) and (max-height: 560px) {
+  .cd-brief-actions { position: static; transform: none; width: auto; padding: 10px 0 0;
+    border-top: 0; background: none; backdrop-filter: none; box-shadow: none; }
+  .cd-brief { padding-bottom: 20px; }
+  .cd-brief-hint { display: none; }
+}
+
+.cd-doc-p {
+  margin: 0 0 14px;
+  font: 400 clamp(14px, 3.9vw, 16px)/1.68 var(--display, Georgia, serif);
+  color: #cfcabd;
+}
+.cd-doc-closing {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(216, 165, 92, .16);
+  font: 400 14px/1.65 var(--display, Georgia, serif);
+  font-style: italic;
+  color: var(--cd-gold);
+  opacity: .92;
+}
+
+.cd-sub-h {
+  margin: 22px 0 10px;
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--cd-gold);
+  opacity: .85;
+}
+
+.cd-doc .cd-btn { width: 100%; margin-top: 18px; }
+
+/* --------------------------------------------------------------- suspects -- */
+
+.cd-suspects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.cd-suspect {
+  padding: 13px 15px;
+  border-left: 2px solid rgba(216, 165, 92, .5);
+  background: rgba(255, 255, 255, .022);
+  border-radius: 0 8px 8px 0;
+}
+.cd-suspect b {
+  display: block;
+  font: 700 15px/1.25 var(--display, Georgia, serif);
+  color: #f2ecdf;
+}
+.cd-suspect small {
+  display: block;
+  margin: 3px 0 7px;
+  font: 500 12px/1.3 var(--sans, system-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--cd-gold-dim);
+}
+.cd-suspect p {
+  margin: 0;
+  font: 400 13px/1.55 var(--sans, system-ui);
+  color: #b4bcc5;
+}
+
+/* ----------------------------------------------------------------- puzzle -- */
+
+.cd-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.cd-progress-dot {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .1);
+}
+.cd-progress-dot.is-done { background: var(--cd-gold); opacity: .55; }
+.cd-progress-dot.is-now { background: var(--cd-gold); box-shadow: 0 0 12px rgba(216,165,92,.7); }
+
+.cd-puzzle-kicker {
+  margin: 0 0 14px;
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--cd-muted);
+}
+
+.cd-file {
+  position: relative;
+  padding: 18px 18px 16px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(216, 165, 92, .22);
+  border-radius: 3px 10px 10px 10px;
+  background: rgba(255, 255, 255, .025);
+}
+.cd-file-tab {
+  position: absolute;
+  top: -9px;
+  left: 16px;
+  padding: 3px 9px;
+  background: var(--cd-charcoal);
+  border: 1px solid rgba(216, 165, 92, .3);
+  border-radius: 3px;
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .16em;
+  color: var(--cd-gold);
+}
+.cd-file-h {
+  margin: 4px 0 8px;
+  font: 700 clamp(17px, 4.8vw, 21px)/1.2 var(--display, Georgia, serif);
+  color: #f6f1e6;
+}
+.cd-file-p {
+  margin: 0;
+  font: 400 12.5px/1.55 var(--sans, system-ui);
+  color: var(--cd-muted);
+}
+
+.cd-bench {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+}
+.cd-bench-label {
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .18em;
+  color: var(--cd-muted);
+  margin-right: 4px;
+}
+.cd-bench-empty {
+  font: 400 12px/1 var(--sans, system-ui);
+  color: var(--cd-muted);
+  opacity: .7;
+}
+.cd-chip-ev {
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid rgba(216, 165, 92, .35);
+  border-radius: 999px;
+  background: rgba(216, 165, 92, .09);
+  color: var(--cd-gold);
+  font: 600 12px/1 var(--sans, system-ui);
+  cursor: pointer;
+}
+
+.cd-warn {
+  padding: 14px;
+  border: 1px solid rgba(180, 85, 63, .5);
+  border-radius: 8px;
+  background: rgba(180, 85, 63, .1);
+  font: 400 13px/1.55 var(--sans, system-ui);
+  color: #e3b6a9;
+  margin: 14px 0;
+}
+
+/* ------------------------------------------------------------------ board -- */
+
+.cd-board {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+@media (min-width: 620px) {
+  .cd-board { grid-template-columns: 1fr 1fr; }
+}
+
+.cd-evcard {
+  padding: 16px 16px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .07);
+  background: rgba(255, 255, 255, .02);
+  position: relative;
+}
+.cd-evcard.is-found {
+  border-color: rgba(216, 165, 92, .34);
+  background: linear-gradient(180deg, rgba(216, 165, 92, .07), rgba(255, 255, 255, .015));
+}
+/* A pin. The board should read as objects pinned to it, not as cards. */
+.cd-evcard.is-found::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe6b8, var(--cd-gold-dim));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .6);
+}
+.cd-evcard.is-empty { opacity: .55; }
+.cd-evcard-lab {
+  display: block;
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--cd-gold-dim);
+  margin-bottom: 7px;
+}
+.cd-evcard-word {
+  display: block;
+  font: 800 19px/1.1 var(--display, Georgia, serif);
+  letter-spacing: .06em;
+  color: #fdf7ec;
+  margin-bottom: 8px;
+}
+.cd-evcard-det {
+  margin: 0 0 8px;
+  font: 400 12.5px/1.55 var(--sans, system-ui);
+  color: #aeb6bf;
+}
+.cd-evcard-wt {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(216, 165, 92, .22);
+  font: 400 12px/1.5 var(--sans, system-ui);
+  color: var(--cd-gold);
+  opacity: .85;
+}
+.cd-evcard.is-empty .cd-evcard-det { color: var(--cd-muted); }
+
+/* ---------------------------------------------------------------- verdict -- */
+
+.cd-picklist {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+@media (min-width: 620px) {
+  .cd-picklist { grid-template-columns: 1fr 1fr; }
+}
+
+.cd-pick {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 15px 16px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .025);
+  color: inherit;
+  cursor: pointer;
+  transition: border-color .16s, background .16s;
+  min-height: 48px;
+}
+.cd-pick:hover { border-color: rgba(216, 165, 92, .4); background: rgba(216, 165, 92, .06); }
+.cd-pick.is-picked {
+  border-color: var(--cd-gold);
+  background: rgba(216, 165, 92, .12);
+  box-shadow: 0 0 0 1px var(--cd-gold) inset;
+}
+.cd-pick b {
+  display: block;
+  font: 700 15px/1.25 var(--display, Georgia, serif);
+  color: #f2ecdf;
+}
+.cd-pick small {
+  display: block;
+  margin: 2px 0 8px;
+  font: 500 12px/1.3 var(--sans, system-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--cd-gold-dim);
+}
+.cd-pick p {
+  margin: 0 0 8px;
+  font: 400 12.5px/1.55 var(--sans, system-ui);
+  color: #adb5be;
+}
+.cd-pick-tag {
+  display: block;
+  margin-top: 5px;
+  font: 400 11.5px/1.5 var(--sans, system-ui);
+  color: var(--cd-muted);
+}
+.cd-pick.is-picked .cd-pick-tag { color: #cfc7b6; }
+
+.cd-verdictpage .cd-btn-primary { width: 100%; }
+.cd-note {
+  min-height: 20px;
+  margin: 12px 0 0;
+  font: 500 12px/1.5 var(--sans, system-ui);
+  color: var(--cd-danger);
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ close -- */
+
+.cd-close-hero {
+  text-align: center;
+  padding: 14px 0 24px;
+  animation: cd-rise .6s cubic-bezier(.16,.84,.32,1) both;
+}
+.cd-close-k {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid var(--cd-gold);
+  border-radius: 3px;
+  font: 800 12px/1 var(--sans, system-ui);
+  letter-spacing: .24em;
+  color: var(--cd-gold);
+  margin-bottom: 16px;
+}
+.cd-close-h {
+  margin: 0 0 8px;
+  font: 800 clamp(24px, 7vw, 36px)/1.08 var(--display, Georgia, serif);
+  color: #fdf7ec;
+}
+.cd-close-role {
+  margin: 0;
+  font: 500 12px/1.4 var(--sans, system-ui);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--cd-gold-dim);
+}
+.cd-honour {
+  margin: 0 0 18px;
+  text-align: center;
+  font: 400 13px/1.5 var(--sans, system-ui);
+  color: var(--cd-muted);
+}
+
+.cd-clear {
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+}
+.cd-clear b {
+  display: block;
+  font: 700 13.5px/1.3 var(--display, Georgia, serif);
+  color: #eee7d8;
+  margin-bottom: 5px;
+}
+.cd-clear p {
+  margin: 0;
+  font: 400 12.5px/1.55 var(--sans, system-ui);
+  color: #a9b1ba;
+}
+
+.cd-rankcard {
+  margin-top: 20px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid rgba(216, 165, 92, .3);
+  border-radius: 9px;
+  background: rgba(216, 165, 92, .06);
+}
+.cd-rank-k {
+  display: block;
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .2em;
+  color: var(--cd-gold-dim);
+  margin-bottom: 8px;
+}
+.cd-rankcard b {
+  display: block;
+  font: 800 18px/1.2 var(--display, Georgia, serif);
+  color: var(--cd-gold);
+}
+.cd-rankcard small {
+  display: block;
+  margin-top: 5px;
+  font: 400 11.5px/1.45 var(--sans, system-ui);
+  color: var(--cd-muted);
+}
+
+/* ---------------------------------------------------------------- archive -- */
+
+.cd-archive {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.cd-archrow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 10px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .022);
+  color: inherit;
+  cursor: pointer;
+}
+.cd-archrow.is-done { border-color: rgba(216, 165, 92, .34); background: rgba(216, 165, 92, .06); }
+.cd-archrow.is-locked { opacity: .48; cursor: not-allowed; }
+.cd-archrow:hover:not(.is-locked) { border-color: rgba(216, 165, 92, .5); }
+
+.cd-arch-no {
+  grid-column: 1;
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .18em;
+  color: var(--cd-gold-dim);
+}
+.cd-arch-state {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  font: 700 12px/1 var(--sans, system-ui);
+  letter-spacing: .14em;
+  color: var(--cd-gold);
+}
+.cd-arch-title {
+  grid-column: 1 / -1;
+  font: 700 15px/1.25 var(--display, Georgia, serif);
+  color: #f2ecdf;
+}
+.cd-arch-kind, .cd-arch-meta {
+  grid-column: 1 / -1;
+  font: 400 12px/1.4 var(--sans, system-ui);
+  color: var(--cd-muted);
+}
+.cd-arch-meta { color: var(--cd-gold-dim); }
+
+.cd-archive-foot {
+  padding-top: 16px;
+  border-top: 1px solid rgba(216, 165, 92, .16);
+  text-align: center;
+}
+.cd-archive-foot b {
+  display: block;
+  font: 700 15px/1.2 var(--display, Georgia, serif);
+  color: var(--cd-gold);
+}
+.cd-archive-foot small {
+  font: 400 12px/1.4 var(--sans, system-ui);
+  color: var(--cd-muted);
+}
+
+/* ------------------------------------------------------- evidence stamped -- */
+
+.cd-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(6, 9, 13, .82);
+  backdrop-filter: blur(3px);
+  animation: cd-fade .25s both;
+}
+@keyframes cd-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.cd-stamp {
+  width: min(100%, 420px);
+  padding: 26px 22px 20px;
+  text-align: center;
+  border: 1px solid rgba(216, 165, 92, .45);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1b242e, #121a22);
+  box-shadow: 0 40px 90px -40px #000;
+  animation: cd-stamp-in .42s cubic-bezier(.16,.84,.32,1) both;
+}
+@keyframes cd-stamp-in {
+  from { opacity: 0; transform: scale(.94) rotate(-1.2deg); }
+  to   { opacity: 1; transform: none; }
+}
+.cd-stamp-k {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--cd-gold);
+  border-radius: 3px;
+  font: 800 12px/1 var(--sans, system-ui);
+  letter-spacing: .22em;
+  color: var(--cd-gold);
+  margin-bottom: 16px;
+}
+.cd-stamp-word {
+  display: block;
+  font: 800 clamp(26px, 8vw, 38px)/1.05 var(--display, Georgia, serif);
+  letter-spacing: .08em;
+  color: #fdf7ec;
+  margin-bottom: 8px;
+}
+.cd-stamp-label {
+  display: block;
+  font: 600 12px/1.3 var(--sans, system-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cd-gold-dim);
+  margin-bottom: 14px;
+}
+.cd-stamp-detail {
+  margin: 0 0 10px;
+  font: 400 13.5px/1.6 var(--sans, system-ui);
+  color: #c2c9d1;
+  text-align: left;
+}
+.cd-stamp-wt {
+  margin: 0 0 18px;
+  font: 400 12.5px/1.55 var(--sans, system-ui);
+  color: var(--cd-gold);
+  opacity: .88;
+  text-align: left;
+}
+.cd-stamp .cd-btn { width: 100%; }
+
+.cd-stamp-bad { border-color: rgba(180, 85, 63, .6); }
+.cd-stamp-bad .cd-stamp-k { border-color: var(--cd-danger); color: #d9a08f; }
+
+/* ----------------------------------------------------------------- rotate -- */
+
+.cd-rotate {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px;
+  text-align: center;
+  /* A scrim, not a wall. The game stays legible behind the invitation so the
+     player can see what they are being asked to rotate, and so a portrait
+     player who dismisses it has already seen the screen underneath. */
+  background: rgba(10, 15, 22, .93);
+  backdrop-filter: blur(3px);
+  animation: cd-fade .3s both;
+}
+.cd-rotate h2 {
+  margin: 8px 0 0;
+  font: 800 15px/1 var(--sans, system-ui);
+  letter-spacing: .22em;
+  color: var(--cd-gold);
+}
+.cd-rotate p {
+  margin: 0;
+  max-width: 26ch;
+  font: 400 13.5px/1.6 var(--sans, system-ui);
+  color: #b7bec7;
+}
+.cd-rotate .cd-btn { margin-top: 10px; }
+
+/* The phone: a rectangle that turns, once, slowly. Suppressed under reduced
+ * motion - the instruction is in the words, and the words never stop. */
+.cd-rotate-phone {
+  width: 52px;
+  height: 92px;
+  border: 2px solid var(--cd-gold);
+  border-radius: 9px;
+  position: relative;
+  animation: cd-turn 2.4s ease-in-out infinite;
+}
+.cd-rotate-phone i {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 16px;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--cd-gold);
+  opacity: .6;
+}
+@keyframes cd-turn {
+  0%, 25%  { transform: rotate(0deg); }
+  55%, 75% { transform: rotate(90deg); }
+  100%     { transform: rotate(0deg); }
+}
+
+/* ------------------------------------------------------------------ toast -- */
+
+.cd-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  transform: translate(-50%, 140%);
+  max-width: min(92vw, 420px);
+  padding: 12px 16px;
+  border: 1px solid rgba(216, 165, 92, .4);
+  border-radius: 9px;
+  background: #1b242e;
+  color: #eee7d8;
+  font: 500 12.5px/1.45 var(--sans, system-ui);
+  box-shadow: 0 20px 50px -20px #000;
+  transition: transform .32s cubic-bezier(.16,.84,.32,1);
+  pointer-events: none;
+}
+.cd-toast.is-up { transform: translate(-50%, 0); }
+
+/* -------------------------------------------------------------- landscape -- */
+
+/* The brief asks for a landscape-first main investigation. Phones that rotate
+ * get a wider, shorter layout with the board beside the puzzle. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .cd-lobby, .cd-page { padding-top: 12px; }
+  .cd-head { padding-bottom: 12px; margin-bottom: 14px; }
+  .cd-gate-h { font-size: clamp(24px, 5vw, 38px); }
+  .cd-gate-lede, .cd-gate-sub { display: none; }
+  .cd-gate-card { animation-duration: .45s; }
+  .cd-doc { padding: 18px 16px; }
+  .cd-board { grid-template-columns: 1fr 1fr; }
+  .cd-picklist { grid-template-columns: 1fr 1fr; }
+  .cd-folder { padding: 18px; }
+  .cd-taskbar { margin-top: 12px; }
+}
+
+/* ----------------------------------------------------------- reduced motion -- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-gate-card,
+  .cd-close-hero,
+  .cd-stamp,
+  .cd-veil,
+  .cd-toast,
+  .cd-rotate-phone {
+    animation: none !important;
+    transition: none !important;
+  }
+  .cd-toast { transform: translate(-50%, 0); }
+  .cd-folder:hover { transform: none; }
+}
+
+/* ----------------------------------------------------------------- focus -- */
+
+.cd-app :focus-visible {
+  outline: 2px solid var(--cd-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}

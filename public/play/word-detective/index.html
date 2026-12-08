@@ -3,24 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Word Detective — a daily word puzzle | BRYME Word Games</title>
-<meta name="description" content="Guess the hidden word from up to three clues. Fewer clues means a higher score. A fresh English word puzzle every day, free.">
+<title>Word Detective — the detective agency | BRYME Word Games</title>
+<meta name="description" content="Enter the agency. Solve five word puzzles to uncover the evidence, then name the culprit in a case built to be reasoned out. Free, and a fresh case to crack.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#f4efe5">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://thebryme.com/play/word-detective/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BRYME">
-<meta property="og:title" content="Word Detective — a daily word puzzle | BRYME Word Games">
-<meta property="og:description" content="Guess the hidden word from up to three clues. Fewer clues means a higher score. A fresh English word puzzle every day, free.">
+<meta property="og:title" content="Word Detective — the detective agency | BRYME Word Games">
+<meta property="og:description" content="Enter the agency. Solve five word puzzles to uncover the evidence, then name the culprit in a case built to be reasoned out. Free, and a fresh case to crack.">
 <meta property="og:url" content="https://thebryme.com/play/word-detective/">
 <meta property="og:image" content="https://thebryme.com/assets/og/default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/bryme-r3.css">
 <link rel="stylesheet" href="/assets/play.css">
+<link rel="stylesheet" href="/assets/play-case.css">
 <link rel="preload" as="image" href="/assets/biro-sheet.webp" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"BRYME Word Detective","url":"https://thebryme.com/play/word-detective/","description":"A daily word-guessing puzzle. Three clues, four attempts, one hidden English word.","genre":["Word game","Puzzle","Educational"],"gamePlatform":"Web browser","playMode":"SinglePlayer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"BRYME Word Detective","url":"https://thebryme.com/play/word-detective/","description":"Solve five word puzzles to uncover five pieces of evidence, then name the culprit. An original detective mystery game.","genre":["Word game","Puzzle","Mystery","Educational"],"gamePlatform":"Web browser","playMode":"SinglePlayer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <!-- Google tag (gtag.js). Consent Mode v2 defaults live in /assets/gtag-init.js
      because the site CSP is script-src 'self' https: with no unsafe-inline, so
      an inline bootstrap would be blocked and never run. Defaults are scoped to
@@ -28,9 +29,9 @@
 <script src="/assets/canonical-redirect.js"></script>
 <script src="/assets/gtag-init.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KEKJH9960"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thebryme.com/"},{"@type":"ListItem","position":2,"name":"Play with words.Sharpen your mind.","item":"https://thebryme.com/play/"},{"@type":"ListItem","position":3,"name":"Word Detective","item":"https://thebryme.com/play/word-detective/"}]}</script><!--gfc--><script async src="https://fundingchoicesmessages.google.com/i/pub-1881426210393009?ers=1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thebryme.com/"},{"@type":"ListItem","position":2,"name":"Play with words.Sharpen your mind.","item":"https://thebryme.com/play/"},{"@type":"ListItem","position":3,"name":"Word Detective puzzle","item":"https://thebryme.com/play/word-detective/"}]}</script><!--gfc--><script async src="https://fundingchoicesmessages.google.com/i/pub-1881426210393009?ers=1"></script>
 </head>
-<body class="pl-body">
+<body class="pl-body cd-body">
 <a class="skip-link" href="#main">Skip to content</a>
 <template id="nib-template"><span data-biro="sheet" data-src="/assets/biro-sheet.webp"></span></template>
 <div class="pl-wrap">
@@ -41,16 +42,21 @@
   </header>
   <main id="main">
 
-<section class="pl-stage" id="pl-detective">
-  <div class="pl-momentum" id="dt-momentum"></div>
-  <div class="pl-bar">
-    <a class="pl-back" href="/play/">← Word Games</a>
-  </div>
-  <h1 style="font:800 clamp(22px,5.6vw,30px)/1.05 var(--display,Georgia,serif);margin:0 0 2px;color:var(--ink)">Word Detective</h1>
-  <p class="pl-reason" id="dt-lead">One word, hidden behind up to three clues. You have four
-     attempts. Use fewer clues and fewer guesses and the word is worth more.</p>
-  <div class="pl-tag" id="dt-badge">Today&#39;s puzzle</div>
+<div class="cd-app" id="cd-app" tabindex="-1" aria-label="BRYME Word Detective agency"></div>
 
+<!-- The template a case stage clones for each puzzle.
+     It is a <template>, not a live section, precisely so its ids never collide
+     with the ids of the stage the engine is actually driving - two elements
+     with id="dt-clues" made the DOM ambiguous and every query a coin toss. -->
+<template id="cd-stage-template">
+<section class="pl-stage cd-stage" id="pl-detective" hidden>
+  <div class="pl-momentum" id="dt-momentum"></div>
+  <h1 class="cd-sr-only">Word Detective puzzle</h1>
+  <!-- The tier badge, and the lead line under it. Both are written by the
+       engine (render()) and both are real information: the tier is what decides
+       whether the player opens with three clues or two. -->
+  <p class="pl-reason" id="dt-lead">One word, hidden behind up to three clues.</p>
+  <div class="pl-tag" id="dt-badge">Today&#39;s puzzle</div>
   <div id="dt-body">
     <div class="pl-clues" id="dt-clues"></div>
     <div class="pl-attempts" id="dt-attempts" aria-label="Attempts remaining"></div>
@@ -71,18 +77,17 @@
 
     <p class="pl-note" id="dt-msg" role="status" aria-live="polite" style="min-height:20px"></p>
   </div>
-
-<aside class="adband-game" data-adband="game-display" aria-label="Advertisement"><style>.adband-game{margin:22px 0 0;padding:0;display:block}.adband-game .adband-in{max-width:1100px;margin:0 auto;padding:0 20px}.adband-game .adband-label{display:block;font:500 11.5px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a8578;margin:0 0 8px;text-align:center}.adband-game .adband-slot-game{margin:0 auto;max-width:100%;border:0;display:block;overflow:hidden}.adband-game:has(.adband-slot-game:empty){display:none}</style><div class="adband-in"><span class="adband-label">Advertisement</span><div class="adband-slot adband-slot-game" data-ad-kind="display" data-ad-src="https://www.highrevenueformat.com/10aeabc178d8691f3dd0b82be8a9fc98/invoke.js" data-ad-key="10aeabc178d8691f3dd0b82be8a9fc98" data-ad-format="iframe" style="width:300px;height:250px;max-width:100%"></div></div></aside>
-<aside class="adband-native" data-adband="adsterra" data-placement="top" aria-label="Advertisement"><style>.adband-native{margin:0;padding:26px 0 0}.adband-native[data-placement="top"]{padding:14px 0 0}.adband-native .adband-in{max-width:1100px;margin:0 auto;padding:0 20px;overflow:hidden}.adband-native .adband-label{display:block;font:500 11.5px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a8578;margin:0 0 10px}.adband-native .adband-slot{margin:0 auto;max-width:100%;min-height:0}.adband-native{isolation:isolate}.adband-native:has(.adband-slot:empty){display:none}.adband-native::before{content:"";display:block;max-width:1100px;margin:0 auto 26px;padding:0 20px;border-top:1px solid rgba(0,0,0,.08)}.adband-native[data-placement="top"]::before{display:none}</style><div class="adband-in"><span class="adband-label">Advertisement</span><div class="adband-slot" id="container-7cf8bb4b0854f64ff4f20a3a19146e91" data-ad-src="https://pl31572329.profitableratecpmnetwork.com/7cf8bb4b0854f64ff4f20a3a19146e91/invoke.js"></div></div></aside>
-  <div class="pl-map" id="pl-map"></div>
 </section>
+</template>
 
-  </main>
+  <aside class="adband-game" data-adband="game-display" aria-label="Advertisement"><style>.adband-game{margin:22px 0 0;padding:0;display:block}.adband-game .adband-in{max-width:1100px;margin:0 auto;padding:0 20px}.adband-game .adband-label{display:block;font:500 11.5px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a8578;margin:0 0 8px;text-align:center}.adband-game .adband-slot-game{margin:0 auto;max-width:100%;border:0;display:block;overflow:hidden}.adband-game:has(.adband-slot-game:empty){display:none}</style><div class="adband-in"><span class="adband-label">Advertisement</span><div class="adband-slot adband-slot-game" data-ad-kind="display" data-ad-src="https://www.highrevenueformat.com/10aeabc178d8691f3dd0b82be8a9fc98/invoke.js" data-ad-key="10aeabc178d8691f3dd0b82be8a9fc98" data-ad-format="iframe" style="width:300px;height:250px;max-width:100%"></div></div></aside>
+<aside class="adband-native" data-adband="adsterra" data-placement="top" aria-label="Advertisement"><style>.adband-native{margin:0;padding:26px 0 0}.adband-native[data-placement="top"]{padding:14px 0 0}.adband-native .adband-in{max-width:1100px;margin:0 auto;padding:0 20px;overflow:hidden}.adband-native .adband-label{display:block;font:500 11.5px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a8578;margin:0 0 10px}.adband-native .adband-slot{margin:0 auto;max-width:100%;min-height:0}.adband-native{isolation:isolate}.adband-native:has(.adband-slot:empty){display:none}.adband-native::before{content:"";display:block;max-width:1100px;margin:0 auto 26px;padding:0 20px;border-top:1px solid rgba(0,0,0,.08)}.adband-native[data-placement="top"]::before{display:none}</style><div class="adband-in"><span class="adband-label">Advertisement</span><div class="adband-slot" id="container-7cf8bb4b0854f64ff4f20a3a19146e91" data-ad-src="https://pl31572329.profitableratecpmnetwork.com/7cf8bb4b0854f64ff4f20a3a19146e91/invoke.js"></div></div></aside>
+</main>
 </div>
 <div class="pl-toast" id="pl-toast" role="status" aria-live="polite"></div>
 <script src="/assets/play-data.js"></script>
 <script src="/assets/play-core.js"></script>
-<script src="/assets/play-sound.js" defer></script><script src="/assets/play-music.js" defer></script><script src="/assets/play-feel.js" defer></script><script src="/assets/play-momentum.js" defer></script><script src="/assets/play-nib.js" defer></script><script src="/assets/play-soundui.js" defer></script><script src="/assets/play-definitions.js" defer></script><script src="/assets/play-defpanel.js" defer></script><script src="/assets/play-detective.js" defer></script><script src="/assets/play-map.js" defer></script>
+<script src="/assets/play-sound.js" defer></script><script src="/assets/play-music.js" defer></script><script src="/assets/play-feel.js" defer></script><script src="/assets/play-momentum.js" defer></script><script src="/assets/play-nib.js" defer></script><script src="/assets/play-soundui.js" defer></script><script src="/assets/play-definitions.js" defer></script><script src="/assets/play-defpanel.js" defer></script><script src="/assets/play-case.js" defer></script><script src="/assets/play-case-boot.js" defer></script>
 <script src="/assets/adsterra-loader.js" defer></script>
 <div data-adband="adsterra-social" data-ad-kind="social" data-ad-src="https://pl31572331.profitableratecpmnetwork.com/9d/30/54/9d3054f92545b438c60dac71c8c0c106.js" hidden aria-hidden="true"></div></body>
 </html>

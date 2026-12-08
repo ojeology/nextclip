@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "note": "Case campaigns for BRYME Word Detective. Every `puzzle` is an id from content/play/detective-levels.json: the player solves the real level and its answer becomes the evidence word. scripts/check-cases.py enforces the structure; the reasoning in `solution` is what a human reads.",
+  "cases": [
+    {
+      "id": "case-001",
+      "number": 1,
+      "title": "The Blackwood Study",
+      "kind": "murder",
+      "difficulty": "Introductory",
+      "requires": null,
+      "logline": "A businessman is found dead in a locked study with a glass of port beside him. The butler poured it. Five people had a key.",
+      "intro": [
+        "Arthur Blackwood, 58, was found in his study at eleven last night. The door was locked from the inside, the window was shut, and a glass of port stood half-finished on the desk.",
+        "The post-mortem puts his death at roughly nine o'clock. The butler, David Adeyemi, poured the port and carried it up at a quarter to nine. There were no marks on Arthur and nothing was taken.",
+        "There is no sign of a break-in. Five people had a key to the house that evening, and one of them is lying to you. Whatever killed Arthur was in the house before it was in the glass."
+      ],
+      "puzzles": [
+        "d104",
+        "d056",
+        "d039",
+        "d012",
+        "d041"
+      ],
+      "suspects": [
+        {
+          "id": "eleanor",
+          "name": "Mrs Eleanor Blackwood",
+          "role": "His wife of thirty years",
+          "profile": "Calm, precise, and dressed for a funeral before there was one to attend. Says she was upstairs with a migraine from eight until she heard the shouting.",
+          "motive": "The marriage had been cold for years, and Arthur had rewritten his will in the spring.",
+          "alibi": "Alone upstairs. Nobody can confirm it."
+        },
+        {
+          "id": "james",
+          "name": "Dr James Okoro",
+          "role": "The family doctor",
+          "profile": "Attended Arthur for his heart. Was called to the house that evening, he says, for a routine check.",
+          "motive": "Arthur had threatened to report him over a forged fitness certificate three weeks earlier.",
+          "alibi": "In the room with Arthur until half past eight."
+        },
+        {
+          "id": "thomas",
+          "name": "Mr Thomas Bell",
+          "role": "Business partner",
+          "profile": "Loud, flushed, and still angry when the police arrived. Had come to argue about money Arthur pulled out of their company.",
+          "motive": "He was four days from losing everything.",
+          "alibi": "Left at twenty past eight, before the port was poured. The gate log agrees."
+        },
+        {
+          "id": "david",
+          "name": "Mr David Adeyemi",
+          "role": "The butler",
+          "profile": "Twelve years in the house. Poured the port himself and carried it up on the tray. Twelve years of being precisely where he was expected.",
+          "motive": "None found. Arthur had raised his wages in January.",
+          "alibi": "Below stairs, where the cook saw him at nine."
+        },
+        {
+          "id": "sarah",
+          "name": "Miss Sarah Vane",
+          "role": "A teacher, and a family friend",
+          "profile": "In the house most of the evening, helping with correspondence. Keeps a chemistry set for her school lessons and is proud of it.",
+          "motive": "Arthur had twice refused to fund her school's science department.",
+          "alibi": "Says she went home at half past eight. No record either way."
+        }
+      ],
+      "evidence": {
+        "d104": {
+          "label": "The body",
+          "detail": "No wound, no bruise, no sign of a struggle. A strong heart that stopped between eight and nine, and stopped cleanly. Dr Okoro signed the death certificate at eleven and had signed Arthur fit for a company board meeting three weeks ago - a certificate Arthur's own partner says he was never examined for.",
+          "weight": "This was not violence. It was something given to him, slowly enough that he never fought it. And the doctor who called him healthy is the same doctor who called him dead."
+        },
+        "d056": {
+          "label": "The method",
+          "detail": "The pathologist's word for it is 'insidious' - no taste, no smell, an hour of feeling perfectly well, and then nothing. The obvious name in the house is the teacher with a chemistry set; her classroom stock is logged, her bottles were sealed and full when the porter checked them, and nothing is missing from the register.",
+          "weight": "Whatever killed him could sit in a glass on a desk for an hour and look like port. It also did not come out of Miss Vane's cupboard."
+        },
+        "d039": {
+          "label": "The tray",
+          "detail": "Two glasses went up on the tray at a quarter to nine. One came back down empty. The second was found in the sideboard cabinet at eleven, washed, dried badly, and still damp to the touch. David's account of the evening mentions one glass. Mrs Blackwood was upstairs with a migraine from eight until the shouting and never came down; Mr Bell had walked out of the gate at twenty past eight.",
+          "weight": "He reported a tray with one glass on it. There were two - and of the two people with a reason to be in that study tonight, one was upstairs and one was in the street."
+        },
+        "d012": {
+          "label": "The codicil",
+          "detail": "Three weeks ago Arthur instructed his solicitor to draft a codicil. It cut the household staff out of his estate - including a bequest of the Gatehouse, which David had been told was his - and it left everything to his wife. Three weeks ago is also when Arthur stopped drinking anything he had not poured himself, and began checking the locks after David had done them.",
+          "weight": "The wife gains by the codicil and the butler loses the only thing he had. Only one of them carries a tray."
+        },
+        "d041": {
+          "label": "The argument",
+          "detail": "Thomas was vehement, and loudly so - the whole house heard him call Arthur a thief at half past seven. The cook heard it, the driver heard it, and the gate log shows him walking out at twenty past eight. He wanted everyone to hear the temper; he did not want anyone to see him go. Dr Okoro was called at eight thirty, found nothing wrong, and left a man who was still alive.",
+          "weight": "Bell is outside the gate before the port is poured, and the doctor who examined him at half eight found a living man. Neither of them is in that study at a quarter to nine."
+        }
+      },
+      "solution": {
+        "culprit": "david",
+        "headline": "The butler, Mr David Adeyemi.",
+        "reasoning": [
+          "The body and the method put the killing in the glass: no wound, no struggle, and a poison the pathologist calls insidious - tasteless, odourless, an hour of feeling perfectly well, then nothing. It was in the port, and the port was poured at a quarter to nine.",
+          "Four people can be taken out of that hour, and the evidence does it rather than the verdict. The argument card itself does most of it: Thomas Bell shouted in front of the cook and the driver and walked out of the gate at twenty past eight; Dr Okoro examined the living man at half past eight and left. Mrs Blackwood was upstairs with a migraine and never came down. Miss Vane's chemistry stock is sealed, logged and complete. None of them is there at a quarter to nine, and none of them carried a tray.",
+          "The tray is the case. Two glasses went up; one came back empty; the second was found in the cabinet at eleven, washed, badly dried and still damp. David's own account says the tray carried one glass. He reported one and there were two - and he is the only person in that house who washes crockery at eleven at night.",
+          "The codicil supplies the why. Three weeks ago Arthur cut the staff out of his estate, including the Gatehouse that David had been promised, and in the same week he stopped trusting the house - pouring his own drinks, checking the locks after David. The wife gains by that codicil too, but a wife who never left her room cannot reach a wine glass in a study.",
+          "It also supplies the how. A man who has stopped taking a drink he did not pour is hard to poison - unless the person pouring it is the one man he still lets carry a tray. David did not need to break the trust. He needed it to be a quarter to nine, and for the second glass to go unmentioned."
+        ],
+        "whyNot": {
+          "james": "He signed a certificate he never examined him for, and that is a career-ending lie he will have to answer for. But the doctor was called at half past eight and examined a living man, then left. Malpractice is a motive to hide; it is not a quarter to nine in a study.",
+          "eleanor": "The codicil leaves her the estate, which is the best motive in the file. The tray removes her from the house - upstairs from eight, never came down, heard the shouting through a door. Wanting a man dead and being in bed when he dies is the definition of an innocent suspect with an ugly reason.",
+          "thomas": "He was gone at twenty past eight, made sure the whole house could swear to his temper, and was in the street a full twenty-five minutes before the drink was poured. Losing his money made him a bad man that evening, not a murderer.",
+          "sarah": "The chemistry set is the most obvious object in the case, and it is a dead end: the stock is logged, the bottles were sealed, and the register is clean. A teacher with access to a lab and no missing compounds is a red herring with a receipt."
+        }
+      },
+      "closing": "Arthur Blackwood never told anyone what frightened him. He stopped trusting his own house, and the one man he still let carry his drink was the one who had most to lose by the codicil."
+    },
+    {
+      "id": "case-002",
+      "number": 2,
+      "title": "The Aurelia Diamond",
+      "kind": "theft",
+      "difficulty": "Intermediate",
+      "requires": "case-001",
+      "logline": "A diamond worth two million goes missing from a locked room during a gala. Nobody entered, nobody left, and nothing was broken.",
+      "intro": [
+        "The Aurelia was loaned to the city museum for one night only, shown in a room with a single door and no window. At half past eleven the lights went out for forty seconds.",
+        "When they came back the glass was closed, the case was locked, and the stone was gone. The alarm did not trip. The door was not forced.",
+        "Nobody entered and nobody left. Whatever happened to the Aurelia happened without breaking anything - which means the person who took it was standing exactly where they were meant to be."
+      ],
+      "puzzles": [
+        "d025",
+        "d081",
+        "d051",
+        "d047",
+        "d037"
+      ],
+      "suspects": [
+        {
+          "id": "pemberton",
+          "name": "Mr Rufus Pemberton",
+          "role": "The insurer's assessor",
+          "profile": "Stood beside the case all evening with a clipboard, checking the seals. Knows the policy better than the museum does.",
+          "motive": "The stone is insured for rather more than it is worth.",
+          "alibi": "In the room the entire evening."
+        },
+        {
+          "id": "adele",
+          "name": "Ms Adele Rourke",
+          "role": "Head of security",
+          "profile": "Runs the room, holds the only key, wrote the lighting schedule for the night, and was passed over for the director's job in June.",
+          "motive": "A career that ended in this building.",
+          "alibi": "At the control desk, which is where the lights are switched."
+        },
+        {
+          "id": "tobias",
+          "name": "Mr Tobias Ferrer",
+          "role": "The jeweller who set the stone",
+          "profile": "Set the Aurelia in its mount on Tuesday. The only person other than the director who had handled it before Saturday.",
+          "motive": "His workshop had a fire in August and he owes money.",
+          "alibi": "In the room, near the door."
+        },
+        {
+          "id": "helena",
+          "name": "Lady Helena Marsh",
+          "role": "Patron, and on the museum board",
+          "profile": "Paid for the case, the room and the gala. Photographed with the stone more than anyone alive.",
+          "motive": "None she will admit to.",
+          "alibi": "At the far table, nearest the drinks, furthest from the case."
+        }
+      ],
+      "evidence": {
+        "d025": {
+          "label": "The key register",
+          "detail": "One plate, one key, no pick that exists. The museum owns two keys and both are signed out on a register. Both were in Ms Rourke's possession from 22:00 - she checked them in herself - and both were returned at 23:41, ten minutes after the blackout. Mr Pemberton has no key and has never had one; Lady Marsh funded the case and is not on the access list at all.",
+          "weight": "Between ten and midnight the only person who could open that case was the head of security. The register is in her handwriting."
+        },
+        "d081": {
+          "label": "The valuation",
+          "detail": "The Aurelia is insured for two million. Three jewellers who have examined it agree the stone is spurious - a composite worth perhaps eighty thousand. The policy is five weeks old, was written on the recommendation of the head of security, and she signed the condition report herself. Mr Ferrer set the stone on Tuesday and told the insurers, in writing, that he thought it was worth far less.",
+          "weight": "The most valuable object in that room was not the diamond. It was a policy that one person both recommended and certified."
+        },
+        "d051": {
+          "label": "The case against Tobias",
+          "detail": "Ferrer owes eleven thousand in workshop arrears and has a fire-damaged bench. He also set the stone on Tuesday, alone, with the case open in front of him, and the stone was still there on Wednesday morning. Lady Marsh's gala is the only reason he came back into the building at all.",
+          "weight": "A man who could have taken it on Tuesday and did not is not a thief. He is a man with a debt and an alibi made of his own honesty."
+        },
+        "d047": {
+          "label": "The lighting plan",
+          "detail": "The forty seconds were not a fault. They are in the maintenance schedule, written in a cryptic shorthand, initialled in the margin by the head of security. The electrician who maintains the board says the plan is never shared and the switch is keyed to one badge - Rourke's. Pemberton asked twice, in writing, to be shown the board and was refused both times.",
+          "weight": "Somebody planned the dark, and the plan is in their own hand. The man with the best reason to inspect it was not allowed near it."
+        },
+        "d037": {
+          "label": "The control desk",
+          "detail": "A cursory check was logged at 23:27, four minutes before the lights failed - cabinet never opened, breaker never tested, desk left. Only one person controls that desk and only one person was at it in those four minutes. Lady Marsh was at the far table with forty guests; Ferrer was in the workshop with the door open; Pemberton was at the buffet with the caterer.",
+          "weight": "The only person at that desk in those four minutes is the only person who could have thrown the switch, and she logged a check she did not perform."
+        }
+      },
+      "solution": {
+        "culprit": "adele",
+        "headline": "The head of security, Ms Adele Rourke.",
+        "reasoning": [
+          "The key register settles the method. There is no pick for that case, both keys were signed out to the head of security at ten, and both came back at 23:41 - after the lights failed. Whoever opened the case opened it with a key, and for an hour and forty minutes there was only one person who could have held one.",
+          "It also removes the other two suspects at once. Pemberton has never had a key and was refused access to the board twice. Lady Marsh is not on the access list at all. A motive without a key is not a case, and both of them have motive.",
+          "The lighting plan settles the opportunity. The forty seconds are in the schedule, in a cryptic shorthand only its author reads, initialled in the margin - and the board is keyed to one badge. Somebody planned the dark, and the plan is in their own hand.",
+          "The control desk puts that person at the switch. A cursory check at 23:27, four minutes before the lights failed; the cabinet was never opened and the breaker never tested. Ferrer was in the workshop with the door open, Pemberton at the buffet, Marsh at the far table. The desk was left, and only one person had a reason to leave it.",
+          "The valuation is the motive, and it is not the one a thief would have. Three jewellers agree the stone is a composite worth perhaps eighty thousand, insured for two million on a policy the head of security both recommended and certified. The case against Tobias has it backwards: the setter wrote to the insurers saying the stone was worth far less, which is the last thing a man planning to steal it would do. She did not steal a two-million diamond. She removed an eighty-thousand one before anyone could prove what it was."
+        ],
+        "whyNot": {
+          "tobias": "He set the stone and handled it days earlier with nobody watching, and did not take it. He also warned the insurers in writing that it was worth less than they thought, which is the last thing a man planning to steal it would do.",
+          "pemberton": "The insurance is the best motive in the building and his job kept him beside the case, but the register is absolute: no key, ever. He asked twice in writing to inspect the board and was refused both times. A man who cannot open a case and cannot reach a switch is a man with a grudge, not a thief.",
+          "helena": "She paid for the case, the room and the gala, and has never been on the access list. She was at the far table in front of forty guests when the lights went out, and she is the one person in the room with nothing to gain from a policy she is not named on."
+        }
+      },
+      "closing": "The Aurelia came back in March in a parcel with no return address. The key was recovered. The forty seconds were never, and neither was the two million."
+    },
+    {
+      "id": "case-003",
+      "number": 3,
+      "title": "The Vanishing of Peter Nwosu",
+      "kind": "missing-person",
+      "difficulty": "Intermediate",
+      "requires": "case-002",
+      "logline": "A ferryman's son never comes home from a shift. His bicycle is on the far bank. The logbook says he crossed; the manifest says the boat left without him.",
+      "intro": [
+        "Peter Nwosu, 19, works the evening ferry across the lagoon, four crossings a night. Last Friday he signed off at ten past ten and never reached his mother's house on the other side.",
+        "His bicycle was found the next morning on the far bank, leaning against a jetty post as if parked carefully. His shift bag was still in the office. The last ticket he sold was at nine fifty-five.",
+        "If Peter crossed, somebody sold him a ticket, and nobody remembers selling one. That is the first thing wrong, and it is not the last."
+      ],
+      "puzzles": [
+        "d071",
+        "d072",
+        "d087",
+        "d033",
+        "d191"
+      ],
+      "suspects": [
+        {
+          "id": "grace",
+          "name": "Grace Nwosu",
+          "role": "His mother",
+          "profile": "Widowed, churchgoing, precise about times. Reported him missing at eight the next morning, before anyone else had begun to worry.",
+          "motive": "None.",
+          "alibi": "At prayer meeting from eight until half past ten, then home."
+        },
+        {
+          "id": "emeka",
+          "name": "Emeka Bello",
+          "role": "The ferry's night controller",
+          "profile": "Runs the office, the logbook and the float. Says Peter signed off at ten past ten and walked to the jetty lights.",
+          "motive": "The float was short nine thousand naira that night. It is not the first time.",
+          "alibi": "In the ticket office all evening - according to the logbook, which he writes."
+        },
+        {
+          "id": "tunde",
+          "name": "Tunde Salami",
+          "role": "Peter's friend and crewmate",
+          "profile": "Shared nine o'clock with him and says Peter was cheerful and sober. Ran the last boat alone.",
+          "motive": "They had argued about money that week.",
+          "alibi": "Crossed on the ten o'clock boat and went straight home."
+        },
+        {
+          "id": "bimpe",
+          "name": "Bimpe Osei",
+          "role": "A passenger, and Peter's former teacher",
+          "profile": "Travelled on the nine fifty-five crossing. Insists Peter was 'not himself' and had been counting his money on the dock.",
+          "motive": "None.",
+          "alibi": "Home by eleven; her family confirms it."
+        }
+      ],
+      "evidence": {
+        "d071": {
+          "label": "The float",
+          "detail": "The night's float was nine thousand naira short, and the ticket roll has been cut and rejoined - a stint removed, about twenty-five tickets' worth, sold off the books. It is the ninth short float in eleven weeks, and the controller signs every one of them off. Grace Nwosu works the morning till on the other side of the water and has never touched that float.",
+          "weight": "Somebody has been taking money out of that office every week. Peter worked the same desk and counted the till beside him."
+        },
+        "d072": {
+          "label": "The twenty minutes",
+          "detail": "The ticket log stops at nine fifty-five. Between then and Peter's 22:10 sign-off there is no entry, no sale, no boat - only the sign-off line itself, written in the controller's hand rather than the crew's. Bimpe Osei sold the last ticket before the gap and left on the nine-fifty crossing; the crew of that boat remember her arguing about change.",
+          "weight": "The missing twenty minutes are not blank. They were filled in afterwards, by somebody who was not there for them."
+        },
+        "d087": {
+          "label": "The bicycle",
+          "detail": "The tide washes the far bank twice a night. The sand the bicycle was leaning in was dry, smooth and unmarked, and the impression holding it up was made there after the water went back. There are no footprints around it and no chain marks where it would have been pushed. Tunde Salami made the last crossing with passengers and no bicycle on board; the deck log lists every vehicle and the bike is not on it.",
+          "weight": "That bicycle was set down by hand, hours after the last crossing, to send the search away from the office and towards the far bank."
+        },
+        "d033": {
+          "label": "The logbook",
+          "detail": "Emeka's own hand records Peter signing off at 22:10 and crossing on the ten o'clock boat. The same logbook's manifest for that crossing lists one crew aboard. Two crew are required after dark, and the coxswain's seat went out empty - Tunde sailed short-handed and logged it himself in his own deck notes.",
+          "weight": "The boat Emeka logged Peter onto left the jetty without him. The record and the boat disagree, and the man who wrote the record was the man on the jetty."
+        },
+        "d191": {
+          "label": "The water",
+          "detail": "The lagoon behind the ferry line is a maze of creeks that would hold a body for a season. Dragging it, this close to the end of the dry season, would be futile. Emeka knows those creeks; he has run that line for nine years and holds the only copy of the chart.",
+          "weight": "It explains why the water gives nothing back - which is exactly why the bicycle on the dry bank is the only thing in this case that can speak."
+        }
+      },
+      "solution": {
+        "culprit": "emeka",
+        "headline": "The night controller, Emeka Bello.",
+        "reasoning": [
+          "The twenty minutes are the hole. The ticket log stops at nine fifty-five and the next line is Peter's 22:10 sign-off - written in the controller's hand, not the crew's, with no sale, no boat and no entry in between. Bimpe Osei sold the last ticket before the gap and left on the nine-fifty crossing. The only account of that gap is written by the person it protects.",
+          "The logbook contradicts itself in the same ink. It records Peter crossing on the ten o'clock boat; the manifest for that crossing lists one crew, and the coxswain's seat went out empty when two are required after dark. Tunde Salami sailed short-handed and wrote it down himself. The boat Emeka logged Peter onto left without him. A record can be forged; a manifest cannot be forged back full.",
+          "The float supplies the why. Nine thousand naira short, a cut stint in the ticket roll, and the ninth short float in eleven weeks - all signed off by the same hand. Peter worked that desk and counted the till beside him. He was the one person who could read the books against the boats.",
+          "The bicycle is what proves the story was built. The tide runs twice a night; the sand under that bicycle was dry and unmarked, with no footprints around it and no chain marks. Tunde's deck log lists every vehicle on the last crossing and the bike is not on it. It was carried there by hand, hours later, and leaned against a post - not ridden, not pushed. Somebody needed Peter to have crossed, because a boy who crossed left the office alive.",
+          "The water explains the silence and the mother clears the last corner. Emeka chose the lagoon because a body in those creeks is not found for a season, and he is the only man on that line who holds the chart. Grace Nwosu works a morning till on the other side and raised the alarm at eight before anyone else was worried. The only person with a reason to invent a crossing is the man who wrote one."
+        ],
+        "whyNot": {
+          "grace": "A mother who raised the alarm within ten hours, who works a morning till across the water and has never touched the night float. She is the reason the case exists, not the reason it happened.",
+          "tunde": "He sailed short-handed and wrote it in his own deck notes, which is a crew-rotation problem and Emeka's to answer for - and the manifest that damages Emeka is the one that names his boat. His deck log is also the document that proves the bicycle never crossed, which is the last thing a guilty man would hand you.",
+          "bimpe": "Her account is the most useful in the file and the least incriminating: she sold the last ticket before the gap and left arguing about change. She is what makes the short float matter. She was on a boat Peter was not aboard, and went home to a family who confirms it."
+        }
+      },
+      "closing": "Emeka's float was short in nine of eleven weeks. Nobody asked why he kept the only logbook - until a nineteen-year-old stayed late to read it against the manifests."
+    }
+  ]
+}
