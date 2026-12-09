@@ -24,3 +24,8 @@ python3 scripts/play-tests/campaign.py
 # reopenable. It is tested separately because it is about a persisted
 # preference, not about solving a case.
 python3 scripts/play-tests/rotation.py
+# The deduction layer - openable cards, the suspect strip, the statement
+# against evidence comparison, and portraits on the accusation. These were
+# absent from the shipped build while every other test passed, because the
+# screens existed and only the INTERACTIONS were missing.
+python3 scripts/play-tests/deduction.py

@@ -157,7 +157,9 @@
           "role": "The insurer's assessor",
           "profile": "Stood beside the case all evening with a clipboard, checking the seals. Knows the policy better than the museum does.",
           "motive": "The stone is insured for rather more than it is worth.",
-          "alibi": "In the room the entire evening."
+          "alibi": "In the room the entire evening.",
+          "portrait": "suspect-pemberton.jpg",
+          "statement": "I never left that case. Not once, all evening, clipboard in hand, checking the seals before the doors even opened. I asked twice - in writing - to be shown the lighting board, and was refused both times. I want that noted."
         },
         {
           "id": "adele",
@@ -165,7 +167,9 @@
           "role": "Head of security",
           "profile": "Runs the room, holds the only key, wrote the lighting schedule for the night, and was passed over for the director's job in June.",
           "motive": "A career that ended in this building.",
-          "alibi": "At the control desk, which is where the lights are switched."
+          "alibi": "At the control desk, which is where the lights are switched.",
+          "portrait": "suspect-adele.jpg",
+          "statement": "Both keys were in my possession from ten o'clock. I checked them in myself and I returned them at twenty-three forty-one. The register is my handwriting; you may read it. As for the lights - I was at the desk, which is where the lights are switched. That is not the same as switching them."
         },
         {
           "id": "tobias",
@@ -173,7 +177,9 @@
           "role": "The jeweller who set the stone",
           "profile": "Set the Aurelia in its mount on Tuesday. The only person other than the director who had handled it before Saturday.",
           "motive": "His workshop had a fire in August and he owes money.",
-          "alibi": "In the room, near the door."
+          "alibi": "In the room, near the door.",
+          "portrait": "suspect-tobias.jpg",
+          "statement": "I set the stone on Tuesday, alone, with the case open in front of me, and it was still there on Wednesday morning. You may draw whatever conclusion you like from that. I have drawn mine."
         },
         {
           "id": "helena",
@@ -181,7 +187,9 @@
           "role": "Patron, and on the museum board",
           "profile": "Paid for the case, the room and the gala. Photographed with the stone more than anyone alive.",
           "motive": "None she will admit to.",
-          "alibi": "At the far table, nearest the drinks, furthest from the case."
+          "alibi": "At the far table, nearest the drinks, furthest from the case.",
+          "portrait": "suspect-helena.jpg",
+          "statement": "I paid for the case, the room and the evening. I was at the far table with forty guests when the lights went out, and I am not on the access list, because I have never needed to be. Ask me something I cannot answer from where I was standing."
         }
       ],
       "evidence": {
@@ -227,7 +235,16 @@
           "helena": "She paid for the case, the room and the gala, and has never been on the access list. She was at the far table in front of forty guests when the lights went out, and she is the one person in the room with nothing to gain from a policy she is not named on."
         }
       },
-      "closing": "The Aurelia came back in March in a parcel with no return address. The key was recovered. The forty seconds were never, and neither was the two million."
+      "closing": "The Aurelia came back in March in a parcel with no return address. The key was recovered. The forty seconds were never, and neither was the two million.",
+      "scene": {
+        "image": "aurelia-gallery.jpg",
+        "statement": [
+          "The Aurelia was shown for one night only, in a room with a single door and no window. At half past eleven the lights went out for forty seconds.",
+          "When they came back the case was locked, the glass was closed, and the stone was gone. The alarm never tripped. The door was never forced.",
+          "Nobody entered and nobody left. Whatever happened to the Aurelia happened without breaking anything - which means whoever took it was already standing exactly where they were meant to be.",
+          "Detective, the gala is over. The room is still sealed. Begin with the people who were in it."
+        ]
+      }
     },
     {
       "id": "case-003",
@@ -256,7 +273,9 @@
           "role": "His mother",
           "profile": "Widowed, churchgoing, precise about times. Reported him missing at eight the next morning, before anyone else had begun to worry.",
           "motive": "None.",
-          "alibi": "At prayer meeting from eight until half past ten, then home."
+          "alibi": "At prayer meeting from eight until half past ten, then home.",
+          "portrait": "suspect-grace.jpg",
+          "statement": "I reported him at eight the next morning, before anyone else had begun to worry. I was at prayer meeting from eight until half past ten, and the whole congregation saw me. My son works the night desk across the water, and I work the morning till on this side. I never touch the night float."
         },
         {
           "id": "emeka",
@@ -264,7 +283,9 @@
           "role": "The ferry's night controller",
           "profile": "Runs the office, the logbook and the float. Says Peter signed off at ten past ten and walked to the jetty lights.",
           "motive": "The float was short nine thousand naira that night. It is not the first time.",
-          "alibi": "In the ticket office all evening - according to the logbook, which he writes."
+          "alibi": "In the ticket office all evening - according to the logbook, which he writes.",
+          "portrait": "suspect-emeka.jpg",
+          "statement": "Peter signed off at ten past ten. I wrote it in the book myself, and then he walked to the jetty lights. That is what the book says and that is what I saw. If the boat left short-handed, that is a crew matter, not mine."
         },
         {
           "id": "tunde",
@@ -272,7 +293,9 @@
           "role": "Peter's friend and crewmate",
           "profile": "Shared nine o'clock with him and says Peter was cheerful and sober. Ran the last boat alone.",
           "motive": "They had argued about money that week.",
-          "alibi": "Crossed on the ten o'clock boat and went straight home."
+          "alibi": "Crossed on the ten o'clock boat and went straight home.",
+          "portrait": "suspect-tunde.jpg",
+          "statement": "I had nine o'clock with him and he was cheerful and sober. Then I took the ten o'clock across, and I took her out short-handed because there was nobody to sit the coxswain's seat - and I wrote that in my own deck notes, so you would know it from me and not from somebody else."
         },
         {
           "id": "bimpe",
@@ -280,7 +303,9 @@
           "role": "A passenger, and Peter's former teacher",
           "profile": "Travelled on the nine fifty-five crossing. Insists Peter was 'not himself' and had been counting his money on the dock.",
           "motive": "None.",
-          "alibi": "Home by eleven; her family confirms it."
+          "alibi": "Home by eleven; her family confirms it.",
+          "portrait": "suspect-bimpe.jpg",
+          "statement": "I travelled on the nine fifty-five and I sold nothing - I was a passenger, not the clerk. I paid my fare and I argued about my change, as I always do, because he was short with me. The boy was not himself. He was counting his money on the dock, over and over."
         }
       ],
       "evidence": {
@@ -326,7 +351,16 @@
           "bimpe": "Her account is the most useful in the file and the least incriminating: she sold the last ticket before the gap and left arguing about change. She is what makes the short float matter. She was on a boat Peter was not aboard, and went home to a family who confirms it."
         }
       },
-      "closing": "Emeka's float was short in nine of eleven weeks. Nobody asked why he kept the only logbook - until a nineteen-year-old stayed late to read it against the manifests."
+      "closing": "Emeka's float was short in nine of eleven weeks. Nobody asked why he kept the only logbook - until a nineteen-year-old stayed late to read it against the manifests.",
+      "scene": {
+        "image": "nwosu-jetty.jpg",
+        "statement": [
+          "Peter Nwosu, nineteen, works the evening ferry across the lagoon. Four crossings a night. Last Friday he signed off at ten past ten and never reached his mother's house on the far side.",
+          "His bicycle was found the next morning on the far bank, leaning against a jetty post as though parked carefully. His shift bag was still in the office.",
+          "The last ticket he sold was at nine fifty-five. If he crossed, somebody sold him a ticket, and nobody remembers selling one.",
+          "Detective, the water will give you nothing. The paperwork will."
+        ]
+      }
     }
   ]
 }

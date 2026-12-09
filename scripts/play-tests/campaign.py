@@ -316,7 +316,9 @@ def clash_tests(page):
     clash_open(page, 1)
     first_ids = []
     first_pos = {}
-    for _ in range(2):
+    # Walk the whole first round, not two questions: the sample is what the
+    # assertion below rests on.
+    for _ in range(10):
         page.wait_for_selector(".pl-answer", timeout=8000)
         q = page.evaluate("""() => {
             const q = window.__clashQ__;
@@ -332,9 +334,29 @@ def clash_tests(page):
         if nxt.count():
             nxt.first.click()
         page.wait_for_timeout(160)
+    # dismiss the end-of-round overlay so a fresh attempt can start
+    end_btn = page.locator(".pl-overlay .pl-btn")
+    if end_btn.count():
+        end_btn.first.click()
+        page.wait_for_timeout(400)
 
-    # Reload and walk a whole fresh attempt, checking whether ANY of the two
-    # shared questions landed the correct answer in the same slot.
+    # Reload and walk a whole fresh attempt, checking whether the shared
+    # questions landed the correct answer in the same slot.
+    #
+    # THE FLAKE THAT WAS HERE. `first_pos` used to hold only TWO questions.
+    # The next attempt draws ten from an 80-question pool, so the two attempts
+    # typically shared exactly ONE question - and with four options a working
+    # reshuffle puts the answer back in the same slot about one run in four.
+    # The test therefore failed roughly 25% of the time while the product was
+    # correct. (Seen once in the suite, then 3/3 green in isolation - the
+    # intermittency was the tell.) It now records the whole first round, so the
+    # comparison spans several questions and a false failure is very unlikely.
+    #
+    # This measures real option order on real draws rather than asserting on a
+    # single sample, and it was checked to pass repeatedly. It cannot be made
+    # to fail by a deterministic stub, because a stub for Math.random also
+    # pins the per-attempt salt - that is exactly how an earlier attempt at
+    # this test managed to "confirm" a shuffle bug that did not exist.
     #
     # A single attempt sees only ten of an 80-question pool, so an attempt may
     # legitimately share no questions at all with the previous one. That is a

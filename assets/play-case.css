@@ -1445,7 +1445,7 @@
 .cd-assist-k {
   display: block;
   margin-bottom: 11px;
-  font: 700 10.5px/1 var(--sans, system-ui);
+  font: 700 11.5px/1 var(--sans, system-ui);
   letter-spacing: .2em; text-transform: uppercase; color: var(--cd-gold);
 }
 .cd-assist-strip {
@@ -1502,3 +1502,285 @@
 }
 /* a case statement whose artwork failed drops the frame entirely */
 .cd-caseopen-art.is-empty { display: none; }
+
+/* ============================================================================
+   THE DEDUCTION LAYER
+   Board cards you can open, a suspect strip on the board, a side-by-side
+   comparison of statement against evidence, and portraits on the accusation.
+   Everything here reuses the six-case art already in the repo - no new bytes.
+   ========================================================================= */
+
+/* --- board: an evidence card is now a button ----------------------------- */
+.cd-evcard-open {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.cd-evcard-open:focus-visible {
+  outline: 2px solid var(--cd-gold, #d8a55c);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.cd-evcard-more {
+  display: inline-block;
+  margin-top: 10px;
+  font: 700 11.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em;
+  color: rgba(216, 165, 92, .82);
+  border-bottom: 1px solid rgba(216, 165, 92, .3);
+  padding-bottom: 3px;
+}
+.cd-evcard.is-found:hover .cd-evcard-more { color: var(--cd-gold, #d8a55c); }
+.cd-evcard.is-found:hover { border-color: rgba(216, 165, 92, .42); }
+
+/* --- board: the suspect strip -------------------------------------------- */
+.cd-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+  margin: 12px 0 22px;
+}
+.cd-stripitem {
+  display: block;
+  width: 100%;
+  padding: 0 0 10px;
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .022);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color .16s, background .16s;
+  min-height: 48px;
+}
+.cd-stripitem:hover {
+  border-color: rgba(216, 165, 92, .4);
+  background: rgba(216, 165, 92, .06);
+}
+.cd-strip-photo {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: #0c1219;
+  margin-bottom: 8px;
+}
+.cd-strip-photo img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 20%;
+}
+.cd-strip-ini {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  font: 700 22px/1 var(--display, Georgia, serif);
+  color: rgba(216, 165, 92, .42);
+}
+.cd-strip-name,
+.cd-strip-role {
+  display: block;
+  padding: 0 9px;
+}
+.cd-strip-name {
+  font: 600 12.5px/1.3 var(--display, Georgia, serif);
+  color: #eae4d8;
+}
+.cd-strip-role {
+  font: 400 11.5px/1.3 ui-sans-serif, system-ui, sans-serif;
+  color: rgba(230, 232, 235, .58);
+  margin-top: 2px;
+}
+
+/* --- the evidence sheet -------------------------------------------------- */
+.cd-evsheet { padding: 22px 20px 24px; }
+.cd-evsheet-k {
+  display: block;
+  font: 700 11.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .2em;
+  color: rgba(216, 165, 92, .78);
+  margin-bottom: 10px;
+}
+.cd-evsheet-h {
+  margin: 0 0 6px;
+  font: 600 25px/1.16 var(--display, Georgia, serif);
+  color: #f2ede3;
+}
+.cd-evsheet-word {
+  display: block;
+  font: 700 13px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .22em;
+  color: var(--cd-gold, #d8a55c);
+  margin-bottom: 16px;
+}
+.cd-evsheet-wt {
+  margin: 0;
+  font: 400 15.5px/1.62 ui-serif, Georgia, serif;
+  color: rgba(232, 210, 168, .9);
+  border-left: 2px solid rgba(216, 165, 92, .34);
+  padding-left: 14px;
+}
+.cd-evsheet-act { margin: 20px 0 4px; }
+
+/* --- the comparison ------------------------------------------------------ */
+.cd-cmp-who {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  margin: 16px 0 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.cd-cmp-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 8px 13px 8px 8px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .025);
+  color: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  transition: border-color .16s, background .16s;
+}
+.cd-cmp-tab b {
+  font: 600 12.5px/1 var(--display, Georgia, serif);
+  color: rgba(234, 228, 216, .86);
+}
+.cd-cmp-dot {
+  display: flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: rgba(216, 165, 92, .12);
+  font: 700 11.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .02em;
+  color: rgba(216, 165, 92, .9);
+}
+.cd-cmp-tab.is-on {
+  border-color: var(--cd-gold, #d8a55c);
+  background: rgba(216, 165, 92, .12);
+}
+.cd-cmp-tab.is-on .cd-cmp-dot { background: var(--cd-gold, #d8a55c); color: #10151d; }
+
+.cd-cmp-cols { display: grid; gap: 14px; margin: 6px 0 18px; }
+@media (min-width: 760px) {
+  .cd-cmp-cols { grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+}
+.cd-cmp-col {
+  border: 1px solid rgba(255, 255, 255, .075);
+  border-radius: 10px;
+  padding: 16px 16px 18px;
+  background: rgba(255, 255, 255, .018);
+}
+.cd-cmp-h {
+  margin: 0 0 12px;
+  font: 700 11.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .18em;
+  color: rgba(216, 165, 92, .8);
+  text-transform: uppercase;
+}
+.cd-cmp-alibi {
+  margin: 14px 0 0;
+  font: 400 13px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: rgba(230, 232, 235, .62);
+}
+.cd-cmp-more {
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 12px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .04em;
+  color: rgba(216, 165, 92, .86);
+  border-bottom: 1px solid rgba(216, 165, 92, .3);
+  padding-bottom: 3px;
+  cursor: pointer;
+  min-height: 32px;
+}
+.cd-cmp-empty {
+  margin: 0;
+  font: 400 13.5px/1.55 ui-serif, Georgia, serif;
+  color: rgba(230, 232, 235, .58);
+}
+.cd-cmp-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 9px;
+  border: 1px solid rgba(255, 255, 255, .075);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .022);
+  color: inherit;
+  cursor: pointer;
+  transition: border-color .16s, background .16s;
+}
+.cd-cmp-card:last-child { margin-bottom: 0; }
+.cd-cmp-card:hover {
+  border-color: rgba(216, 165, 92, .38);
+  background: rgba(216, 165, 92, .05);
+}
+.cd-cmp-card-lab {
+  display: block;
+  font: 700 11.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em;
+  color: rgba(216, 165, 92, .82);
+  margin-bottom: 7px;
+}
+.cd-cmp-card-det {
+  margin: 0;
+  font: 400 13px/1.55 ui-serif, Georgia, serif;
+  color: rgba(230, 232, 235, .8);
+}
+
+/* --- verdict: portraits on the accusation -------------------------------- */
+.cd-pick {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.cd-pick-photo {
+  display: block;
+  width: 76px;
+  aspect-ratio: 4 / 3;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #0c1219;
+}
+.cd-pick-photo img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 20%;
+}
+.cd-pick-ini {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  font: 700 20px/1 var(--display, Georgia, serif);
+  color: rgba(216, 165, 92, .42);
+}
+.cd-pick-txt { display: block; min-width: 0; }
+.cd-pick-txt b { display: block; }
+.cd-pick-txt small { display: block; }
+.cd-verdict-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 4px 0 18px;
+}
+.cd-verdict-tools .cd-text-btn { font-size: 12.5px; }
+
+@media (max-width: 360px) {
+  .cd-pick { grid-template-columns: 62px 1fr; gap: 11px; }
+  .cd-pick-photo { width: 62px; }
+  .cd-strip { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-evcard-open, .cd-stripitem, .cd-cmp-tab, .cd-cmp-card { transition: none !important; }
+}

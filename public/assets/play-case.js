@@ -299,6 +299,8 @@
     else if (which === 'verdict') built = buildVerdict();
     else if (which === 'close') built = buildClose();
     else if (which === 'archive') built = buildArchive();
+    else if (which === 'evidence') built = buildEvidence();
+    else if (which === 'compare') built = buildCompare();
     if (built) frag.appendChild(built);
     root.appendChild(frag);
     root.setAttribute('data-screen', which);
@@ -307,7 +309,8 @@
     var playing = which === 'puzzle' || which === 'board' ||
                   which === 'verdict' || which === 'brief' ||
                   which === 'caseopen' || which === 'suspects' ||
-                  which === 'profile';
+                  which === 'profile' || which === 'evidence' ||
+                  which === 'compare';
     document.body.classList.toggle('is-playing', playing);
     if (which === 'puzzle') {
       attachPuzzle();
@@ -1446,11 +1449,24 @@
       var card = el('div', 'cd-evcard' + (has ? ' is-found' : ' is-empty'));
       if (has) {
         var ev = c.evidence[pid];
-        card.appendChild(el('span', 'cd-evcard-lab', ev.label));
-        card.appendChild(el('b', 'cd-evcard-word',
+        // The card is a BUTTON, not a div. The brief asks for every piece of
+        // evidence to be openable, and the board is where a player goes to
+        // think - so the detail has to be reachable in one tap, in full,
+        // without losing the place they were reading.
+        var open = el('button', 'cd-evcard-open');
+        open.type = 'button';
+        open.setAttribute('aria-label', 'Open the evidence: ' + ev.label);
+        open.appendChild(el('span', 'cd-evcard-lab', ev.label));
+        open.appendChild(el('b', 'cd-evcard-word',
           (levelFor(pid) || {}).answer ? levelFor(pid).answer.toUpperCase() : ''));
-        card.appendChild(el('p', 'cd-evcard-det', ev.detail));
-        card.appendChild(el('p', 'cd-evcard-wt', ev.weight));
+        open.appendChild(el('p', 'cd-evcard-det', ev.detail));
+        open.appendChild(el('p', 'cd-evcard-wt', ev.weight));
+        open.appendChild(el('span', 'cd-evcard-more', 'READ IN FULL'));
+        open.addEventListener('click', function () {
+          sfx('tap');
+          openEvidence(c.id, pid);
+        });
+        card.appendChild(open);
       } else {
         card.appendChild(el('span', 'cd-evcard-lab', 'Not yet recovered'));
         card.appendChild(el('p', 'cd-evcard-det',
@@ -1459,6 +1475,40 @@
       board.appendChild(card);
     });
     wrap.appendChild(board);
+
+    // THE PEOPLE. The brief requires the five suspects to stay revisitable from
+    // the investigation room, because comparing a statement with a card is the
+    // actual work of the case and it cannot be done from memory.
+    if (c.suspects && c.suspects.length) {
+      wrap.appendChild(el('h2', 'cd-sub-h', 'Persons of interest'));
+      var strip = el('div', 'cd-strip');
+      c.suspects.forEach(function (s) {
+        var b = el('button', 'cd-stripitem');
+        b.type = 'button';
+        var ph = el('span', 'cd-strip-photo');
+        var ini = el('span', 'cd-strip-ini', initialsOf(s.name));
+        if (s.portrait) {
+          var im = document.createElement('img');
+          im.src = '/assets/case/' + s.portrait;
+          im.alt = '';
+          im.width = 720; im.height = 450;
+          im.loading = 'lazy';
+          im.decoding = 'async';
+          ph.appendChild(guardImage(im, ini));
+        } else {
+          ph.appendChild(ini);
+        }
+        b.appendChild(ph);
+        b.appendChild(el('b', 'cd-strip-name', s.name));
+        b.appendChild(el('small', 'cd-strip-role', s.role));
+        b.addEventListener('click', function () {
+          sfx('tap');
+          openProfile(s.id, 'board');
+        });
+        strip.appendChild(b);
+      });
+      wrap.appendChild(strip);
+    }
 
     var cta = el('button', 'cd-btn cd-btn-primary',
       rec.evidence.length >= 5 ? 'GO TO THE VERDICT' :
@@ -1492,11 +1542,33 @@
     c.suspects.forEach(function (s) {
       var b = el('button', 'cd-pick');
       b.type = 'button';
-      b.appendChild(el('b', null, s.name));
-      b.appendChild(el('small', null, s.role));
-      b.appendChild(el('p', null, s.profile));
-      b.appendChild(el('span', 'cd-pick-tag', 'Motive: ' + s.motive));
-      b.appendChild(el('span', 'cd-pick-tag', 'That evening: ' + s.alibi));
+
+      // §8 asks for all five portraits on the accusation screen. Without them
+      // the player is asked to remember which name belongs to which face at
+      // the exact moment the case is decided - which is the one moment the
+      // game should be showing them everything.
+      var ph = el('span', 'cd-pick-photo');
+      var ini = el('span', 'cd-pick-ini', initialsOf(s.name));
+      if (s.portrait) {
+        var im = document.createElement('img');
+        im.src = '/assets/case/' + s.portrait;
+        im.alt = '';
+        im.width = 720; im.height = 450;
+        im.loading = 'lazy';
+        im.decoding = 'async';
+        ph.appendChild(guardImage(im, ini));
+      } else {
+        ph.appendChild(ini);
+      }
+      b.appendChild(ph);
+
+      var txt = el('span', 'cd-pick-txt');
+      txt.appendChild(el('b', null, s.name));
+      txt.appendChild(el('small', null, s.role));
+      txt.appendChild(el('span', 'cd-pick-tag', 'Motive: ' + s.motive));
+      txt.appendChild(el('span', 'cd-pick-tag', 'That evening: ' + s.alibi));
+      b.appendChild(txt);
+
       b.addEventListener('click', function () {
         chosen = s.id;
         buttons.forEach(function (x) { x.classList.remove('is-picked'); });
@@ -1508,6 +1580,19 @@
       list.appendChild(b);
     });
     wrap.appendChild(list);
+
+    // The way back. A verdict is a decision, not a one-way door: a player who
+    // wants one more look at a card must be able to take it.
+    var tools = el('div', 'cd-verdict-tools');
+    var peek = el('button', 'cd-text-btn', 'Check the board again');
+    peek.type = 'button';
+    peek.addEventListener('click', function () { sfx('tap'); show('board'); });
+    tools.appendChild(peek);
+    var cmp = el('button', 'cd-text-btn', 'Compare statements');
+    cmp.type = 'button';
+    cmp.addEventListener('click', function () { sfx('tap'); show('compare'); });
+    tools.appendChild(cmp);
+    wrap.appendChild(tools);
 
     var submit = el('button', 'cd-btn cd-btn-primary', 'SUBMIT THE VERDICT');
     submit.type = 'button';
@@ -1656,6 +1741,177 @@
 
     wrap.appendChild(body);
     if (window.BRYMENib) window.BRYMENib.cheer('win');
+    return wrap;
+  }
+
+  /* -------------------------------------------------------------- evidence -- */
+
+  /* One piece of evidence, in full, over the board.
+   *
+   * A sheet, not a route: the player is reading to compare, and a full screen
+   * change would lose the board they were looking at. It is a real dialog to a
+   * screen reader, it closes on Escape, and focus goes back where it came from.
+   */
+  var evidencePid = null;
+  var evidenceReturn = 'board';
+
+  function openEvidence(caseId, pid, from) {
+    evidencePid = pid;
+    evidenceReturn = from || 'board';
+    show('evidence');
+  }
+
+  function buildEvidence() {
+    var c = current || (state.active && caseById(state.active));
+    var wrap = el('div', 'cd-page cd-evidencepage');
+    wrap.appendChild(topBar('EVIDENCE', evidenceReturn));
+
+    if (!c || !evidencePid) {
+      wrap.appendChild(el('p', 'cd-warn', 'That piece of evidence is not on the board.'));
+      return wrap;
+    }
+
+    var ev = (c.evidence || {})[evidencePid];
+    var lv = levelFor(evidencePid) || {};
+    if (!ev) {
+      wrap.appendChild(el('p', 'cd-warn', 'That piece of evidence is not on the board.'));
+      return wrap;
+    }
+
+    var sheet = el('article', 'cd-doc cd-evsheet');
+    sheet.appendChild(el('span', 'cd-evsheet-k', 'EVIDENCE'));
+    sheet.appendChild(el('h1', 'cd-evsheet-h', ev.label));
+    if (lv.answer) {
+      sheet.appendChild(el('b', 'cd-evsheet-word', String(lv.answer).toUpperCase()));
+    }
+    sheet.appendChild(el('p', 'cd-doc-p', ev.detail));
+
+    sheet.appendChild(el('h2', 'cd-sub-h', 'What it means'));
+    sheet.appendChild(el('p', 'cd-evsheet-wt', ev.weight));
+
+    wrap.appendChild(sheet);
+
+    // The link that makes the board a place to think rather than a list to
+    // skim: from any card, straight to the people it might implicate.
+    if (c.suspects && c.suspects.length) {
+      var row = el('div', 'cd-evsheet-act');
+      var cmp = el('button', 'cd-btn cd-btn-primary', 'COMPARE WITH THE SUSPECTS');
+      cmp.type = 'button';
+      cmp.addEventListener('click', function () {
+        sfx('ui');
+        show('compare');
+      });
+      row.appendChild(cmp);
+      wrap.appendChild(row);
+    }
+
+    var back = el('button', 'cd-btn', 'BACK TO THE BOARD');
+    back.type = 'button';
+    back.addEventListener('click', function () { sfx('tap'); show(evidenceReturn); });
+    wrap.appendChild(back);
+    return wrap;
+  }
+
+  /* --------------------------------------------------------------- compare -- */
+
+  /* The cross-examination.
+   *
+   * The brief asks for one thing the game previously could not do at all: put a
+   * suspect's own account beside the cards on the board, so the contradiction
+   * is on the screen instead of in the player's head. It shows the player only
+   * what they have already earned - the statement they can read on the profile,
+   * and the cards they have recovered. It does not say which one conflicts,
+   * and it does not rank anyone. Deciding what clashes is the game.
+   */
+  var compareSuspect = null;
+
+  function buildCompare() {
+    var c = current || (state.active && caseById(state.active));
+    var wrap = el('div', 'cd-page cd-comparepage');
+    wrap.appendChild(topBar('COMPARE', 'board'));
+
+    if (!c) {
+      wrap.appendChild(el('p', 'cd-warn', 'Open a case first.'));
+      return wrap;
+    }
+    var rec = record(c.id);
+    var list = c.suspects || [];
+    if (!list.length) {
+      wrap.appendChild(el('p', 'cd-warn', 'This case has no suspects on file.'));
+      return wrap;
+    }
+
+    if (!compareSuspect || !list.some(function (s) { return s.id === compareSuspect; })) {
+      compareSuspect = list[0].id;
+    }
+
+    wrap.appendChild(el('h1', 'cd-doc-h', 'Statement against evidence'));
+    wrap.appendChild(el('p', 'cd-doc-log',
+      'Their account on the left, the board on the right. Only you can say which of ' +
+      'these two things cannot both be true.'));
+
+    // --- who is being compared ---
+    var who = el('div', 'cd-cmp-who');
+    list.forEach(function (s) {
+      var b = el('button', 'cd-cmp-tab' + (s.id === compareSuspect ? ' is-on' : ''));
+      b.type = 'button';
+      b.appendChild(el('span', 'cd-cmp-dot', initialsOf(s.name)));
+      b.appendChild(el('b', null, s.name.split(' ').slice(-1)[0]));
+      b.addEventListener('click', function () {
+        compareSuspect = s.id;
+        sfx('tap');
+        show('compare');
+      });
+      who.appendChild(b);
+    });
+    wrap.appendChild(who);
+
+    var sus = list.filter(function (s) { return s.id === compareSuspect; })[0];
+
+    // --- their side ---
+    var cols = el('div', 'cd-cmp-cols');
+
+    var said = el('section', 'cd-cmp-col cd-cmp-said');
+    said.appendChild(el('h2', 'cd-cmp-h', 'What they say'));
+    var q = el('blockquote', 'cd-profile-say');
+    q.appendChild(el('p', null, sus.statement || sus.alibi));
+    said.appendChild(q);
+    said.appendChild(el('p', 'cd-cmp-alibi', 'Account of that evening: ' + sus.alibi));
+    var prof = el('button', 'cd-cmp-more', 'Open their full profile');
+    prof.type = 'button';
+    prof.addEventListener('click', function () { sfx('tap'); openProfile(sus.id, 'compare'); });
+    said.appendChild(prof);
+    cols.appendChild(said);
+
+    // --- the board's side ---
+    var board = el('section', 'cd-cmp-col cd-cmp-cards');
+    board.appendChild(el('h2', 'cd-cmp-h',
+      rec.evidence.length + ' of 5 pieces recovered'));
+    if (!rec.evidence.length) {
+      board.appendChild(el('p', 'cd-cmp-empty',
+        'Nothing on the board yet. Solve a puzzle and the first piece will be here to compare against.'));
+    } else {
+      c.puzzles.forEach(function (pid) {
+        if (rec.evidence.indexOf(pid) === -1) return;
+        var ev = c.evidence[pid];
+        var card = el('button', 'cd-cmp-card');
+        card.type = 'button';
+        card.appendChild(el('span', 'cd-cmp-card-lab', ev.label));
+        card.appendChild(el('p', 'cd-cmp-card-det', ev.detail));
+        card.addEventListener('click', function () {
+          sfx('tap');
+          openEvidence(c.id, pid, 'compare');
+        });
+        board.appendChild(card);
+      });
+    }
+    cols.appendChild(board);
+    wrap.appendChild(cols);
+
+    var back = el('button', 'cd-btn', 'BACK TO THE BOARD');
+    back.type = 'button';
+    back.addEventListener('click', function () { sfx('tap'); show('board'); });
+    wrap.appendChild(back);
     return wrap;
   }
 
