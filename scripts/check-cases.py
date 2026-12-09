@@ -260,6 +260,37 @@ def main() -> int:
                       f"{tag} {s['name']}: time '{t}' in the statement appears in the evidence",
                       "")
 
+        # A CASE MUST NOT MISCOUNT ITS OWN CAST.
+        #
+        # The suspects screen once said "Five people. One of them is lying."
+        # over a four-suspect case, because the heading was written for Case
+        # 001 and hardcoded. The count is the one number a player can verify at
+        # a glance on the page that introduces the cast, so arithmetic that
+        # contradicts the screen is not a cosmetic bug - it is the first thing
+        # that teaches them the game is unreliable. The heading is now derived
+        # from the case; this rule guards the data and the copy drifting apart.
+        NUMWORD = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+                   "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+        n_sus = len(c["suspects"])
+        mismatches = []
+        for field in ("logline", "intro", "closing"):
+            blob_src = c.get(field)
+            if blob_src is None:
+                continue
+            chunk = blob_src if isinstance(blob_src, str) else " ".join(blob_src)
+            # A headcount only: "<word> people/suspects/persons". Deliberately
+            # narrow, because "one of them is lying" appears in correct copy
+            # beside a correct count, so matching it flags good writing.
+            for w, num in NUMWORD.items():
+                if num == n_sus:
+                    continue
+                if re.search(r"\b" + w + r"\s+(?:people|suspects|persons|suspect)\b",
+                             chunk, re.I):
+                    mismatches.append(f"{field}: '{w}' vs {n_sus} suspects")
+        check(not mismatches,
+              f"{tag} any headcount in the copy matches a cast of {n_sus}",
+              "; ".join(mismatches))
+
         # The whole point of the brief's story-quality rule: the culprit must
         # not be derivable from one piece of evidence alone. Require that the
         # solution explicitly ties at least three separate evidence labels.

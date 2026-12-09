@@ -723,7 +723,20 @@
     var wrap = el('div', 'cd-page cd-suspectspage');
     wrap.appendChild(topBar('PERSONS OF INTEREST', 'caseopen'));
 
-    wrap.appendChild(el('h1', 'cd-doc-h', 'Five people. One of them is lying.'));
+    /* THE COUNT MUST COME FROM THE CASE, NOT FROM CASE 001.
+     *
+     * This heading was hardcoded as "Five people. One of them is lying.", which
+     * was true of The Blackwood Study and false of both other cases - they have
+     * four suspects each. A case that miscounts its own cast on the doorway
+     * into it teaches the player not to trust anything else on the page, and
+     * the count is the one number they can check at a glance. */
+    var n = (c.suspects || []).length;
+    var head = ['nobody', 'One person', 'Two people', 'Three people',
+                'Four people', 'Five people', 'Six people', 'Seven people',
+                'Eight people', 'Nine people', 'Ten people'][n] || (n + ' people');
+    // "Five people. One of them is lying." - the count varies, the claim does
+    // not. Only one of them can be the culprit, whatever the size of the cast.
+    wrap.appendChild(el('h1', 'cd-doc-h', head + '. One of them is lying.'));
     wrap.appendChild(el('p', 'cd-doc-log',
       'Tap a face to read what they told the police. You can come back to any of ' +
       'them at any point in the investigation.'));

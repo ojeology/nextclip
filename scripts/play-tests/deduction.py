@@ -79,6 +79,23 @@ def enter_case(page, wait=2600):
     if page.get_by_role("button", name="MEET THE SUSPECTS").count():
         page.get_by_role("button", name="MEET THE SUSPECTS").click()
         page.wait_for_timeout(900)
+        # The cast screen must count its own cast. It read "Five people. One of
+        # them is lying." over a four-suspect case: the heading was written for
+        # Case 001 and hardcoded. Checked here because this is the only moment
+        # the screen is live - the case moves on immediately after.
+        if page.locator(".cd-suspectspage .cd-doc-h").count():
+            hd = page.evaluate(
+                "() => document.querySelector('.cd-suspectspage .cd-doc-h').innerText")
+            n_cast = page.locator(".cd-scard").count()
+            words = {1: "One person", 2: "Two people", 3: "Three people",
+                     4: "Four people", 5: "Five people", 6: "Six people",
+                     7: "Seven people", 8: "Eight people", 9: "Nine people",
+                     10: "Ten people"}
+            ok("the cast screen counts its own suspects correctly",
+               hd.startswith(words.get(n_cast, str(n_cast))),
+               f"{hd!r} with {n_cast} cards")
+            ok("the cast screen keeps the singular claim",
+               hd.endswith("One of them is lying."), hd)
     if page.get_by_role("button", name="BEGIN THE INVESTIGATION").count():
         page.get_by_role("button", name="BEGIN THE INVESTIGATION").click()
         page.wait_for_timeout(2200)
