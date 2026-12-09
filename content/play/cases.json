@@ -29,7 +29,9 @@
           "role": "His wife of thirty years",
           "profile": "Calm, precise, and dressed for a funeral before there was one to attend. Says she was upstairs with a migraine from eight until she heard the shouting.",
           "motive": "The marriage had been cold for years, and Arthur had rewritten his will in the spring.",
-          "alibi": "Alone upstairs. Nobody can confirm it."
+          "alibi": "Alone upstairs. Nobody can confirm it.",
+          "portrait": "suspect-eleanor.jpg",
+          "statement": "I was upstairs from eight o'clock with a migraine. I heard Thomas shouting at half past seven - the whole house did - and I did not come down. I was still in my room when the doctor arrived, and I was in my room when they found him."
         },
         {
           "id": "james",
@@ -37,7 +39,9 @@
           "role": "The family doctor",
           "profile": "Attended Arthur for his heart. Was called to the house that evening, he says, for a routine check.",
           "motive": "Arthur had threatened to report him over a forged fitness certificate three weeks earlier.",
-          "alibi": "In the room with Arthur until half past eight."
+          "alibi": "In the room with Arthur until half past eight.",
+          "portrait": "suspect-okoro.jpg",
+          "statement": "I was called at eight thirty and I came at once. Arthur was alive when I examined him - irritable, flushed, entirely himself. I found nothing wrong with him and I left. I signed a fitness certificate three weeks ago; I did not examine him for it, and I should not have signed it."
         },
         {
           "id": "thomas",
@@ -45,15 +49,19 @@
           "role": "Business partner",
           "profile": "Loud, flushed, and still angry when the police arrived. Had come to argue about money Arthur pulled out of their company.",
           "motive": "He was four days from losing everything.",
-          "alibi": "Left at twenty past eight, before the port was poured. The gate log agrees."
+          "alibi": "Left at twenty past eight, before the port was poured. The gate log agrees.",
+          "portrait": "suspect-bell.jpg",
+          "statement": "Yes, I called him a thief, and I meant it. He was cutting me out of a company I built with him. But I said it to his face, in front of the cook and the driver, and then I walked out of that gate at twenty past eight. I was in the street when he died."
         },
         {
           "id": "david",
           "name": "Mr David Adeyemi",
           "role": "The butler",
-          "profile": "Twelve years in the house. Poured the port himself and carried it up on the tray. Twelve years of being precisely where he was expected.",
+          "profile": "Nine years in the house. Poured the port himself and carried it up on the tray. Nine years of being precisely where he was expected.",
           "motive": "None found. Arthur had raised his wages in January.",
-          "alibi": "Below stairs, where the cook saw him at nine."
+          "alibi": "Below stairs, by his own account. The cook saw the tray go up at a quarter to nine.",
+          "portrait": "suspect-david.jpg",
+          "statement": "I took his port up at a quarter to nine, as I do every night. One glass on the tray, sir. He was at his desk and he was well. I came back at eleven with the cocoa and he was gone. I have served this house for nine years."
         },
         {
           "id": "sarah",
@@ -61,7 +69,9 @@
           "role": "A teacher, and a family friend",
           "profile": "In the house most of the evening, helping with correspondence. Keeps a chemistry set for her school lessons and is proud of it.",
           "motive": "Arthur had twice refused to fund her school's science department.",
-          "alibi": "Says she went home at half past eight. No record either way."
+          "alibi": "Says she went home at half past eight. No record either way.",
+          "portrait": "suspect-sarah.jpg",
+          "statement": "I teach chemistry at the grammar school, so of course my name came up. My classroom stock is logged and sealed, and the porter will show you the register. I left at half past eight. I asked Arthur for money for the school twice that evening, and I am not ashamed of it."
         }
       ],
       "evidence": {
@@ -108,7 +118,17 @@
           "sarah": "The chemistry set is the most obvious object in the case, and it is a dead end: the stock is logged, the bottles were sealed, and the register is clean. A teacher with access to a lab and no missing compounds is a red herring with a receipt."
         }
       },
-      "closing": "Arthur Blackwood never told anyone what frightened him. He stopped trusting his own house, and the one man he still let carry his drink was the one who had most to lose by the codicil."
+      "closing": "Arthur Blackwood never told anyone what frightened him. He stopped trusting his own house, and the one man he still let carry his drink was the one who had most to lose by the codicil.",
+      "scene": {
+        "image": "blackwood-study.jpg",
+        "voice": "vo-case.mp3",
+        "statement": [
+          "Arthur Blackwood, a wealthy businessman, has been found dead in his private study.",
+          "Five people had access to him. Each has given an account of their movements - and something about those accounts does not fit together.",
+          "Your task is to investigate the evidence, examine the suspects, and discover who is responsible.",
+          "Detective, your investigation begins now."
+        ]
+      }
     },
     {
       "id": "case-002",

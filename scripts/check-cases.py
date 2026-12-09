@@ -29,6 +29,7 @@ from __future__ import annotations
 import json
 import re
 
+PROF_YEARS = {'one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirty'}
 STOPWORDS = {'the', 'and', 'with', 'from', 'that', 'this', 'there', 'which', 'about', 'before', 'after'}
 import re
 import sys
@@ -230,6 +231,34 @@ def main() -> int:
         check(cc >= 2,
               f"{tag} the culprit is named in at least two separate cards",
               f"{cc} card(s)")
+
+        # A STATEMENT MAY NOT CONTRADICT THE EVIDENCE ON A HARD FACT.
+        #
+        # Phase Two gives every suspect a first-person statement. A statement
+        # exists to be checked against the board, so it is allowed - required,
+        # even - to CONTRADICT the evidence in a way the player can catch (the
+        # butler says one glass; the tray card says two). What it may not do is
+        # disagree on a fact both agree about, like how long he has worked in
+        # the house: that is not a clue, it is an error, and a reader who spots
+        # it stops trusting the case.
+        #
+        # The mechanical half: a stated tenure ("nine years") must match the
+        # profile's tenure, and every clock time a statement mentions must be a
+        # time the evidence also mentions.
+        for s in c["suspects"]:
+            st = (s.get("statement") or "").lower()
+            if not st:
+                continue
+            prof = (s.get("profile") or "").lower()
+            for m in re.finditer(r"\b(\w+)\s+years?\b", st):
+                word = m.group(1)
+                check(word in prof or word not in PROF_YEARS,
+                      f"{tag} {s['name']}: tenure '{word} years' in the statement matches the profile",
+                      prof[:60])
+            for t in re.findall(r"\b(?:half past |quarter to |quarter past )?[a-z]+ (?:o'clock|thirty)\b", st):
+                check(t in readable,
+                      f"{tag} {s['name']}: time '{t}' in the statement appears in the evidence",
+                      "")
 
         # The whole point of the brief's story-quality rule: the culprit must
         # not be derivable from one piece of evidence alone. Require that the

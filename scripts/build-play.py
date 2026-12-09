@@ -812,7 +812,31 @@ def stage_assets() -> None:
         if not src.exists():
             raise SystemExit(f"build-play: missing asset assets/{n}")
         shutil.copyfile(src, dest / n)
-    print(f"  staged {len(names)} play assets into public/assets/")
+
+    # CASE ARTWORK AND NARRATION.
+    #
+    # The Phase Two case scenes need binary media: six cinematic stills and
+    # three narration takes. They live in assets/case/ as SOURCE and are staged
+    # into public/assets/case/ as the served copy, the same way the JS modules
+    # above are. Explicit list, for the same reason the list above is explicit:
+    # an unlisted file silently does not ship, and a 404 image is worse than no
+    # image because the layout reserves space for it.
+    case_names = [
+        "blackwood-study.jpg",
+        "suspect-eleanor.jpg", "suspect-okoro.jpg", "suspect-bell.jpg",
+        "suspect-david.jpg", "suspect-sarah.jpg",
+        "vo-welcome.mp3", "vo-case.mp3", "vo-solved.mp3",
+    ]
+    case_src = ROOT / "assets" / "case"
+    case_dest = dest / "case"
+    case_dest.mkdir(parents=True, exist_ok=True)
+    for n in case_names:
+        f = case_src / n
+        if not f.exists():
+            raise SystemExit(f"build-play: missing asset assets/case/{n}")
+        shutil.copyfile(f, case_dest / n)
+    print(f"  staged {len(names)} play assets into public/assets/ "
+          f"+ {len(case_names)} case assets into public/assets/case/")
 
 
 def render_pages(verbose: bool = True) -> int:

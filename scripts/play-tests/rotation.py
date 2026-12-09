@@ -23,6 +23,14 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(1800)
 
     print("ROTATION CONTROL")
+    # Phase Two: a cleared browser meets the sound gate first. It must NOT be
+    # covered by the rotation invitation - the whole point of the earlier fix
+    # was that the first thing a player sees is not a demand to rotate.
+    check("the first screen is the sound gate", pg.locator(".cd-welcome").count() == 1)
+    check("the sound gate is NOT covered by the rotation invitation",
+          pg.locator("#cd-rotate").count() == 0)
+    pg.get_by_role("button", name="CONTINUE WITHOUT SOUND").click()
+    pg.wait_for_timeout(900)
     check("the entrance is NOT covered by the invitation",
           pg.locator("#cd-rotate").count() == 0)
     check("the entrance is readable on first paint",

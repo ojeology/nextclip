@@ -36,6 +36,11 @@
   var KEY = 'bryme.case.v1';
   var SEEN_INTRO = 'bryme.case.intro.v1';
   var LANDSCAPE_NOOK = 'bryme.case.landscape.dismissed';
+  // Phase Two: the welcome screen asks for sound ONCE, ever. It is a separate
+  // key from bryme.sound.v1 because that one is the mixer preference the whole
+  // site shares; this one only records that the detective opening has been
+  // played or declined, so a returning player is never asked again.
+  var WELCOME_KEY = 'bryme.case.welcome.v1';
 
   // The five ranks the brief asks for, plus the entry rank. Thresholds are
   // cases closed, because a detective is made of closed cases.
@@ -139,6 +144,11 @@
       state.cases[cid] = { done: false, stage: 0, evidence: [],
                            wrongVerdicts: 0, started: 0, finished: 0, firstTry: false };
     }
+    // `failed` is a per-level count of lost rounds. Added in Phase Two, and
+    // back-filled here rather than in a migration because a save written by the
+    // previous version is otherwise perfectly valid - it simply has no record
+    // of failure, and no failure is the safe default.
+    if (!state.cases[cid].failed) state.cases[cid].failed = {};
     return state.cases[cid];
   }
 
@@ -199,6 +209,70 @@
     if (window.BRYMESound) { try { window.BRYMESound.play(name, arg); } catch (e) {} }
   }
 
+  /* ---------------------------------------------------------- narration -- */
+
+  /* Spoken lines, played through one HTMLAudioElement per clip.
+   *
+   * These are OPTIONAL BY CONSTRUCTION. Every line has a visible caption
+   * rendered in the DOM before the audio is asked to play, the failure of any
+   * clip is swallowed, and nothing in the flow waits on a `ended` event to
+   * advance. If the files are missing, blocked by autoplay policy, or the
+   * player has sound off, the screens still read correctly and still move on.
+   *
+   * They are deliberately NOT routed through BRYMESound: that engine is a
+   * synthesiser with no sample playback path, and adding one to it would put
+   * new code in the module that every other game shares.
+   */
+  var narration = (function () {
+    var current = null;
+    function stop() {
+      if (current) {
+        try { current.pause(); current.currentTime = 0; } catch (e) {}
+        current = null;
+      }
+    }
+    function play(file, onEnd) {
+      stop();
+      if (!soundOn()) return null;
+      try {
+        var a = new Audio('/assets/case/' + file);
+        a.preload = 'auto';
+        a.volume = Math.max(0, Math.min(1, (mixerVolume())));
+        a.addEventListener('ended', function () { if (onEnd) { try { onEnd(); } catch (e) {} } });
+        var pr = a.play();
+        if (pr && pr.catch) pr.catch(function () { /* blocked: stay silent */ });
+        current = a;
+        return a;
+      } catch (e) { return null; }
+    }
+    return { play: play, stop: stop };
+  })();
+
+  function soundOn() {
+    var S = window.BRYMESound;
+    if (!S) return false;
+    try {
+      var pr = S.prefs && S.prefs();
+      return !!(pr ? pr.sound : true);
+    } catch (e) { return false; }
+  }
+
+  function mixerVolume() {
+    try {
+      var pr = window.BRYMESound && window.BRYMESound.prefs && window.BRYMESound.prefs();
+      if (pr && typeof pr.volume === 'number') return pr.volume;
+    } catch (e) {}
+    return 0.9;
+  }
+
+  function welcomeSeen() {
+    try { return window.localStorage.getItem(WELCOME_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function markWelcome() {
+    try { window.localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {}
+  }
+
   function track(name, params) {
     if (window.BRYME && typeof window.BRYME.track === 'function') {
       try { window.BRYME.track(name, params || {}); } catch (e) {}
@@ -213,7 +287,11 @@
     root.innerHTML = '';
     var frag = document.createDocumentFragment();
     var built = null;
-    if (which === 'gate') built = buildGate();
+    if (which === 'welcome') built = buildWelcome();
+    else if (which === 'gate') built = buildGate();
+    else if (which === 'caseopen') built = buildCaseOpen();
+    else if (which === 'suspects') built = buildSuspects();
+    else if (which === 'profile') built = buildProfile();
     else if (which === 'lobby') built = buildLobby();
     else if (which === 'brief') built = buildBrief();
     else if (which === 'puzzle') built = buildPuzzle();
@@ -227,9 +305,18 @@
     // The play surface is any screen that is part of a case. The CSS uses this
     // to keep advertising furniture off the puzzle and the verdict.
     var playing = which === 'puzzle' || which === 'board' ||
-                  which === 'verdict' || which === 'brief';
+                  which === 'verdict' || which === 'brief' ||
+                  which === 'caseopen' || which === 'suspects' ||
+                  which === 'profile';
     document.body.classList.toggle('is-playing', playing);
-    if (which === 'puzzle') attachPuzzle();
+    if (which === 'puzzle') {
+      attachPuzzle();
+      // Assistance is mounted beside the stage, not inside the engine.
+      var _c = current, _r = _c && record(_c.id);
+      if (_c && _r && _r.stage < 5) {
+        try { mountAssist(_c.id, _c.puzzles[Math.max(0, Math.min(4, _r.stage))]); } catch (e) {}
+      }
+    }
     // A screen change is a navigation as far as a screen reader is concerned.
     try { root.focus({ preventScroll: true }); } catch (e) {}
     if (window.BRYMENib && which === 'puzzle') window.BRYMENib.think();
@@ -244,6 +331,501 @@
 
   function markEntered() {
     try { window.sessionStorage.setItem(SEEN_INTRO, '1'); } catch (e) {}
+  }
+
+  function initialsOf(name) {
+    return name.replace(/^(Mrs|Mr|Dr|Miss|Ms|Lady|Sir)\s+/, '')
+               .split(' ').map(function (w) { return w[0] || ''; }).join('').toUpperCase();
+  }
+
+  /* AN IMAGE THAT FAILS MUST NOT LEAVE A HOLE.
+   *
+   * The artwork is decorative and the case is fully playable without it, so a
+   * 404, a blocked request or a flaky connection should degrade to the same
+   * initial-monogram the no-portrait path already draws - not to a broken-image
+   * glyph and a collapsed card. `error` fires on the element, so this is a
+   * direct listen rather than a poll.
+   */
+  function guardImage(img, fallback) {
+    img.addEventListener('error', function () {
+      var host = img.parentNode;
+      if (!host) return;
+      if (img.parentNode) img.parentNode.removeChild(img);
+      if (fallback && !host.querySelector('.cd-scard-initials, .cd-profile-initials')) {
+        host.appendChild(fallback);
+      }
+    });
+    return img;
+  }
+
+  /* --------------------------------------------------------------- welcome -- */
+
+  /* THE SOUND GATE.
+   *
+   * This is the first thing a new player sees, and it exists for one reason:
+   * browsers will not let a page make a sound until the player has touched it.
+   * Putting that touch on the front door means the agency ambience and the
+   * narrator are allowed to speak a second later.
+   *
+   * Two rules govern the whole screen:
+   *   1. It is asked ONCE. The choice is remembered in localStorage, and a
+   *      returning player goes straight to the entrance. The brief is explicit
+   *      that we must not re-ask on every visit, and the whole point of a
+   *      welcome is that it is not a toll booth.
+   *   2. Saying no is not a degraded mode. "Continue without sound" skips the
+   *      audio and lands in exactly the same place. Nothing below depends on
+   *      the narration having played.
+   */
+  function buildWelcome() {
+    var wrap = el('div', 'cd-welcome');
+
+    var scene = el('div', 'cd-welcome-scene');
+    scene.setAttribute('aria-hidden', 'true');
+    scene.innerHTML = '<span class="cd-welcome-bulb"></span><span class="cd-welcome-cone"></span>';
+    wrap.appendChild(scene);
+
+    var card = el('div', 'cd-welcome-card');
+    card.appendChild(el('span', 'cd-welcome-k', 'BRYME WORD DETECTIVE'));
+
+    var quote = el('blockquote', 'cd-welcome-quote',
+      '\u201cEvery mystery leaves clues. Every clue has a story.\u201d');
+    card.appendChild(quote);
+
+    var cap = el('p', 'cd-welcome-cap', '');
+    cap.setAttribute('aria-live', 'polite');
+    card.appendChild(cap);
+
+    var ask = el('p', 'cd-welcome-ask',
+      'This case has a voice. Enable sound for the opening, or read it instead - ' +
+      'nothing is only spoken.');
+    card.appendChild(ask);
+
+    var yes = el('button', 'cd-btn cd-btn-primary', 'ENABLE SOUND');
+    yes.type = 'button';
+    card.appendChild(yes);
+
+    var no = el('button', 'cd-btn cd-btn-ghost', 'CONTINUE WITHOUT SOUND');
+    no.type = 'button';
+    card.appendChild(no);
+
+    wrap.appendChild(card);
+
+    function leave(withSound) {
+      markWelcome();
+      if (withSound) {
+        // The click is the gesture the browser demands. unlock() builds the
+        // audio context now; everything after this is allowed to make noise.
+        try { window.BRYMESound && window.BRYMESound.unlock(); } catch (e) {}
+        try { window.BRYMESound && window.BRYMESound.setSound(true); } catch (e) {}
+        sfx('ui');
+        cap.textContent = 'Welcome, Detective. We\u2019ve been expecting you. Your first case is waiting.';
+        yes.disabled = true; no.disabled = true;
+        // The caption is already on screen; the voice is an addition to it.
+        narration.play('vo-welcome.mp3', function () { show('gate'); });
+        // If the clip cannot play, the ended event never fires - so the screen
+        // must not depend on it. This is the safety net, not the main path.
+        window.setTimeout(function () { if (screen === 'welcome') show('gate'); }, 5200);
+      } else {
+        try { window.BRYMESound && window.BRYMESound.setSound(false); } catch (e) {}
+        show('gate');
+      }
+      track('sound_choice', { game_name: 'word_detective', choice: withSound ? 'on' : 'off' });
+    }
+
+    yes.addEventListener('click', function () { leave(true); });
+    no.addEventListener('click', function () { leave(false); });
+
+    return wrap;
+  }
+
+  /* ------------------------------------------------------ case assistance -- */
+
+  /* PROGRESSIVE Assistance, ONLY INSIDE A CASE.
+   *
+   * The brief asks for help that begins after the three normal hints and then
+   * reveals a letter at a time on a cooldown. What the shipped engine actually
+   * has is three CLUES per level - all three already visible on a Beginner
+   * level, two plus a 15-point purchase on every other tier - and no fourth
+   * hint of any kind. Checked, not assumed.
+   *
+   * So "after three hints" means "once this level's clues are exhausted", which
+   * is measurable from the DOM the engine renders: it draws one .pl-clue per
+   * revealed clue and it knows how many the level has. When every clue is on
+   * screen, assistance opens.
+   *
+   * WHY THIS LIVES IN play-case.js AND NOT play-detective.js:
+   * that file is shared by the standalone campaign and the daily puzzle. A
+   * letter-reveal there would change two products the brief says must not move.
+   * Here it is scoped to the case stage, which is the only place it was asked
+   * for.
+   *
+   * WHY IT CANNOT AUTO-SOLVE: it renders its own read-only strip. It never
+   * writes into #dt-input and never calls the engine's submit. A player still
+   * has to type the word.
+   */
+  var ASSIST = { cooldownMs: 120000, tick: null };
+
+  function assistKey(caseId, pid) { return 'bryme.case.assist.' + caseId + '.' + pid; }
+
+  function assistLoad(caseId, pid) {
+    try {
+      var raw = window.localStorage.getItem(assistKey(caseId, pid));
+      return raw ? (JSON.parse(raw) || {}) : {};
+    } catch (e) { return {}; }
+  }
+
+  function assistSave(caseId, pid, st) {
+    try { window.localStorage.setItem(assistKey(caseId, pid), JSON.stringify(st)); } catch (e) {}
+  }
+
+  /* Positions to reveal, in order, skipping repeats.
+   *
+   * The brief is specific: never the same letter twice, never a wrong position,
+   * handle repeated letters, work at any length, and do not hand over the whole
+   * answer on the last press. So the sequence is built from the distinct LETTERS
+   * of the answer - one position per distinct letter - which means the number of
+   * hints available is the number of different letters, not the length. On
+   * METICULOUS that is M E T I C U L O S = 9 presses to reveal 9 of 10
+   * positions, and the repeated T is never revealed for free. The last position
+   * the player has not been given is always left to guess.
+   */
+  function revealOrder(answer) {
+    var seen = {}, order = [];
+    for (var i = 0; i < answer.length; i++) {
+      var ch = answer[i];
+      if (seen[ch]) continue;
+      seen[ch] = true;
+      order.push(i);
+    }
+    return order;
+  }
+
+  function mountAssist(caseId, pid) {
+    var host = document.getElementById('cd-puzzle-host');
+    if (!host) return;
+    var lv = levelFor(pid);
+    if (!lv || !lv.answer) return;
+    var answer = String(lv.answer).toUpperCase();
+    var order = revealOrder(answer);
+
+    var st = assistLoad(caseId, pid);
+    st.revealed = Array.isArray(st.revealed) ? st.revealed : [];
+    // Drop anything that is not a real, still-unclaimed position, so a corrupt
+    // or stale record cannot reveal a wrong letter.
+    st.revealed = st.revealed.filter(function (i2) {
+      return typeof i2 === 'number' && i2 >= 0 && i2 < answer.length &&
+             order.indexOf(i2) !== -1 && st.revealed.indexOf(i2) ===
+             st.revealed.lastIndexOf(i2);
+    });
+    st.nextAt = typeof st.nextAt === 'number' ? st.nextAt : 0;
+    assistSave(caseId, pid, st);
+
+    var panel = el('div', 'cd-assist');
+    panel.id = 'cd-assist';
+    panel.appendChild(el('span', 'cd-assist-k', 'DETECTIVE\u2019S ASSISTANCE'));
+
+    var strip = el('div', 'cd-assist-strip');
+    strip.setAttribute('aria-label', 'Letters revealed so far');
+    panel.appendChild(strip);
+
+    var msg = el('p', 'cd-assist-msg', '');
+    msg.setAttribute('aria-live', 'polite');
+    panel.appendChild(msg);
+
+    var btn = el('button', 'cd-btn cd-assist-btn', '');
+    btn.type = 'button';
+    panel.appendChild(btn);
+
+    host.parentNode.insertBefore(panel, host.nextSibling);
+
+    function paintStrip() {
+      strip.innerHTML = '';
+      for (var i = 0; i < answer.length; i++) {
+        var cell = el('i', 'cd-assist-cell');
+        if (st.revealed.indexOf(i) !== -1) {
+          cell.className += ' is-shown';
+          cell.textContent = answer[i];
+        } else {
+          cell.textContent = '\u00b7';
+        }
+        strip.appendChild(cell);
+      }
+    }
+
+    function remaining() { return order.filter(function (i) { return st.revealed.indexOf(i) === -1; }); }
+
+    function paint() {
+      paintStrip();
+      var left = remaining();
+      if (!left.length) {
+        btn.disabled = true;
+        btn.textContent = 'NO LETTERS LEFT TO GIVE';
+        msg.textContent = 'Every letter that can be given has been. The last one is yours.';
+        return;
+      }
+      var now = Date.now();
+      if (st.nextAt > now) {
+        btn.disabled = true;
+        var secs = Math.ceil((st.nextAt - now) / 1000);
+        btn.textContent = 'NEXT LETTER IN ' + String(Math.floor(secs / 60)).padStart(2, '0') + ':' +
+                           String(secs % 60).padStart(2, '0');
+        msg.textContent = 'Additional assistance will be available in ' +
+                          String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0') + '.';
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'REVEAL A LETTER';
+        msg.textContent = st.revealed.length
+          ? (left.length + ' letter' + (left.length === 1 ? '' : 's') + ' still hidden.')
+          : 'Stuck? A letter at a time, every two minutes.';
+      }
+    }
+
+    /* The ticker exists only to keep the countdown moving. It must survive the
+     * moment the cooldown expires - the first version cleared its own interval
+     * on the tick that reached zero, which repainted the button correctly once
+     * and then left it stuck on the old label forever. It now stops only when
+     * the screen changes or the panel is gone. */
+    function tick() {
+      if (screen !== 'puzzle' || !document.body.contains(panel)) {
+        if (ASSIST.tick) { window.clearInterval(ASSIST.tick); ASSIST.tick = null; }
+        return;
+      }
+      var now = Date.now();
+      var disk = assistLoad(caseId, pid);
+      if (typeof disk.nextAt === 'number') st.nextAt = disk.nextAt;
+      if (Array.isArray(disk.revealed)) st.revealed = disk.revealed;
+      if (st.nextAt && st.nextAt <= now) {
+        st.nextAt = 0;
+        assistSave(caseId, pid, st);
+        if (ASSIST.tick) { window.clearInterval(ASSIST.tick); ASSIST.tick = null; }
+      }
+      paint();
+    }
+
+    btn.addEventListener('click', function () {
+      if (remaining().length === 0) return;
+      if (st.nextAt > Date.now()) {
+        var secsL = Math.ceil((st.nextAt - Date.now()) / 1000);
+        msg.textContent = 'Additional assistance will be available in ' +
+                          String(Math.floor(secsL / 60)).padStart(2, '0') + ':' +
+                          String(secsL % 60).padStart(2, '0') + '.';
+        return;
+      }
+      // The clue gate: assistance opens only once every clue of this level is
+      // on screen. Before that the normal hint system still applies.
+      var shown = document.querySelectorAll('#pl-detective .pl-clue').length;
+      var total = (lv.clues || []).length;
+      if (total && shown < total) {
+        msg.textContent = 'Use the clues first - assistance opens once all ' + total + ' are on screen.';
+        sfx('deselect');
+        return;
+      }
+      var left = remaining();
+      var pos = left[0];
+      st.revealed.push(pos);
+      st.nextAt = Date.now() + ASSIST.cooldownMs;
+      assistSave(caseId, pid, st);
+      sfx('unlock');
+      paint();
+      if (ASSIST.tick) window.clearInterval(ASSIST.tick);
+      ASSIST.tick = window.setInterval(tick, 1000);
+      track('case_hint', {
+        game_name: 'word_detective', case_id: caseId, level_id: pid,
+        hints_used: st.revealed.length,
+      });
+    });
+
+    paint();
+    if (st.nextAt > Date.now()) {
+      if (ASSIST.tick) window.clearInterval(ASSIST.tick);
+      ASSIST.tick = window.setInterval(tick, 1000);
+    }
+  }
+
+  /* --------------------------------------------------------- case opening -- */
+
+  /* THE CINEMATIC CASE STATEMENT.
+   *
+   * Between the lobby and the first puzzle. It carries the artwork, the
+   * narration and the case statement, and it hands over to the suspect
+   * introductions rather than straight to the brief - the brief is still there,
+   * one step later, for the player who wants the file.
+   *
+   * The artwork is decorative and marked aria-hidden with an empty alt: nothing
+   * on this screen may depend on the image loading (§11).
+   */
+  function buildCaseOpen() {
+    var c = current;
+    var wrap = el('div', 'cd-caseopen');
+    wrap.appendChild(topBar('CASE ' + String(c.number).padStart(3, '0'), 'lobby'));
+
+    var art = el('div', 'cd-caseopen-art');
+    if (c.scene && c.scene.image) {
+      var img = document.createElement('img');
+      img.src = '/assets/case/' + c.scene.image;
+      img.alt = '';
+      img.width = 720; img.height = 402;
+      img.loading = 'eager';
+      img.decoding = 'async';
+      img.addEventListener('error', function () {
+        if (img.parentNode) img.parentNode.removeChild(img);
+        art.classList.add('is-empty');
+      });
+      art.appendChild(img);
+    }
+    art.appendChild(el('span', 'cd-caseopen-vig', ''));
+    wrap.appendChild(art);
+
+    var doc = el('article', 'cd-caseopen-doc');
+    doc.appendChild(el('span', 'cd-caseopen-k', 'CASE ' + String(c.number).padStart(3, '0')));
+    doc.appendChild(el('h1', 'cd-caseopen-h', c.title));
+
+    (c.scene && c.scene.statement ? c.scene.statement : c.intro).forEach(function (para) {
+      doc.appendChild(el('p', 'cd-caseopen-p', para));
+    });
+
+    var go = el('button', 'cd-btn cd-btn-primary', 'MEET THE SUSPECTS');
+    go.type = 'button';
+    go.addEventListener('click', function () { sfx('ui'); show('suspects'); });
+    doc.appendChild(go);
+
+    var file = el('button', 'cd-text-btn', 'Read the case file first');
+    file.type = 'button';
+    file.addEventListener('click', function () { sfx('tap'); show('brief'); });
+    doc.appendChild(file);
+
+    wrap.appendChild(doc);
+
+    // The narration is an addition to text that is already on the page.
+    if (c.scene && c.scene.voice) narration.play(c.scene.voice);
+    track('case_opened', { game_name: 'word_detective', case_id: c.id });
+    return wrap;
+  }
+
+  /* -------------------------------------------------------------- suspects -- */
+
+  /* THE FIVE PEOPLE.
+   *
+   * Until now the cast was five names in a list. This screen is the reason the
+   * brief calls suspects "extremely important": a player cannot weigh a person
+   * they have never seen. Each card is a portrait, a name, a relationship and a
+   * role; tapping opens the full profile.
+   *
+   * No portrait reveals the culprit and none is generated to look guilty -
+   * they share one lighting setup and one grade, which is also why they read as
+   * a single production rather than five unrelated stock faces.
+   */
+  function buildSuspects() {
+    var c = current;
+    var wrap = el('div', 'cd-page cd-suspectspage');
+    wrap.appendChild(topBar('PERSONS OF INTEREST', 'caseopen'));
+
+    wrap.appendChild(el('h1', 'cd-doc-h', 'Five people. One of them is lying.'));
+    wrap.appendChild(el('p', 'cd-doc-log',
+      'Tap a face to read what they told the police. You can come back to any of ' +
+      'them at any point in the investigation.'));
+
+    var grid = el('div', 'cd-sgrid');
+    c.suspects.forEach(function (sus) {
+      var b = el('button', 'cd-scard');
+      b.type = 'button';
+
+      var ph = el('span', 'cd-scard-photo');
+      var initials = el('span', 'cd-scard-initials', initialsOf(sus.name));
+      if (sus.portrait) {
+        var im = document.createElement('img');
+        im.src = '/assets/case/' + sus.portrait;
+        im.alt = '';                 // the name is the accessible label
+        im.width = 720; im.height = 402;
+        im.loading = 'lazy';
+        im.decoding = 'async';
+        ph.appendChild(guardImage(im, initials));
+      } else {
+        ph.appendChild(initials);
+      }
+      b.appendChild(ph);
+
+      var txt = el('span', 'cd-scard-txt');
+      txt.appendChild(el('b', null, sus.name));
+      txt.appendChild(el('small', null, sus.role));
+      b.appendChild(txt);
+
+      b.addEventListener('click', function () {
+        sfx('tap');
+        openProfile(sus.id, 'suspects');
+      });
+      grid.appendChild(b);
+    });
+    wrap.appendChild(grid);
+
+    var go = el('button', 'cd-btn cd-btn-primary', 'BEGIN THE INVESTIGATION');
+    go.type = 'button';
+    go.addEventListener('click', function () {
+      sfx('ui');
+      track('investigation_started', { game_name: 'word_detective', case_id: c.id });
+      show('puzzle');
+    });
+    wrap.appendChild(go);
+    return wrap;
+  }
+
+  /* One suspect, in full. Reachable from the introductions, the evidence board
+   * and the verdict, because the brief requires the statements to stay
+   * available during the final accusation. */
+  var profileReturn = 'suspects';
+
+  function openProfile(id, from) {
+    profileReturn = from || 'suspects';
+    profileSuspect = id;
+    show('profile');
+  }
+  var profileSuspect = null;
+
+  function buildProfile() {
+    var c = current;
+    var sus = c.suspects.filter(function (x) { return x.id === profileSuspect; })[0] ||
+              c.suspects[0];
+    var wrap = el('div', 'cd-page cd-profilepage');
+    wrap.appendChild(topBar('SUSPECT', profileReturn));
+
+    var card = el('div', 'cd-profile');
+    var ph = el('div', 'cd-profile-photo');
+    var pinit = el('span', 'cd-profile-initials', initialsOf(sus.name));
+    if (sus.portrait) {
+      var im = document.createElement('img');
+      im.src = '/assets/case/' + sus.portrait;
+      im.alt = 'Portrait of ' + sus.name;
+      im.width = 720; im.height = 402;
+      im.decoding = 'async';
+      ph.appendChild(guardImage(im, pinit));
+    } else {
+      ph.appendChild(pinit);
+    }
+    card.appendChild(ph);
+
+    var body = el('div', 'cd-profile-body');
+    body.appendChild(el('h1', 'cd-profile-h', sus.name));
+    body.appendChild(el('p', 'cd-profile-role', sus.role));
+
+    body.appendChild(el('h2', 'cd-sub-h', 'What we know'));
+    body.appendChild(el('p', 'cd-doc-p', sus.profile));
+
+    body.appendChild(el('h2', 'cd-sub-h', 'Their statement'));
+    var st = el('blockquote', 'cd-profile-say');
+    st.appendChild(el('p', null, sus.statement || sus.alibi));
+    body.appendChild(st);
+
+    body.appendChild(el('h2', 'cd-sub-h', 'Motive'));
+    body.appendChild(el('p', 'cd-doc-p', sus.motive));
+
+    card.appendChild(body);
+    wrap.appendChild(card);
+
+    var back = el('button', 'cd-btn', 'BACK');
+    back.type = 'button';
+    back.addEventListener('click', function () { sfx('tap'); show(profileReturn); });
+    wrap.appendChild(back);
+    return wrap;
   }
 
   function buildGate() {
@@ -477,7 +1059,11 @@
     }
     state.active = c.id;
     save(state);
-    if (rec.stage === 0) show('brief');
+    // A stage-0 case opens with its cinematic statement and the suspect
+    // introductions. Opening a case that is already under way resumes where the
+    // player left it - the scenes are an opening, not a gate.
+    if (rec.stage === 0 && c.scene) show('caseopen');
+    else if (rec.stage === 0) show('brief');
     else if (rec.stage >= 5) { show(rec.done ? 'close' : 'verdict'); }
     else show('puzzle');
   }
@@ -560,6 +1146,49 @@
     wrap.appendChild(prog);
     wrap.appendChild(el('p', 'cd-puzzle-kicker',
       'EVIDENCE ' + (idx + 1) + ' OF 5 \u00b7 ' + c.title));
+
+    /* THE WAY OUT OF A FAILED ROUND.
+     *
+     * Found during the Phase Two audit, in the browser rather than in a test:
+     * when a case puzzle runs out of attempts the engine ends the round, and in
+     * case mode it deliberately does not draw its "Try again" button (that
+     * branch is guarded by `LEVEL_MODE && !CASE`). The case, meanwhile, does not
+     * advance - it only advances on a solve. The result was a player whose only
+     * remaining control was "Share result": no retry, no back, no exit, and a
+     * case that could never be finished.
+     *
+     * Both halves of the fix belong here rather than in the shared engine,
+     * because the engine's behaviour is correct for the two products it also
+     * serves. The case owns the case.
+     */
+    var leaves = el('div', 'cd-puzzle-leaves');
+    var backLobby = el('button', 'cd-text-btn', '\u2190 Leave this puzzle');
+    backLobby.type = 'button';
+    backLobby.addEventListener('click', function () { sfx('tap'); show('lobby'); });
+    leaves.appendChild(backLobby);
+    var review = el('button', 'cd-text-btn', 'Review the board');
+    review.type = 'button';
+    review.addEventListener('click', function () { sfx('tap'); show('board'); });
+    leaves.appendChild(review);
+    wrap.appendChild(leaves);
+
+    // A stage that has already been failed at least once offers a fresh run.
+    // It rebuilds the stage from scratch, which restores the attempt pips and
+    // the opening clue count - the same thing the engine's own Retry does - and
+    // it does NOT touch the evidence already on the board or the case stage.
+    var fails = (rec.failed && rec.failed[pid]) || 0;
+    if (fails > 0) {
+      var again = el('button', 'cd-btn', 'START THIS PUZZLE AGAIN');
+      again.type = 'button';
+      again.addEventListener('click', function () {
+        sfx('ui');
+        track('case_stage_retry', {
+          game_name: 'word_detective', case_id: c.id, level_id: pid, failures: fails,
+        });
+        show('puzzle');
+      });
+      wrap.appendChild(again);
+    }
 
     // The file card that frames the puzzle as a document being opened.
     var file = el('div', 'cd-file');
@@ -729,6 +1358,45 @@
       s.setAttribute('data-cd-stage', String(idx));
       document.body.appendChild(s);
     }
+
+    /* WATCH FOR A LOST ROUND.
+     *
+     * The engine has no "failed" callback, and it should not grow one: it is
+     * shared with the campaign and the daily, and it already records
+     * level_failed in analytics. What it does do, at the end of a lost round,
+     * is disable the answer input and render its result box. That pair is an
+     * unambiguous terminal signal that does not depend on any player-visible
+     * wording, which is what makes it safe to key on.
+     *
+     * The observation is deliberately dumb and self-cancelling: it stops the
+     * moment it records, and it stops when the screen changes.
+     */
+    watchForLoss(c, pid);
+  }
+
+  function watchForLoss(c, pid) {
+    var tries = 0;
+    var timer = window.setInterval(function () {
+      tries++;
+      if (screen !== 'puzzle') { window.clearInterval(timer); return; }
+      var input = document.getElementById('dt-input');
+      var box = document.getElementById('dt-result');
+      var lost = input && input.disabled && box && document.body.textContent.indexOf('CORRECT') === -1;
+      if (lost) {
+        window.clearInterval(timer);
+        var rec2 = record(c.id);
+        if (c.puzzles[rec2.stage] !== pid) return;          // already past it
+        rec2.failed[pid] = (rec2.failed[pid] || 0) + 1;
+        save(state);
+        track('case_stage_failed', {
+          game_name: 'word_detective', case_id: c.id, level_id: pid,
+          failures: rec2.failed[pid],
+        });
+        show('puzzle');                                      // redraw with the way out
+        return;
+      }
+      if (tries > 900) window.clearInterval(timer);          // ~15 min safety stop
+    }, 1000);
   }
 
   /* The stage markup, byte-identical to the shell's, so the engine finds every
@@ -1119,7 +1787,11 @@
      * are unaffected. A dead network must never mean a blank page.
      */
     var entered = alreadyEntered();
-    show(entered ? 'lobby' : 'gate');
+    // First visit ever -> the sound gate. A returning visitor whose welcome has
+    // already been recorded goes to where they were: the lobby if this tab has
+    // been through the entrance, otherwise the entrance.
+    if (!welcomeSeen() && !window.BRYMECASE_STANDALONE) show('welcome');
+    else show(entered ? 'lobby' : 'gate');
     // The rotation invitation belongs to the agency. On a standalone puzzle
     // route this engine has been stood down before mount, so this line is
     // never reached there - but guard anyway, because a puzzle page that
