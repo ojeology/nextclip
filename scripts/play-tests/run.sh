@@ -29,3 +29,7 @@ python3 scripts/play-tests/rotation.py
 # absent from the shipped build while every other test passed, because the
 # screens existed and only the INTERACTIONS were missing.
 python3 scripts/play-tests/deduction.py
+# The wrong-accusation screen, the persisted two-minute cooldown and the ad
+# slot. The cooldown clock is driven through a test seam, so nothing here waits
+# real minutes - every timing assertion is exact.
+python3 scripts/play-tests/wrongverdict.py

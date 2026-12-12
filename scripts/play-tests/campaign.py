@@ -918,18 +918,26 @@ def agency_tests(page):
     innocent = [i for i in ids if i != culprit][0]
     page.locator(".cd-pick").nth(ids.index(innocent)).click()
     page.wait_for_timeout(250)
+    # Submitting now opens a confirmation, and the verdict is a screen rather
+    # than a veil over the board. Both are proved in full by wrongverdict.py;
+    # what is kept here is the campaign's own guarantee - a wrong accusation
+    # tells the player nothing and leaves the case open.
     page.locator(".cd-verdictpage .cd-btn-primary").click()
-    page.wait_for_timeout(900)
-    wrong = page.locator(".cd-stamp").inner_text()
-    ok("agency: a wrong verdict is rejected", "NOT THIS ONE" in wrong.upper(), wrong[:60])
+    page.wait_for_timeout(600)
+    if page.locator(".cd-confirm").count():
+        page.evaluate("() => document.getElementById('cd-confirm-yes').click()")
+        page.wait_for_timeout(2000)
+    wrong = page.locator(".cd-wrongpage").inner_text()
+    ok("agency: a wrong verdict is rejected", "ACCUSATION REJECTED" in wrong.upper(), wrong[:60])
     ok("agency: a wrong verdict does not name the culprit",
-       page.evaluate("c => !document.querySelector('.cd-stamp').innerText"
-                     ".toLowerCase().includes(c)", culprit))
+       not page.evaluate(
+           "c => document.querySelector('.cd-wrongpage').innerText.toLowerCase().includes(c)",
+           culprit.lower()))
     ok("agency: a wrong verdict explains why, from the case data",
        len(wrong) > 90, len(wrong))
-    ok("agency: a wrong verdict sends you back to the board",
-       "BACK TO THE BOARD" in wrong.upper())
-    page.locator(".cd-stamp .cd-btn").click()
+    ok("agency: a wrong verdict sends you back to the investigation",
+       "RETURN TO INVESTIGATION" in wrong.upper())
+    page.evaluate("() => document.getElementById('cd-wrong-back').click()")
     page.wait_for_timeout(700)
     ok("agency: the case is still open after a wrong verdict",
        page.evaluate("!window.BRYMECase.state().cases['case-001'].done"))
@@ -939,10 +947,19 @@ def agency_tests(page):
     # ---- 7. the right verdict -------------------------------------------
     page.evaluate("window.BRYMECase.show('verdict')")
     page.wait_for_timeout(600)
+    # A wrong accusation has just started the cooldown, so move the clock past
+    # it rather than waiting two real minutes. This is the same seam
+    # wrongverdict.py uses.
+    page.evaluate("() => window.BRYMECase._clock.advance("
+                  "window.BRYMECase._clock.cooldownMs + 1000)")
+    page.wait_for_timeout(500)
     page.locator(".cd-pick").nth(ids.index(culprit)).click()
     page.wait_for_timeout(250)
     page.locator(".cd-verdictpage .cd-btn-primary").click()
-    page.wait_for_timeout(1200)
+    page.wait_for_timeout(600)
+    if page.locator(".cd-confirm").count():
+        page.evaluate("() => document.getElementById('cd-confirm-yes').click()")
+        page.wait_for_timeout(1600)
 
     ok("agency: the right verdict closes the case", screen() == "close", screen())
     ok("agency: the resolution names the culprit",

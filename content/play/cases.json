@@ -87,8 +87,8 @@
         },
         "d039": {
           "label": "The tray",
-          "detail": "Two glasses went up on the tray at a quarter to nine. One came back down empty. The second was found in the sideboard cabinet at eleven, washed, dried badly, and still damp to the touch. David's account of the evening mentions one glass. Mrs Blackwood was upstairs with a migraine from eight until the shouting and never came down; Mr Bell had walked out of the gate at twenty past eight.",
-          "weight": "He reported a tray with one glass on it. There were two - and of the two people with a reason to be in that study tonight, one was upstairs and one was in the street."
+          "detail": "Two glasses went up on the tray at a quarter to nine. One came back down empty. The second was found in the sideboard cabinet at eleven, washed, dried badly, and still damp to the touch. David's account of the evening mentions one glass. Mrs Blackwood says she was upstairs with a migraine from eight until the shouting; nobody saw her come down. Mr Bell had walked out of the gate at twenty past eight.",
+          "weight": "He reported a tray with one glass on it. There were two. And of the two people with a reason to be in that study tonight, only one of them was carrying crockery."
         },
         "d012": {
           "label": "The codicil",
@@ -106,14 +106,14 @@
         "headline": "The butler, Mr David Adeyemi.",
         "reasoning": [
           "The body and the method put the killing in the glass: no wound, no struggle, and a poison the pathologist calls insidious - tasteless, odourless, an hour of feeling perfectly well, then nothing. It was in the port, and the port was poured at a quarter to nine.",
-          "Four people can be taken out of that hour, and the evidence does it rather than the verdict. The argument card itself does most of it: Thomas Bell shouted in front of the cook and the driver and walked out of the gate at twenty past eight; Dr Okoro examined the living man at half past eight and left. Mrs Blackwood was upstairs with a migraine and never came down. Miss Vane's chemistry stock is sealed, logged and complete. None of them is there at a quarter to nine, and none of them carried a tray.",
+          "Four people can be taken out of that hour, and the evidence does it rather than the verdict. The argument card itself does most of it: Thomas Bell shouted in front of the cook and the driver and walked out of the gate at twenty past eight; Dr Okoro examined the living man at half past eight and left. Miss Vane's chemistry stock is sealed, logged and complete. Mrs Blackwood is a different case: her alibi is unconfirmed and she gains most from the codicil, so she is cleared not by where she was but by what the killer had to carry. None of the four is there at a quarter to nine with a tray in their hands.",
           "The tray is the case. Two glasses went up; one came back empty; the second was found in the cabinet at eleven, washed, badly dried and still damp. David's own account says the tray carried one glass. He reported one and there were two - and he is the only person in that house who washes crockery at eleven at night.",
           "The codicil supplies the why. Three weeks ago Arthur cut the staff out of his estate, including the Gatehouse that David had been promised, and in the same week he stopped trusting the house - pouring his own drinks, checking the locks after David. The wife gains by that codicil too, but a wife who never left her room cannot reach a wine glass in a study.",
           "It also supplies the how. A man who has stopped taking a drink he did not pour is hard to poison - unless the person pouring it is the one man he still lets carry a tray. David did not need to break the trust. He needed it to be a quarter to nine, and for the second glass to go unmentioned."
         ],
         "whyNot": {
           "james": "He signed a certificate he never examined him for, and that is a career-ending lie he will have to answer for. But the doctor was called at half past eight and examined a living man, then left. Malpractice is a motive to hide; it is not a quarter to nine in a study.",
-          "eleanor": "The codicil leaves her the estate, which is the best motive in the file. The tray removes her from the house - upstairs from eight, never came down, heard the shouting through a door. Wanting a man dead and being in bed when he dies is the definition of an innocent suspect with an ugly reason.",
+          "eleanor": "The codicil gives her the estate, which is the best motive in the file, and the codicil is also the reason her account is never confirmed - she was alone upstairs all evening and no one saw her come down. So she is not cleared by an alibi; she has not got one. She is cleared by what the killer had to do. Two glasses went up on that tray and only one came down, and the tray was carried by the one person in the house who carries trays. A woman alone in her room cannot put a second glass into that study. Motive without means is an ugly reason, not a murder.",
           "thomas": "He was gone at twenty past eight, made sure the whole house could swear to his temper, and was in the street a full twenty-five minutes before the drink was poured. Losing his money made him a bad man that evening, not a murderer.",
           "sarah": "The chemistry set is the most obvious object in the case, and it is a dead end: the stock is logged, the bottles were sealed, and the register is clean. A teacher with access to a lab and no missing compounds is a red herring with a receipt."
         }
@@ -316,7 +316,7 @@
         },
         "d072": {
           "label": "The twenty minutes",
-          "detail": "The ticket log stops at nine fifty-five. Between then and Peter's 22:10 sign-off there is no entry, no sale, no boat - only the sign-off line itself, written in the controller's hand rather than the crew's. Bimpe Osei sold the last ticket before the gap and left on the nine-fifty crossing; the crew of that boat remember her arguing about change.",
+          "detail": "The ticket log stops at nine fifty-five. Between then and Peter's 22:10 sign-off there is no entry, no sale, no boat - only the sign-off line itself, written in the controller's hand rather than the crew's. Bimpe Osei left on that same nine fifty-five crossing, the last ticket sold before the gap; the crew of that boat remember her arguing about change.",
           "weight": "The missing twenty minutes are not blank. They were filled in afterwards, by somebody who was not there for them."
         },
         "d087": {
@@ -339,7 +339,7 @@
         "culprit": "emeka",
         "headline": "The night controller, Emeka Bello.",
         "reasoning": [
-          "The twenty minutes are the hole. The ticket log stops at nine fifty-five and the next line is Peter's 22:10 sign-off - written in the controller's hand, not the crew's, with no sale, no boat and no entry in between. Bimpe Osei sold the last ticket before the gap and left on the nine-fifty crossing. The only account of that gap is written by the person it protects.",
+          "The twenty minutes are the hole. The ticket log stops at nine fifty-five and the next line is Peter's 22:10 sign-off - written in the controller's hand, not the crew's, with no sale, no boat and no entry in between. Bimpe Osei left on that same nine fifty-five crossing, on the last ticket sold before the gap. The only account of that gap is written by the person it protects.",
           "The logbook contradicts itself in the same ink. It records Peter crossing on the ten o'clock boat; the manifest for that crossing lists one crew, and the coxswain's seat went out empty when two are required after dark. Tunde Salami sailed short-handed and wrote it down himself. The boat Emeka logged Peter onto left without him. A record can be forged; a manifest cannot be forged back full.",
           "The float supplies the why. Nine thousand naira short, a cut stint in the ticket roll, and the ninth short float in eleven weeks - all signed off by the same hand. Peter worked that desk and counted the till beside him. He was the one person who could read the books against the boats.",
           "The bicycle is what proves the story was built. The tide runs twice a night; the sand under that bicycle was dry and unmarked, with no footprints around it and no chain marks. Tunde's deck log lists every vehicle on the last crossing and the bike is not on it. It was carried there by hand, hours later, and leaned against a post - not ridden, not pushed. Somebody needed Peter to have crossed, because a boy who crossed left the office alive.",
@@ -347,7 +347,7 @@
         ],
         "whyNot": {
           "grace": "A mother who raised the alarm within ten hours, who works a morning till across the water and has never touched the night float. She is the reason the case exists, not the reason it happened.",
-          "tunde": "He sailed short-handed and wrote it in his own deck notes, which is a crew-rotation problem and Emeka's to answer for - and the manifest that damages Emeka is the one that names his boat. His deck log is also the document that proves the bicycle never crossed, which is the last thing a guilty man would hand you.",
+          "tunde": "He sailed short-handed and wrote it in his own deck notes, which is a crew-rotation problem and the office's to answer for - not his. His deck log is also the document that proves the bicycle never crossed, which is the last thing a guilty man would hand you.",
           "bimpe": "Her account is the most useful in the file and the least incriminating: she sold the last ticket before the gap and left arguing about change. She is what makes the short float matter. She was on a boat Peter was not aboard, and went home to a family who confirms it."
         }
       },

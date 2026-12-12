@@ -121,14 +121,37 @@
 .cd-stage-host #dt-badge,
 .cd-stage-host #dt-lead { display: none; }
 
-/* The ad bands are page furniture, not case furniture. While a case stage is
- * on screen they stay out of the way entirely: the brief forbids an ad over
- * puzzle input, evidence or verdict, and the cleanest possible reading of that
- * is that they are not on the play surface at all. They remain in the DOM, so
- * the existing ad loading, zone IDs and checks are untouched; they simply sit
- * below the agency once the player returns to the lobby. */
+/* The ad bands are page furniture, not case furniture.
+ *
+ * The rule used to be "hide every band whenever a case is on screen", which was
+ * the simplest possible reading of "never an ad over a puzzle, an evidence card
+ * or the accusation". It was also too broad: it hid the band on the wrong-
+ * verdict screen, which is the one case screen where an ad is permitted and
+ * wanted - it is a reading surface with no input on it, not a decision.
+ *
+ * So the rule is now scoped to the screens the prohibition actually names:
+ * the cinematic statement, the cast, the puzzles, the evidence boards, the
+ * comparison and the accusation itself. Everything is opt-IN by attribute
+ * below, so a screen added later is ad-free until someone deliberately allows
+ * it - the failure mode is a missing ad, never an ad in the wrong place.
+ *
+ * Bands stay in the DOM throughout, so the existing loading, zone IDs and
+ * checks are untouched. */
 .cd-body.is-playing [data-adband="game-display"],
 .cd-body.is-playing [data-adband="adsterra"] {
+  display: none;
+}
+/* The wrong-verdict screen opts back in. This is the only case screen that
+ * does, and it is deliberate: see docs/ADS.md and the report. */
+/* ONLY the band this screen mounts. The page's own foot-of-page banner keeps
+ * the universal rule above, so the wrong-verdict screen carries exactly one
+ * unit - no stacking, no second impression for an ad already in view. */
+.cd-body.is-playing[data-screen="wrong"] .cd-ad[data-adband="game-display"] {
+  display: block;
+}
+/* ...but never re-reveal a band the loader has marked as having no creative.
+ * This selector is as specific as the one above, so it has to come after it. */
+.cd-body.is-playing[data-screen="wrong"] .cd-ad[data-adband="game-display"]:has([data-ad-empty]) {
   display: none;
 }
 
@@ -1783,4 +1806,189 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cd-evcard-open, .cd-stripitem, .cd-cmp-tab, .cd-cmp-card { transition: none !important; }
+}
+
+/* ============================================================================
+   THE WRONG-VERDICT SCREEN, THE COOLDOWN, AND THE IN-GAME AD SLOT
+   ========================================================================= */
+
+.cd-wrongpage { padding-bottom: 8px; }
+
+.cd-wrong-hero {
+  border: 1px solid rgba(216, 165, 92, .16);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(216,165,92,.05), rgba(255,255,255,.012));
+  padding: 22px 20px 20px;
+  margin: 4px 0 18px;
+  text-align: center;
+}
+.cd-wrong-k {
+  display: inline-block;
+  font: 700 11.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .2em;
+  color: #c9a05e;
+  border: 1px solid rgba(216,165,92,.42);
+  border-radius: 3px;
+  padding: 7px 11px;
+  margin-bottom: 14px;
+}
+.cd-wrong-h {
+  margin: 0 0 16px;
+  font: 600 27px/1.14 var(--display, Georgia, serif);
+  color: #f2ede3;
+  letter-spacing: -.01em;
+}
+.cd-wrong-photo {
+  width: 132px;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0c1219;
+  border: 1px solid rgba(255,255,255,.1);
+}
+.cd-wrong-photo img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 20%;
+  filter: grayscale(.45) brightness(.86);
+}
+.cd-wrong-ini {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  font: 700 30px/1 var(--display, Georgia, serif);
+  color: rgba(216,165,92,.4);
+}
+.cd-wrong-role {
+  margin: 0;
+  font: 500 11.5px/1.4 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(216,165,92,.8);
+}
+
+.cd-wrong-doc { margin-bottom: 16px; }
+.cd-wrong-doc .cd-doc-p:last-child { color: rgba(230,232,235,.72); }
+
+.cd-wrong-note {
+  margin: 0 0 14px;
+  font: 400 13.5px/1.6 ui-serif, Georgia, serif;
+  color: rgba(230,232,235,.58);
+  text-align: center;
+}
+.cd-wrongpage .cd-btn-primary { width: 100%; }
+
+/* --- the countdown ------------------------------------------------------- */
+.cd-cool {
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 10px;
+  background: rgba(255,255,255,.022);
+  padding: 14px 16px;
+  text-align: center;
+  margin: 0 0 16px;
+}
+.cd-cool.is-ready { border-color: rgba(216,165,92,.4); }
+.cd-cool-k {
+  display: block;
+  font: 700 11.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .18em;
+  color: rgba(230,232,235,.6);
+  margin-bottom: 8px;
+}
+.cd-cool-t {
+  display: block;
+  font: 600 30px/1 var(--display, Georgia, serif);
+  color: #e6d2a8;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+.cd-cool.is-ready .cd-cool-t { color: var(--cd-gold, #d8a55c); }
+.cd-cool-inline { margin: 14px 0 12px; }
+
+/* a locked call to action must LOOK locked, not just be inert */
+.cd-btn.is-locked,
+.cd-btn:disabled.is-locked {
+  background: rgba(255,255,255,.05);
+  border-color: rgba(255,255,255,.12);
+  color: rgba(230,232,235,.55);
+  box-shadow: none;
+  cursor: not-allowed;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- the confirmation sheet ---------------------------------------------- */
+.cd-veil-confirm { align-items: center; }
+.cd-confirm {
+  width: min(94vw, 430px);
+  margin: auto;
+  border: 1px solid rgba(216,165,92,.3);
+  border-radius: 13px;
+  background: #121821;
+  padding: 24px 22px 20px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6);
+}
+.cd-confirm-k {
+  display: block;
+  font: 700 11.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .2em;
+  color: rgba(216,165,92,.85);
+  margin-bottom: 12px;
+}
+.cd-confirm-h {
+  margin: 0 0 10px;
+  font: 600 20px/1.26 var(--display, Georgia, serif);
+  color: #f2ede3;
+}
+.cd-confirm-p {
+  margin: 0 0 18px;
+  font: 400 13.5px/1.6 ui-serif, Georgia, serif;
+  color: rgba(230,232,235,.7);
+}
+.cd-confirm-row { display: grid; gap: 9px; }
+@media (min-width: 420px) {
+  .cd-confirm-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* --- the in-game ad slot --------------------------------------------------
+ * Deliberately separated from the game: its own rule above, its own label,
+ * generous margin, and it is the LAST thing in the screen so it can never sit
+ * between a player and a control. No creative means no box at all - the band
+ * hides rather than reserving a labelled void.
+ * ----------------------------------------------------------------------- */
+.cd-ad {
+  margin: 26px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(255,255,255,.07);
+  text-align: center;
+  isolation: isolate;
+}
+.cd-ad:has(.adband-slot:empty) { display: none; }
+/* The loader cannot make the slot :empty - it appends the iframe before
+ * invoke.js runs - so it marks a band whose creative never painted. Hide that
+ * band outright: no labelled void, no reserved 300x250 of nothing. */
+.cd-ad:has([data-ad-empty]) { display: none; }
+/* The page's own band, when it is inside the game. Scoped to .cd-body so no
+ * other page on the site is affected - a site-wide version of this rule would
+ * change ad layout everywhere, which is outside this brief. */
+.cd-body [data-adband]:has(.adband-slot[data-ad-empty]) {
+  display: none;
+}
+.cd-ad-lab {
+  display: block;
+  font: 500 11.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(230,232,235,.38);
+  margin-bottom: 10px;
+}
+.cd-ad-slot { margin: 0 auto; max-width: 100%; overflow: hidden; }
+
+@media (max-width: 360px) {
+  .cd-wrong-h { font-size: 23px; }
+  .cd-cool-t { font-size: 26px; }
+  .cd-wrong-photo { width: 108px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-wrong-hero, .cd-confirm { transition: none !important; }
+  .cd-cool-t { transition: none !important; }
 }

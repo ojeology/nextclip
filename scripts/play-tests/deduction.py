@@ -277,14 +277,23 @@ def main():
             """(i) => { const p = document.querySelectorAll('.cd-pick'); if (p[i]) p[i].click(); }""",
             wrong_idx)
         page.wait_for_timeout(400)
+        # The wrong verdict is now a screen of its own rather than a veil, and
+        # submitting goes through a confirmation first. Both are covered in
+        # full by wrongverdict.py; this section only guards the part that
+        # belongs to the deduction pass: it must explain itself and must not
+        # solve the case.
         click_text(page, r"SUBMIT THE VERDICT")
-        page.wait_for_timeout(2200)
-        veil = page.locator(".cd-stamp").inner_text()
-        ok("a wrong verdict says NOT THIS ONE", "NOT THIS ONE" in veil.upper())
-        ok("a wrong verdict sends the player back to the board",
-           "BACK TO THE BOARD" in veil.upper())
+        page.wait_for_timeout(700)
+        if page.locator(".cd-confirm").count():
+            page.evaluate("() => document.getElementById('cd-confirm-yes').click()")
+            page.wait_for_timeout(2200)
+        shot = page.locator(".cd-wrongpage").inner_text()
+        ok("a wrong verdict says the accusation was rejected",
+           "ACCUSATION REJECTED" in shot.upper())
+        ok("a wrong verdict sends the player back to the investigation",
+           "RETURN TO INVESTIGATION" in shot.upper())
         culprit_name = [s for s in case["suspects"] if s["id"] == case["solution"]["culprit"]][0]["name"]
-        ok("a wrong verdict does not name the culprit", culprit_name not in veil)
+        ok("a wrong verdict does not name the culprit", culprit_name not in shot)
 
         ok("no console or page errors during the whole pass", not errors, errors[:3])
         browser.close()

@@ -44,16 +44,43 @@
 
   // Multi-placement: every rendered native slot carries its own data-ad-src
   // (one Adsterra unit key per placement - see scripts/inject-ads.py).
-  var slots = [].slice.call(document.querySelectorAll(
-    '.adband-slot[data-ad-src], [data-adband="adsterra-social"][data-ad-src]'));
-  if (!slots.length) return;
-
+  /* A slot added to the page AFTER this file ran is still a slot.
+   *
+   * The first version of this file took one snapshot at DOMContentLoaded. That
+   * was correct while every band was server-rendered, and wrong the moment a
+   * screen could mount its own unit later - the Word Detective wrong-verdict
+   * screen does exactly that. rescan() re-queries and loads anything new.
+   *
+   * The dedupe below is what makes re-scanning safe: `loadedSrcs` is keyed by
+   * the unit's own src, so a band that was already handled is skipped. Calling
+   * rescan() twice cannot produce two scripts, two impressions or a refresh. */
   var loadedSrcs = {};
   var done = false;
+
+  function slotsNow() {
+    return [].slice.call(document.querySelectorAll(
+      '.adband-slot[data-ad-src], [data-adband="adsterra-social"][data-ad-src]'));
+  }
+
+  var slots = slotsNow();
+  if (!slots.length) return;
+
   function load() {
-    if (done) return;
+    // NOT a one-shot. It used to return early once `done` was set, which meant
+    // a unit mounted after DOMContentLoaded could never load at all - the
+    // wrong-verdict screen's slot stayed empty forever. Per-unit dedupe below
+    // (loadedSrcs) is what actually prevents double-loading, so `done` now
+    // only records that the gate has opened.
     done = true;
-    slots.forEach(function (slot) {
+    slotsNow().forEach(function (slot) {
+      /* ALREADY FILLED? LEAVE IT ALONE.
+       *
+       * This is the guard that makes re-scanning safe for every unit kind.
+       * Without it, rescan() re-processed units that had already rendered and
+       * put a SECOND iframe inside a display slot that was already showing a
+       * creative - one extra request and one extra impression for an ad the
+       * visitor had already been served. */
+      if (slot.children.length) return;
       var src = slot.getAttribute("data-ad-src");
       if (!src) return;
       var kind = slot.getAttribute("data-ad-kind") || "native";
@@ -86,6 +113,20 @@
   // stays contained in the iframe and can never touch the page.
   function loadDisplay(slot, src) {
     try {
+      /* AN UNFILLED BAND MUST NOT RESERVE SPACE.
+       *
+       * The iframe is appended before invoke.js runs, so the slot is never
+       * :empty and CSS cannot tell a filled band from a blank one. A no-fill
+       * would therefore leave a labelled 300x250 void on the page. So the band
+       * starts hidden (data-ad-empty) and is revealed only by a creative.
+       *
+       * Fill is often a second behind the script, so this keeps looking for a
+       * while rather than deciding once: a creative that arrives late still
+       * gets its band. It reads nothing and reports nothing - a layout
+       * decision made in the visitor's own browser.
+       */
+      slot.setAttribute("data-ad-empty", "1");
+
       var f = document.createElement("iframe");
       f.width = slot.getAttribute("data-ad-width") || "300";
       f.height = slot.getAttribute("data-ad-height") || "250";
@@ -106,6 +147,48 @@
         width: parseInt(f.width, 10) || 300,
         params: {}
       };
+
+      /* ONE definition of "a creative arrived", used by both the observer and
+       * the poll below. Anything that is not the single script tag we put
+       * there counts. Counting elements alone is wrong: a banner that replaces
+       * the body with one <div> has exactly one element and is plainly painted.
+       */
+      var painted = false;
+      function creativeArrived() {
+        var bd = f.contentDocument && f.contentDocument.body;
+        if (!bd) return false;
+        var nonScript = [].slice.call(bd.children).some(function (n) {
+          return n.tagName !== "SCRIPT";
+        });
+        return nonScript || !!bd.textContent.trim();
+      }
+      function reveal() {
+        if (painted) return true;
+        try { if (!creativeArrived()) return false; } catch (e) { return false; }
+        painted = true;
+        slot.removeAttribute("data-ad-empty");
+        return true;
+      }
+
+      // Fast path: react the moment the network writes. The observer uses the
+      // same predicate, so it cannot disagree with the poll.
+      try {
+        var mo = new MutationObserver(function () {
+          if (reveal()) { try { mo.disconnect(); } catch (e) {} }
+        });
+        mo.observe(d.body || d.documentElement,
+                   { childList: true, subtree: true, characterData: true });
+        window.setTimeout(function () { try { mo.disconnect(); } catch (e) {} }, 60000);
+      } catch (e) {}
+
+      // Safety net, in case the creative is written in a way the observer
+      // cannot see. Gives up after a minute: nothing fills by then.
+      var checks = 0;
+      var iv = window.setInterval(function () {
+        checks += 1;
+        if (reveal() || checks > 120) window.clearInterval(iv);
+      }, 500);
+
       var s = d.createElement("script");
       s.async = true;
       s.setAttribute("data-cfasync", "false");
@@ -128,6 +211,17 @@
       return false;
     }
   }
+
+  /* PUBLIC: pick up units mounted after this file ran. Deliberately obeys the
+   * same region/consent logic - it calls load(), which is already gated - so a
+   * later slot can never load ahead of consent in the EEA/UK/CH. */
+  window.BRYMEAds = window.BRYMEAds || {};
+  window.BRYMEAds.rescan = function () {
+    // Loads new units only if this visitor is allowed to have them: outside
+    // the EEA/UK/CH the gate is open from the start, inside it opens only on a
+    // granted signal. A slot mounted later can never jump the consent queue.
+    if (done || granted(state()) || !looksEuropean()) { load(); }
+  };
 
   if (!looksEuropean()) {
     load();

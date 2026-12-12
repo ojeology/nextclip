@@ -34,6 +34,61 @@
   /* ------------------------------------------------------------- constants -- */
 
   var KEY = 'bryme.case.v1';
+
+  /* ------------------------------------------------------------- cooldown -- */
+
+  /* After a wrong accusation the next one is barred for two minutes.
+   *
+   * This is deliberately a CONSTANT, because the brief fixes it at 120s and
+   * tuning it later should be one edit. It is per case: being wrong in The
+   * Blackwood Study must not lock the player out of The Aurelia Diamond.
+   */
+  var COOLDOWN_MS = 120000;
+
+  /* THE CLOCK IS A SEAM.
+   *
+   * Every read of "now" in the cooldown path goes through this one function,
+   * so a test can move time without waiting two real minutes and without
+   * monkey-patching Date. Nothing outside the tests ever assigns it. */
+  var clockSkew = 0;
+  function now() { return Date.now() + clockSkew; }
+
+  /* Remaining milliseconds on a case, 0 if free. Read straight from the stored
+     expiry, so it is correct after any reload. */
+  function cooldownLeft(cid) {
+    var until = Number(state.cd && state.cd[cid]) || 0;
+    if (!until) return 0;
+    var left = until - now();
+    return left > 0 ? left : 0;
+  }
+
+  function startCooldown(cid) {
+    if (!state.cd) state.cd = {};
+    // Always a FULL fresh two minutes, whatever is left on the old one: the
+    // brief says every wrong accusation restarts it, and a player who guesses
+    // twice should not be served a shorter penalty because the first had not
+    // finished draining.
+    state.cd[cid] = now() + COOLDOWN_MS;
+    coolAnnounced[cid] = false;
+    save(state);
+    track('detective_cooldown_started', {
+      game_name: 'word_detective', case_id: cid, seconds: Math.round(COOLDOWN_MS / 1000),
+    });
+  }
+
+  function clearCooldown(cid) {
+    if (!state.cd || !state.cd[cid]) return;
+    delete state.cd[cid];
+    save(state);
+  }
+
+  /* 02:00 - always two digits, so the number does not jitter as it counts. */
+  function mmss(ms) {
+    var total = Math.max(0, Math.ceil(ms / 1000));
+    var m = Math.floor(total / 60);
+    var sec = total % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
   var SEEN_INTRO = 'bryme.case.intro.v1';
   var LANDSCAPE_NOOK = 'bryme.case.landscape.dismissed';
   // Phase Two: the welcome screen asks for sound ONCE, ever. It is a separate
@@ -57,10 +112,11 @@
 
   function blank() {
     return {
-      v: 1,
-      cases: {},        // caseId -> { done, stage, evidence:[], wrongVerdicts, started, finished, firstTry }
+      v: 2,
+      cases: {},        // caseId -> { done, stage, evidence:[], wrongVerdicts, started, finished, firstTry, failed }
       active: null,     // caseId currently open
       lastSeen: 0,
+      cd: {},           // caseId -> epoch ms until which the next accusation is barred
     };
   }
 
@@ -98,6 +154,29 @@
       }
       if (typeof d.active === 'string' && /^case-\d{3}$/.test(d.active)) {
         out.active = d.active;
+      }
+      /* COOLDOWN STATE.
+       *
+       * A per-case map of expiry timestamps. It is stored, not counted: the
+       * remaining time is always derived from `Date.now()` at render, so a
+       * reload, a closed tab or a dead battery cannot shorten it, and no
+       * interval can drift the number the player is shown.
+       *
+       * Values are clamped rather than trusted. A save hand-edited to the year
+       * 3000 would otherwise lock a case for the rest of the player's life, so
+       * anything absurd is discarded - and anything already in the past is
+       * dropped on read, which is what makes expiry self-healing.
+       */
+      var nowMs = now();
+      if (d.cd && typeof d.cd === 'object' && !Array.isArray(d.cd)) {
+        Object.keys(d.cd).slice(0, 200).forEach(function (cid) {
+          if (!/^case-\d{3}$/.test(cid)) return;
+          var until = Number(d.cd[cid]);
+          if (!isFinite(until)) return;
+          if (until > nowMs + COOLDOWN_MS + 60000) return;   // absurd: discard
+          if (until <= nowMs) return;                        // expired: discard
+          out.cd[cid] = until;
+        });
       }
       out.lastSeen = Number(d.lastSeen) || 0;
     } catch (e) { /* a broken save is a blank save, never a crash */ }
@@ -284,6 +363,10 @@
   // thrown away with the screen.
   function show(which) {
     screen = which;
+    // Screens that run a countdown start their own ticker after building;
+    // every other transition must retire the previous one so it cannot write
+    // to a node that has been thrown away.
+    if (which !== 'wrong' && which !== 'board') stopCoolTicker();
     root.innerHTML = '';
     var frag = document.createDocumentFragment();
     var built = null;
@@ -301,16 +384,21 @@
     else if (which === 'archive') built = buildArchive();
     else if (which === 'evidence') built = buildEvidence();
     else if (which === 'compare') built = buildCompare();
+    else if (which === 'wrong') built = buildWrong();
     if (built) frag.appendChild(built);
     root.appendChild(frag);
     root.setAttribute('data-screen', which);
+    // Mirrored on <body> because the ad-band rules in the stylesheet key off
+    // it: they need to tell the wrong-verdict screen (ad permitted) from the
+    // puzzle, evidence and accusation screens (ad forbidden).
+    document.body.setAttribute('data-screen', which);
     // The play surface is any screen that is part of a case. The CSS uses this
     // to keep advertising furniture off the puzzle and the verdict.
     var playing = which === 'puzzle' || which === 'board' ||
                   which === 'verdict' || which === 'brief' ||
                   which === 'caseopen' || which === 'suspects' ||
                   which === 'profile' || which === 'evidence' ||
-                  which === 'compare';
+                  which === 'compare' || which === 'wrong';
     document.body.classList.toggle('is-playing', playing);
     if (which === 'puzzle') {
       attachPuzzle();
@@ -319,6 +407,19 @@
       if (_c && _r && _r.stage < 5) {
         try { mountAssist(_c.id, _c.puzzles[Math.max(0, Math.min(4, _r.stage))]); } catch (e) {}
       }
+    }
+    /* The wrong-verdict screen owns an ad unit that is built as part of its
+     * tree, so by here it is mounted and the loader can see it. Nudged on
+     * every screen change rather than only in showVerdictWrong(), because the
+     * screen can also be reached directly (a deep link, a test) and an
+     * unhinted slot is exactly the empty box the brief forbids. rescan() is
+     * idempotent: per-slot guards mean a unit is never filled twice. */
+    if (which === 'wrong') {
+      try {
+        if (window.BRYMEAds && typeof window.BRYMEAds.rescan === 'function') {
+          window.BRYMEAds.rescan();
+        }
+      } catch (e) {}
     }
     // A screen change is a navigation as far as a screen reader is concerned.
     try { root.focus({ preventScroll: true }); } catch (e) {}
@@ -1523,15 +1624,57 @@
       wrap.appendChild(strip);
     }
 
+    /* THE BOARD DURING A COOLDOWN.
+     *
+     * Everything above this line stays exactly as it was: every card, every
+     * suspect, every statement. The brief is emphatic that waiting must not
+     * cost the player the ability to investigate, and the simplest honest
+     * reading is that the cooldown touches the ACCUSATION and nothing else.
+     * Only the verdict call to action is gated.
+     */
+    var coolBox = el('div', 'cd-cool cd-cool-inline');
+    coolBox.id = 'cd-cool-board';
+    var left = cooldownLeft(c.id);
+    if (left > 0) buildCoolBlock(coolBox, c.id);
+    else coolBox.style.display = 'none';
+    wrap.appendChild(coolBox);
+
+    var locked = left > 0;
     var cta = el('button', 'cd-btn cd-btn-primary',
-      rec.evidence.length >= 5 ? 'GO TO THE VERDICT' :
-      (rec.done ? 'CASE CLOSED' : 'CONTINUE THE CASE'));
+      locked ? ('ACCUSATION LOCKED \u00b7 ' + mmss(left)) :
+      (rec.evidence.length >= 5 ? 'GO TO THE VERDICT' :
+      (rec.done ? 'CASE CLOSED' : 'CONTINUE THE CASE')));
     cta.type = 'button';
+    cta.id = 'cd-board-cta';
+    cta.classList.toggle('is-locked', locked);
     cta.addEventListener('click', function () {
       if (rec.done) { show('close'); return; }
+      if (cooldownLeft(c.id) > 0) { show('verdict'); return; }
       if (rec.evidence.length >= 5) show('verdict');
       else show('puzzle');
     });
+
+    /* While the board is open, keep the countdown honest and unlock the call to
+     * action the moment it expires - no refresh, no re-render of the board,
+     * because re-rendering would throw away the player's scroll position in the
+     * middle of reading a card. */
+    if (locked) {
+      startCoolTicker(function () {
+        var btn = document.getElementById('cd-board-cta');
+        var box = document.getElementById('cd-cool-board');
+        if (!btn || !box) return false;
+        var rem = cooldownLeft(c.id);
+        if (rem > 0) {
+          buildCoolBlock(box, c.id);
+          btn.textContent = 'ACCUSATION LOCKED \u00b7 ' + mmss(rem);
+        } else {
+          box.style.display = 'none';
+          btn.textContent = rec.evidence.length >= 5 ? 'GO TO THE VERDICT' : 'CONTINUE THE CASE';
+          btn.classList.remove('is-locked');
+        }
+        return true;
+      }, c.id);
+    }
     wrap.appendChild(cta);
     return wrap;
   }
@@ -1540,8 +1683,19 @@
 
   function buildVerdict() {
     var c = current;
-    var rec = record(c.id);
     var wrap = el('div', 'cd-page cd-verdictpage');
+    /* There must be an open case to accuse anyone in. Falling back to the
+     * player's active case covers a reload that lands straight on this screen;
+     * both being absent is not a verdict screen, it is an empty page, and the
+     * board is the right place to send them. */
+    if (!c && state.active) c = caseById(state.active);
+    if (!c) {
+      wrap.appendChild(topBar('THE VERDICT', 'lobby'));
+      wrap.appendChild(el('p', 'cd-warn', 'No case is open. The verdict follows the case you are on.'));
+      return wrap;
+    }
+    current = c;
+    var rec = record(c.id);
     wrap.appendChild(topBar('THE VERDICT', 'board'));
 
     wrap.appendChild(el('h1', 'cd-doc-h', 'Who is responsible?'));
@@ -1607,17 +1761,109 @@
     tools.appendChild(cmp);
     wrap.appendChild(tools);
 
+    /* THE ACCUSATION IS GATED ON THE COOLDOWN.
+     *
+     * The lock is on the button, and the button re-checks on click as well -
+     * so a save hand-edited in devtools, or a stale render left over from
+     * before the cooldown started, cannot submit early. When the timer runs out
+     * while the player is sitting on this screen, it unlocks in place with no
+     * refresh.
+     */
+    var coolBox = el('div', 'cd-cool cd-cool-inline');
+    coolBox.id = 'cd-cool-verdict';
     var submit = el('button', 'cd-btn cd-btn-primary', 'SUBMIT THE VERDICT');
     submit.type = 'button';
-    submit.disabled = true;
-    submit.addEventListener('click', function () { if (chosen) judge(chosen); });
+    submit.id = 'cd-submit-verdict';
+
+    function refreshGate() {
+      var left = cooldownLeft(c.id);
+      buildCoolBlock(coolBox, c.id);
+      var locked = left > 0;
+      submit.disabled = locked || !chosen;
+      submit.textContent = locked ? ('LOCKED \u00b7 ' + mmss(left)) : 'SUBMIT THE VERDICT';
+      submit.classList.toggle('is-locked', locked);
+      return left;
+    }
+
+    submit.addEventListener('click', function () {
+      if (!chosen) return;
+      if (cooldownLeft(c.id) > 0) { refreshGate(); return; }
+      confirmAccusation(c, chosen, onConfirmed);
+    });
+
+    wrap.appendChild(coolBox);
     wrap.appendChild(submit);
+
+    function onConfirmed() {
+      track('detective_new_accusation', {
+        game_name: 'word_detective', case_id: c.id,
+        accused: chosen, attempt_number: record(c.id).wrongVerdicts + 1,
+      });
+      judge(chosen);
+    }
 
     var msg = el('p', 'cd-note', '');
     msg.id = 'cd-verdict-msg';
     msg.setAttribute('role', 'status');
     wrap.appendChild(msg);
+
+    refreshGate();
+    startCoolTicker(function () {
+      if (!document.getElementById('cd-cool-verdict')) return false;
+      refreshGate();
+      return true;
+    }, c.id);
+
     return wrap;
+  }
+
+  /* CONFIRMATION.
+   *
+   * Accusing is the one irreversible-feeling action in the game, and it used to
+   * fire on a single tap - a mis-tap cost a wrongVerdicts mark and, from now
+   * on, two minutes. The sheet names the suspect and offers the two things a
+   * player actually wants at that moment: go back to the evidence, or commit.
+   */
+  function confirmAccusation(c, sid, onYes) {
+    var sus = c.suspects.filter(function (x) { return x.id === sid; })[0];
+    var veil = el('div', 'cd-veil cd-veil-confirm');
+    var card = el('div', 'cd-confirm');
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-modal', 'true');
+    card.setAttribute('aria-labelledby', 'cd-confirm-h');
+
+    card.appendChild(el('span', 'cd-confirm-k', 'FINAL ACCUSATION'));
+    var h = el('h2', 'cd-confirm-h', 'You are about to accuse ' + (sus ? sus.name : 'this person') + '.');
+    h.id = 'cd-confirm-h';
+    card.appendChild(h);
+    card.appendChild(el('p', 'cd-confirm-p',
+      'This is your formal accusation. If the evidence does not support it, the ' +
+      'case stays open - but the next accusation will have to wait.'));
+
+    var row = el('div', 'cd-confirm-row');
+    var back = el('button', 'cd-btn', 'REVIEW EVIDENCE');
+    back.type = 'button';
+    back.addEventListener('click', function () {
+      sfx('tap');
+      if (veil.parentNode) veil.parentNode.removeChild(veil);
+    });
+    var yes = el('button', 'cd-btn cd-btn-primary', 'CONFIRM ACCUSATION');
+    yes.type = 'button';
+    yes.id = 'cd-confirm-yes';
+    yes.addEventListener('click', function () {
+      sfx('ui');
+      if (veil.parentNode) veil.parentNode.removeChild(veil);
+      onYes();
+    });
+    row.appendChild(back);
+    row.appendChild(yes);
+    card.appendChild(row);
+
+    veil.appendChild(card);
+    document.body.appendChild(veil);
+    // Focus the safe option, so Enter or an accidental second tap reviews
+    // rather than accuses.
+    try { back.focus(); } catch (e) {}
   }
 
   function judge(sid) {
@@ -1636,10 +1882,18 @@
       rec.stage = 6;
       rec.finished = Date.now();
       rec.firstTry = rec.wrongVerdicts === 0;
+      // A correct accusation must never leave a cooldown behind - not the one
+      // from this case, and the case is now closed anyway.
+      clearCooldown(c.id);
       save(state);
       track('case_completed', {
         game_name: 'word_detective', case_id: c.id,
         result: 'solved', attempt_number: rec.wrongVerdicts + 1,
+      });
+      track('detective_correct_accusation', {
+        game_name: 'word_detective', case_id: c.id,
+        attempt_number: rec.wrongVerdicts + 1,
+        first_try: rec.firstTry,
       });
       show('close');
       if (window.BRYME && !rec.firstTry) { /* no extra XP for a retried verdict */ }
@@ -1654,33 +1908,255 @@
      * with one honest observation, not to solve it for them.
      */
     rec.wrongVerdicts += 1;
+    /* The cooldown begins HERE, at the moment the accusation is known to be
+     * wrong - not when the player reads the card, and not when they press
+     * return. Storing the expiry rather than starting a counter is what makes
+     * it survive a reload, a tab close and a browser restart. */
+    startCooldown(c.id);
     save(state);
     sfx('wrong');
+
+    track('detective_wrong_accusation', {
+      game_name: 'word_detective', case_id: c.id,
+      accused: sid, attempt_number: rec.wrongVerdicts,
+    });
 
     var suspect = c.suspects.filter(function (s) { return s.id === sid; })[0];
     var why = (c.solution.whyNot || {})[sid];
     showVerdictWrong(suspect, why);
   }
 
+  /* THE WRONG-VERDICT SCREEN.
+   *
+   * This used to be a veil over the board: a card saying "NOT THIS ONE" with
+   * the suspect's name and one button. It is now a screen of its own, because
+   * the brief asks for one and because the veil could not carry the two things
+   * that actually matter - a portrait of the person you just accused, and a
+   * countdown you can read.
+   *
+   * What it may say is tightly constrained. The explanation is generated from
+   * the case data (solution.whyNot, which exists for every innocent and never
+   * for the culprit), and it may not name the culprit, may not invent a fact,
+   * and may not present an unconfirmed alibi as a confirmed one. Those are
+   * asserted by check-cases.py and by the browser suite.
+   */
+  var wrongSuspect = null;
+  var wrongCase = null;
+
   function showVerdictWrong(suspect, why) {
-    var veil = el('div', 'cd-veil');
-    var card = el('div', 'cd-stamp cd-stamp-bad');
-    card.appendChild(el('span', 'cd-stamp-k', 'NOT THIS ONE'));
-    card.appendChild(el('b', 'cd-stamp-word', suspect ? suspect.name : ''));
-    card.appendChild(el('p', 'cd-stamp-detail',
-      why || 'The evidence does not put this person in the frame.'));
-    card.appendChild(el('p', 'cd-stamp-wt',
-      'Go back to the board. One of the five pieces rules this out - find it.'));
-    var go = el('button', 'cd-btn cd-btn-primary', 'BACK TO THE BOARD');
-    go.type = 'button';
-    go.addEventListener('click', function () {
-      if (veil.parentNode) veil.parentNode.removeChild(veil);
+    wrongSuspect = suspect || null;
+    wrongCase = current;
+    show('wrong');
+    /* The screen is now on the glass. This is counted separately from the
+     * accusation itself so the two can be told apart: a view is what the
+     * player was SHOWN, an accusation is what they DID. Nothing here is
+     * personal - a case id, the suspect rejected, and how long is left. */
+    try {
+      track('detective_wrong_verdict_view', {
+        game_name: 'word_detective',
+        case_id: (wrongCase && wrongCase.id) || null,
+        accused: (wrongSuspect && wrongSuspect.id) || null,
+        seconds_left: Math.round(cooldownLeft((wrongCase && wrongCase.id) || '') / 1000),
+      });
+    } catch (e) {}
+    /* The ad slot has to be IN the document before the loader can see it, and
+     * it is not until show() has appended the built tree. So the nudge belongs
+     * here, not in buildGameAd(). The loader dedupes per unit src, so this
+     * cannot produce a second script or a second impression. */
+    try {
+      if (window.BRYMEAds && typeof window.BRYMEAds.rescan === 'function') {
+        window.BRYMEAds.rescan();
+      }
+    } catch (e) {}
+    if (window.BRYMENib) window.BRYMENib.cheer('miss');
+  }
+
+  function buildWrong() {
+    var c = wrongCase || current;
+    var sus = wrongSuspect;
+    var wrap = el('div', 'cd-page cd-wrongpage');
+
+    if (!c || !sus) {
+      wrap.appendChild(el('p', 'cd-warn', 'The accusation could not be recorded.'));
+      return wrap;
+    }
+
+    var rec = record(c.id);
+    var why = (c.solution.whyNot || {})[sus.id] ||
+              'The evidence does not put this person in the frame.';
+
+    // --- the verdict itself ------------------------------------------------
+    var hero = el('div', 'cd-wrong-hero');
+    hero.appendChild(el('span', 'cd-wrong-k', 'ACCUSATION REJECTED'));
+    hero.appendChild(el('h1', 'cd-wrong-h', 'Not ' + sus.name + '.'));
+
+    var ph = el('div', 'cd-wrong-photo');
+    var ini = el('span', 'cd-wrong-ini', initialsOf(sus.name));
+    if (sus.portrait) {
+      var im = document.createElement('img');
+      im.src = '/assets/case/' + sus.portrait;
+      im.alt = 'Portrait of ' + sus.name;
+      im.width = 720; im.height = 450;
+      im.decoding = 'async';
+      ph.appendChild(guardImage(im, ini));
+    } else {
+      ph.appendChild(ini);
+    }
+    hero.appendChild(ph);
+    hero.appendChild(el('p', 'cd-wrong-role', sus.role));
+    wrap.appendChild(hero);
+
+    // --- the argument ------------------------------------------------------
+    var body = el('article', 'cd-doc cd-wrong-doc');
+    body.appendChild(el('h2', 'cd-sub-h', 'Why the evidence rejects this'));
+    body.appendChild(el('p', 'cd-doc-p', why));
+
+    body.appendChild(el('h2', 'cd-sub-h', 'What this means'));
+    body.appendChild(el('p', 'cd-doc-p',
+      'The evidence you have recovered does not support ' + sus.name + ' being ' +
+      'responsible. That is not the same as being cleared of everything - it means ' +
+      'this theory does not fit what is on the board.'));
+    wrap.appendChild(body);
+
+    // --- the cooldown ------------------------------------------------------
+    var cd = el('div', 'cd-cool');
+    cd.id = 'cd-cool';
+    cd.setAttribute('role', 'status');
+    cd.setAttribute('aria-live', 'polite');
+    buildCoolBlock(cd, c.id);
+    wrap.appendChild(cd);
+
+    // --- back ---------------------------------------------------------------
+    wrap.appendChild(el('p', 'cd-wrong-note',
+      'Your investigation continues, Detective. Every card and every statement is ' +
+      'still on the board while you wait.'));
+
+    var back = el('button', 'cd-btn cd-btn-primary', 'RETURN TO INVESTIGATION');
+    back.type = 'button';
+    back.id = 'cd-wrong-back';
+    back.addEventListener('click', function () {
+      sfx('tap');
+      track('detective_return_to_board', {
+        game_name: 'word_detective', case_id: c.id,
+        seconds_left: Math.round(cooldownLeft(c.id) / 1000),
+      });
       show('board');
     });
-    card.appendChild(go);
-    veil.appendChild(card);
-    document.body.appendChild(veil);
-    if (window.BRYMENib) window.BRYMENib.cheer('miss');
+    wrap.appendChild(back);
+
+    /* THE AD SLOT.
+     *
+     * Sits BELOW the return button, outside the reading order of the screen,
+     * with its own label and a ruled divider - so it cannot be mistaken for
+     * part of the interface and cannot overlap a control. It reuses the live
+     * Adsterra display unit the play page already loads; because that unit
+     * ships with the page and the loader dedupes by src, mounting it here
+     * creates no second script, no second zone and no refresh. If no creative
+     * fills, the band hides itself and no reserved void is left behind.
+     */
+    wrap.appendChild(buildGameAd());
+
+    // Keep the countdown honest while the screen is up, and stop the moment it
+    // is torn down. One interval, owned by this screen.
+    startCoolTicker(function () {
+      var box = document.getElementById('cd-cool');
+      if (!box) return false;
+      buildCoolBlock(box, c.id);
+      return true;
+    }, c.id);
+
+    return wrap;
+  }
+
+  /* The cooldown block, shared by the wrong screen and the board. */
+  function buildCoolBlock(box, cid) {
+    box.innerHTML = '';
+    var left = cooldownLeft(cid);
+    if (left <= 0) {
+      box.classList.add('is-ready');
+      box.appendChild(el('span', 'cd-cool-k', 'NEXT ACCUSATION'));
+      box.appendChild(el('b', 'cd-cool-t', 'READY'));
+      return;
+    }
+    box.classList.remove('is-ready');
+    box.appendChild(el('span', 'cd-cool-k', 'NEXT ACCUSATION AVAILABLE IN'));
+    box.appendChild(el('b', 'cd-cool-t', mmss(left)));
+  }
+
+  /* ONE TICKER.
+   *
+   * A single interval, held in one variable, replaced rather than added to on
+   * every screen change - otherwise browsing the board three times would leave
+   * three intervals writing to a detached node. `fn` returns false when its
+   * node is gone, which is how the ticker retires itself. */
+  var coolTicker = null;
+  var coolTickerCid = null;
+  /* Which case each timer has already been reported for having finished.
+   * The ticker's own `finished` flag dies with the ticker, and every board
+   * render starts a new one - so without this, browsing the board after the
+   * cooldown expired announced completion again for each visit. The event
+   * means "this cooldown ended", once, not "a timer noticed". */
+  var coolAnnounced = {};
+
+  function stopCoolTicker() {
+    if (coolTicker) { window.clearInterval(coolTicker); coolTicker = null; }
+    coolTickerCid = null;
+  }
+
+  function startCoolTicker(fn, cid) {
+    stopCoolTicker();
+    coolTickerCid = cid;
+    var finished = false;
+    coolTicker = window.setInterval(function () {
+      var alive = false;
+      try { alive = fn(); } catch (e) { alive = false; }
+      if (!alive) { stopCoolTicker(); return; }
+      // Announce completion exactly once, however many renders happened.
+      if (!finished && cid && cooldownLeft(cid) <= 0) {
+        finished = true;
+        /* Only a cooldown that was actually ARMED can complete. Otherwise a
+         * ticker on a case that never had one sees 0 <= 0 and announces an
+         * ending for something that never began. */
+        if (coolAnnounced[cid] === false) {
+          coolAnnounced[cid] = true;
+          track('detective_cooldown_completed', {
+            game_name: 'word_detective', case_id: cid,
+          });
+        }
+        stopCoolTicker();
+      }
+    }, 250);
+  }
+
+  /* The in-game ad band.
+   *
+   * Rebuilt here rather than copied from inject-ads.py because this one lives
+   * inside the case app and must obey its layout rules. It carries the SAME
+   * data-ad-src as the display unit already on the page, and the same
+   * data-ad-kind, so /assets/adsterra-loader.js either already loaded that
+   * script or loads it once - never twice.
+   */
+  function buildGameAd() {
+    var aside = el('aside', 'cd-ad');
+    aside.setAttribute('data-adband', 'game-display');
+    aside.setAttribute('aria-label', 'Advertisement');
+    aside.appendChild(el('span', 'cd-ad-lab', 'Advertisement'));
+    // `.adband-slot` is the class /assets/adsterra-loader.js actually looks
+    // for. Using it here rather than inventing a second name means the in-game
+    // slot rides the same consent gate, the same dedupe and the same inline-
+    // free display path as every other unit on the site - with no changes to
+    // the loader and no second config.
+    var slot = el('div', 'cd-ad-slot adband-slot');
+    slot.setAttribute('data-ad-kind', 'display');
+    slot.setAttribute('data-ad-src',
+      'https://www.highrevenueformat.com/10aeabc178d8691f3dd0b82be8a9fc98/invoke.js');
+    slot.setAttribute('data-ad-key', '10aeabc178d8691f3dd0b82be8a9fc98');
+    slot.setAttribute('data-ad-format', 'iframe');
+    slot.style.width = '300px';
+    slot.style.height = '250px';
+    slot.style.maxWidth = '100%';
+    aside.appendChild(slot);
+    return aside;
   }
 
   /* ----------------------------------------------------------------- close -- */
@@ -2109,6 +2585,26 @@
 
   window.BRYMECase = {
     mount: mount,
+    /* TEST SEAM.
+     *
+     * The cooldown must be provable without making the suite sit through two
+     * real minutes, and without the suite reaching into Date. So the one clock
+     * the cooldown reads can be advanced deliberately. Nothing in the game
+     * calls this; it is inert until a test uses it.
+     */
+    _clock: {
+      advance: function (ms) { clockSkew += (Number(ms) || 0); return now(); },
+      reset: function () { clockSkew = 0; return now(); },
+      cooldownLeft: function (cid) { return cooldownLeft(cid); },
+      cooldownMs: COOLDOWN_MS,
+      until: function (cid) { return (state.cd && state.cd[cid]) || 0; },
+      setCooldown: function (cid, ms) {
+        if (!state.cd) state.cd = {};
+        state.cd[cid] = now() + (Number(ms) || 0);
+        save(state);
+        return state.cd[cid];
+      },
+    },
     stageSolved: onStageSolved,
     show: show,
     state: function () { state = load(); return state; },

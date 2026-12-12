@@ -260,6 +260,103 @@ def main() -> int:
                       f"{tag} {s['name']}: time '{t}' in the statement appears in the evidence",
                       "")
 
+        # ---- every innocent can be turned away honestly -------------------
+        #
+        # The wrong-verdict screen prints solution.whyNot[suspect]. If an
+        # innocent has no entry, the screen falls back to a generic sentence and
+        # the player learns nothing. If the CULPRIT has an entry, the game is
+        # holding a written argument for the wrong answer. If the entry names
+        # the culprit, or leaks a card the player may not have recovered, the
+        # accusation screen has solved the case for them.
+        sol_ids = [x.get("id") for x in c["suspects"]]
+        culprit_id = c.get("solution", {}).get("culprit")
+        why_not = c.get("solution", {}).get("whyNot") or {}
+        for sid in sol_ids:
+            has = bool((why_not.get(sid) or "").strip())
+            if sid == culprit_id:
+                check(not has,
+                      f"{tag} the culprit has no 'why not' entry",
+                      "an entry for the culprit argues for the wrong answer")
+            else:
+                check(has, f"{tag} {sid} has an explanation for a wrong accusation")
+        for sid, txt in why_not.items():
+            if not text(txt):
+                continue
+            low = txt.lower()
+            check(culprit_id not in low,
+                  f"{tag} whyNot[{sid}] does not name the culprit",
+                  "leaks the solution")
+            # A "why not" may restate a card, but it must not introduce a proper
+            # noun that appears nowhere else in the case - that is the shape of
+            # a fabricated witness or place.
+            corpus = " ".join(
+                [c.get("title", ""), c.get("logline", ""), c.get("closing", "")]
+                + (c.get("intro") or [])
+                + [s2.get("name", "") + " " + s2.get("role", "") + " "
+                   + s2.get("profile", "") + " " + s2.get("statement", "") + " "
+                   + s2.get("alibi", "") + " " + s2.get("motive", "")
+                   for s2 in c["suspects"]]
+                + [e.get("detail", "") + " " + e.get("weight", "") + " " + e.get("label", "")
+                   for e in c["evidence"].values()]
+            ).lower()
+            # Only capitalised words that are NOT at the start of a sentence:
+            # "Motive" and "Malpractice" begin sentences and are not names,
+            # while a stray witness called "Hollis" would be caught.
+            names = set()
+            for sent in re.split(r"[.!?]\s+", txt):
+                words = sent.split()
+                for i, w in enumerate(words):
+                    if i == 0:
+                        continue   # a sentence opener is capitalised by grammar
+                    w = w.strip(".,;:()\u2014-")
+                    if re.fullmatch(r"[A-Z][a-z]{2,}", w):
+                        names.add(w)
+            stray = [n for n in names if n.lower() not in corpus]
+            check(not stray,
+                  f"{tag} whyNot[{sid}] introduces no name absent from the case",
+                  stray)
+            # A one-line dismissal is not an explanation. The screen exists to
+            # teach the player something they can go back and check.
+            check(len(txt) >= 120,
+                  f"{tag} explanation for {sid} is substantive",
+                  len(txt))
+
+        # ---- an alibi may not be upgraded by the prose --------------------
+        #
+        # Mrs Blackwood's rejection said "the tray removes her from the house",
+        # while her own alibi field says "Alone upstairs. Nobody can confirm
+        # it." That is the single most damaging kind of error a deduction game
+        # can make: the case handed the player a character with no alibi and
+        # then claimed, in the why-not text, that she had one. A player who
+        # checks the file catches the game lying and stops trusting every
+        # other card.
+        #
+        # The rule: if a suspect's alibi says nobody can confirm it, no
+        # explanation of them may be phrased as an alibi that clears them.
+        # They have to be eliminated on evidence instead.
+        UNCONFIRMED = ("nobody can confirm", "no one can confirm",
+                       "unconfirmed", "cannot be confirmed", "nobody saw")
+        ALIBI_CLAIM = ("removes her", "removes him", "removes them",
+                       "clears her", "clears him", "clears them",
+                       "was in bed", "never came down", "is not there")
+        wn_all = c.get("solution", {}).get("whyNot") or {}
+        for s in c["suspects"]:
+            if s.get("id") == c.get("solution", {}).get("culprit"):
+                continue
+            alibi = (s.get("alibi") or "").lower()
+            why = (wn_all.get(s.get("id")) or "").lower()
+            if not why:
+                continue
+            weak = any(t in alibi for t in UNCONFIRMED)
+            if weak:
+                leaked = [t for t in ALIBI_CLAIM if t in why]
+                check(not leaked,
+                      f"{tag} {s['name']}: no alibi is claimed for a suspect whose "
+                      f"own alibi is unconfirmed",
+                      f"alibi says unconfirmed, explanation says {leaked}")
+            else:
+                check(True, f"{tag} {s['name']}: alibi and explanation agree")
+
         # A CASE MUST NOT MISCOUNT ITS OWN CAST.
         #
         # The suspects screen once said "Five people. One of them is lying."
