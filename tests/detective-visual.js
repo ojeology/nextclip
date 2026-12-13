@@ -40,6 +40,17 @@ const ok = (n, c, d) => { c ? (pass++, console.log('  ok   ' + n)) : (fail++, co
        * decode (folded section, wrong path) and a portrait painted over the
        * name beside it because the grid track was left at the size of the old
        * initial it replaced. */
+      /* THE OVERLAY IS OUTSIDE #dt-root, AND IT WAS THE ONE THAT BROKE.
+       *
+       * The gate is a full-screen overlay; measuring only the shell missed it
+       * entirely. Every element wider than the viewport is an offender whether
+       * or not an ancestor is clipping it - clipping is what HID the fault, so
+       * it cannot also be what excuses it. */
+      wide: [...document.querySelectorAll('body *')].filter(e => {
+        const r = e.getBoundingClientRect();
+        return r.width > 0 && r.right > document.documentElement.clientWidth + 1;
+      }).map(e => ((e.className.baseVal ?? e.className) || e.tagName) +
+                  ' ' + Math.round(e.getBoundingClientRect().width)),
       faces: [...document.querySelectorAll('[data-cast]')].map(c => {
         const f = c.querySelector('.dt-face'), n = c.querySelector('.dt-cast-name');
         return {
@@ -53,6 +64,7 @@ const ok = (n, c, d) => { c ? (pass++, console.log('  ok   ' + n)) : (fail++, co
     ok(vw + ': no empty painted toast', s.emptyPainted === 0, s.emptyPainted);
     ok(vw + ': a dead ad band holds no space', s.deadAdH === 0, s.deadAdH);
     ok(vw + ': no sideways scroll', s.overflow === 0, s.overflow);
+    ok(vw + ': nothing is painted past the right edge', s.wide.length === 0, s.wide.slice(0, 4));
     ok(vw + ': every portrait decodes', s.faces.length === 5 && s.faces.every(f => f.ok),
        s.faces.filter(f => !f.ok).length + ' failed');
     ok(vw + ': no portrait is painted over its name', s.faces.every(f => !f.overlaps),

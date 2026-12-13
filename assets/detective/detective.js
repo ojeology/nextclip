@@ -381,7 +381,12 @@
       card.setAttribute('data-suspect', sus.id);
 
       card.appendChild(portrait(sus, 'dt-suspect-initial'));
-      var body = node('span');
+      /* A DIV, NOT A BARE SPAN. The name and role inside it are block-level, and
+       * a <span> parent makes them inline - so "The butler" and "MR. DAVID
+       * ADEYEMI" ran together on one line, and on a narrow phone the role
+       * wrapped awkwardly around the name. The class also gives the column a
+       * min-width of 0 so a long name shrinks instead of pushing the card wide. */
+      var body = node('div', 'dt-suspect-body');
       body.appendChild(node('span', 'dt-suspect-name', sus.name));
       body.appendChild(node('span', 'dt-suspect-role', sus.role));
 
@@ -416,18 +421,65 @@
 
     wrap.appendChild(list);
 
-    /* The notebook is always reachable once the case has begun - it is
-     * read-only, so it can never be used to skip a stage. */
-    var nb = node('div', 'dt-actions');
-    var nbBtn = node('button', 'dt-btn dt-btn--ghost dt-btn--wide', 'Open the notebook');
-    nbBtn.type = 'button';
+    /* ---------------------------------------------------------- the way on ---
+     *
+     * THIS WAS A DEAD END AND IT WAS THE WORST BUG IN THE PRODUCT.
+     *
+     * The board offered exactly one control - "Open the notebook" - and the
+     * laboratory could only be reached from INSIDE the notebook, behind a ghost
+     * button at the bottom. So a player finished the interviews, looked at five
+     * cards that all said "all statements taken", and had nothing to do. The
+     * second half of the game - analysis, comparison, the second interviews, the
+     * accusation - was reachable only by guessing that a notebook they had no
+     * reason to open was secretly the door.
+     *
+     * Every test passed through this, because every test knew where the door was.
+     *
+     * Now the board says what is available and what is not, and it says it in
+     * the order the case is played. A step that is not ready explains what would
+     * open it, rather than being absent - a player should be able to see the
+     * shape of the rest of the game.
+     */
+    var board = node('div', 'dt-board');
+    board.appendChild(node('h2', 'dt-board-h', 'The case'));
+
+    var collected = State.allStatements().length;
+    var contradictions = (State.state().contradictions || []).length;
+    var canLab = collected > 0;
+    var canCompare = contradictions > 0 || collected >= 2;
+
+    function step(cls, title, blurb, ready, why, act) {
+      var b = node('button', 'dt-step ' + (ready ? 'is-ready' : 'is-locked'));
+      b.type = 'button';
+      b.setAttribute('data-step', cls);
+      var head = node('span', 'dt-step-head');
+      head.appendChild(node('span', 'dt-step-title', title));
+      if (!ready) head.appendChild(node('span', 'dt-step-lock', 'Not yet'));
+      b.appendChild(head);
+      b.appendChild(node('span', 'dt-step-blurb', ready ? blurb : why));
+      if (ready && act) b.addEventListener('click', act);
+      else b.disabled = true;
+      return b;
+    }
+
+    board.appendChild(step('lab', 'The laboratory',
+      collected + ' statement' + (collected === 1 ? '' : 's') + ' to analyse.',
+      canLab, 'Question someone first - analysis needs words they actually said.',
+      function () { show('lab', { round: State.state().labPassed && State.state().labPassed.r1 ? 2 : 1 }); }));
+
+    board.appendChild(step('compare', 'Compare the statements',
+      contradictions ? contradictions + ' contradiction' +
+        (contradictions === 1 ? '' : 's') + ' found.' : 'Weigh one account against another.',
+      canCompare, 'Collect at least two statements to put side by side.',
+      function () { show('compare', { round: 1 }); }));
+
+    var nbBtn = step('notebook', 'The notebook',
+      'Every statement, in the order you took them.',
+      true, '', function () { show('notebook'); });
     nbBtn.setAttribute('data-dt', 'notebook');
-    nbBtn.addEventListener('click', function () { show('notebook'); });
-    nb.appendChild(nbBtn);
-    var pad = node('div', 'dt-actions');
-    pad.style.marginTop = '14px';
-    pad.appendChild(nbBtn);
-    wrap.appendChild(pad);
+    board.appendChild(nbBtn);
+
+    wrap.appendChild(board);
 
     return wrap;
   }

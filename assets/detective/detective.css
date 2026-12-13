@@ -15,6 +15,25 @@
  * control is closer than 44px to another.
  */
 
+/* BORDER-BOX, SCOPED TO THIS PRODUCT.
+ *
+ * The site's older CSS is content-box throughout, which is fine for prose and
+ * wrong for a game UI built out of full-width panels: any element with
+ * width:100% and padding computes WIDER than its column. That is exactly what
+ * happened to the gate overlay - .dt-overlay-inner was 422px inside a 390px
+ * overlay - and it was invisible because an ancestor's overflow-x:hidden
+ * clipped the excess instead of scrolling it. The result was a CLOSE button and
+ * a score counter sliced off the right edge on every phone, with no way to
+ * reach them and nothing to indicate they were there.
+ *
+ * Scoped to .dt- and .iv- so it cannot change the blog, the guides, or any
+ * other part of the site - which the brief forbids touching.
+ */
+.dt-body *, .dt-body *::before, .dt-body *::after,
+.dt-overlay *, .dt-overlay *::before, .dt-overlay *::after {
+  box-sizing: border-box;
+}
+
 .dt-shell {
   max-width: 720px;
   margin: 0 auto;
@@ -300,13 +319,20 @@ img.dt-suspect-initial {
   object-position: 50% 22%;
 }
 
+.dt-suspect-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
 .dt-suspect-name {
+  display: block;
   font: 700 17px/1.2 Fraunces, Georgia, serif;
   color: var(--navy, #26352f);
   margin: 0 0 2px;
 }
 
 .dt-suspect-role {
+  display: block;
   font: 500 11px/1.3 Inter, system-ui, sans-serif;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1059,4 +1085,286 @@ img.dt-cast-face {
   font: 600 15px/1 Georgia, "Times New Roman", serif;
   color: var(--brass, #8f6a1e);
   flex: 0 0 auto;
+}
+
+/* ============================================================ the room ====== */
+/* The interview, rebuilt as a scene rather than a form.
+ *
+ * The old screen was three text boxes in a column. This one is built around the
+ * person you are talking to: their face at the top at a size a face should be,
+ * their name over their shoulder, and the conversation accumulating below it
+ * like a transcript. The only things you can DO are the lines you are about to
+ * say, offered as quotes.
+ *
+ * Structure:
+ *   .dt-room            the scene, padded for a phone
+ *   .dt-room-face       portrait + nameplate, 3:2-ish on mobile
+ *   .dt-transcript      what has been said, in order
+ *   .dt-offer           the questions still available
+ *   .dt-room-pad        pinned controls: notebook, leave
+ */
+
+.dt-room {
+  max-width: 720px;
+  margin: 0 auto;
+  /* Room for the pinned pad at the bottom, so the last line of a transcript is
+   * never hidden underneath it. */
+  padding: 0 16px calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+/* --- the face ------------------------------------------------------------- */
+
+.dt-room-face {
+  position: relative;
+  margin: 4px 0 18px;
+  /* A wide, short crop: the subject's eyes stay on the upper third, which is
+   * where a portrait wants them, and the plate sits over the shoulder. */
+  aspect-ratio: 3 / 2;
+  max-height: 320px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(38, 53, 47, .06);
+  border: 1px solid rgba(38, 53, 47, .12);
+}
+.dt-room-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Upper-third framing: these portraits are head-and-shoulders squares, so
+   * the face sits high in the frame. */
+  object-position: 50% 18%;
+  /* The engraving is warm paper and dark ink; a hair of contrast makes it read
+   * as a printed plate rather than a photograph. */
+  filter: contrast(1.04);
+}
+.dt-room-face.is-fallback {
+  display: grid;
+  place-items: center;
+  font: 700 64px/1 Fraunces, Georgia, serif;
+  color: var(--brass, #7e5230);
+  background: rgba(143, 106, 30, .07);
+}
+/* The name, on a scrim over the bottom of the portrait. A gradient rather than
+ * a solid bar: it has to be legible over five different engravings, three of
+ * which are pale at the bottom and two of which are dark. */
+.dt-room-plate {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 34px 16px 12px;
+  background: linear-gradient(to top,
+    rgba(24, 30, 28, .88) 0%,
+    rgba(24, 30, 28, .72) 45%,
+    rgba(24, 30, 28, 0) 100%);
+  color: #f6f2e8;
+}
+.dt-room-name {
+  margin: 0;
+  font: 700 24px/1.1 Fraunces, Georgia, serif;
+  letter-spacing: -.01em;
+}
+.dt-room-role {
+  margin: 3px 0 0;
+  font: 500 11px/1.3 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 232, .74);
+}
+
+.dt-room-lede {
+  margin: 0 0 18px;
+  font: 400 14px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  text-align: center;
+}
+
+/* --- the transcript ------------------------------------------------------- */
+
+.dt-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0 0 22px;
+}
+
+/* One exchange. The question is the player's line - set small, in the sans,
+ * quoted - and the answer is theirs, in the serif at reading size. The visual
+ * hierarchy says who is who without labelling it. */
+.dt-turn {
+  padding-left: 14px;
+  border-left: 2px solid rgba(143, 106, 30, .28);
+}
+.dt-turn.is-fresh {
+  border-left-color: var(--brass, #7e5230);
+}
+.dt-turn-q {
+  margin: 0 0 6px;
+  font: 500 12.5px/1.4 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .01em;
+  color: var(--muted, #4a544e);
+}
+.dt-turn-a {
+  margin: 0;
+  font: 400 17px/1.55 Fraunces, Georgia, serif;
+  color: var(--ink, #1d2531);
+  /* Reserving three lines stops the transcript jumping as each answer types
+   * itself out - the layout must not move under a reader's eyes. */
+  min-height: 2.6em;
+}
+.dt-turn-a:empty::after {
+  content: '';
+}
+
+/* --- the offer ------------------------------------------------------------ */
+
+.dt-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+.dt-offer-label {
+  margin: 0 0 2px;
+  font: 600 11px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+}
+.dt-offer-done {
+  margin: 0;
+  font: 400 14px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+}
+
+/* A question you are about to ask. It reads as a line of dialogue you are
+ * holding, not a menu item: quoted, full-width, with a brass edge that fills in
+ * on press. 52px tall so it is a comfortable thumb target. */
+.dt-ask {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  text-align: left;
+  background: var(--sheet, #fbf8f1);
+  border: 1px solid rgba(38, 53, 47, .18);
+  border-left: 3px solid var(--brass, #7e5230);
+  border-radius: 2px;
+  color: var(--ink, #1d2531);
+  font: 400 16px/1.4 Fraunces, Georgia, serif;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.dt-ask:hover { background: #fffdf7; border-color: rgba(126, 82, 48, .5); }
+.dt-ask:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+.dt-ask:active { background: rgba(143, 106, 30, .07); }
+
+/* --- pinned room controls ------------------------------------------------- */
+
+/* Notebook and Leave sit at the bottom of the viewport while a transcript
+ * grows above them. Fixed rather than sticky: a sticky element inside a
+ * scrolling transcript ends up adrift at the bottom of the document. */
+.dt-room-pad {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--paper, #f4efe5) 62%, rgba(244, 239, 229, 0));
+  pointer-events: none;
+}
+.dt-room-pad > * { pointer-events: auto; }
+.dt-pad-btn {
+  flex: 1 1 0;
+  max-width: 220px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(38, 53, 47, .22);
+  border-radius: 2px;
+  background: var(--paper, #f4efe5);
+  color: var(--ink, #1d2531);
+  font: 600 12px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.dt-pad-btn:active { background: rgba(38, 53, 47, .06); }
+.dt-pad-btn:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+
+@media (min-width: 640px) {
+  .dt-room-face { aspect-ratio: 16 / 9; }
+  .dt-turn-a { font-size: 18px; }
+}
+
+/* ------------------------------------------------------------- the case board -- */
+/* What is available next, in the order the case is played.
+ *
+ * This replaces a single ghost button. The board exists because the second half
+ * of the game was unreachable: the laboratory lived behind a link inside the
+ * notebook, so a player who had finished the interviews had no way forward and
+ * no indication that there was one. */
+.dt-board {
+  margin: 26px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid rgba(38, 53, 47, .14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dt-board-h {
+  margin: 0 0 2px;
+  font: 600 11px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+}
+.dt-step {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border: 1px solid rgba(38, 53, 47, .16);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  cursor: pointer;
+}
+.dt-step.is-locked {
+  background: transparent;
+  border-style: dashed;
+  cursor: default;
+  opacity: .72;
+}
+.dt-step.is-ready:hover { border-color: rgba(126, 82, 48, .55); }
+.dt-step.is-ready:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+.dt-step-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.dt-step-title {
+  font: 600 16px/1.25 Fraunces, Georgia, serif;
+  color: var(--ink, #1d2531);
+}
+.dt-step.is-locked .dt-step-title { color: var(--muted, #4a544e); }
+.dt-step-lock {
+  flex: 0 0 auto;
+  font: 600 9.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted, #4a544e);
+  border: 1px solid rgba(38, 53, 47, .2);
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+.dt-step-blurb {
+  display: block;
+  font: 400 13px/1.45 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
 }

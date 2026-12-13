@@ -138,14 +138,23 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
   await page.waitForTimeout(600);
 
   /* -------------------------------------------------------------- interview */
-  ok('interview: opens after the pass', await page.locator('.dt-questions').count() === 1);
+  /* THE ROOM, REBUILT. The interview is now a scene rather than a list: the
+   * suspect's face fills the top of the screen and the questions are offered as
+   * lines of dialogue you are about to say. These assertions describe the scene
+   * a player is in, not the markup that used to draw it. */
+  ok('interview: the room opens after the pass', await page.locator('.dt-room').count() === 1);
+  ok('interview: the suspect is pictured, not initialled',
+     await page.locator('.dt-room-portrait').count() === 1);
   {
-    const qs = await page.locator('.dt-question').count();
-    ok('interview: the first-round questions are listed', qs >= 3, String(qs));
+    const qs = await page.locator('.dt-ask').count();
+    ok('interview: the first-round questions are offered', qs >= 3, String(qs));
   }
-  await page.locator('.dt-question').first().click();
-  await page.waitForTimeout(1200);
-  ok('interview: the answer is shown as dialogue', await page.locator('.dt-answer-text').count() >= 1);
+  await page.locator('.dt-ask').first().click();
+  await page.waitForTimeout(1400);
+  ok('interview: the answer lands in the transcript',
+     await page.locator('.dt-turn-a').count() >= 1);
+  ok('interview: the question stays on record above the answer',
+     await page.locator('.dt-turn-q').count() >= 1);
   {
     const st = await page.evaluate(() =>
       JSON.parse(localStorage.getItem('bryme-detective-case-001') || '{}'));
@@ -158,10 +167,10 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
 
   /* Take the rest of the questions. */
   for (let i = 0; i < 6; i++) {
-    const q = page.locator('.dt-question:not([disabled])').first();
+    const q = page.locator('.dt-ask').first();
     if (!(await q.count())) break;
     await q.click();
-    await page.waitForTimeout(1100);
+    await page.waitForTimeout(1400);
   }
   {
     const st = await page.evaluate(() =>
@@ -171,8 +180,10 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
   }
 
   /* --------------------------------------------------------------- notebook */
-  const nbBtn = page.locator('button', { hasText: 'Open the notebook' });
-  if (await nbBtn.count()) { await nbBtn.first().click(); await page.waitForTimeout(400); }
+  /* The room's pinned control is labelled "Notebook" now; "Open the notebook"
+   * was the pre-rebuild wording and lives on as the case-board step. */
+  const nbBtn = page.locator('.dt-room-pad button', { hasText: 'Notebook' });
+  if (await nbBtn.count()) { await nbBtn.first().click(); await page.waitForTimeout(500); }
   ok('notebook: opens from the interview', await page.locator('.dt-notebook').count() === 1);
   {
     /* innerText comes back UPPERCASED because the headings are text-transform:
@@ -222,13 +233,18 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
   }
 
   /* ------------------------------------------------------------------- lab */
-  await page.locator('button', { hasText: 'Open the notebook' }).first().click();
-  await page.waitForTimeout(300);
-  const labBtn = page.locator('button', { hasText: 'Go to the laboratory' });
-  ok('lab: is offered from the notebook', await labBtn.count() === 1);
+  /* THE BOARD, NOT THE NOTEBOOK.
+   *
+   * The laboratory used to be reachable only from inside the notebook, which
+   * made the entire second half of the case undiscoverable. It is a step on the
+   * case board now, and this asserts exactly that - because "the test knows
+   * where the door is" is what let the dead end ship in the first place. */
+  const labBtn = page.locator('[data-step=lab]');
+  ok('lab: is offered on the case board', await labBtn.count() === 1);
+  ok('lab: is open once statements exist', await labBtn.isEnabled());
   if (await labBtn.count()) {
     await labBtn.first().click();
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(800);
     ok('lab: opens', await page.locator('.dt-lab-progress').count() === 1);
     const quote = await page.locator('.dt-lab-quote').innerText().catch(() => '');
     ok('lab: the word comes from a collected statement', quote.length > 10, quote.slice(0, 40));
