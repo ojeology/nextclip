@@ -889,6 +889,23 @@ def stage_assets() -> None:
             raise SystemExit(f"build-play: missing asset assets/{n}")
         shutil.copyfile(src, dest / n)
 
+    # THE DETECTIVE REBUILD.
+    #
+    # assets/detective/ is a TREE, not a flat list, so it is staged by walking
+    # it rather than by naming files. The reason the list above is explicit does
+    # not apply here: those files are a handful that change rarely, while this
+    # tree grows a module per step and an unlisted file would 404 silently.
+    # Walking means a new engine module ships the moment it is saved.
+    det_src = ROOT / "assets" / "detective"
+    if det_src.is_dir():
+        for f in sorted(det_src.rglob("*")):
+            if not f.is_file():
+                continue
+            rel = f.relative_to(det_src)
+            target = dest / "detective" / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, target)
+
     # CASE ARTWORK AND NARRATION.
     #
     # The Phase Two case scenes need binary media: six cinematic stills and

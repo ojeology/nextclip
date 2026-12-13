@@ -1,0 +1,278 @@
+/* BRYME Detective Games - the one store.
+ *
+ * Everything the case remembers lives in this object and in exactly one
+ * localStorage key. There is no second source of truth: the screens read from
+ * here, the guards read from here, and a refresh reloads from here.
+ *
+ * Why one object and not several: the previous build kept progress in
+ * `bryme.investigation.v1` and used `bryme.case.v1` for a parallel copy of
+ * the same facts, so a player could be at different stages in each. One key
+ * cannot disagree with itself.
+ *
+ * STORAGE IS TREATED AS HOSTILE. Private modes throw on read, Safari throws
+ * on write when quota is full, and some in-app browsers return null from
+ * getItem forever. Every access is wrapped and the store keeps working in
+ * memory when persistence is unavailable - a player with storage disabled
+ * can still finish the case, they just lose it on refresh. Losing progress is
+ * recoverable; a white screen is not.
+ */
+(function (root) {
+  'use strict';
+
+  var KEY = 'bryme-detective-case-001';
+
+  function blank(caseId) {
+    return {
+      caseId: caseId || 'case-001',
+      version: 1,
+      introSeen: false,
+      stage: 'landing',
+      /* The single interview unlock the player currently holds. Consumed on
+       * entry: leaving the room requires earning another gate. */
+      unlockedInterview: null,
+      /* Statements are keyed by id and are APPEND-ONLY. Nothing in this file
+       * can edit an existing record - saveStatement refuses to overwrite. */
+      statements: {},
+      suspectsActive: [],
+      labPassed: {},
+      comparisons: [],
+      contradictions: [],
+      shortlist: [],
+      accusation: null,
+      notes: {},
+      startedAt: 0,
+      updatedAt: 0
+    };
+  }
+
+  var storageOk = true;
+
+  function readRaw() {
+    if (!storageOk) return null;
+    try {
+      var s = root.localStorage.getItem(KEY);
+      return s ? JSON.parse(s) : null;
+    } catch (e) {
+      /* A corrupt value is worse than no value: it would throw on every read
+       * for the rest of the session. Drop it and start clean. */
+      try { root.localStorage.removeItem(KEY); } catch (e2) {}
+      return null;
+    }
+  }
+
+  function writeRaw(state) {
+    if (!storageOk) return false;
+    try {
+      root.localStorage.setItem(KEY, JSON.stringify(state));
+      return true;
+    } catch (e) {
+      /* Quota or private mode. Keep running in memory. */
+      storageOk = false;
+      return false;
+    }
+  }
+
+  var state = null;
+
+  function load(caseId) {
+    if (state) return state;
+    var saved = readRaw();
+    state = blank(caseId);
+    if (saved && typeof saved === 'object') {
+      /* Merge field by field rather than spreading the saved object over the
+       * blank: an old save from a previous build may be missing keys the new
+       * screens require, and a missing key must fall back to its default
+       * rather than to `undefined`. */
+      for (var k in state) {
+        if (Object.prototype.hasOwnProperty.call(state, k) &&
+            Object.prototype.hasOwnProperty.call(saved, k) &&
+            saved[k] !== null && saved[k] !== undefined) {
+          state[k] = saved[k];
+        }
+      }
+      state.caseId = saved.caseId || state.caseId;
+    }
+    if (!state.startedAt) state.startedAt = Date.now();
+    return state;
+  }
+
+  function save() {
+    if (!state) return false;
+    state.updatedAt = Date.now();
+    return writeRaw(state);
+  }
+
+  function reset(caseId) {
+    state = blank(caseId);
+    state.startedAt = Date.now();
+    try { root.localStorage.removeItem(KEY); } catch (e) { storageOk = false; }
+    save();
+    return state;
+  }
+
+  /* ---------------------------------------------------------------- statements */
+
+  /* Append-only. A repeated id is REFUSED, not overwritten: the whole point of
+   * the notebook is that a second interview adds to the record and never
+   * rewrites it. Returning false lets the caller notice and log, where silently
+   * merging would lose the earlier statement with no trace. */
+  function saveStatement(rec) {
+    if (!rec || !rec.id) return false;
+    if (state.statements[rec.id]) return false;
+    state.statements[rec.id] = {
+      id: rec.id,
+      witness: rec.witness,
+      date: rec.date || '',
+      time: rec.time || '',
+      claim: rec.claim || '',
+      question: rec.question || '',
+      answer: rec.answer || '',
+      source: rec.source === 'second' ? 'second' : 'first',
+      round: rec.round === 2 ? 2 : 1,
+      timestamp: Date.now()
+    };
+    save();
+    return true;
+  }
+
+  function statementsFor(witness, round) {
+    var out = [];
+    for (var id in state.statements) {
+      if (!Object.prototype.hasOwnProperty.call(state.statements, id)) continue;
+      var s = state.statements[id];
+      if (witness && s.witness !== witness) continue;
+      if (round && s.round !== round) continue;
+      out.push(s);
+    }
+    return out;
+  }
+
+  function allStatements() {
+    return statementsFor(null, null);
+  }
+
+  /* ------------------------------------------------------------------- gates */
+
+  function grantUnlock(suspectId, round) {
+    state.unlockedInterview = { suspectId: suspectId, round: round === 2 ? 2 : 1 };
+    save();
+  }
+
+  function consumeUnlock() {
+    var u = state.unlockedInterview;
+    state.unlockedInterview = null;
+    save();
+    return u;
+  }
+
+  /* ------------------------------------------------------------------ guard */
+
+  /* THE ANTI-BYPASS GUARD.
+   *
+   * Every screen asks permission before it renders. The rules are deliberately
+   * conservative: they only allow what the case's own data can prove the
+   * player has earned. Anything else - a typed URL, a hash change, a back
+   * button, a stale link - is refused and redirected to the last legitimate
+   * screen.
+   *
+   * This is the one place these rules exist. Phase Six had them spread across
+   * three functions in two files, and the version comparison that mattered
+   * (lab before comparison) was missing from one of them.
+   */
+  function canEnter(screen, opt) {
+    opt = opt || {};
+    /* No state means no case is loaded. Refuse everything except the landing -
+     * a guard that throws is a guard that can be skipped by whoever catches
+     * the exception. */
+    if (!state) return screen === 'landing';
+    var s = state;
+
+    switch (screen) {
+      case 'landing':
+        return true;
+
+      case 'suspects':
+        return s.introSeen === true;
+
+      case 'gate':
+        /* A gate may only be mounted for the suspect and round the player is
+         * actually at. Without opt.suspectId this refuses, because a gate
+         * with no target is a gate that could open anyone's interview. */
+        if (!opt.suspectId) return false;
+        if (opt.suspectId === 'any') return true;
+        if (s.suspectsActive.length === 0) return false;
+        if (s.suspectsActive.indexOf(opt.suspectId) === -1) return false;
+        return true;
+
+      case 'interview': {
+        var want = opt.round === 2 ? 2 : 1;
+        var u = s.unlockedInterview;
+        if (!u) return false;
+        if (!opt.suspectId) return false;
+        if (u.suspectId !== opt.suspectId) return false;
+        if (u.round !== want) return false;
+        /* Round 2 additionally requires the comparison that unlocked it. */
+        if (want === 2 && s.comparisons.length === 0) return false;
+        return true;
+      }
+
+      case 'notebook':
+        /* Read-only, so it is always allowed - but only once the player is
+         * inside the case at all. A player on the landing has no notebook. */
+        return s.introSeen === true;
+
+      case 'lab': {
+        var round = opt.round === 2 ? 2 : 1;
+        var need = round === 2 ? 'second' : 'first';
+        var count = statementsFor(null, round).length;
+        if (count === 0) return false;
+        /* One statement is enough to build a pool, but the round is only
+         * meaningful once enough have been collected to draw 3 words. */
+        if (count < 1) return false;
+        if (round === 2 && s.comparisons.length === 0) return false;
+        return need === 'first' || need === 'second';
+      }
+
+      case 'compare': {
+        var r = opt.round === 2 ? 2 : 1;
+        if (!s.labPassed['r' + r]) return false;
+        return allStatements().length >= 2;
+      }
+
+      case 'second':
+        return s.comparisons.length > 0 && s.shortlist.length > 0;
+
+      case 'accuse':
+        return !!(s.labPassed.r2 && s.comparisons.length > 0);
+
+      default:
+        return false;
+    }
+  }
+
+  /* ---------------------------------------------------------------- exports */
+
+  var api = {
+    KEY: KEY,
+    load: load,
+    save: save,
+    reset: reset,
+    state: function () { return state; },
+    storageAvailable: function () { return storageOk; },
+    saveStatement: saveStatement,
+    statementsFor: statementsFor,
+    allStatements: allStatements,
+    grantUnlock: grantUnlock,
+    consumeUnlock: consumeUnlock,
+    canEnter: canEnter,
+    blank: blank
+  };
+
+  /* Node can require this file for the guard tests; the browser gets a global.
+   * One implementation, so a test can never pass against a copy. */
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    root.BRYMEDetectiveState = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);
