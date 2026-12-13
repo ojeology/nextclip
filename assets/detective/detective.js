@@ -478,6 +478,25 @@
       canCompare, 'Collect at least two statements to put side by side.',
       function () { show('compare', { round: 1 }); }));
 
+    /* THE LAST STEP HAD NO DOOR EITHER.
+     *
+     * canEnter('accuse') has been satisfied by labPassed.r2 + a comparison since
+     * the accusation screen was written, and nothing in the game ever offered to
+     * open it. A player who reached the end of the second round - every
+     * statement, both laboratories, the shortlist - was left on a board with no
+     * way to name anyone. The case simply stopped one screen short of its ending.
+     *
+     * It is a step on the board now, locked until the case is actually ready, so
+     * a player can always see how far away the ending is. */
+    var ready2 = (State.state().labPassed && State.state().labPassed.r2) && contradictions > 0;
+    board.appendChild(step('accuse', 'Name the killer',
+      'Put the contradiction in front of the person it belongs to.',
+      ready2,
+      !State.state().labPassed || !State.state().labPassed.r1
+        ? 'Analyse the first statements before you can close this.'
+        : 'Finish the second interviews and weigh what they said.',
+      function () { show('accuse'); }));
+
     var nbBtn = step('notebook', 'The notebook',
       'Every statement, in the order you took them.',
       true, '', function () { show('notebook'); });
