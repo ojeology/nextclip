@@ -57,3 +57,6 @@ PLAY_BASE="http://127.0.0.1:$PORT" node tests/detective-visual.js
 # a case file that will not load are ordinary conditions, not edge cases - Safari
 # private browsing and an ad blocker produce two of them between them.
 PLAY_BASE="http://127.0.0.1:$PORT" node tests/detective-resilience.js
+# THE ONE PATH WHERE A BUG COSTS THE WHOLE PRODUCT. Every scene leads here; if
+# the accusation cannot close the case, none of the rest mattered.
+PLAY_BASE="http://127.0.0.1:$PORT" node tests/detective-accusation.js
