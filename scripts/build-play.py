@@ -906,25 +906,11 @@ def stage_assets() -> None:
     if not isinstance(promos.get("promotions"), list):
         raise SystemExit("build-play: promotions.json has no 'promotions' list")
 
+    # Announced here; VALIDATED below, after the pages exist. A destination can
+    # only be checked against a tree that has been rendered, and stage_assets()
+    # runs before render_pages() - and, on the early pass, before public/ has
+    # been rebuilt at all.
     live = [p for p in promos["promotions"] if p.get("enabled") is not False]
-    problems = []
-    for p in live:
-        for field in ("id", "headline", "description", "cta", "url", "placements"):
-            if not p.get(field):
-                problems.append(f"{p.get('id', '?')}: missing {field}")
-        url = p.get("url", "")
-        # Destinations are checked against the STAGED tree, because that is what
-        # the visitor will actually request. /writers/ is staged by a different
-        # build step, so check against the repo's public/ only when it exists;
-        # never fail the play build for a tree it does not own.
-        if url:
-            rel = url.strip("/")
-            page = PUB / rel / "index.html" if rel else PUB / "index.html"
-            src_page = ROOT / "public" / rel / "index.html" if rel else ROOT / "public" / "index.html"
-            if not page.exists() and not src_page.exists():
-                problems.append(f"{p.get('id', '?')}: destination {url} has no page")
-    if problems:
-        raise SystemExit("build-play: promotion problems:\n  " + "\n  ".join(problems))
 
     (dest / "promotions.json").write_text(
         json.dumps(promos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -958,6 +944,44 @@ def render_pages(verbose: bool = True) -> int:
     return len(PAGES)
 
 
+def validate_promotions() -> None:
+    """Check every live promotion's destination is a page that will ship.
+
+    THE ORDERING BUG THIS EXISTS TO PREVENT.
+    This check used to live inside stage_assets(), which runs BEFORE
+    render_pages() writes the play pages, and on the --stage-only pass before
+    build-routing.py has rebuilt public/ at all. So /play/ - a destination this
+    very script generates a moment later - looked like a dead link, the check
+    raised, and `set -e` aborted the whole production build. Render then had
+    nothing to publish and kept serving the previous release, which is exactly
+    what happened on the first attempt to deploy this phase: the site did not
+    move, and the only evidence was in the build log.
+
+    It runs after rendering now, against the tree the visitor will actually
+    request, and it is skipped on the early pass for the same reason.
+    """
+    promo_src = ROOT / "content" / "play" / "promotions.json"
+    try:
+        promos = json.loads(promo_src.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise SystemExit(f"build-play: promotions.json is not valid JSON: {exc}")
+
+    live = [p for p in promos["promotions"] if p.get("enabled") is not False]
+    problems = []
+    for p in live:
+        for field in ("id", "headline", "description", "cta", "url", "placements"):
+            if not p.get(field):
+                problems.append(f"{p.get('id', '?')}: missing {field}")
+        url = p.get("url", "")
+        if url:
+            rel = url.strip("/")
+            page = PUB / rel / "index.html" if rel else PUB / "index.html"
+            if not page.exists():
+                problems.append(f"{p.get('id', '?')}: destination {url} has no page")
+    if problems:
+        raise SystemExit("build-play: promotion problems:\n  " + "\n  ".join(problems))
+
+
 def main(stage_only: bool = False) -> int:
     emit_data()
     stage_assets()
@@ -969,6 +993,10 @@ def main(stage_only: bool = False) -> int:
     # which is what makes it safe to call in either position.
     n = render_pages(verbose=not stage_only)
     print(f"play: {n} pages" + (" (early pass)" if stage_only else ""))
+    # Only the final pass can be validated: the early pass runs before
+    # build-routing.py has rebuilt public/, so its play pages do not exist yet.
+    if not stage_only:
+        validate_promotions()
     return 0
 
 
