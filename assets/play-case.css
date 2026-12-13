@@ -1992,3 +1992,54 @@
   .cd-wrong-hero, .cd-confirm { transition: none !important; }
   .cd-cool-t { transition: none !important; }
 }
+
+/* =========================================================================
+ * THE CLUE WAIT (in case) and the next-steps block (case closed)
+ * ========================================================================= */
+
+/* The countdown is the point of the block, so it gets its own line of large
+ * tabular type. Tabular figures stop the digits reflowing as they count, which
+ * is the difference between a timer that ticks and a label that twitches. */
+.cd-assist-wait {
+  margin: 10px 0 2px;
+  text-align: center;
+}
+.cd-assist-wait-k {
+  display: block;
+  font: 600 10px/1 var(--sans, system-ui, sans-serif);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--dim, rgba(237,231,218,.6));
+  margin-bottom: 5px;
+}
+.cd-assist-wait-t {
+  display: block;
+  font: 700 27px/1 var(--display, Georgia, serif);
+  color: var(--brass-bright, #d09a6c);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+.cd-assist-promo { margin-top: 14px; }
+
+/* The case-closed "what next" block. Sits under the reward, above the exit,
+ * with a hairline rule so it reads as a separate offer rather than part of the
+ * case document. */
+.cd-nextsteps {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,.10);
+}
+.cd-nextsteps-k {
+  display: block;
+  font: 600 10px/1 var(--sans, system-ui, sans-serif);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--dim, rgba(237,231,218,.6));
+  margin-bottom: 2px;
+}
+.cd-close-promo .bp-card { margin-top: 12px; }
+
+/* The wrong-verdict promotion sits under the countdown and above the return
+ * button, so it must be visually quieter than that button. */
+.cd-wrong-promo .bp-card { margin-top: 12px; }

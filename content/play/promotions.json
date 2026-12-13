@@ -1,0 +1,137 @@
+{
+  "_readme": [
+    "BRYME House Promotions.",
+    "",
+    "These are BRYME's OWN promotions. They are not third-party advertising and",
+    "are never rendered inside an ad slot, an ad band or an iframe. Third-party",
+    "inventory is the Adsterra units, which live in scripts/inject-ads.py and",
+    "assets/adsterra-loader.js and are controlled separately.",
+    "",
+    "Every promotion here is data. Nothing in the game or the build knows a",
+    "promotion by name, so a promotion can be added, reworded, retargeted,",
+    "rotated or switched off by editing this file alone. No game logic changes.",
+    "",
+    "Field contract (all required unless marked):",
+    "  id           stable slug, used in analytics. Never change it once live.",
+    "  campaign     campaign label for analytics (e.g. bryme_writers_2026).",
+    "  brand        short product name shown in the kicker.",
+    "  headline     one line, no full stop needed.",
+    "  description  one or two short sentences.",
+    "  cta          button text. A verb, not a slogan.",
+    "  url          destination. MUST be a real, live route (see _rules).",
+    "  image        optional path under /assets/promos/. Omit for a text card.",
+    "  placements   which screens may show it: clue_wait | wrong_verdict |",
+    "               case_closed | landing. A promotion appears only where the",
+    "               brief allows it and only if the screen matches.",
+    "  weight       rotation weight, integer >= 1. Higher shows more often.",
+    "  enabled      false hides it everywhere without deleting it.",
+    "",
+    "_rules: every url below was verified to return 200 from public/ before",
+    "this file was written. Do not add a url without checking the route exists.",
+    "Nothing here promises earnings, guarantees income or invents an",
+    "opportunity. Wording is descriptive of what BRYME actually publishes."
+  ],
+  "version": 1,
+  "defaultRotation": "weighted",
+  "promotions": [
+    {
+      "id": "writers-earn",
+      "campaign": "bryme_writers_2026",
+      "brand": "BRYME Writers",
+      "headline": "Looking for ways to earn through writing?",
+      "description": "Explore writing resources, publishing opportunities, and practical ways to develop your writing skills.",
+      "cta": "Explore BRYME Writers",
+      "url": "/writers/",
+      "image": "/assets/promos/writers-card.jpg",
+      "placements": [
+        "clue_wait",
+        "wrong_verdict",
+        "case_closed",
+        "landing"
+      ],
+      "weight": 3,
+      "enabled": true
+    },
+    {
+      "id": "writers-while-you-wait",
+      "campaign": "bryme_writers_2026",
+      "brand": "BRYME Writers",
+      "headline": "Why spend your waiting time doing nothing?",
+      "description": "Develop your writing skills, discover publishing opportunities, and learn more about making money through writing with BRYME.",
+      "cta": "Explore BRYME Writers",
+      "url": "/writers/",
+      "image": "/assets/promos/writers-card.jpg",
+      "placements": [
+        "clue_wait",
+        "wrong_verdict"
+      ],
+      "weight": 2,
+      "enabled": true
+    },
+    {
+      "id": "articles-discover",
+      "campaign": "bryme_articles_2026",
+      "brand": "BRYME Articles",
+      "headline": "While you wait, discover another side of life.",
+      "description": "Explore interesting stories about life, society, human behaviour, ambition, and everyday experiences.",
+      "cta": "Explore BRYME Articles",
+      "url": "/writers/articles/",
+      "image": "/assets/promos/articles-card.jpg",
+      "placements": [
+        "clue_wait",
+        "wrong_verdict",
+        "case_closed",
+        "landing"
+      ],
+      "weight": 3,
+      "enabled": true
+    },
+    {
+      "id": "bryme-explore",
+      "campaign": "bryme_explore_2026",
+      "brand": "BRYME",
+      "headline": "Instead of just waiting, discover practical opportunities and resources on BRYME.",
+      "description": "Guides, tools and story-led articles, all free to read and all written by working writers.",
+      "cta": "Explore BRYME",
+      "url": "/writers/",
+      "image": "/assets/promos/bryme-card.jpg",
+      "placements": [
+        "clue_wait",
+        "wrong_verdict",
+        "case_closed"
+      ],
+      "weight": 2,
+      "enabled": true
+    },
+    {
+      "id": "writing-opportunities",
+      "campaign": "bryme_writers_2026",
+      "brand": "BRYME Writers",
+      "headline": "Publishing opportunities, updated.",
+      "description": "Open calls, paying markets and submission windows, checked and kept current by the BRYME desk.",
+      "cta": "See publishing opportunities",
+      "url": "/writers/writing-opportunities/",
+      "image": "/assets/promos/writers-card.jpg",
+      "placements": [
+        "case_closed"
+      ],
+      "weight": 2,
+      "enabled": true
+    },
+    {
+      "id": "more-games",
+      "campaign": "bryme_games_2026",
+      "brand": "BRYME Games",
+      "headline": "There is another case in the vault.",
+      "description": "Word Connect, Vocabulary Clash and a fresh daily challenge are waiting when you are ready for a different kind of thinking.",
+      "cta": "See all BRYME games",
+      "url": "/play/",
+      "image": "/assets/promos/games-card.jpg",
+      "placements": [
+        "case_closed"
+      ],
+      "weight": 2,
+      "enabled": true
+    }
+  ]
+}

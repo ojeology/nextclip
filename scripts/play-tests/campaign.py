@@ -95,6 +95,20 @@ def detective_tests(page):
     if page.locator("#dt-clue").count() and page.locator("#dt-clue").is_enabled():
         page.locator("#dt-clue").click()
         page.wait_for_timeout(250)
+        # Phase Five: the press starts the three-minute wait instead of
+        # revealing straight away, so assert the gate opened and then advance
+        # the stored expiry to collect the clue without sleeping.
+        ok("dt: the third clue is gated by a visible wait",
+           "NEXT CLUE IN" in page.locator("#dt-clue").inner_text(),
+           page.locator("#dt-clue").inner_text())
+        page.evaluate("""() => { for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k.indexOf('bryme.det.clue') === 0) {
+              const v = JSON.parse(localStorage.getItem(k));
+              v.readyAt = Date.now() - 500;
+              localStorage.setItem(k, JSON.stringify(v));
+            } } }""")
+        page.wait_for_timeout(2200)
         ok("dt: the third clue is reachable on a later level",
            page.locator(".pl-clue").count() == 3,
            page.locator(".pl-clue").count())

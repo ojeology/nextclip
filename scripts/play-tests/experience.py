@@ -229,8 +229,24 @@ def main():
         page.fill("#dt-input", "zzzznotaword")
         page.click("#dt-submit")
         page.wait_for_timeout(300)
+        # Phase Five put the next clue behind a three-minute wait, so pressing
+        # the button no longer reveals one. To reach the second clue the test
+        # presses (which starts the wait and writes the expiry) and then moves
+        # the stored expiry into the past - the same seam the live countdown
+        # reads - rather than sleeping three minutes.
         page.click("#dt-clue")
         page.wait_for_timeout(250)
+        page.evaluate("""() => { for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k.indexOf('bryme.det.clue') === 0) {
+              const v = JSON.parse(localStorage.getItem(k));
+              v.readyAt = Date.now() - 500;
+              localStorage.setItem(k, JSON.stringify(v));
+            } } }""")
+        page.wait_for_timeout(2200)
+        ok("detective second clue arrives after the wait",
+           page.locator("#dt-clues .pl-clue").count() == 2,
+           page.locator("#dt-clues .pl-clue").count())
         page.fill("#dt-input", answer)
         page.click("#dt-submit")
         page.wait_for_timeout(800)

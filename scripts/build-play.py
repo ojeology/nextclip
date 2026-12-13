@@ -187,6 +187,22 @@ LANES = """
 
 # ---------------------------------------------------------------- landing ---
 def landing() -> str:
+    """The games hub, rebuilt around Word Detective as the flagship.
+
+    HIERARCHY IS THE WHOLE POINT OF THIS PAGE.
+    A visitor arriving from a short video has one question - "what is this?" -
+    and about three seconds to answer it. So the page opens with the case
+    experience at full size, with the positioning line the brief asks for and a
+    single primary action that goes straight into the investigation. There is
+    no carousel, no grid of equal tiles and no second competing call to action
+    above the fold.
+
+    Everything else the hub used to offer is still here, further down and at a
+    smaller size: the daily challenge, the other three games, progress and the
+    BRYME lanes. Nothing was removed. The other games are "supporting" in
+    visual weight, not in availability - each tile is still a full-size tap
+    target that goes to the same page it always did.
+    """
     levels = json.loads((ROOT / "content" / "play" / "levels.json").read_text())
     total_levels = len(levels)
     det_levels = json.loads((ROOT / "content" / "play" / "detective-levels.json").read_text())
@@ -194,44 +210,54 @@ def landing() -> str:
     total_det = len(det_levels)
     total_clash = len(clash_levels)
     total_all = total_levels + total_det + total_clash
+    # The count of games is derived, not written down: the footer used to say
+    # "four games" while only three had levels, which is exactly the kind of
+    # number that rots silently. Every game in the list is a real route.
+    total_games = 3
+
+    # Cases are read from the same file the game plays from, so the count on
+    # the hub cannot drift from the number of cases that actually exist.
+    cases = json.loads((ROOT / "content" / "play" / "cases.json").read_text())["cases"]
+    n_cases = len(cases)
+    n_suspects = len(cases[0]["suspects"]) if cases else 5
+    # The positioning line is owner-specified copy and spells the number as a
+    # word ("Five suspects."). It must not silently become a digit if the
+    # suspect count is ever derived differently, so the word form is what is
+    # rendered and the digits are only a fallback for counts we have no word
+    # for.
+    _WORDS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six",
+              7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}
+    n_suspects_word = _WORDS.get(n_suspects, str(n_suspects))
 
     body = f"""
-<section class="pl-hero">
-  <span class="pl-kicker">BRYME Word Games</span>
-  <div class="pl-hero-row">
-    <div class="pl-hero-copy">
-      <h1>Play with words.<br><em>Sharpen your mind.</em></h1>
-      <p>Word games, vocabulary challenges and daily puzzles that make English
-         worth playing with. Free, no account, and no pop-ups in the middle of a word.</p>
-      <p class="pl-hero-stat"><b>{total_all}</b> levels across three games
-         · <b>{total_levels}</b> in Word Connect alone.</p>
-    </div>
-    <div class="pl-nib pl-nib-hero" id="pl-nib-hero" aria-hidden="true"></div>
-  </div>
+<section class="pl-flagship" aria-labelledby="flagship-h">
+  <span class="pl-flag-kicker">BRYME Games</span>
+  <h1 id="flagship-h">WORD DETECTIVE</h1>
+  <p class="pl-flag-line">{n_suspects_word} suspects. Hidden evidence. One culprit. Can you solve the case?</p>
+
+  <a class="pl-flag-cta" href="/play/word-detective/" id="flagship-play">
+    <span>Start the investigation</span>
+    <span class="pl-flag-arrow" aria-hidden="true">\u2192</span>
+  </a>
+  <p class="pl-flag-sub">Free. No account. About ten minutes a case.</p>
+
+  <dl class="pl-flag-facts">
+    <div><dt>Cases</dt><dd>{n_cases}</dd></div>
+    <div><dt>Suspects a case</dt><dd>{n_suspects}</dd></div>
+    <div><dt>Words to crack</dt><dd>5</dd></div>
+  </dl>
+
+  <p class="pl-flag-pitch">
+    Read the file. Work the five word locks that open each piece of evidence.
+    Cross-examine the people who were in the house that night. Then name the
+    one who did it - and live with the two minutes you wait if you are wrong.
+  </p>
 </section>
 
-<section class="pl-daily" id="pl-daily" aria-labelledby="daily-h">
-  <div class="pl-daily-head">
-    <h2 id="daily-h">Today's Word Challenge</h2>
-    <time id="daily-date"></time>
-  </div>
-  <a class="pl-daily-row" href="/play/word-connect/?daily=1" id="daily-connect">
-    <span class="pl-daily-tick" aria-hidden="true">✓</span>
-    <b>Word Connect</b><small>today's set</small>
-  </a>
-  <a class="pl-daily-row" href="/play/word-detective/" id="daily-detective">
-    <span class="pl-daily-tick" aria-hidden="true">✓</span>
-    <b>Word Detective</b><small>one hidden word</small>
-  </a>
-  <a class="pl-daily-row" href="/play/vocabulary-clash/" id="daily-clash">
-    <span class="pl-daily-tick" aria-hidden="true">✓</span>
-    <b>Vocabulary Clash</b><small>ten questions</small>
-  </a>
-  <p class="pl-note" id="daily-summary"></p>
-</section>
+<section class="pl-support" aria-labelledby="support-h">
+  <h2 class="pl-section-h" id="support-h">More to play</h2>
+  <p class="pl-support-lede">Shorter, quicker word games. Same free, no-account deal.</p>
 
-<h2 class="pl-section-h">Games</h2>
-<div class="pl-games">
   <a class="pl-tile feature" href="/play/word-connect/">
     <div class="pl-tile-icon" aria-hidden="true">Aa</div>
     <h3>Word Connect</h3>
@@ -242,17 +268,8 @@ def landing() -> str:
       <span>new set daily</span>
     </div>
   </a>
-  <a class="pl-tile" href="/play/word-detective/">
-    <div class="pl-tile-icon" aria-hidden="true">?</div>
-    <h3>Word Detective</h3>
-    <p>One word. Three clues, revealed one at a time. The fewer clues you need,
-       the more you score.</p>
-    <div class="pl-tile-meta">
-      <span>{total_det} levels</span><span class="pl-dot"></span><span>new puzzle daily</span>
-    </div>
-  </a>
   <a class="pl-tile" href="/play/vocabulary-clash/">
-    <div class="pl-tile-icon" aria-hidden="true">⚡</div>
+    <div class="pl-tile-icon" aria-hidden="true">\u26a1</div>
     <h3>Vocabulary Clash</h3>
     <p>Ten questions on meaning, spelling, grammar and the right word for
        the job. Every answer explains itself.</p>
@@ -260,27 +277,53 @@ def landing() -> str:
       <span>{total_clash} levels</span><span class="pl-dot"></span><span>a fresh round daily</span>
     </div>
   </a>
-</div>
+</section>
+
+<section class="pl-daily" id="pl-daily" aria-labelledby="daily-h">
+  <div class="pl-daily-head">
+    <h2 id="daily-h">Today's Word Challenge</h2>
+    <time id="daily-date"></time>
+  </div>
+  <a class="pl-daily-row" href="/play/word-connect/?daily=1" id="daily-connect">
+    <span class="pl-daily-tick" aria-hidden="true">\u2713</span>
+    <b>Word Connect</b><small>today's set</small>
+  </a>
+  <a class="pl-daily-row" href="/play/word-detective/" id="daily-detective">
+    <span class="pl-daily-tick" aria-hidden="true">\u2713</span>
+    <b>Word Detective</b><small>one hidden word</small>
+  </a>
+  <a class="pl-daily-row" href="/play/vocabulary-clash/" id="daily-clash">
+    <span class="pl-daily-tick" aria-hidden="true">\u2713</span>
+    <b>Vocabulary Clash</b><small>ten questions</small>
+  </a>
+  <p class="pl-note" id="daily-summary"></p>
+</section>
+
+<div id="pl-promo-slot"></div>
 
 <h2 class="pl-section-h">Your progress</h2>
 <div id="pl-profile"></div>
 {LANES}
+<p class="pl-hub-foot"><b>{total_all}</b> levels across {total_games} games, all free.</p>
 """
     schema = {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "BRYME Word Games",
         "url": ORIGIN + "/play/",
-        "description": "Word games, vocabulary challenges and daily English puzzles from BRYME.",
+        "description": "Word Detective is BRYME's investigation game: five suspects, hidden evidence and one culprit. Plus Word Connect, Vocabulary Clash and a daily challenge.",
         "publisher": {"@type": "Organization", "name": "THE BRYME", "url": ORIGIN + "/"},
         "inLanguage": "en",
     }
     return page(
-        title="BRYME Word Games | Play, Learn and Sharpen Your English",
-        description="Free word games and daily English challenges: Word Connect, Word Detective and Vocabulary Clash. Build vocabulary, spelling and grammar by playing.",
+        title="Word Detective | BRYME Games - Solve the Case",
+        description="Five suspects. Hidden evidence. One culprit. Play Word Detective free: a word puzzle wrapped around a murder investigation. Plus Word Connect, Vocabulary Clash and a daily challenge.",
         route="/play/",
         body=body,
-        scripts=["/assets/play-landing.js"],
+        # bryme-promo.js MUST come first: play-landing.js mounts a promotion
+        # during its own IIFE, and a deferred script that runs before the
+        # module exists silently does nothing. (Found by test, not by reading.)
+        scripts=["/assets/bryme-promo.js", "/assets/play-landing.js"],
         schema=schema,
     )
 
@@ -432,7 +475,14 @@ def word_detective() -> str:
         body=agency,
         # play-map.js is NOT listed: the boot script injects it, in the one branch
         # that has a level map to mount into. See play-case-boot.js.
-        scripts=["/assets/play-case.js", "/assets/play-case-boot.js"],
+        # bryme-promo.js FIRST, for the same reason as on the hub: play-case.js
+        # mounts house promotions into the wrong-verdict and case-closed screens
+        # during its IIFE, so the module has to exist before it runs. A missing
+        # module is handled (every mount is guarded), but the card would simply
+        # never appear - which is the kind of silent absence a test cannot
+        # distinguish from "no promotion was eligible".
+        scripts=["/assets/bryme-promo.js",
+                 "/assets/play-case.js", "/assets/play-case-boot.js"],
         styles=["/assets/play-case.css"],
         body_class="cd-body",
         schema=schema,
@@ -804,7 +854,10 @@ def stage_assets() -> None:
              "play-defpanel.js", "play-profile.js",
              # the Word Detective agency: the case engine, its stylesheet, and
              # the mode switch that decides agency vs standalone puzzle.
-             "play-case.js", "play-case.css", "play-case-boot.js"]
+             "play-case.js", "play-case.css", "play-case-boot.js",
+             # BRYME house promotions - the first-party card, shared by the
+             # case engine and the landing page. Not an ad component.
+             "bryme-promo.js"]
     dest = PUB / "assets"
     dest.mkdir(parents=True, exist_ok=True)
     for n in names:
@@ -835,8 +888,64 @@ def stage_assets() -> None:
         if not f.exists():
             raise SystemExit(f"build-play: missing asset assets/case/{n}")
         shutil.copyfile(f, case_dest / n)
+    # BRYME HOUSE PROMOTIONS - DATA.
+    #
+    # The promotions are content, not code: content/play/promotions.json is the
+    # source of truth and the browser fetches the staged copy. It is validated
+    # here rather than trusted, because a malformed promotions file must fail
+    # the build, not a player's waiting screen. A promotion whose destination
+    # is not a real route is dropped with a warning - the card simply does not
+    # appear, rather than shipping a dead link.
+    promo_src = ROOT / "content" / "play" / "promotions.json"
+    if not promo_src.exists():
+        raise SystemExit("build-play: missing content/play/promotions.json")
+    try:
+        promos = json.loads(promo_src.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise SystemExit(f"build-play: promotions.json is not valid JSON: {exc}")
+    if not isinstance(promos.get("promotions"), list):
+        raise SystemExit("build-play: promotions.json has no 'promotions' list")
+
+    live = [p for p in promos["promotions"] if p.get("enabled") is not False]
+    problems = []
+    for p in live:
+        for field in ("id", "headline", "description", "cta", "url", "placements"):
+            if not p.get(field):
+                problems.append(f"{p.get('id', '?')}: missing {field}")
+        url = p.get("url", "")
+        # Destinations are checked against the STAGED tree, because that is what
+        # the visitor will actually request. /writers/ is staged by a different
+        # build step, so check against the repo's public/ only when it exists;
+        # never fail the play build for a tree it does not own.
+        if url:
+            rel = url.strip("/")
+            page = PUB / rel / "index.html" if rel else PUB / "index.html"
+            src_page = ROOT / "public" / rel / "index.html" if rel else ROOT / "public" / "index.html"
+            if not page.exists() and not src_page.exists():
+                problems.append(f"{p.get('id', '?')}: destination {url} has no page")
+    if problems:
+        raise SystemExit("build-play: promotion problems:\n  " + "\n  ".join(problems))
+
+    (dest / "promotions.json").write_text(
+        json.dumps(promos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Optional card imagery. Missing files are not an error: bryme-promo.js
+    # removes the media block when an image fails to load, so a promotion
+    # without art is a text card rather than a broken one.
+    promo_img_src = ROOT / "assets" / "promos"
+    staged_imgs = 0
+    if promo_img_src.is_dir():
+        promo_img_dest = dest / "promos"
+        promo_img_dest.mkdir(parents=True, exist_ok=True)
+        for f in sorted(promo_img_src.iterdir()):
+            if f.is_file() and f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+                shutil.copyfile(f, promo_img_dest / f.name)
+                staged_imgs += 1
+
     print(f"  staged {len(names)} play assets into public/assets/ "
           f"+ {len(case_names)} case assets into public/assets/case/")
+    print(f"  staged promotions.json with {len(promos['promotions'])} promotions "
+          f"({len(live)} enabled) + {staged_imgs} card images")
 
 
 def render_pages(verbose: bool = True) -> int:

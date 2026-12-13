@@ -174,6 +174,51 @@
                               : Math.max(1, (today && today.clues) || 1);
   // Words guessed that were not the answer, in order. Kept so the reveal can
   // show the player's actual reasoning path rather than just a score.
+  /* THE CLUE COOLDOWN (standalone campaign and daily).
+   *
+   * Same rules as the in-case one: three minutes, stored as an EXPIRY
+   * TIMESTAMP so a refresh cannot reset it, and completely independent of the
+   * two-minute accusation cooldown in play-case.js (different key, different
+   * timer, different analytics).
+   *
+   * One key per puzzle, because the campaign has 250 of them: sharing one key
+   * would mean a wait on level 7 also locked level 8.
+   */
+  var CLUE_WAIT_MS = 180000;
+  // Daily mode persists to the same day-record the rest of this engine uses;
+  // campaign mode gets its own key. `clueReadyAt` is absolute, never a count.
+  var clueReadyAt = 0;
+  function clueKey() {
+    return LEVEL_MODE ? ('bryme.det.clue.' + (puzzle && puzzle.answer))
+                      : ('bryme.det.clue.daily.' + B.dayKey());
+  }
+  function clockOf(ms) {
+    var secs = Math.max(0, Math.ceil(ms / 1000));
+    return String(Math.floor(secs / 60)).padStart(2, '0') + ':' +
+           String(secs % 60).padStart(2, '0');
+  }
+  /* Storage is localStorage, wrapped, and every call is allowed to fail: a
+   * private window or a full quota must cost the player a cooldown, not the
+   * puzzle. There is no shared store module for this engine (play-core owns
+   * one key and only for progress), so this is deliberately local to the
+   * clue timer rather than a new site-wide API. */
+  function clueRestore() {
+    try {
+      var raw = window.localStorage.getItem(clueKey());
+      var v = raw ? JSON.parse(raw) : null;
+      if (v && typeof v.readyAt === 'number') clueReadyAt = v.readyAt;
+    } catch (e) {}
+  }
+  function clueHold() {
+    try {
+      if (clueReadyAt) {
+        window.localStorage.setItem(clueKey(), JSON.stringify({ readyAt: clueReadyAt }));
+      } else {
+        window.localStorage.removeItem(clueKey());
+      }
+    } catch (e) {}
+  }
+
   var wrongGuesses = [];
   var attemptsUsed = LEVEL_MODE ? 0 : ((today && today.tries) || 0);
   // LAZY BINDING. `var Snd = window.BRYMESound || {...}` evaluates once, when
@@ -260,9 +305,27 @@
      * open with two of three clues and the third is an earned hint.
      */
     var more = cluesShown < puzzle.clues.length;
-    clueBtn.textContent = more ? 'Next clue (\u201315)' : 'No more clues';
-    clueBtn.disabled = !more || finished;
-    clueBtn.hidden = !more;
+    /* THE BUTTON HAS THREE STATES, NOT TWO.
+     *
+     * idle      -> "Next clue"
+     * waiting   -> "Next clue in 02:59" (disabled, but visibly counting)
+     * exhausted -> hidden, as it already was when a level has no further clue
+     *
+     * The old label advertised a price ("Next clue (-15)"). There is no price
+     * now, so the label says what the control does and, when it is waiting,
+     * exactly how long for. */
+    if (!more) {
+      clueBtn.hidden = true;
+    } else {
+      clueBtn.hidden = false;
+      if (clueReadyAt > Date.now()) {
+        clueBtn.disabled = true;
+        clueBtn.textContent = 'Next clue in ' + clockOf(clueReadyAt - Date.now());
+      } else {
+        clueBtn.disabled = !!finished;
+        clueBtn.textContent = 'Next clue';
+      }
+    }
 
     // Show which puzzle this is. In level mode the player needs to know where
     // they are in the progression; in daily mode the day is the identity.
@@ -688,11 +751,20 @@
     }, ADVANCE_MS);
   }
 
+  /* SCORE NO LONGER CHARGES FOR CLUES.
+   *
+   * It used to: -15 for every clue past the first. The brief retires that
+   * ("Do not apply a silent score deduction ... if it conflicts with this new
+   * mechanic") because a clue now costs TIME - a three-minute wait - and
+   * charging points as well is being made to pay twice for the same help.
+   * Score is about the solving now: base, less a penalty for wrong attempts,
+   * floored so a solve is never worth nothing. XP already scaled from this, so
+   * nothing else had to change.
+   */
   function scoreFor() {
     var base = 100;
-    var clueCost = (cluesShown - 1) * 15;
     var missCost = (attemptsUsed - 1) * 20;
-    return Math.max(15, base - clueCost - missCost);
+    return Math.max(15, base - missCost);
   }
 
   function submit() {
@@ -813,21 +885,100 @@
     msg.style.color = cls === 'good' ? 'var(--brass)' : 'var(--muted)';
   }
 
-  function nextClue() {
-    if (!isCurrent()) return;
-    if (cluesShown >= puzzle.clues.length) return;
-    cluesShown++;
-    persist();
+  /* ASKING FOR A CLUE.
+   *
+   * Three outcomes, in this order:
+   *   1. a wait is still running -> say how long, do nothing else;
+   *   2. a wait has expired and a clue is owed -> HAND IT OVER. The player
+   *      waited; making them press again to collect would be a second toll on
+   *      the same three minutes;
+   *   3. otherwise -> start the wait.
+   *
+   * The wait does not freeze anything: the input, the attempts, the clues
+   * already shown and the whole board stay live. Only this one button locks.
+   */
+  var CLUE_TICK = null;
+  function clueTick() {
+    if (!isCurrent() || finished) {
+      if (CLUE_TICK) { window.clearInterval(CLUE_TICK); CLUE_TICK = null; }
+      return;
+    }
+    /* READ THE STORED EXPIRY, NOT THE IN-MEMORY COPY.
+     *
+     * storage is the single source of truth for when the wait ends. A second
+     * tab on the same puzzle, a player who reloaded, or anything else that
+     * wrote the key is authoritative over this tab's `clueReadyAt`; trusting
+     * the local copy meant a tab could sit on a stale 02:57 for a wait that had
+     * already expired elsewhere. */
+    var stored = null;
+    try {
+      var raw = window.localStorage.getItem(clueKey());
+      stored = raw ? JSON.parse(raw) : null;
+    } catch (e) { stored = null; }
+    if (stored && typeof stored.readyAt === 'number') {
+      clueReadyAt = stored.readyAt;
+    } else if (!stored && clueReadyAt) {
+      // Another tab already claimed the clue; this one must not claim it twice.
+      clueReadyAt = 0;
+    }
+    var st = B.state().detective;
+    // An owed clue is claimed automatically, so a player who navigated away
+    // mid-wait comes back to a clue rather than to a dead button.
+    if (clueReadyAt && clueReadyAt <= Date.now()) {
+      clueReadyAt = 0;
+      clueHold();
+      if (cluesShown < puzzle.clues.length) {
+        cluesShown++;
+        persist();
+        showMsg('Your clue is ready.', 'good');
+        window.BRYME.track('detective_extra_clue_revealed', {
+          game_name: 'word_detective', level_id: puzzle.answer ? 'daily' : '',
+          clue_number: cluesShown, mode: LEVEL_MODE ? 'campaign' : 'daily',
+        });
+      }
+      if (CLUE_TICK) { window.clearInterval(CLUE_TICK); CLUE_TICK = null; }
+      render();
+      return;
+    }
     render();
-    showMsg('A new clue. It costs 15 points.', '');
+  }
+
+  function nextClue() {
+    if (!isCurrent() || finished) return;
+    if (cluesShown >= puzzle.clues.length) return;
+    if (clueReadyAt > Date.now()) {
+      showMsg('Your next clue is ready in ' + clockOf(clueReadyAt - Date.now()) + '.', '');
+      return;
+    }
+    /* Starting the wait. The three minutes are per puzzle and survive a
+     * refresh: `clueReadyAt` is absolute and written to storage immediately. */
+    clueReadyAt = Date.now() + CLUE_WAIT_MS;
+    clueHold();
+    window.BRYME.track('detective_clue_wait_started', {
+      game_name: 'word_detective', mode: LEVEL_MODE ? 'campaign' : 'daily',
+      clue_number: cluesShown + 1, seconds: Math.round(CLUE_WAIT_MS / 1000),
+    });
+    showMsg('Next clue in three minutes. You can keep playing while you wait.', '');
+    render();
+    /* THE TICKER IS WHAT ACTUALLY DELIVERS THE CLUE.
+     *
+     * Without it the countdown reached zero and then simply sat at 00:00: the
+     * expiry was only noticed by clueTick(), which nothing was calling. Start
+     * it here, on the press, and leave it running until it fires. */
+    if (CLUE_TICK) window.clearInterval(CLUE_TICK);
+    CLUE_TICK = window.setInterval(clueTick, 1000);
   }
 
   submitBtn.addEventListener('click', submit);
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
   clueBtn.addEventListener('click', nextClue);
 
+  clueRestore();
   mountMomentum();
   render();
+  if (clueReadyAt > Date.now()) {
+    CLUE_TICK = window.setInterval(clueTick, 1000);
+  }
 
   /* ---------------------------------------------------------- late pool --- */
   /*

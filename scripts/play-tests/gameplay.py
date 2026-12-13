@@ -31,8 +31,17 @@ with sync_playwright() as pw:
 
     # ---------- landing ----------
     page.goto(serve("play/"), wait_until="load")
-    ok("landing: h1 present", page.locator("h1").inner_text().startswith("Play with words"))
-    ok("landing: 3 game tiles", page.locator(".pl-tile").count() == 3,
+    # The hub was rebuilt in Phase Five around Word Detective as the flagship
+    # entry point (owner decision). The page still has to do the same three
+    # jobs, so assert those rather than the old copy: a single h1, the case
+    # experience offered first with a working direct link, and the two other
+    # games still reachable as full-size tiles.
+    ok("landing: h1 present", page.locator("h1").inner_text().strip().upper() == "WORD DETECTIVE",
+       page.locator("h1").inner_text())
+    ok("landing: flagship CTA to the case",
+       page.locator(".pl-flag-cta").get_attribute("href") == "/play/word-detective/",
+       page.locator(".pl-flag-cta").get_attribute("href"))
+    ok("landing: 2 support tiles", page.locator(".pl-tile").count() == 2,
        page.locator(".pl-tile").count())
     ok("landing: daily block", page.locator("#pl-daily").count() == 1)
     ok("landing: date filled", re.search(r"\d", page.locator("#daily-date").inner_text()) is not None,
@@ -133,10 +142,19 @@ with sync_playwright() as pw:
     page.wait_for_timeout(200)
     ok("dt: wrong guess uses an attempt", page.locator("#dt-attempts i.used").count() == 1,
        page.locator("#dt-attempts i.used").count())
+    # Phase Five: the next clue is behind a three-minute wait that survives a
+    # refresh. The button must therefore NOT reveal on press - it must start the
+    # wait and say so. Reaching the clue is covered by the expiry itself.
     page.click("#dt-clue")
     page.wait_for_timeout(150)
-    ok("dt: second clue reveals", page.locator("#dt-clues .pl-clue").count() == 2,
+    ok("dt: next clue starts a wait, not a reveal",
+       page.locator("#dt-clues .pl-clue").count() == 1,
        page.locator("#dt-clues .pl-clue").count())
+    ok("dt: wait is shown on the button",
+       "NEXT CLUE IN" in page.locator("#dt-clue").inner_text(),
+       page.locator("#dt-clue").inner_text())
+    ok("dt: wait is written to storage",
+       page.evaluate("() => { for (let i=0;i<localStorage.length;i++){const k=localStorage.key(i); if(k.indexOf('bryme.det.clue')===0) return true;} return false; }"))
     # solve it by reading the data the way a cheater would - proves the win path works
     # Read the answer from the deck the page ACTUALLY dealt.
     #

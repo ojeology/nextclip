@@ -253,8 +253,37 @@
   // they meet him. The greeting fires after the page has painted rather than on
   // load: an animation that starts before layout settles judders on a slow
   // connection, and the one impression he must not make is "broken".
-  if (window.BRYMENib) {
-    window.BRYMENib.mount(document.getElementById('pl-nib-hero'));
+  // The hero used to carry the character in a floating slot beside the copy.
+  // The flagship hero is centred and type-led, so there is no side slot to put
+  // him in; mounting into a missing node is a no-op, which is why this is
+  // guarded rather than removed - if a future layout brings the slot back, the
+  // character comes back with it.
+  var nibHost = document.getElementById('pl-nib-hero');
+  if (window.BRYMENib && nibHost) {
+    window.BRYMENib.mount(nibHost);
     window.setTimeout(function () { window.BRYMENib.cheer('word'); }, 900);
+  }
+
+  /* BRYME HOUSE PROMOTIONS ON THE HUB.
+   *
+   * The hub is a discovery surface, not a waiting screen, so it carries exactly
+   * one house promotion and it sits below the games - never above them, where
+   * it would compete with the flagship. It is not advertising: see
+   * bryme-promo.js. If no promotion is eligible the slot stays empty and the
+   * page simply has one fewer block. */
+  if (window.BRYMEPromo) {
+    window.BRYMEPromo.mount('#pl-promo-slot', 'landing');
+  }
+
+  /* THE VISIT EVENT IS NOT PART OF THE PROMOTION.
+   *
+   * It used to sit inside the BRYMEPromo guard above, which meant a missing or
+   * broken promotion module silently took the hub's own page-view event with
+   * it - the two have nothing to do with each other. Measuring the landing
+   * must not depend on whether a card happened to mount. */
+  if (window.BRYME && window.BRYME.track) {
+    window.BRYME.track('word_detective_landing_visit', {
+      game_name: 'word_games_hub', page: 'play_hub',
+    });
   }
 })();

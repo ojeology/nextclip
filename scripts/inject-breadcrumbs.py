@@ -48,6 +48,18 @@ LD_BC_RE = re.compile(
 
 _name_cache: dict[str, str] = {}
 
+# A SECTION HUB'S CRUMB IS NOT ITS H1.
+#
+# page_name() derives a crumb from the page's h1, which is right for an article
+# or a game. It is wrong for a hub whose h1 names the flagship product rather
+# than the section: after the games hub was rebuilt around Word Detective, every
+# play page's breadcrumb read "WORD DETECTIVE" as its parent, which is both
+# confusing and untrue - Word Connect is not inside Word Detective. Section hubs
+# whose h1 is product copy are named here instead.
+SECTION_NAMES = {
+    "/play/": "BRYME Games",
+}
+
 
 def _visible_title(raw: str) -> str:
     return _html.unescape(re.sub(r"<[^>]+>", "", raw)).strip()
@@ -56,6 +68,9 @@ def _visible_title(raw: str) -> str:
 def page_name(rel: str, doc: str) -> str:
     """Name for a crumb: h1 if present, else first title segment."""
     if rel in _name_cache:
+        return _name_cache[rel]
+    if rel in SECTION_NAMES:
+        _name_cache[rel] = SECTION_NAMES[rel]
         return _name_cache[rel]
     m = H1_RE.search(doc)
     name = _visible_title(m.group(1)) if m else ""

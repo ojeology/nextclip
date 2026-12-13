@@ -567,7 +567,19 @@
    * writes into #dt-input and never calls the engine's submit. A player still
    * has to type the word.
    */
-  var ASSIST = { cooldownMs: 120000, tick: null };
+  /* THE CLUE COOLDOWN.
+   *
+   * Three minutes, and deliberately a different clock from the two-minute
+   * accusation cooldown. They are separate timers with separate storage keys,
+   * separate UI and separate analytics, because they mean different things: the
+   * accusation cooldown is a penalty, the clue cooldown is a wait. Nothing
+   * shares state between them, so expiring one can never unlock the other.
+   *
+   * Stored as an EXPIRY TIMESTAMP, not a countdown, so a refresh, a navigation
+   * away or a closed tab cannot reset it: the remaining time is recomputed from
+   * the clock every time the panel paints.
+   */
+  var ASSIST = { cooldownMs: 180000, tick: null, announced: {} };
 
   function assistKey(caseId, pid) { return 'bryme.case.assist.' + caseId + '.' + pid; }
 
@@ -632,9 +644,43 @@
     strip.setAttribute('aria-label', 'Letters revealed so far');
     panel.appendChild(strip);
 
+    /* THE WAIT, SHOWN PROPERLY.
+     *
+     * A player who has run out of letters needs two facts: how long, and what
+     * they can do meanwhile. So the countdown gets its own line of large
+     * tabular type rather than being buried in the button label, and the copy
+     * says plainly that the investigation is still open - the screen must not
+     * read as "locked" when the board, the evidence and the case are all still
+     * available.
+     */
+    var wait = el('div', 'cd-assist-wait');
+    wait.id = 'cd-assist-wait';
+    var waitK = el('span', 'cd-assist-wait-k', 'NEXT CLUE AVAILABLE IN');
+    var waitT = el('b', 'cd-assist-wait-t', '');
+    waitT.id = 'cd-assist-clock';
+    waitT.setAttribute('aria-live', 'off');
+    wait.appendChild(waitK);
+    wait.appendChild(waitT);
+    panel.appendChild(wait);
+
     var msg = el('p', 'cd-assist-msg', '');
     msg.setAttribute('aria-live', 'polite');
     panel.appendChild(msg);
+
+    /* THE HOUSE PROMOTION BESIDE THE WAIT.
+     *
+     * A three-minute wait is the most natural moment on the site to say what
+     * else BRYME publishes - the player is idle by definition, and the card is
+     * an invitation, not a gate. It is BRYME's own promotion, never an advert:
+     * assets/bryme-promo.js, placement "clue_wait". Nothing here is gated on
+     * it and it never replaces the return path.
+     */
+    var promoHost = el('div', 'cd-assist-promo');
+    promoHost.id = 'cd-assist-promo';
+    panel.appendChild(promoHost);
+    if (window.BRYMEPromo) {
+      try { window.BRYMEPromo.mount(promoHost, 'clue_wait'); } catch (e) {}
+    }
 
     var btn = el('button', 'cd-btn cd-assist-btn', '');
     btn.type = 'button';
@@ -671,16 +717,22 @@
       if (st.nextAt > now) {
         btn.disabled = true;
         var secs = Math.ceil((st.nextAt - now) / 1000);
-        btn.textContent = 'NEXT LETTER IN ' + String(Math.floor(secs / 60)).padStart(2, '0') + ':' +
-                           String(secs % 60).padStart(2, '0');
-        msg.textContent = 'Additional assistance will be available in ' +
-                          String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0') + '.';
+        var clock = String(Math.floor(secs / 60)).padStart(2, '0') + ':' +
+                    String(secs % 60).padStart(2, '0');
+        btn.textContent = 'CLUE LOCKED \u00b7 ' + clock;
+        wait.hidden = false;
+        waitT.textContent = clock;
+        msg.textContent = 'The investigation is still open - read the evidence, ' +
+                          'revisit a clue, or think it through.';
       } else {
         btn.disabled = false;
         btn.textContent = 'REVEAL A LETTER';
+        // The wait is over: hide the clock block rather than leaving a zeroed
+        // timer on screen, and say the useful thing instead.
+        wait.hidden = true;
         msg.textContent = st.revealed.length
           ? (left.length + ' letter' + (left.length === 1 ? '' : 's') + ' still hidden.')
-          : 'Stuck? A letter at a time, every two minutes.';
+          : 'Stuck? A letter at a time, every three minutes.';
       }
     }
 
@@ -702,6 +754,16 @@
         st.nextAt = 0;
         assistSave(caseId, pid, st);
         if (ASSIST.tick) { window.clearInterval(ASSIST.tick); ASSIST.tick = null; }
+        /* Once per key, not once per tick and not once per repaint: the ticker
+         * repaints every second and the panel remounts on every puzzle, so a
+         * naive call here would fire the completion dozens of times. */
+        var k = caseId + ':' + pid;
+        if (!ASSIST.announced[k]) {
+          ASSIST.announced[k] = true;
+          track('detective_clue_cooldown_completed', {
+            game_name: 'word_detective', case_id: caseId, level_id: pid,
+          });
+        }
       }
       paint();
     }
@@ -736,6 +798,14 @@
       track('case_hint', {
         game_name: 'word_detective', case_id: caseId, level_id: pid,
         hints_used: st.revealed.length,
+      });
+      /* The clue cooldown, counted separately from the clue itself: one is
+       * "they took a letter", the other is "we made them wait". Keeping them
+       * apart is what makes it possible to tell whether the wait is costing
+       * completions or just changing their shape. */
+      track('detective_clue_cooldown_started', {
+        game_name: 'word_detective', case_id: caseId, level_id: pid,
+        seconds: Math.round(ASSIST.cooldownMs / 1000),
       });
     });
 
@@ -2026,6 +2096,25 @@
     buildCoolBlock(cd, c.id);
     wrap.appendChild(cd);
 
+    /* --- the house promotion, DIRECTLY UNDER THE COUNTDOWN -----------------
+     *
+     * The brief puts it in that exact position, and that is also the right one:
+     * the player has just read how long they must wait, so a card answering
+     * "what could I do with three minutes" belongs there and nowhere else.
+     *
+     * It is BRYME's own content, never advertising: different component,
+     * different analytics, different look, and it is mounted OUTSIDE the ad
+     * band so the two can never be confused for one another. It is also above
+     * the return button rather than replacing it - the player must always be
+     * able to get back to the case without touching a promotion.
+     */
+    var promoHost = el('div', 'cd-wrong-promo');
+    promoHost.id = 'cd-wrong-promo';
+    wrap.appendChild(promoHost);
+    if (window.BRYMEPromo) {
+      try { window.BRYMEPromo.mount(promoHost, 'wrong_verdict'); } catch (e) {}
+    }
+
     // --- back ---------------------------------------------------------------
     wrap.appendChild(el('p', 'cd-wrong-note',
       'Your investigation continues, Detective. Every card and every statement is ' +
@@ -2221,6 +2310,29 @@
         openCase(nx);
       });
       body.appendChild(next);
+    }
+
+    /* --- what to do next --------------------------------------------------
+     *
+     * The case is closed, the rank is settled and the celebration is over by
+     * the time this block exists. Only now does the screen offer somewhere else
+     * to go - and it offers three different kinds of somewhere: the next case,
+     * the wider BRYME world, and the rest of the games.
+     *
+     * Deliberately NO third-party advertisement here. The brief is explicit
+     * that solving a case must not be interrupted by one, and this is the one
+     * screen where the reward has to land before anything asks for attention.
+     * The promotion below is BRYME's own card; it comes after the next-case
+     * button, not before it.
+     */
+    var nextSteps = el('div', 'cd-nextsteps');
+    nextSteps.appendChild(el('span', 'cd-nextsteps-k', 'WHAT NEXT'));
+    var promoHost = el('div', 'cd-close-promo');
+    promoHost.id = 'cd-close-promo';
+    nextSteps.appendChild(promoHost);
+    body.appendChild(nextSteps);
+    if (window.BRYMEPromo) {
+      try { window.BRYMEPromo.mount(promoHost, 'case_closed'); } catch (e) {}
     }
 
     var back = el('button', 'cd-btn', 'RETURN TO THE AGENCY');
