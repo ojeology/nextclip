@@ -806,6 +806,27 @@ services:
       # because a published file takes precedence over a rule. Listed after the
       # specific /writing/by-country rules so those keep matching first.
       - { type: redirect, source: /author, destination: /writers/author/ibrahim-sodiq/ }
+      # THE THREE RETIRED GAME ROUTES.
+      #
+      # The rebuild makes one product at /play/detective/. The three standalone
+      # games survive as MECHANICS inside it, but their public routes stop being
+      # games - so every bookmark, every search result and every shared link to
+      # them lands on the product instead of a 404.
+      #
+      # 301, not 302: this is permanent and a search engine should transfer what
+      # authority those pages earned. They are declared here rather than in
+      # `_redirects` because Render does not read that file - see the comment at
+      # the top of this block.
+      #
+      # ORDER MATTERS: the specific paths come before any /play/* catch-all,
+      # and there is no catch-all, because /play/ itself, /play/daily-challenge/
+      # and /play/profile/ are still live pages.
+      - { type: redirect, source: /play/vocabulary-clash, destination: /play/detective/ }
+      - { type: redirect, source: /play/vocabulary-clash/*, destination: /play/detective/ }
+      - { type: redirect, source: /play/word-connect, destination: /play/detective/ }
+      - { type: redirect, source: /play/word-connect/*, destination: /play/detective/ }
+      - { type: redirect, source: /play/word-detective, destination: /play/detective/ }
+      - { type: redirect, source: /play/word-detective/*, destination: /play/detective/ }
       - { type: redirect, source: /author/, destination: /writers/author/ibrahim-sodiq/ }
       - { type: redirect, source: /author/*, destination: /writers/author/* }
       - { type: redirect, source: /checklists, destination: /writers/checklists/ }

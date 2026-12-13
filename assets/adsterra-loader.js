@@ -57,9 +57,55 @@
   var loadedSrcs = {};
   var done = false;
 
+  /* CRITICAL STAGES HOLD THE FLOATING UNITS BACK.
+   *
+   * The rebuild brief (Step 13) forbids ads during an interrogation, a gate, a
+   * timed analysis, the comparison or the accusation. Banded units are fine -
+   * they sit in the flow and the player scrolls past them. The SOCIAL BAR is
+   * different: it mounts a floating widget over the page, and a floating
+   * widget over a timed challenge is exactly the interruption the brief bans.
+   *
+   * The detective shell sets data-ad-hold="on|off" on <html> as the stage
+   * changes. A slot carrying data-ad-stage="safe-only" is deferred while the
+   * hold is on, and loaded when it lifts. Nothing is removed or weakened: the
+   * same unit loads, at a moment when it cannot interrupt play.
+   *
+   * Pages that never set the attribute are unaffected - the hold defaults to
+   * off, which is every page outside /play/detective/.
+   */
+  function held() {
+    var de = document.documentElement;
+    return !!(de && de.getAttribute("data-ad-hold") === "on");
+  }
+
   function slotsNow() {
     return [].slice.call(document.querySelectorAll(
       '.adband-slot[data-ad-src], [data-adband="adsterra-social"][data-ad-src]'));
+  }
+
+  /* Any slot that was deferred is picked up here. Called when the stage
+   * changes to a safe one; a no-op when there was nothing deferred. */
+  var deferred = [];
+  function rescanDeferred() {
+    if (held() || !deferred.length) return;
+    var again = deferred;
+    deferred = [];
+    again.forEach(function (slot) {
+      if (slot.children.length) return;
+      var src = slot.getAttribute("data-ad-src");
+      if (!src || loadedSrcs[src]) return;
+      loadedSrcs[src] = true;
+      var s = document.createElement("script");
+      s.async = true;
+      s.setAttribute("data-cfasync", "false");
+      s.src = src;
+      (document.head || document.documentElement).appendChild(s);
+    });
+  }
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(function () {
+      if (document.documentElement.getAttribute("data-ad-hold") !== "on") rescanDeferred();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ad-hold"] });
   }
 
   var slots = slotsNow();
@@ -84,6 +130,11 @@
       var src = slot.getAttribute("data-ad-src");
       if (!src) return;
       var kind = slot.getAttribute("data-ad-kind") || "native";
+      /* A floating unit during a critical stage waits rather than interrupting. */
+      if (held() && (kind === "social" || slot.getAttribute("data-ad-stage") === "safe-only")) {
+        if (deferred.indexOf(slot) === -1) deferred.push(slot);
+        return;
+      }
       /* One load per unit, except display: each display slot renders inside its
          own iframe with its own atOptions, so the same 300x250 unit can appear
          twice on a long page without them colliding (owner decision 2026-11-24,

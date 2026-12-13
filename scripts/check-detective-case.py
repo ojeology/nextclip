@@ -118,6 +118,24 @@ def check_case(path: pathlib.Path, errors: list[str]) -> dict:
 
                 if not isinstance(q.get("facts"), list):
                     fail(errors, f"{tag}: '{qid}' has no facts list")
+
+                # LAB CLUES. The laboratory shows a clue for every word it
+                # draws. A word with no clue renders as a blank prompt, which
+                # is an unanswerable question in front of a player - so it is
+                # a build failure, not a runtime fallback.
+                lab = q.get("labClues")
+                if not isinstance(lab, list) or len(lab) != len(words or []):
+                    fail(errors, f"{tag}: '{qid}' has {len(words or [])} lab words "
+                                 f"but {len(lab or [])} lab clues")
+                else:
+                    declared = [str(w).lower() for w in words]
+                    for entry in lab:
+                        w = str(entry.get("word", "")).lower()
+                        if w not in declared:
+                            fail(errors, f"{tag}: '{qid}' has a clue for '{w}' "
+                                         "which is not one of its lab words")
+                        if not (entry.get("clue") or "").strip():
+                            fail(errors, f"{tag}: '{qid}' has a blank clue for '{w}'")
                 if not (q.get("q") or "").strip():
                     fail(errors, f"{tag}: '{qid}' has no question text")
                 if not (q.get("a") or "").strip():

@@ -415,10 +415,36 @@
     suspects: renderSuspects
   };
 
+  /* WHICH STAGES ARE SAFE FOR A FLOATING AD.
+   *
+   * The brief bans ads during an interview, a gate, a timed analysis, the
+   * comparison and the accusation. Those are exactly the screens where the
+   * player is reading under time pressure. Landing, the suspect list and the
+   * case-complete summary are safe: the player is browsing, not playing.
+   *
+   * The flag is set on <html> so the ad loader, which is a separate file and
+   * has no access to this module, can see it. One attribute, one meaning. */
+  var FLOATING_AD_SAFE = {
+    landing: true,
+    suspects: true,
+    complete: true
+  };
+
+  function setAdHold(screen) {
+    try {
+      var de = el.documentElement;
+      if (!de) return;
+      var safe = !!FLOATING_AD_SAFE[screen];
+      if (safe) de.removeAttribute('data-ad-hold');
+      else de.setAttribute('data-ad-hold', 'on');
+    } catch (e) {}
+  }
+
   function show(screen, opt) {
     opt = opt || {};
     if (briefingHandle) { try { briefingHandle.stop(); } catch (e) {} }
     VO.stopAll();
+    setAdHold(screen);
 
     /* The guard is asked for EVERY screen that is not the landing or the
      * briefing itself. The briefing is a presentation of the landing, not a
