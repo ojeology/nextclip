@@ -779,7 +779,11 @@
     img.alt = '';
     img.loading = 'lazy';
     fig.appendChild(img);
-    fig.appendChild(el('span', 'iv-person-count', stmtsBy(m.id).length + ' statement(s)'));
+    /* A NUMBER, not a phrase: the portrait is 64px wide and the label is
+     * clipped by its own frame at any readable size. The full count is
+     * said in words in the chip row below. */
+    var n = stmtsBy(m.id).length;
+    fig.appendChild(el('span', 'iv-person-count', n + (n === 1 ? ' note' : ' notes')));
     card.appendChild(fig);
 
     var body = el('div', 'iv-person-body');

@@ -173,14 +173,19 @@
   display: block;
   filter: grayscale(0.25) contrast(1.05);
 }
+/* The count sits ON the portrait, in a 64px-wide box. "0 statements" does not
+ * fit that box at a legible size and was being clipped by the frame's
+ * overflow:hidden - so the label is short and the full wording lives in the
+ * chip row underneath, where there is room for it. */
 .iv-person-count {
   position: absolute;
   left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(0, 0, 0, 0.78);
   color: #fff;
-  font: 600 11.5px/1.5 var(--sans, system-ui, sans-serif);
+  font: 600 11.5px/1.4 var(--sans, system-ui, sans-serif);
   text-align: center;
   letter-spacing: 0.02em;
+  padding: 2px 0;
 }
 
 .iv-person-body { min-width: 0; flex: 1 1 auto; }
