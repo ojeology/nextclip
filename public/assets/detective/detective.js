@@ -86,6 +86,18 @@
   function resumeStage() {
     var s = State.state();
     var asked = screenFromHash();
+
+    /* `#/landing` IS NOT A REQUEST TO GO BACK TO THE START.
+     *
+     * show() writes the hash of every screen it renders, so a player who was
+     * last on the landing reloads with `#/landing` in the address bar. Honouring
+     * that literally pins them to the landing forever: the guard always allows
+     * it, so the hash wins on every boot and progress is never resumed. The
+     * landing is the absence of a request, not a destination - so it is dropped
+     * here and the saved stage decides, exactly as it did before deep links were
+     * wired up. An explicit `#/suspects`, `#/evidence` and so on still wins. */
+    if (asked === 'landing') asked = null;
+
     if (asked && canShow(asked)) return asked;
     if (!s.introSeen) return 'landing';
     if (s.accusation) return 'suspects';

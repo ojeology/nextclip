@@ -3067,3 +3067,226 @@ img.dt-cast-face {
   .dt-otto-quote { font-size: 15.5px; }
   .dt-otto-stamp { top: 8%; right: 5%; border-width: 3px; }
 }
+
+/* ================================================= WORD CONNECT — THE WHEEL
+ *
+ * The mechanic the user asked for by name: you drag through the letters with
+ * your thumb and the word forms under your finger, like Word Cookies. This is
+ * not decoration on a text input - the input is gone from the primary path.
+ *
+ * GEOMETRY CONTRACT. The ring is an aspect-ratio square. Letters are absolutely
+ * positioned at percentage coordinates derived in JS, and the trail is one SVG
+ * polyline with viewBox="0 0 100 100" stretched across the same box, so the
+ * stroke and the buttons can never disagree about where a letter is. The SVG
+ * carries vector-effect on the stroke, because a 100-unit viewBox means a
+ * meaningful stroke width in those units is a hairline at one screen size and a
+ * rope at another.
+ *
+ * touch-action: none is load-bearing. Without it the browser claims the gesture
+ * for scrolling and every swipe on a phone scrolls the page instead of spelling. */
+.dt-wheel-wrap {
+  margin: 6px 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The word forming under the thumb, above the ring. */
+.dt-wheel-word {
+  order: -1;
+  margin: 0 0 6px;
+  min-height: 1.5em;
+  font: 700 clamp(22px, 6vw, 34px)/1.1 Fraunces, Georgia, serif;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  color: #f8f2e6;
+  text-align: center;
+  text-transform: uppercase;
+  transition: color .16s ease, transform .12s ease;
+}
+.dt-wheel-word.is-armed { color: var(--lamp-hot, #ffc061); }
+.dt-wheel-word.is-good {
+  color: #7fd49b;
+  transform: scale(1.06);
+}
+.dt-wheel-word.is-bad {
+  color: #e2664f;
+  animation: dt-word-shake .3s ease;
+}
+@keyframes dt-word-shake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  56% { transform: translateX(5px); }
+  78% { transform: translateX(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt-wheel-word.is-bad { animation: none; }
+  .dt-wheel-word.is-good { transform: none; }
+}
+
+/* THE RING. */
+.dt-wheel {
+  position: relative;
+  width: min(78vw, 300px);
+  aspect-ratio: 1;
+  touch-action: none;      /* the gesture belongs to the game, not the page */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* A faint plate so the ring reads as an object on the night rather than as
+   * loose letters floating in it. */
+  background: radial-gradient(circle at 50% 44%, rgba(232, 163, 61, .10), transparent 62%);
+  border-radius: 50%;
+}
+.dt-wheel-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+/* The trail your thumb leaves. Round caps and a warm core, with a glow behind
+ * it so it reads as light rather than as a drawn line. */
+.dt-trail {
+  fill: none;
+  stroke: var(--lamp-hot, #ffc061);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: .95;
+  filter: drop-shadow(0 0 6px rgba(255, 192, 97, .75));
+}
+
+/* A LETTER. Big enough to hit with a thumb, which is the only size that
+ * matters: 54px at 300px ring is above the 44px minimum on every phone. */
+.dt-node {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid rgba(232, 163, 61, .45);
+  background: linear-gradient(180deg, #22303f 0%, #16202f 100%);
+  color: #f7f1e3;
+  font: 700 clamp(17px, 4.6vw, 22px)/1 Fraunces, Georgia, serif;
+  cursor: pointer;
+  touch-action: none;
+  transition: transform .1s ease, background .1s ease, border-color .1s ease, box-shadow .12s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .45);
+}
+.dt-node.is-on {
+  background: linear-gradient(180deg, #ffc061 0%, #e8a33d 100%);
+  border-color: #ffd79a;
+  color: #23180a;
+  box-shadow: 0 0 0 3px rgba(255, 192, 97, .16), 0 4px 14px rgba(232, 163, 61, .4);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+.dt-node:focus-visible {
+  outline: 3px solid var(--lamp-hot, #ffc061);
+  outline-offset: 3px;
+}
+
+/* The two controls under the ring. */
+.dt-wheel-actions {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+/* The typed fallback is deliberately quiet: it is there for a keyboard user, not
+ * competing with the wheel for attention. */
+.dt-inputrow--quiet {
+  opacity: .72;
+  margin-top: 2px;
+}
+.dt-inputrow--quiet:focus-within { opacity: 1; }
+
+/* On a short phone the ring shrinks so the word, ring and actions all fit above
+ * the fold together - the three are one gesture and must not be split. */
+@media (max-height: 700px) {
+  .dt-wheel { width: min(58vw, 210px); }
+  .dt-wheel-word { font-size: 20px; margin-bottom: 2px; }
+  .dt-wheel-actions { margin-top: 10px; }
+}
+
+/* ============================== THE WHEEL INSIDE THE CREAM GATE OVERLAY
+ *
+ * The wheel was styled against the night, but every gate mounts inside
+ * .dt-overlay, whose panel is CREAM. The result was amber rings on cream at
+ * almost no contrast and two buttons whose text had gone white-on-paper -
+ * invisible. These rules re-light the same components for paper.
+ *
+ * It is the same wheel, the same trail, the same mechanic: only the ink and the
+ * ground change, which is exactly the split the film palette uses everywhere
+ * else in this game (night for the wall, paper for the document). */
+.dt-overlay .dt-wheel {
+  background: radial-gradient(circle at 50% 44%, rgba(126, 82, 48, .10), transparent 64%);
+}
+/* A letter on paper: cream chip, brass rim, ink letter. Rubber-stamp colours. */
+.dt-overlay .dt-node {
+  background: #ffffff;
+  border: 2px solid rgba(126, 82, 48, .38);
+  color: #26352f;
+  box-shadow: 0 2px 5px rgba(38, 53, 47, .16);
+  font-weight: 700;
+}
+.dt-overlay .dt-node.is-on {
+  background: linear-gradient(180deg, #7e5230 0%, #5e3a1f 100%);
+  border-color: #7e5230;
+  color: #fdf8ee;
+  box-shadow: 0 0 0 3px rgba(126, 82, 48, .14), 0 4px 12px rgba(94, 58, 31, .32);
+}
+/* THE TRAIL. On cream the glow has to become ink, or it disappears: an amber
+ * stroke at 95% opacity over #f6f1e6 is a smudge, not a line. */
+.dt-overlay .dt-trail {
+  stroke: #7e5230;
+  stroke-width: 3.6;
+  opacity: .9;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .6));
+}
+/* The forming word: ink on paper, turning brass-filled when a word lands. */
+.dt-overlay .dt-wheel-word {
+  color: #26352f;
+  letter-spacing: .14em;
+}
+.dt-overlay .dt-wheel-word.is-armed { color: #7e5230; }
+.dt-overlay .dt-wheel-word.is-good { color: #1f7a44; }
+.dt-overlay .dt-wheel-word.is-bad { color: #a8342a; }
+
+/* The typed fallback was a full-width white slab under the ring, which read as
+ * the primary control - the opposite of its role. It is a quiet line now. */
+.dt-overlay .dt-inputrow--quiet {
+  opacity: 1;
+  margin: 6px 0 0;
+}
+.dt-overlay .dt-inputrow--quiet .dt-input {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed rgba(38, 53, 47, .3);
+  border-radius: 0;
+  padding: 8px 4px;
+  font-size: 14px;
+  color: #26352f;
+  text-align: center;
+  letter-spacing: .1em;
+}
+.dt-overlay .dt-inputrow--quiet .dt-input::placeholder { color: rgba(38, 53, 47, .42); }
+.dt-overlay .dt-inputrow--quiet .dt-input:focus {
+  outline: 0;
+  border-bottom-color: #7e5230;
+}
+
+/* Secondary controls inside the cream panel sit on paper, so their ghost
+ * variant needs ink rather than cream - they had become invisible. */
+.dt-overlay .dt-btn--ghost {
+  color: #4a3a28;
+  border-color: rgba(38, 53, 47, .3);
+  background: transparent;
+}
+.dt-overlay .dt-btn--ghost:hover {
+  background: rgba(126, 82, 48, .08);
+  border-color: rgba(126, 82, 48, .55);
+}

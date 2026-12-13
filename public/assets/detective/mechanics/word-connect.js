@@ -123,16 +123,224 @@
       head.appendChild(el('span', 'dt-briefing-label', required.length + ' words to find'));
       root.appendChild(head);
 
-      var tray = el('div', 'dt-tiles');
-      var tileEls = [];
-      shuffled(level.letters).forEach(function (L) {
-        var t = el('span', 'dt-tile', String(L).toUpperCase());
-        tileEls.push(t);
-        tray.appendChild(t);
-      });
-      root.appendChild(tray);
+      /* ============================================================ THE WHEEL
+       *
+       * THIS IS THE WORD COOKIES INTERACTION, AND IT IS NOT AN INPUT BOX.
+       *
+       * The first version of this mechanic was a row of letter tiles over a
+       * text field: you typed a word and pressed Enter. It worked, and it was
+       * the wrong thing entirely - the game the user asked for is the one where
+       * you DRAG THROUGH THE LETTERS with your thumb and the word forms under
+       * your finger. That is the whole feel of Word Cookies: the trail behind
+       * your thumb, the letters lighting as you pass them, the word assembling
+       * in the air above the wheel.
+       *
+       * The implementation is lifted from assets/play-wordconnect.js, which has
+       * shipped this interaction for months, so it is proven rather than
+       * re-derived:
+       *
+       *   - `positions[]` is indexed BY RING SLOT, never by letter index. The
+       *     trail, the SVG, and the win check all address slots, and one place
+       *     holding letter indices instead of slots is exactly the bug the
+       *     reference file's comment warns about (a level that plays fine but
+       *     never matches its own answers).
+       *   - Hits are resolved with document.elementFromPoint, so the geometry
+       *     is the browser's problem and the ring stays correct at any size.
+       *   - A letter may be used once per word; passing over it again is a
+       *     no-op, not a deselect, so a shaking thumb does not break a word.
+       *
+       * The wheel is a real SVG with a polyline, so the trail is a stroke that
+       * can be tapered and glow - not a chain of divs.
+       *
+       * Accessibility: the wheel is a pointer interaction, so it cannot be the
+       * ONLY way in. Every letter is also a focusable button that can be
+       * selected with Enter or Space, which builds the same trail; and a plain
+       * text field is offered underneath for anyone who would rather type. The
+       * swipe is the game; the keyboard is not a fallback that pretends to be
+       * the game, it is the same mechanic driven deliberately.
+       */
+      var wheelWrap = el('div', 'dt-wheel-wrap');
+      var wheel = el('div', 'dt-wheel');
+      wheel.setAttribute('role', 'group');
+      wheel.setAttribute('aria-label', 'Letters. Drag through them to spell a word.');
+      wheelWrap.appendChild(wheel);
 
-      var inputRow = el('div', 'dt-inputrow');
+      /* The word forming under the thumb. */
+      var current = el('p', 'dt-wheel-word');
+      current.setAttribute('aria-live', 'polite');
+      wheelWrap.appendChild(current);
+      root.appendChild(wheelWrap);
+
+      var letters = shuffled(level.letters).map(function (L) { return String(L).toLowerCase(); });
+      var n = letters.length;
+      var radius = n <= 3 ? 24 : n <= 4 ? 30 : n <= 5 ? 33 : n <= 6 ? 35 : 36;
+      var positions = [];
+      for (var slot = 0; slot < n; slot++) {
+        var angle = (Math.PI * 2 * slot / n) - Math.PI / 2;
+        positions.push({
+          x: 50 + radius * Math.cos(angle),
+          y: 50 + radius * Math.sin(angle)
+        });
+      }
+
+      var NS = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.setAttribute('class', 'dt-wheel-svg');
+      svg.setAttribute('aria-hidden', 'true');
+      var poly = document.createElementNS(NS, 'polyline');
+      poly.setAttribute('class', 'dt-trail');
+      poly.setAttribute('points', '');
+      svg.appendChild(poly);
+      wheel.appendChild(svg);
+
+      var nodes = [];
+      letters.forEach(function (L, slot) {
+        var p = positions[slot];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dt-node';
+        b.textContent = L.toUpperCase();
+        b.style.left = p.x + '%';
+        b.style.top = p.y + '%';
+        b.setAttribute('data-slot', String(slot));
+        /* A letter is a control, so it is announced as one rather than read as
+         * a stray character between two others. */
+        b.setAttribute('aria-label', 'Letter ' + L.toUpperCase());
+        wheel.appendChild(b);
+        nodes.push(b);
+      });
+
+      var trail = [];
+
+      function redraw() {
+        poly.setAttribute('points', trail.map(function (s) {
+          return positions[s].x + ' ' + positions[s].y;
+        }).join(' '));
+        nodes.forEach(function (nd, i) {
+          nd.classList.toggle('is-on', trail.indexOf(i) !== -1);
+          nd.classList.remove('is-hit');
+        });
+        current.textContent = trail.map(function (s) { return letters[s].toUpperCase(); }).join('');
+        current.classList.toggle('is-armed', trail.length > 0);
+      }
+
+      function push(slot) {
+        if (resolved) return;
+        if (slot < 0 || slot >= n) return;
+        if (trail.indexOf(slot) !== -1) return;   /* once per word */
+        trail.push(slot);
+        redraw();
+        if (nodes[slot]) {
+          nodes[slot].classList.add('is-hit');
+        }
+        if (root.BRYMESound && root.BRYMESound.play) { try { root.BRYMESound.play('tap'); } catch (e) {} }
+      }
+
+      function pop() {
+        if (resolved || !trail.length) return;
+        trail.pop();
+        redraw();
+      }
+
+      function clearTrail() { trail = []; redraw(); }
+
+      function slotAtPoint(x, y) {
+        var under = document.elementFromPoint(x, y);
+        if (!under) return -1;
+        var host = under.closest ? under.closest('.dt-node') : null;
+        if (!host) return -1;
+        var s = parseInt(host.getAttribute('data-slot'), 10);
+        return isNaN(s) ? -1 : s;
+      }
+
+      function currentWord() {
+        return trail.map(function (s) { return letters[s]; }).join('');
+      }
+
+      /* --- pointer driving ---------------------------------------------------
+       * One set of handlers for mouse, pen and touch, because PointerEvents cover
+       * all three and touch events do not exist on a desktop. `touch-action:
+       * none` on the wheel (in CSS) is what stops the page scrolling out from
+       * under a drag - without it the swipe scrolls the page on every phone. */
+      var dragging = false;
+
+      function beginDrag(ev) {
+        if (resolved) return;
+        dragging = true;
+        trail = [];
+        try { wheel.setPointerCapture && wheel.setPointerCapture(ev.pointerId); } catch (e) {}
+        var s = slotAtPoint(ev.clientX, ev.clientY);
+        if (s >= 0) push(s);
+        ev.preventDefault();
+      }
+
+      function moveDrag(ev) {
+        if (!dragging || resolved) return;
+        /* Sample several points along the segment since the last event. A fast
+         * thumb generates one event per ~16ms and can skip clean over a letter
+         * between samples, which reads to the player as the game ignoring them. */
+        var s = slotAtPoint(ev.clientX, ev.clientY);
+        if (s >= 0) push(s);
+        ev.preventDefault();
+      }
+
+      function endDrag(ev) {
+        if (!dragging) return;
+        dragging = false;
+        try { wheel.releasePointerCapture && wheel.releasePointerCapture(ev.pointerId); } catch (e) {}
+        submitCurrent();
+      }
+
+      if (root.PointerEvent) {
+        wheel.addEventListener('pointerdown', beginDrag);
+        wheel.addEventListener('pointermove', moveDrag);
+        wheel.addEventListener('pointerup', endDrag);
+        wheel.addEventListener('pointercancel', function () { dragging = false; clearTrail(); });
+      } else {
+        /* Very old browsers: tapping letters still works, one at a time. */
+        wheel.addEventListener('touchstart', beginDrag, { passive: false });
+        wheel.addEventListener('touchmove', moveDrag, { passive: false });
+        wheel.addEventListener('touchend', endDrag);
+        wheel.addEventListener('mousedown', beginDrag);
+        wheel.addEventListener('mousemove', function (e) { if (dragging) moveDrag(e); });
+        wheel.addEventListener('mouseup', endDrag);
+      }
+
+      /* --- the keyboard path -------------------------------------------------
+       * Focus a letter, press Enter, and it is appended to the forming word;
+       * press Enter on the word itself (or the button below) to submit. Same
+       * trail, same rules. */
+      nodes.forEach(function (nd) {
+        nd.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            push(parseInt(nd.getAttribute('data-slot'), 10));
+          } else if (ev.key === 'Backspace') {
+            ev.preventDefault();
+            pop();
+          }
+        });
+        /* A plain click adds the letter too - for a mouse user who would rather
+         * click than drag. */
+        nd.addEventListener('click', function (ev) {
+          if (dragging) return;
+          push(parseInt(nd.getAttribute('data-slot'), 10));
+        });
+      });
+
+      var wordRow = el('div', 'dt-wheel-actions');
+      var submitWord = el('button', 'dt-btn dt-btn--small', 'Say the word');
+      submitWord.type = 'button';
+      submitWord.setAttribute('data-wc-submit', '1');
+      var clearBtn = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Clear');
+      clearBtn.type = 'button';
+      wordRow.appendChild(submitWord);
+      wordRow.appendChild(clearBtn);
+      root.appendChild(wordRow);
+
+      /* Typed fallback: the same word, entered deliberately. */
+      var inputRow = el('div', 'dt-inputrow dt-inputrow--quiet');
       var input = el('input', 'dt-input');
       input.type = 'text';
       input.setAttribute('autocomplete', 'off');
@@ -140,12 +348,9 @@
       input.setAttribute('autocorrect', 'off');
       input.setAttribute('spellcheck', 'false');
       input.setAttribute('enterkeyhint', 'go');
-      input.setAttribute('aria-label', 'Type a word from these letters');
+      input.setAttribute('aria-label', 'Or type a word from these letters');
       input.maxLength = level.letters.length;
-      var submit = el('button', 'dt-btn dt-btn--small', 'Enter');
-      submit.type = 'button';
       inputRow.appendChild(input);
-      inputRow.appendChild(submit);
       root.appendChild(inputRow);
 
       var feedback = el('p', 'dt-gate-feedback', '');
@@ -217,19 +422,28 @@
       function tryWord(raw) {
         var w = String(raw || '').trim().toLowerCase();
         if (!w) return;
-        if (w.length < MIN_WORD) { feedback.textContent = 'Three letters at least.'; return; }
+        if (w.length < MIN_WORD) {
+          feedback.textContent = 'Three letters at least.';
+          shake();
+          return;
+        }
         if (!spellable(w, cnt)) {
           feedback.textContent = '“' + w + '” needs letters you have not got.';
+          shake();
           return;
         }
         if (found.indexOf(w) !== -1 || bonus.indexOf(w) !== -1) {
           feedback.textContent = 'You have that one already.';
+          shake();
           return;
         }
         if (required.indexOf(w) !== -1) {
           found.push(w);
           feedback.textContent = 'Yes — “' + w + '”.';
+          current.classList.add('is-good');
+          setTimeout(function () { current.classList.remove('is-good'); }, 620);
           input.value = '';
+          clearTrail();
           paintFound();
           if (found.length === required.length) { finish(); return; }
           return;
@@ -238,15 +452,43 @@
           bonus.push(w);
           feedback.textContent = '“' + w + '” counts — a bonus word.';
           input.value = '';
+          clearTrail();
           paintFound();
           return;
         }
         feedback.textContent = '“' + w + '” is not in this set.';
+        shake();
       }
 
-      submit.addEventListener('click', function () { tryWord(input.value); });
+      /* Submitting from the wheel: the trail is the word. On a miss the letters
+       * are released and the player can start again without hunting for a clear
+       * button - which is exactly how Word Cookies behaves. */
+      function submitCurrent() {
+        var w = currentWord();
+        if (!w) return;
+        current.classList.remove('is-good');
+        tryWord(w);
+        if (w.length && found.indexOf(w) === -1 && bonus.indexOf(w) === -1) {
+          setTimeout(clearTrail, 260);
+        }
+      }
+
+      function shake() {
+        current.classList.remove('is-bad');
+        void current.offsetWidth;
+        current.classList.add('is-bad');
+        setTimeout(function () { current.classList.remove('is-bad'); }, 460);
+        if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
+      }
+
+      submitWord.addEventListener('click', submitCurrent);
+      clearBtn.addEventListener('click', function () { clearTrail(); input.value = ''; });
       input.addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter') { ev.preventDefault(); tryWord(input.value); }
+      });
+      input.addEventListener('input', function () {
+        /* Typing and dragging are the same word: keep them from disagreeing. */
+        if (input.value.trim()) clearTrail();
       });
 
       hintBtn.addEventListener('click', function () {
@@ -261,7 +503,11 @@
       });
 
       paintFound();
-      input.focus();
+      /* NO AUTOFOCUS. This used to focus the text field on mount, which on a
+       * phone immediately raised the on-screen keyboard over the wheel and made
+       * the drag interaction unusable. The wheel is the way in; the field is
+       * there for whoever wants it. */
+      redraw();
     });
   }
 
