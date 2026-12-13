@@ -15,6 +15,46 @@
  * Run: PLAY_BASE=http://127.0.0.1:8899 node tests/detective-funnel.js
  */
 const { chromium } = require('playwright');
+
+/* ENTERING THE CASE IS TWO SCENES NOW.
+ *
+ * The landing's Enter leads to Otto Blackwood - the prologue, three beats with
+ * a stamp that lands on his face - and his last control opens the household.
+ * After the five have been met the case is open and the suspect board is up.
+ * Every test needs this walk, so it lives here rather than in five places that
+ * would drift.
+ *
+ * It is written against the real controls a player presses; nothing here pokes
+ * at state.
+ */
+async function enterCase(page) {
+  await page.locator('[data-dt=enter]').first().click();
+  await page.waitForTimeout(700);
+
+  // The prologue: three beats, then the household.
+  let ottoTurns = 0;
+  while (ottoTurns < 3) {
+    const n = page.locator('[data-otto-next]');
+    if (!(await n.count())) break;
+    await n.first().click();
+    await page.waitForTimeout(420);
+    ottoTurns++;
+  }
+  await page.waitForTimeout(600);
+
+  // The household: five people, then the case opens.
+  let met = 0;
+  while (met < 5) {
+    const n = page.locator('[data-meet-next]');
+    if (!(await n.count())) break;
+    await n.first().click();
+    await page.waitForTimeout(300);
+    met++;
+  }
+  await page.waitForTimeout(800);
+  return { ottoTurns, met };
+}
+
 const BASE = process.env.PLAY_BASE || 'http://127.0.0.1:8899';
 const URL = BASE + '/play/detective/';
 
@@ -61,12 +101,20 @@ const events = (pg) => pg.evaluate(() =>
    * screen after the tap is counted, the suspects screen is counted once, and
    * a screen the guard refused is never counted. */
   await pg.locator('[data-dt=enter]').first().click();
-  await pg.waitForTimeout(1600);
-  ok('meeting the household is recorded on the tap',
-     (await events(pg)).includes('detective_meet'), await events(pg));
+  await pg.waitForTimeout(1400);
+  ok('the prologue is recorded on the tap',
+     (await events(pg)).includes('detective_otto'), await events(pg));
 
-  /* Walk the five suspects - a real player presses Next five times - and the
-   * last press opens the case. */
+  /* Walk the prologue and then the household - the real controls, in order. */
+  for (let i = 0; i < 3; i++) {
+    const n = pg.locator('[data-otto-next]');
+    if (!(await n.count())) break;
+    await n.first().click();
+    await pg.waitForTimeout(420);
+  }
+  await pg.waitForTimeout(400);
+  ok('meeting the household is recorded when it opens',
+     (await events(pg)).includes('detective_meet'), await events(pg));
   for (let i = 0; i < 5; i++) {
     const next = pg.locator('[data-meet-next]');
     if (!(await next.count())) break;

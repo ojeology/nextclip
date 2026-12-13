@@ -13,6 +13,46 @@
  * Run: PLAY_BASE=http://127.0.0.1:8899 node tests/detective-accusation.js
  */
 const { chromium } = require('playwright');
+
+/* ENTERING THE CASE IS TWO SCENES NOW.
+ *
+ * The landing's Enter leads to Otto Blackwood - the prologue, three beats with
+ * a stamp that lands on his face - and his last control opens the household.
+ * After the five have been met the case is open and the suspect board is up.
+ * Every test needs this walk, so it lives here rather than in five places that
+ * would drift.
+ *
+ * It is written against the real controls a player presses; nothing here pokes
+ * at state.
+ */
+async function enterCase(page) {
+  await page.locator('[data-dt=enter]').first().click();
+  await page.waitForTimeout(700);
+
+  // The prologue: three beats, then the household.
+  let ottoTurns = 0;
+  while (ottoTurns < 3) {
+    const n = page.locator('[data-otto-next]');
+    if (!(await n.count())) break;
+    await n.first().click();
+    await page.waitForTimeout(420);
+    ottoTurns++;
+  }
+  await page.waitForTimeout(600);
+
+  // The household: five people, then the case opens.
+  let met = 0;
+  while (met < 5) {
+    const n = page.locator('[data-meet-next]');
+    if (!(await n.count())) break;
+    await n.first().click();
+    await page.waitForTimeout(300);
+    met++;
+  }
+  await page.waitForTimeout(800);
+  return { ottoTurns, met };
+}
+
 const BASE = process.env.PLAY_BASE || 'http://127.0.0.1:8899';
 const URL = BASE + '/play/detective/';
 const KEY = 'bryme-detective-case-001';
@@ -42,17 +82,8 @@ const ok = (n, c, d) => { c ? (pass++, console.log('  ok   ' + n)) : (fail++, co
      !(await p.locator('[data-accuse]').count()), await p.locator('[data-accuse]').count());
 
   /* ---- earn it the way a player does --------------------------------- */
-  /* The door is the household now: tap Enter, meet five people, and the last
-   * press opens the case. (This walked the retired briefing's Skip and Start.) */
-  await p.locator('[data-dt=enter]').first().click();
-  await p.waitForTimeout(900);
-  for (let i = 0; i < 5; i++) {
-    const n = p.locator('[data-meet-next]');
-    if (!(await n.count())) break;
-    await n.first().click();
-    await p.waitForTimeout(260);
-  }
-  await p.waitForTimeout(700);
+  /* The door is two scenes now: the prologue, then the household. */
+  await enterCase(p);
 
   /* The round-2 unlock and the comparison are the two things standing between
    * the board and the accusation. Rather than fake a puzzle result, the test

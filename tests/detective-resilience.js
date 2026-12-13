@@ -16,6 +16,46 @@
  * Run: PLAY_BASE=http://127.0.0.1:8899 node tests/detective-resilience.js
  */
 const { chromium } = require('playwright');
+
+/* ENTERING THE CASE IS TWO SCENES NOW.
+ *
+ * The landing's Enter leads to Otto Blackwood - the prologue, three beats with
+ * a stamp that lands on his face - and his last control opens the household.
+ * After the five have been met the case is open and the suspect board is up.
+ * Every test needs this walk, so it lives here rather than in five places that
+ * would drift.
+ *
+ * It is written against the real controls a player presses; nothing here pokes
+ * at state.
+ */
+async function enterCase(page) {
+  await page.locator('[data-dt=enter]').first().click();
+  await page.waitForTimeout(700);
+
+  // The prologue: three beats, then the household.
+  let ottoTurns = 0;
+  while (ottoTurns < 3) {
+    const n = page.locator('[data-otto-next]');
+    if (!(await n.count())) break;
+    await n.first().click();
+    await page.waitForTimeout(420);
+    ottoTurns++;
+  }
+  await page.waitForTimeout(600);
+
+  // The household: five people, then the case opens.
+  let met = 0;
+  while (met < 5) {
+    const n = page.locator('[data-meet-next]');
+    if (!(await n.count())) break;
+    await n.first().click();
+    await page.waitForTimeout(300);
+    met++;
+  }
+  await page.waitForTimeout(800);
+  return { ottoTurns, met };
+}
+
 const BASE = process.env.PLAY_BASE || 'http://127.0.0.1:8899';
 const URL = BASE + '/play/detective/';
 
@@ -53,6 +93,29 @@ async function board(browser, init) {
      *
      * This replaced an assertion about the eight-line briefing, which is no
      * longer the entrance. */
+    /* The prologue is silent-safe too: the verdict, the charge and the claim are
+     * all set in type, so deleting speechSynthesis costs the player nothing but
+     * the voice. */
+    const pro = await p.evaluate(() => ({
+      scene: !!document.querySelector('[data-otto]'),
+      name: (document.querySelector('.dt-otto-name')?.textContent || ''),
+      charge: (document.querySelector('.dt-otto-charge')?.textContent || ''),
+      claim: (document.querySelector('.dt-otto-quote')?.textContent || ''),
+      next: !!document.querySelector('[data-otto-next]'),
+    }));
+    ok('no speech: the prologue still renders', pro.scene, pro.scene);
+    ok('no speech: he is named in type', pro.name.trim() === 'Otto Blackwood', pro.name);
+    ok('no speech: the charge is readable', pro.charge.length > 10, pro.charge);
+    ok('no speech: his claim is readable', pro.claim.length > 40, pro.claim.length);
+    ok('no speech: the prologue can be advanced', pro.next, pro.next);
+    for (let i = 0; i < 3; i++) {
+      const n = p.locator('[data-otto-next]');
+      if (!(await n.count())) break;
+      await n.first().click();
+      await p.waitForTimeout(320);
+    }
+    await p.waitForTimeout(500);
+
     const st = await p.evaluate(() => ({
       faces: document.querySelectorAll('[data-meet]').length,
       name: (document.querySelector('.dt-meet-name')?.textContent || ''),
@@ -110,15 +173,7 @@ async function board(browser, init) {
   {
     const { p } = await board(browser);
     // Walk to the suspects screen the legitimate way.
-    await p.locator('[data-dt=enter]').first().click();
-    await p.waitForTimeout(900);
-    for (let i = 0; i < 5; i++) {
-      const n = p.locator('[data-meet-next]');
-      if (!(await n.count())) break;
-      await n.first().click();
-      await p.waitForTimeout(260);
-    }
-    await p.waitForTimeout(700);
+    await enterCase(p);
     const before = await p.evaluate(() => ({
       screen: document.querySelector('.dt-screen-title')?.textContent || '',
       introSeen: (() => { try { return !!JSON.parse(localStorage.getItem('bryme-detective-case-001')).introSeen; }

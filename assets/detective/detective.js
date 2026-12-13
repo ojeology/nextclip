@@ -76,7 +76,7 @@
     var m = /^#\/?([a-z-]+)/.exec(h);
     if (!m) return null;
     var name = m[1];
-    if (name === 'landing' || name === 'meet' || name === 'briefing' ||
+    if (name === 'landing' || name === 'otto' || name === 'meet' || name === 'briefing' ||
         name === 'suspects' || name === 'interview' || name === 'notebook' ||
         name === 'evidence' || name === 'lab' || name === 'compare' ||
         name === 'accuse') return name;
@@ -136,7 +136,7 @@
         /* THE TAP IS THE USER GESTURE. Mobile browsers refuse to speak before
          * one, so the household starts - and speaks - inside this handler and
          * nowhere else. */
-        show('meet');
+        show('otto');
       });
       var actsWrap = node('div', 'dt-actions');
       actsWrap.appendChild(enter);
@@ -673,6 +673,7 @@
      * here, and this is where a player commits to the story. It was missing
      * from the funnel, so the single most important step of the whole game -
      * five portraits and five voices - recorded nothing at all. */
+    otto: 'detective_otto',
     meet: 'detective_meet',
     briefing: 'detective_briefing_start',
     suspects: 'detective_suspects',
@@ -717,6 +718,10 @@
      * panel. Now the five people introduce themselves - in their own words, in
      * their own rooms, in their own voices - and nobody is a name on a lock
      * before you have heard them say something. */
+    if (screen === 'otto') {
+      if (!root.BRYMEOtto) return notReady('otto');
+      return root.BRYMEOtto.show(opt, api);
+    }
     if (screen === 'meet') {
       if (!root.BRYMEMeet) return notReady('meet');
       return root.BRYMEMeet.show(opt, api);

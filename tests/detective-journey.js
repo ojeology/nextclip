@@ -20,6 +20,46 @@
 
 const { chromium } = require('/home/user/bryme/node_modules/playwright');
 
+/* ENTERING THE CASE IS TWO SCENES NOW.
+ *
+ * The landing's Enter leads to Otto Blackwood - the prologue, three beats with
+ * a stamp that lands on his face - and his last control opens the household.
+ * After the five have been met the case is open and the suspect board is up.
+ * Every test needs this walk, so it lives here rather than in five places that
+ * would drift.
+ *
+ * It is written against the real controls a player presses; nothing here pokes
+ * at state.
+ */
+async function enterCase(page) {
+  await page.locator('[data-dt=enter]').first().click();
+  await page.waitForTimeout(700);
+
+  // The prologue: three beats, then the household.
+  let ottoTurns = 0;
+  while (ottoTurns < 3) {
+    const n = page.locator('[data-otto-next]');
+    if (!(await n.count())) break;
+    await n.first().click();
+    await page.waitForTimeout(420);
+    ottoTurns++;
+  }
+  await page.waitForTimeout(600);
+
+  // The household: five people, then the case opens.
+  let met = 0;
+  while (met < 5) {
+    const n = page.locator('[data-meet-next]');
+    if (!(await n.count())) break;
+    await n.first().click();
+    await page.waitForTimeout(300);
+    met++;
+  }
+  await page.waitForTimeout(800);
+  return { ottoTurns, met };
+}
+
+
 const BASE = process.env.PLAY_BASE || 'http://127.0.0.1:8899';
 const URL_PATH = '/play/detective/';
 
@@ -88,6 +128,30 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
    * exists. */
   await page.locator('button[data-dt=enter]').click();
   await page.waitForTimeout(900);
+
+  /* THE PROLOGUE COMES FIRST. Otto Blackwood, three beats, then the household.
+   * Asserted here rather than assumed, because the whole case hangs on the man
+   * and the scene had never been on the critical path before. */
+  ok('otto: the prologue opens on the tap', await page.locator('[data-otto]').count() === 1);
+  ok('otto: he is named in type',
+     (await page.locator('.dt-otto-name').innerText()).trim() === 'Otto Blackwood');
+  ok('otto: the verdict is stamped on the frame',
+     (await page.locator('.dt-otto-stamp').count()) === 1 &&
+     (await page.locator('.dt-otto.is-stamped').count()) === 1);
+  ok('otto: the charge is on the record',
+     (await page.locator('.dt-otto-charge').innerText()).toLowerCase().includes('attempted murder'));
+  ok('otto: his claim is quoted in full',
+     (await page.locator('.dt-otto-quote').innerText()).includes('7:00 PM'));
+  ok('otto: the question the case turns on is stated',
+     (await page.locator('.dt-otto-gap-p').innerText()).length > 60);
+  for (let i = 0; i < 3; i++) {
+    const n = page.locator('[data-otto-next]');
+    if (!(await n.count())) break;
+    await n.first().click();
+    await page.waitForTimeout(400);
+  }
+  await page.waitForTimeout(800);
+
   ok('meet: opens on the tap', await page.locator('[data-meet]').count() === 1);
   ok('meet: a portrait is on screen',
      await page.locator('[data-meet] img.dt-meet-portrait').count() === 1);

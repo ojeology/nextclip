@@ -26,6 +26,11 @@
       caseId: caseId || 'case-001',
       version: 1,
       introSeen: false,
+      /* Has the player met Otto? The prologue scene. Not a gate - the case does
+       * not open until the household has been met (that is introSeen) - but it
+       * is what tells the shell whether a returning player needs the prologue
+       * again. */
+      ottoSeen: false,
       stage: 'landing',
       /* The single interview unlock the player currently holds. Consumed on
        * entry: leaving the room requires earning another gate. */
@@ -243,6 +248,12 @@
         /* Read-only, so it is always allowed - but only once the player is
          * inside the case at all. A player on the landing has no notebook. */
         return s.introSeen === true;
+
+      case 'otto':
+        /* The prologue. Always enterable, for the same reason the household is:
+         * it is the material the detective was handed, not a stage they can
+         * cheat through by watching it again. */
+        return true;
 
       case 'meet':
         /* The introductions. Always enterable - it is the opening of the case,
