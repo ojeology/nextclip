@@ -1636,3 +1636,88 @@ img.dt-cast-face {
   margin-top: 14px;
   width: 100%;
 }
+
+/* ----------------------------------------------------- comparison as a timeline --
+ *
+ * Seventeen quotations in a column is a filing cabinet. The same seventeen
+ * stamped with the hour they describe is a night, and a night is what the case
+ * turns on. The hour sits at the top of each card in the largest type on the
+ * screen, so scanning for a clash does not require reading a word. */
+.dt-cmp-card.has-time { padding-top: 12px; }
+.dt-cmp-stamp { margin: 0 0 4px; }
+.dt-cmp-hour {
+  display: inline-block;
+  font: 600 13px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .04em;
+  color: var(--brass, #7e5230);
+  padding: 4px 7px;
+  border: 1px solid rgba(126, 82, 48, .28);
+  border-radius: 2px;
+  background: rgba(126, 82, 48, .05);
+}
+.dt-cmp-card.is-picked .dt-cmp-hour {
+  background: rgba(126, 82, 48, .14);
+  border-color: rgba(126, 82, 48, .45);
+}
+.dt-cmp-exit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(38, 53, 47, .14);
+}
+.dt-cmp-exit .dt-btn { flex: 1 1 auto; }
+
+/* --------------------------------------------------- the comparison decision bar --
+ *
+ * The bar and its result box had NO styling at all - unstyled markup sitting
+ * after seventeen cards, which is why the counting line read as page furniture
+ * and the verdict arrived somewhere further down. A decision the player has to
+ * make should be attached to the act of choosing.
+ *
+ * It is pinned to the bottom of the viewport while the player is inside the
+ * list, because choosing two statements out of seventeen and then scrolling to
+ * find the buttons is two journeys for one decision. On a phone it is the same
+ * pattern as the interview pad, which is the one piece of this game that has
+ * always been in the right place. */
+.dt-cmp-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  margin: 14px -2px 0;
+  padding: 12px 2px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--paper, #f7f4ec) 78%, rgba(247, 244, 236, 0));
+  border-top: 1px solid rgba(38, 53, 47, .12);
+}
+.dt-cmp-count {
+  margin: 0 0 8px;
+  font: 600 12px/1.4 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .03em;
+  color: var(--ink, #1d2531);
+}
+.dt-cmp-classes { margin-bottom: 0; }
+.dt-cmp-class:not([disabled]):hover {
+  border-color: rgba(126, 82, 48, .55);
+  background: rgba(126, 82, 48, .06);
+}
+.dt-cmp-class[data-class=contradiction]:not([disabled]) {
+  border-color: rgba(126, 82, 48, .4);
+  color: var(--brass, #7e5230);
+  font-weight: 600;
+}
+
+/* The verdict. It sits directly under the bar, and it is the loudest thing on
+   the screen once it exists - a player who has just committed to an accusation
+   should not have to hunt for the answer to it. */
+.dt-cmp-result { margin: 12px 0 0; }
+.dt-cmp-result .dt-hook { margin: 0; } 
+.dt-cmp-result .dt-hook-label {
+  font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 6px;
+}
+.dt-cmp-result .dt-hook.is-good { border-left: 3px solid #2c4a36; }
+.dt-cmp-result .dt-hook.is-bad { border-left: 3px solid rgba(126, 82, 48, .55); }

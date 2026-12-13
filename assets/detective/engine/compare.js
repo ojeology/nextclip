@@ -29,6 +29,17 @@
   }
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
 
+  /* Times are stored as "19:15". A player comparing a timeline should read
+   * "7:15 PM" - and a RAW 24-hour value was leaking onto these cards. */
+  function humanClock(v) {
+    var m = /(\d{1,2}):(\d{2})/.exec(String(v || ''));
+    if (!m) return String(v || '');
+    var h = parseInt(m[1], 10), min = parseInt(m[2], 10);
+    if (isNaN(h) || isNaN(min) || h > 23 || min > 59) return String(v);
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ':' + (min < 10 ? '0' + min : min) + ' ' + (h < 12 ? 'AM' : 'PM');
+  }
+
   var CLASSES = [
     { id: 'consistent', label: 'Consistent' },
     { id: 'contradiction', label: 'Contradiction' },
@@ -48,6 +59,17 @@
         ((sus.interviews && sus.interviews[r]) || []).forEach(function (q) {
           var st = byId[q.id];
           if (!st) return;
+          var facts = q.facts || [];
+          var times = facts.filter(function (f) { return f.kind === 'time'; });
+          /* The EARLIEST time a statement fixes is what places it in the evening.
+           * A statement can fix several; the first is what a reader would use to
+           * put it in order, and ordering by it is the whole difference between a
+           * table of seventeen quotations and a timeline of one night. */
+          var mins = [];
+          times.forEach(function (f) {
+            var m = /(\d{1,2}):(\d{2})/.exec(String(f.value));
+            if (m) mins.push(parseInt(m[1], 10) * 60 + parseInt(m[2], 10));
+          });
           rows.push({
             id: q.id,
             witness: sus.name,
@@ -55,10 +77,24 @@
             round: r === 'second' ? 2 : 1,
             question: q.q,
             answer: q.a,
-            facts: q.facts || []
+            facts: facts,
+            timeMins: mins.length ? Math.min.apply(null, mins) : null,
+            timeText: times.length
+              ? times.map(function (f) { return humanClock(f.value); }).join(' · ')
+              : ''
           });
         });
       });
+    });
+
+    /* TIME ORDER. A case about when things happened should not present its
+     * evidence alphabetically by whoever was asked first. Statements that fix no
+     * time fall to the end, where they belong - they describe rather than place. */
+    rows.sort(function (a, b) {
+      var at = a.timeMins === null ? Infinity : a.timeMins;
+      var bt = b.timeMins === null ? Infinity : b.timeMins;
+      if (at !== bt) return at - bt;
+      return a.witness.localeCompare(b.witness);
     });
     return rows;
   }
@@ -168,16 +204,21 @@
     wrap.appendChild(table);
 
     rows.forEach(function (r) {
-      var card = el('button', 'dt-cmp-card');
+      var card = el('button', 'dt-cmp-card' + (r.timeMins !== null ? ' has-time' : ''));
       card.type = 'button';
       card.setAttribute('data-stmt', r.id);
+      /* THE TIME LEADS. Seventeen quotations in a column is a filing cabinet; the
+       * same seventeen stamped with the hour they describe is a night. A player
+       * scanning for a clash should be able to see 7:15 and 7:20 next to each
+       * other without reading a word. */
+      if (r.timeText) {
+        var stamp = el('p', 'dt-cmp-stamp');
+        stamp.appendChild(el('span', 'dt-cmp-hour', r.timeText));
+        card.appendChild(stamp);
+      }
       card.appendChild(el('p', 'dt-cmp-who', r.witness + ' · ' +
         (r.round === 2 ? 'second interview' : 'first interview')));
       card.appendChild(el('p', 'dt-cmp-say', '“' + r.answer + '”'));
-      var times = (r.facts || []).filter(function (f) { return f.kind === 'time'; });
-      if (times.length) {
-        card.appendChild(el('p', 'dt-cmp-time', times.map(function (f) { return f.value; }).join(' · ')));
-      }
       if (found[r.id]) card.classList.add('is-used');
       card.addEventListener('click', function () {
         if (selected[r.id]) { delete selected[r.id]; card.classList.remove('is-picked'); }
@@ -204,6 +245,21 @@
 
     var result = el('div', 'dt-cmp-result');
     wrap.appendChild(result);
+
+    /* THE WAY OUT. There was none: the only button on this screen was "Open the
+     * notebook", so a player weighing statements had no route back to the people
+     * they might want to question next. Every screen with a decision on it needs
+     * a door. */
+    var exitRow = el('div', 'dt-cmp-exit');
+    var toBoard = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Back to the case');
+    toBoard.type = 'button';
+    toBoard.addEventListener('click', function () { shell.show('suspects'); });
+    exitRow.appendChild(toBoard);
+    var toEv = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'The evidence board');
+    toEv.type = 'button';
+    toEv.addEventListener('click', function () { shell.show('evidence'); });
+    exitRow.appendChild(toEv);
+    wrap.appendChild(exitRow);
 
     function paintBar() {
       var n = Object.keys(selected).length;
