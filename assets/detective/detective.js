@@ -150,8 +150,10 @@
     var controls = node('div', 'dt-briefing-controls');
     var skip = node('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Skip briefing');
     skip.type = 'button';
+    skip.setAttribute('data-dt', 'skip');
     var startBtn = node('button', 'dt-btn dt-btn--small', 'Start your first investigation');
     startBtn.type = 'button';
+    startBtn.setAttribute('data-dt', 'start');
     startBtn.disabled = true;
     startBtn.addEventListener('click', beginInvestigation);
     controls.appendChild(skip);
@@ -440,6 +442,52 @@
     } catch (e) {}
   }
 
+  /* THE FUNNEL, MEASURED ONCE PER PLAYER PER STAGE.
+   *
+   * The rebuild has a shape worth knowing about: how many people who read the
+   * briefing reach the first interview, and where the rest stop. That question
+   * is answered by five events, not by a dozen, and each one fires on the
+   * screen the player actually reached.
+   *
+   * CONSENT IS ALREADY HANDLED and this does not re-implement it. The site
+   * sends gtag consent-mode defaults scoped to the EEA/UK/CH with
+   * analytics_storage=denied, so a tag called before the visitor chooses is
+   * dropped by Google's own gate rather than by us. Sending the event anyway is
+   * correct: outside those regions it is recorded immediately, and inside them
+   * it is recorded only after consent, with no branch in this file to get wrong.
+   *
+   * A missing gtag (blocked, offline, no-script) is a no-op. Analytics never
+   * touches the game loop.
+   */
+  var TRACKED = {};
+  function track(name, params) {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      var body = { case: 'case-001' };
+      if (params) { for (var k in params) if (params.hasOwnProperty(k)) body[k] = params[k]; }
+      window.gtag('event', name, body);
+    } catch (e) { /* never break a game over a counter */ }
+  }
+  function trackOnce(name, key, params) {
+    var k = name + '|' + key;
+    if (TRACKED[k]) return;
+    TRACKED[k] = 1;
+    track(name, params);
+  }
+
+  /* Screen name -> funnel event. Anything not listed is not a funnel step;
+   * the notebook, for one, is a utility the player can open at any time and
+   * treating it as a step would put a spike in the middle of the path. */
+  var FUNNEL = {
+    briefing: 'detective_briefing_start',
+    suspects: 'detective_suspects',
+    interview: 'detective_interview',
+    lab: 'detective_lab',
+    compare: 'detective_compare',
+    accuse: 'detective_accuse',
+    complete: 'detective_case_solved'
+  };
+
   function show(screen, opt) {
     opt = opt || {};
     if (briefingHandle) { try { briefingHandle.stop(); } catch (e) {} }
@@ -456,6 +504,14 @@
         screen = State.state().introSeen ? 'suspects' : 'landing';
         opt = {};
       }
+    }
+
+    /* Recorded AFTER the guard, never before: a screen the player did not
+     * reach is not a funnel step, and counting the attempt would describe a
+     * path nobody walked. Keyed per screen so re-opening the notebook, or
+     * losing and retrying a gate, does not inflate the numbers. */
+    if (FUNNEL[screen]) {
+      trackOnce(FUNNEL[screen], screen, { screen: screen });
     }
 
     /* Screens owned by other modules. If the module is not present yet, say so

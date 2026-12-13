@@ -43,3 +43,6 @@ PLAY_BASE="http://127.0.0.1:$PORT" node tests/phase7-entrances.js
 # The interrogation gate's single rule: a completed round, at or above the mark,
 # inside ten minutes, never spent on this interview.
 PLAY_BASE="http://127.0.0.1:$PORT" node tests/phase6-gate.js
+# The funnel is a promise about what gets measured. It is invisible in a build
+# and looks identical to "nobody played" when it breaks, so it is checked here.
+PLAY_BASE="http://127.0.0.1:$PORT" node tests/detective-funnel.js

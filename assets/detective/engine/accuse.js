@@ -125,6 +125,23 @@
         s.stage = 'complete';
         State.save();
 
+        /* THE ONE FUNNEL EVENT THE SHELL CANNOT SEE.
+         *
+         * The shell records a step each time it routes to a screen, but the
+         * case-complete summary is rendered in THIS file rather than routed
+         * through it - so "did they finish?" has to be recorded here, at the
+         * moment the verdict is accepted, or the funnel simply ends at the
+         * accusation and 100% of accusers look like drop-offs.
+         *
+         * Same consent position as every other event: the site's gtag consent
+         * defaults decide whether Google records it. A missing gtag is a no-op. */
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'detective_case_solved',
+                        { case: s.caseId || 'case-001', screen: 'complete' });
+          }
+        } catch (e) { /* never break a game over a counter */ }
+
         w.appendChild(el('h1', 'dt-screen-title', 'The case closes.'));
         var body = el('div', 'dt-hook is-good');
         body.appendChild(el('p', 'dt-hook-label', 'Correct'));
