@@ -23,10 +23,49 @@
   var standalone = params.get('daily') === '1' ||
                    (parseInt(params.get('level'), 10) || 0) > 0;
 
+  /* A FOURTH MODE, AND WHY IT EXISTS.
+   *
+   *   (nothing)        the investigation: one entrance, the agency hub
+   *   ?level= / ?daily  a standalone puzzle
+   *   ?classic=1       the case engine, on its own
+   *
+   * The case engine is a complete, working product of its own: five word
+   * puzzles, an evidence board, an archive, a two-minute cooldown and a
+   * wrong-verdict screen. It was the agency's front door until the
+   * investigation layer took that job, and there is no version of "one
+   * entrance" that requires deleting a working game - so it gets its own door
+   * instead of a second door on the same wall.
+   *
+   * Without this, the only way to play it was to scroll past 2,649px of
+   * investigation, and scripts/play-tests/deduction.py - thirty-two checks over
+   * the board, the suspect strip and the evidence sheet - had nothing to drive.
+   */
+  var classic = params.get('classic') === '1';
+
   var app = document.getElementById('cd-app');
   var tpl = document.getElementById('cd-stage-template');
   var room = document.querySelector('.cd-room');
   var stage = tpl ? tpl.content.querySelector('section') : null;
+
+  /* ?classic=1 - THE CASE ENGINE'S OWN ENTRANCE.
+   *
+   * This branch runs BEFORE play-case.js's mount handler and before the
+   * investigation boot, and its whole job is to make the page look exactly as
+   * it did before the investigation layer existed: no hub, no notebook, one
+   * agency.
+   */
+  if (classic) {
+    window.BRYMECASE_CLASSIC = true;
+    var ivRoot = document.getElementById('iv-root');
+    if (ivRoot && ivRoot.parentNode) ivRoot.parentNode.removeChild(ivRoot);
+    var ivToast = document.getElementById('iv-toast');
+    if (ivToast && ivToast.parentNode) ivToast.parentNode.removeChild(ivToast);
+    window.BRYMECASE_STANDALONE = false;
+    // The investigation boot reads this before it decides to take over.
+    window.BRYMECASE_INVESTIGATION = false;
+    if (stage) stage.hidden = true;
+    return;
+  }
 
   if (standalone) {
     /* STANDALONE.

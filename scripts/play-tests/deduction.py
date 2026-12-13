@@ -137,7 +137,14 @@ def main():
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
 
-        page.goto(BASE + "/play/word-detective/", wait_until="domcontentloaded")
+        # THE CASE ENGINE HAS ITS OWN ENTRANCE.
+        #
+        # The investigation layer is now the front door of /play/word-detective/,
+        # so this suite - which tests the case engine's board, suspect strip and
+        # evidence sheet - opens the engine explicitly instead of scrolling past
+        # the investigation to reach it. ?classic=1 is that door, and it is a
+        # real mode with real state, not a test hook.
+        page.goto(BASE + "/play/word-detective/?classic=1", wait_until="domcontentloaded")
         page.wait_for_timeout(2400)
         enter_case(page)
 

@@ -132,7 +132,8 @@ def main():
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
 
-        page.goto(BASE + "/play/word-detective/", wait_until="domcontentloaded")
+        # The case engine's own entrance; the bare URL is the investigation now.
+        page.goto(BASE + "/play/word-detective/?classic=1", wait_until="domcontentloaded")
         page.wait_for_timeout(2500)
         page.get_by_role("button", name="CONTINUE WITHOUT SOUND").click()
         page.wait_for_timeout(650)

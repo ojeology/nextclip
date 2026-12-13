@@ -106,6 +106,10 @@ window.BRYME_DEFS = (function () {
         // page wants them, which is exactly why they are deferred - but they
         // are parked on their own global so a caller never has to know that.
         if (payload.cases) window.BRYME_CASES = payload.cases;
+        // The investigation layer rides here too, on the same terms and for the
+        // same reason: only the agency page needs it, so it is deferred with
+        // everything else the agency reads.
+        if (payload.investigations) window.BRYME_INVESTIGATIONS = payload.investigations;
         return cache;
       })
       .catch(function () {

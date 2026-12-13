@@ -2,7 +2,13 @@ from playwright.sync_api import sync_playwright
 import sys
 
 import os
-BASE = os.environ.get("PLAY_BASE", "http://127.0.0.1:8899") + "/play/word-detective/"
+# THE CASE ENGINE'S ENTRANCE, NOT THE FRONT DOOR.
+#
+# Everything below is about the case engine's entrance sequence - sound gate,
+# rotation invitation, ENTER THE AGENCY. The bare URL is now the investigation's
+# front door, so this suite opens the case engine explicitly with ?classic=1,
+# which is a real mode rather than a test hook.
+BASE = os.environ.get("PLAY_BASE", "http://127.0.0.1:8899") + "/play/word-detective/?classic=1"
 errs = []
 ok = True
 

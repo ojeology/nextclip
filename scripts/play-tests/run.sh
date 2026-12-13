@@ -33,3 +33,13 @@ python3 scripts/play-tests/deduction.py
 # slot. The cooldown clock is driven through a test seam, so nothing here waits
 # real minutes - every timing assertion is exact.
 python3 scripts/play-tests/wrongverdict.py
+# ONE ROUTE, FOUR MODES, ONE ENTRANCE EACH.
+#
+# The page once had two entrances: the case engine mounted its own welcome,
+# sound gate and lobby underneath the investigation hub, 2,649px below it. This
+# suite is the guard against that returning, and against any later change to one
+# mode quietly killing another.
+PLAY_BASE="http://127.0.0.1:$PORT" node tests/phase7-entrances.js
+# The interrogation gate's single rule: a completed round, at or above the mark,
+# inside ten minutes, never spent on this interview.
+PLAY_BASE="http://127.0.0.1:$PORT" node tests/phase6-gate.js

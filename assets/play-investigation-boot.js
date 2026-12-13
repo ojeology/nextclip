@@ -49,7 +49,11 @@
    */
   var q = new URLSearchParams(location.search);
   var standalone = q.get('daily') === '1' || (parseInt(q.get('level'), 10) || 0) > 0;
-  if (standalone) {
+  // ?classic=1 is the case engine's own entrance; play-case-boot.js has already
+  // cleared the investigation's roots and set this flag. Either signal is
+  // enough to stand down - the flag because it is a decision, the parameter
+  // because it survives a script that ran before the boot.
+  if (standalone || q.get('classic') === '1' || window.BRYMECASE_CLASSIC) {
     if (root.parentNode) root.parentNode.removeChild(root);
     return;
   }
@@ -77,6 +81,31 @@
     if (Array.isArray(doc)) return doc.length > 0;
     return Array.isArray(doc.cases) && doc.cases.length > 0;
   }
+
+  /* STAND THE CASE ENGINE DOWN — ONE ENTRANCE, NOT TWO.
+   *
+   * The case engine (play-case.js) and this layer both live on the agency page,
+   * and both of them are an entrance: the case engine draws its own welcome,
+   * its own sound gate and its own lobby; this layer draws the investigation
+   * hub. Both mounted. Measured on the live page: 2,649px of investigation, then
+   * a second agency with a different welcome screen underneath.
+   *
+   * That is a real defect and it is the one the rebuild brief means when it says
+   * the games overlap and clash. The fix reuses the precedent already in this
+   * repo: play-case-boot.js stands the case engine down on standalone routes by
+   * replacing BRYMECase.mount before play-case.js's DOMContentLoaded handler
+   * runs. Same idea, opposite branch.
+   *
+   * The case engine is not deleted and not modified: it is told not to mount on
+   * a page that has a better entrance, and #cd-app is removed so it cannot take
+   * up space either. Its puzzle host (#cd-stage-template) lives outside #cd-app,
+   * which is what lets the laboratory keep driving the detective engine.
+   */
+  window.BRYMECASE_INVESTIGATION = true;
+  window.BRYMECase = window.BRYMECase || {};
+  window.BRYMECase.mount = function () { return false; };
+  var cdApp = document.getElementById('cd-app');
+  if (cdApp && cdApp.parentNode) cdApp.parentNode.removeChild(cdApp);
 
   payload().then(function (doc) {
     if (!hasCases(doc)) {

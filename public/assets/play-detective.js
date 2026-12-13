@@ -251,24 +251,57 @@
   var Mom = B.momentum();
   var Goal = B.session(5);
   function mountMomentum() {
-    var host = document.getElementById('dt-momentum') || mount;
+    var host = pick('dt-momentum') || mount;
     if (host && window.BRYMEMomentum) {
       window.BRYMEMomentum.mount(host);
       window.BRYMEMomentum.setGoal(Goal);
     }
-    Nib.mount(document.getElementById('dt-nib'),
-              { stage: document.getElementById('dt-yard') });
+    Nib.mount(pick('dt-nib'),
+              { stage: pick('dt-yard') });
   }
 
   var solved = LEVEL_MODE ? false : !!(today && today.solved);
   var finished = LEVEL_MODE ? false : (solved || attemptsUsed >= MAX_ATTEMPTS);
 
-  var clueBox = document.getElementById('dt-clues');
-  var input = document.getElementById('dt-input');
-  var submitBtn = document.getElementById('dt-submit');
-  var clueBtn = document.getElementById('dt-clue');
-  var attemptsBox = document.getElementById('dt-attempts');
-  var msg = document.getElementById('dt-msg');
+  /* WHICH STAGE AM I PLAYING IN?
+   *
+   * These six nodes have always been looked up by id from the whole document.
+   * That is correct when the page holds exactly one puzzle - the standalone
+   * campaign and the daily - and it is what the case engine relies on when it
+   * swaps one stage for another. It stops being correct the moment a SECOND
+   * copy of the markup exists, which is what the investigation lab does: it
+   * mounts its own puzzle while the case engine's template is still in the
+   * document, and four of these ids appear twice.
+   *
+   * The scope is the neighbouring context clause, not a rewrite: the engine
+   * looks for the nodes inside its own stage first, and only falls back to the
+   * document. With one stage present the two are the same thing, so nothing
+   * about the standalone game changes.
+   */
+  var SCOPE = (function () {
+    /* The lab marks its context with `lab`, the case engine does not - so the
+     * marker on the context says which of the two is asking. Falling back to
+     * "is there a .iv-lab-stage somewhere" would be wrong on the agency page,
+     * where the lab's stage can outlive its screen. */
+    if (CASE && CASE.lab) {
+      var lab = document.querySelector('.iv-lab-stage');
+      if (lab) return lab;
+    }
+    var cd = document.getElementById('cd-puzzle-host');
+    if (cd) return cd;
+    return document;
+  })();
+  function pick(id) {
+    return (SCOPE && SCOPE.querySelector) ? (SCOPE.querySelector('#' + id)
+      || document.getElementById(id)) : document.getElementById(id);
+  }
+
+  var clueBox = pick('dt-clues');
+  var input = pick('dt-input');
+  var submitBtn = pick('dt-submit');
+  var clueBtn = pick('dt-clue');
+  var attemptsBox = pick('dt-attempts');
+  var msg = pick('dt-msg');
 
   function render() {
     clueBox.innerHTML = '';
@@ -329,7 +362,7 @@
 
     // Show which puzzle this is. In level mode the player needs to know where
     // they are in the progression; in daily mode the day is the identity.
-    var badge = document.getElementById('dt-badge');
+    var badge = pick('dt-badge');
     if (badge) {
       badge.textContent = LEVEL_MODE
         ? (puzzle.tier || 'Level') + ' · Level ' + (levelIndex + 1) + ' of ' + LEVELS.length
@@ -340,7 +373,7 @@
       input.disabled = true;
       submitBtn.disabled = true;
       input.placeholder = solved ? 'Solved' : 'No attempts left';
-      if (!document.getElementById('dt-result')) reveal(solved);
+      if (!pick('dt-result')) reveal(solved);
     }
   }
 
@@ -365,7 +398,7 @@
      * arms the timer.
      */
     cancelAdvance();
-    var existing = document.getElementById('dt-result');
+    var existing = pick('dt-result');
     if (existing) existing.remove();
     // any control row left over from an earlier reveal
     Array.prototype.forEach.call(
@@ -536,7 +569,9 @@
       box.appendChild(path);
     }
 
-    document.getElementById('dt-body').appendChild(box);
+    // Scoped: see the note on SCOPE above. Inside a lab this must land in the
+    // lab's own body, not in the first #dt-body in the document.
+    (pick('dt-body') || document.body).appendChild(box);
 
     // --- buttons, including a way forward ------------------------------
     var ctl = document.createElement('div');
@@ -691,7 +726,7 @@
 
   function cancelAdvance() {
     if (advanceTimer) { window.clearTimeout(advanceTimer); advanceTimer = null; }
-    var chip = document.getElementById('dt-advance');
+    var chip = pick('dt-advance');
     if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
     advanceArmed = false;
     window.removeEventListener('pagehide', cancelAdvance);
@@ -704,7 +739,7 @@
     if (!nextHref) return;             // last level of the campaign
     advanceArmed = true;
 
-    var box = document.getElementById('dt-result');
+    var box = pick('dt-result');
     if (!box) return;
 
     // The countdown lives inside the result box, under the answer, so the
@@ -810,7 +845,7 @@
         if (dExtra > 0) {
           B.addXP(dExtra, 'combo');
           result.xp += dExtra;
-          Feel.pop(document.getElementById('dt-result') || document.body,
+          Feel.pop(pick('dt-result') || document.body,
                    'COMBO \u00d7' + (dhit.mult % 1 === 0 ? dhit.mult : dhit.mult.toFixed(1)),
                    'combo');
         }
@@ -830,7 +865,7 @@
       Snd.play(LEVEL_MODE ? 'level' : 'daily');
       Snd.haptic('level');
       Nib.cheer('win');
-      var solvedEl = document.getElementById('dt-result') || document.body;
+      var solvedEl = pick('dt-result') || document.body;
       Feel.celebrate(document.querySelector('.pl-stage') || document.body);
       Feel.pop(solvedEl, '+' + result.xp + ' XP', 'gold');
       showMsg('Correct \u2014 +' + result.xp + ' XP', 'good');

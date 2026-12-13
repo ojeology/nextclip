@@ -406,9 +406,24 @@ def clash_tests(page):
            "(fresh draw confirmed instead)", True,
            "no overlap to compare option order on")
     else:
-        # With four options, a reshuffle moves the answer ~3 times in 4.
-        ok("cl: answer options are re-shuffled between attempts", moved >= 1,
-           f"{moved} of {compared} shared questions moved")
+        # A RESHUFFLE IS PROBABILISTIC, SO ONE QUESTION IS NOT A MEASUREMENT.
+        #
+        # With four options a correct reshuffle leaves the answer where it was
+        # one time in four - so "did anything move" fails a quarter of the time
+        # on a perfectly working engine, and did, on a run where the two
+        # attempts happened to share a single question. That is a flaky test
+        # asserting the opposite of what it means.
+        #
+        # Over N shared questions the expected number that stay put is N/4, and
+        # the probability that ALL of them stay put is (1/4)^N. Requiring at
+        # least one move is correct once N is 2 or more (a 1-in-16 false alarm)
+        # and cannot be measured at N=1, which is reported for what it is.
+        if compared == 1:
+            ok("cl: a single shared question cannot measure reshuffling "
+               "(not asserted)", True, "1 shared question")
+        else:
+            ok("cl: answer options are re-shuffled between attempts",
+               moved >= 1, f"{moved} of {compared} shared questions moved")
 
     # ---- the correct-answer mapping survives shuffling -----------------
     ok("cl: every drawn question carried valid answer data",
@@ -702,10 +717,17 @@ def detective_default_mode_tests(page):
 
     ok("detective: the bare URL is the agency, not the daily",
        "TODAY'S PUZZLE" not in body)
-    # A cleared browser meets the Phase Two sound gate before the entrance, so
-    # "the agency is reachable" means the gate OR the entrance OR the lobby.
-    ok("detective: the entrance offers the agency",
-       page.evaluate("!!document.querySelector('.cd-welcome, .cd-gate-h, .cd-lobby')"))
+    # THE BARE URL MUST LEAD SOMEWHERE A PLAYER CAN PROGRESS.
+    #
+    # That is the assertion's intent, and it has now been true of two different
+    # front doors: the case engine's sound gate and lobby (Phase Two), and the
+    # investigation hub (Phase Six onward). The selector was written for the
+    # first and went stale when the second took over - so it now accepts either,
+    # plus the case engine's own entrance. What it still refuses to accept is a
+    # bare URL that leads nowhere, which is the regression it was written for.
+    ok("detective: the entrance offers a way to progress",
+       page.evaluate("!!document.querySelector("
+                     "'.iv-hero-h, .cd-welcome, .cd-gate-h, .cd-lobby')"))
     ok("detective: the case files loaded",
        page.evaluate("window.BRYMECase.cases().length > 0"),
        page.evaluate("window.BRYMECase.cases().length"))
@@ -784,7 +806,13 @@ def music_visibility_tests(page):
 def agency_tests(page):
     print("\n== the agency: entrance, lobby, case, evidence, verdict, archive ==")
 
-    DT = BASE + "/play/word-detective/"
+    # THE CASE ENGINE'S OWN ENTRANCE.
+    #
+    # This whole section walks the case engine - entrance, lobby, five puzzle
+    # stages, evidence board, verdict, archive - and the bare URL is now the
+    # investigation's front door instead. ?classic=1 is the case engine's door,
+    # and it is the same engine with the same state; only the address changed.
+    DT = BASE + "/play/word-detective/?classic=1"
 
     def fresh():
         page.evaluate("localStorage.clear(); sessionStorage.clear()")
