@@ -117,6 +117,11 @@
       var correct = (sol.culprit === id);
       var sus = shell.suspectById(id);
 
+      /* Committing to an accusation is the heaviest thing the player does and it
+       * made no sound - the summary simply appeared. One low tone either way, a
+       * different one for each. */
+      if (root.BRYMECaseSound) root.BRYMECaseSound.accusation();
+
       clear(mount);
       var w = el('div', 'dt-shell');
 

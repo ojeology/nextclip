@@ -374,6 +374,7 @@
         if (o.right) {
           b.classList.add('is-right');
           if (b.__tell) b.__tell.style.visibility = 'visible';
+          if (root.BRYMECaseSound) root.BRYMECaseSound.finding();
           /* The finding is what was ESTABLISHED, not the score. Saying it back
            * is the payoff: the player now holds a fact they can use. */
           finish(true, 'Read correctly. On the board: ' + item.label.toLowerCase() +
@@ -383,6 +384,7 @@
         left -= 1;
         b.classList.add('is-miss');
         b.disabled = true;
+        if (root.BRYMECaseSound) root.BRYMECaseSound.miss();
         if (left <= 0) {
           list.querySelectorAll('button').forEach(function (x) {
             if (x.getAttribute('data-right') === '1') x.classList.add('is-right');

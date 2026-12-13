@@ -273,6 +273,20 @@
       var verdict = judge(ids, choice, CASE.conflictRules, found);
       clear(result);
 
+      /* THE SOUNDS OF THIS SCREEN.
+       *
+       * A confirmed contradiction is the win condition of the whole middle of
+       * the game and it fired in total silence. A wrong call is soft and falls.
+       * The distinction matters: this screen is the one place where being wrong
+       * is supposed to sting a little, and where being right should feel like
+       * the floor moving. */
+      var CS = root.BRYMECaseSound;
+      if (CS) {
+        if (verdict.correct === true && choice === 'contradiction') CS.contradiction();
+        else if (verdict.correct === true) CS.finding();
+        else if (verdict.correct === false) CS.miss();
+      }
+
       var box = el('div', 'dt-hook' + (verdict.correct === true ? ' is-good' : verdict.correct === false ? ' is-bad' : ''));
       var label = CLASSES.filter(function (c) { return c.id === choice; })[0];
       box.appendChild(el('p', 'dt-hook-label',

@@ -519,6 +519,9 @@
       onExit: function () { closeOverlay(overlay); show('suspects'); }
     }).then(function (res) {
       if (!res || !res.passed) return;             /* the gate draws its own retry UI */
+      /* The gate opening is the one moment in the game allowed to sound pleased
+       * with the player. It had no sound at all. */
+      if (root.BRYMECaseSound) root.BRYMECaseSound.gateOpened();
       State.grantUnlock(suspectId, round);
       closeOverlay(overlay);
       show('interview', { suspectId: suspectId, round: round });
@@ -750,6 +753,19 @@
   function boot() {
     mount = $('#dt-root');
     if (!mount) return;
+
+    /* THE CASE HAS ITS OWN SCORE, AND NOBODY EVER ASKED FOR IT.
+     *
+     * play-music.js has shipped a "detective" theme since the play pages were
+     * built - D minor at 62 BPM, a flat-VII in the B section, explicitly written
+     * as "one clue at a time". The detective page never called setGame(), so it
+     * fell through to the menu theme and this track had never been heard on the
+     * page it was written for. One line, and the house has a soundtrack.
+     *
+     * setGame only records the preference; music still does not start until the
+     * player's Music toggle or their first gesture asks for it, so this cannot
+     * cause an autoplay. */
+    if (root.BRYMESound && root.BRYMESound.setGame) root.BRYMESound.setGame('detective');
 
     /* THE CASE IS FETCHED, NOT INLINED.
      *

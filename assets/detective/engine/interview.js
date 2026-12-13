@@ -72,6 +72,10 @@
 
     var round = opt.round === 2 ? 2 : 1;
 
+    /* Being let into a room has a sound, and it is the only cue in the game that
+     * is a door. Quiet: it plays while the player is arriving and reading. */
+    if (root.BRYMECaseSound) root.BRYMECaseSound.door();
+
     /* Guard first, consume second. Asking permission and then consuming in the
      * same call would let a refused player lose their unlock for nothing. */
     if (!State.canEnter('interview', { suspectId: sus.id, round: round })) {
@@ -230,6 +234,9 @@
         });
         asked[q.id] = 1;
         if (!saved) shell.toast('That statement was already on record.');
+        /* A statement going on the record is the smallest meaningful event in
+         * the game and it had no sound at all. Soft paper, not a chime. */
+        if (saved && root.BRYMECaseSound) root.BRYMECaseSound.paper();
 
         var doneNow = questions.every(function (x) { return asked[x.id]; });
         if (doneNow) showHook();
