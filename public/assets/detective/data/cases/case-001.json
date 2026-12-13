@@ -9,7 +9,8 @@
     "text": "On 14 November I was at home between 7:00 PM and 8:00 PM. I left afterwards to attend a private meeting.",
     "from": "19:00",
     "to": "20:00",
-    "date": "14 November"
+    "date": "14 November",
+    "portrait": "/assets/detective/portraits/otto.webp"
   },
   "briefing": [
     "Welcome, Detective.",

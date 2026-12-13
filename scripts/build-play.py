@@ -604,8 +604,15 @@ def detective_games() -> str:
         _json.dumps(_words, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (data_dest / "case-001.json").write_text(
         _json.dumps(case_doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    mechanics_data = """
-<script src="/assets/detective/engine/data-loader.js" defer></script>"""
+    # NOTHING HERE ANY MORE.
+    #
+    # This slot used to carry a second <script> tag for data-loader.js, which the
+    # script list below already loads - so the module executed twice on every
+    # boot. It was harmless (the loader is idempotent) but it meant the page had
+    # two sources of truth for what to load, and the second one was invisible in
+    # the script list where anyone would look. The list is the only place scripts
+    # are declared now.
+    mechanics_data = ""
 
     body = """
 <div class="dt-shell" id="dt-root">
@@ -661,6 +668,9 @@ def detective_games() -> str:
             "/assets/detective/engine/gate.js",
             "/assets/detective/engine/interview.js",
             "/assets/detective/engine/notebook.js",
+            "/assets/detective/engine/sound.js",
+            "/assets/detective/engine/meet.js",
+            "/assets/detective/engine/evidence.js",
             "/assets/detective/engine/lab.js",
             "/assets/detective/engine/compare.js",
             "/assets/detective/engine/accuse.js",

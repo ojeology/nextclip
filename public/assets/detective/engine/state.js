@@ -244,6 +244,12 @@
          * inside the case at all. A player on the landing has no notebook. */
         return s.introSeen === true;
 
+      case 'meet':
+        /* The introductions. Always enterable - it is the opening of the case,
+         * not a stage of it, and a player who wants to meet the household again
+         * has every right to. */
+        return true;
+
       case 'evidence':
         /* Read-only, like the notebook: it shows what has already been said and
          * can never be used to skip a stage. Available as soon as the case has
@@ -291,6 +297,27 @@
     saveStatement: saveStatement,
     statementsFor: statementsFor,
     allStatements: allStatements,
+    /* beginCase()
+     *
+     * Called when the household scene finishes. Marks the case as open and
+     * hands the player their first interview, so arriving at the suspect board
+     * is a choice rather than a grid of locks. Idempotent: meeting the household
+     * twice does not hand out two unlocks. */
+    beginCase: function () {
+      if (!state.introSeen) {
+        state.introSeen = true;
+        state.startedAt = Date.now();
+        if (!state.unlockedInterview) {
+          var first = null;
+          try { first = state.pendingFirst || null; } catch (e) {}
+          state.unlockedInterview = { suspectId: first || 'wife', round: 1 };
+        }
+      }
+      state.stage = 'suspects';
+      state.updatedAt = Date.now();
+      writeRaw(state);
+      return state;
+    },
     grantUnlock: grantUnlock,
     consumeUnlock: consumeUnlock,
     enterInterview: enterInterview,

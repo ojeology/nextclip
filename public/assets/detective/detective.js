@@ -108,8 +108,9 @@
       enter.setAttribute('data-dt', 'enter');
       enter.addEventListener('click', function () {
         /* THE TAP IS THE USER GESTURE. Mobile browsers refuse to speak before
-         * one, so the briefing starts inside this handler and nowhere else. */
-        show('briefing');
+         * one, so the household starts - and speaks - inside this handler and
+         * nowhere else. */
+        show('meet');
       });
       var actsWrap = node('div', 'dt-actions');
       actsWrap.appendChild(enter);
@@ -679,6 +680,16 @@
 
     /* Screens owned by other modules. If the module is not present yet, say so
      * honestly rather than rendering an empty page. */
+    /* THE HOUSEHOLD. The scene between the landing and the first question.
+     *
+     * It replaces the old spoken briefing, which read the case out over a blank
+     * panel. Now the five people introduce themselves - in their own words, in
+     * their own rooms, in their own voices - and nobody is a name on a lock
+     * before you have heard them say something. */
+    if (screen === 'meet') {
+      if (!root.BRYMEMeet) return notReady('meet');
+      return root.BRYMEMeet.show(opt, api);
+    }
     if (screen === 'interview') {
       if (!root.BRYMEInterview) return notReady('interview');
       return root.BRYMEInterview.show(opt, api);

@@ -1942,3 +1942,315 @@ img.dt-cast-face {
   }
   .dt-find-side + .dt-find-side { border-left: 1px solid rgba(126, 82, 48, .2); }
 }
+
+/* ============================================================ THE FILM PALETTE
+ *
+ * "I don't like the black and white colours."
+ *
+ * Quite right, and it was worse than taste: the case was rendered in greys,
+ * warm paper and a single brass accent - which is the palette of a MONOCHROME
+ * print, not of a film. The reference for this game was always 1950s noir
+ * cinema, and noir was never black and white. It was TECHNICOLOR-lit
+ * darkness: sodium streetlight on wet stone, a lit window on a blue night,
+ * cigarette smoke lit from below, a red lampshade in a green room.
+ *
+ * So the game gets a film palette now - three lights on a deep blue-black
+ * ground, applied where the fiction puts them:
+ *
+ *   night      the ground. A cold blue-black, not a grey.
+ *   lamp       sodium amber. The light in a room at night; the light the
+ *              witnesses are standing in. Primary accent.
+ *   signal     the red of a tail-light, a lampshade, a mark on a case board.
+ *              Used ONLY where something is wrong or decisive - a
+ *              contradiction, the culprit, the accused. Never decorative.
+ *   brass      kept for paper: rules, labels, the notebook. The room is
+ *              film, the paperwork is still paper.
+ *
+ * These are declared as tokens so every screen inherits them at once, and so a
+ * second case can be lit differently by changing four values.
+ */
+.dt-body, .dt-overlay {
+  --night: #0d1420;
+  --night-2: #16202f;
+  --night-3: #22303f;
+  --lamp: #e8a33d;
+  --lamp-hot: #ffc061;
+  --signal: #c04a3a;
+  --signal-hot: #e2664f;
+  --blue: #6d96b8;
+  --brass: #8a6a3f;
+  --ink: #131a24;
+  --muted: #5c6672;
+  --sheet: #f6f1e6;
+  --paper: #efe8da;
+  --good: #3f6b4a;
+}
+
+/* The screens themselves are lit rooms now. Deep ground, and a warm pool of
+ * light where the content is - the way a lamp falls on a desk and the corners
+ * of the room stay dark. Two radial gradients, no image, nothing to download. */
+.dt-body {
+  background:
+    radial-gradient(90% 55% at 50% 0%, rgba(232, 163, 61, .10), transparent 62%),
+    radial-gradient(120% 80% at 50% 100%, rgba(109, 150, 184, .09), transparent 70%),
+    var(--night);
+  color: #e9e3d6;
+}
+.dt-body .pl-wrap { background: transparent; }
+
+/* The masthead is on the night side of the glass. */
+.dt-body .pl-mast { border-bottom-color: rgba(232, 163, 61, .18); }
+.dt-body .pl-brand { color: #f2ecdf; }
+.dt-body .pl-brand span { color: var(--lamp); }
+
+/* ================================================== LIT SURFACES ON THE NIGHT
+ *
+ * The screens were all built for paper: dark ink on cream. On a night ground
+ * that becomes dark-on-dark, which is what the first attempt at this palette
+ * produced - a title you cannot read and cards the colour of wet slate.
+ *
+ * The fix is not "invert everything". It is the thing a film does: the world is
+ * dark and the THINGS WITH INFORMATION IN THEM are lit. A card is a lit surface
+ * - cream, warm, floating above the ground. The night is what is between them.
+ *
+ * So: every panel that carries text gets a light ground and dark ink, and the
+ * night shows through the gaps. That is also why the typography still works -
+ * Fraunces on cream is the voice of this game and it survives; it just has
+ * darkness around it now.
+ */
+.dt-body .dt-hero,
+.dt-body .dt-screen-head,
+.dt-body .dt-suspect,
+.dt-body .dt-cast-card,
+.dt-body .dt-ev,
+.dt-body .dt-cmp-card,
+.dt-body .dt-step,
+.dt-body .dt-hook,
+.dt-body .dt-find-said,
+.dt-body .dt-find-subject,
+.dt-body .dt-find-opt,
+.dt-body .dt-notebook,
+.dt-body .dt-brief-card,
+.dt-body .dt-room-face-plate {
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+/* Headings on a lit surface are ink; headings on the night are cream. The
+ * landing's hero is a lit panel, so its title stays ink. */
+.dt-body .dt-hero .dt-hero-title,
+.dt-body .dt-screen-head .dt-screen-title,
+.dt-body .dt-hero-lede,
+.dt-body .dt-screen-lede {
+  color: var(--ink);
+}
+
+/* A screen with no panel of its own (the board, the room) needs its own
+ * headings to be light instead. */
+.dt-body .dt-board-h,
+.dt-body .dt-ev-sum,
+.dt-body .dt-lab-progress,
+.dt-body .dt-cmp-count {
+  color: rgba(242, 236, 223, .82);
+}
+.dt-body .dt-ev-sum-n { color: var(--lamp-hot); }
+
+/* The suspect cards sit on the night, so they are lit panels with a warm edge -
+ * the colour a face has when there is a lamp nearby. */
+.dt-body .dt-suspect {
+  border-color: rgba(232, 163, 61, .28);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .35), 0 0 24px rgba(232, 163, 61, .05);
+}
+.dt-body .dt-suspect:hover { border-color: rgba(232, 163, 61, .6); }
+
+/* Cream panels get the brass hairline back, because on a dark ground a cream
+ * box with no edge looks like a hole rather than a card. */
+.dt-body .dt-hero,
+.dt-body .dt-screen-head {
+  border: 1px solid rgba(232, 163, 61, .22);
+  border-radius: 3px;
+}
+
+/* The buttons that were paper-on-paper need to read as actions again. */
+.dt-body .dt-btn {
+  background: var(--lamp);
+  color: #1a1206;
+  border-color: var(--lamp);
+  font-weight: 700;
+}
+.dt-body .dt-btn:hover { background: var(--lamp-hot); border-color: var(--lamp-hot); }
+.dt-body .dt-btn--ghost {
+  background: transparent;
+  color: #f2ecdf;
+  border-color: rgba(242, 236, 223, .34);
+}
+.dt-body .dt-btn--ghost:hover {
+  background: rgba(242, 236, 223, .08);
+  border-color: rgba(242, 236, 223, .6);
+}
+/* Destructive / decisive actions carry the signal colour and nothing else does. */
+.dt-body .dt-btn--signal {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #fff3ec;
+}
+
+/* ================================================== MEETING THE HOUSEHOLD
+ *
+ * The scene the episode was missing. One person fills the screen, their name is
+ * the largest type in the game, and their account of the night is set as a
+ * subtitle over their own shoulder. It is a title card from a film, because that
+ * is what this screen is.
+ *
+ * The scrim is the whole trick: a linear wash from transparent at the top to
+ * near-black at the base, so the name and the line are legible over a lit
+ * photograph without flattening the photograph into a grey box. */
+.dt-meet-head {
+  padding: 26px 0 20px;
+  max-width: 680px;
+}
+.dt-meet-kicker {
+  margin: 0 0 10px;
+  font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--lamp, #e8a33d);
+}
+.dt-meet-title {
+  margin: 0 0 12px;
+  font: 600 clamp(34px, 9vw, 52px)/1.02 Fraunces, Georgia, serif;
+  letter-spacing: -.02em;
+  color: #f6f1e6;
+}
+.dt-meet-lede {
+  margin: 0;
+  font: 400 15px/1.6 ui-sans-serif, system-ui, sans-serif;
+  color: rgba(242, 236, 223, .78);
+  max-width: 54ch;
+}
+
+.dt-meet-scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--night-2, #16202f);
+  border: 1px solid rgba(232, 163, 61, .22);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .5);
+  aspect-ratio: 4 / 5;
+  max-height: 74vh;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .dt-meet-scene { aspect-ratio: 16 / 10; }
+}
+.dt-meet-face {
+  position: absolute;
+  inset: 0;
+}
+.dt-meet-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 26%;
+  display: block;
+  /* The lamp is coming from the left in every one of these frames; a hair of
+   * warm lift on that side keeps the palette consistent across the cast. */
+  filter: saturate(1.06) contrast(1.04);
+}
+.dt-meet-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(8, 12, 19, .96) 0%, rgba(8, 12, 19, .82) 26%,
+                    rgba(8, 12, 19, .30) 52%, rgba(8, 12, 19, 0) 78%),
+    radial-gradient(70% 50% at 12% 100%, rgba(232, 163, 61, .18), transparent 70%);
+  pointer-events: none;
+}
+/* THE NAME AND THE LINE ARE ONE BLOCK.
+ *
+ * They were two absolutely-positioned elements and the name sat at a fixed
+ * 116px from the bottom, so the moment a line ran to five lines the quote grew
+ * up into the name and the two overprinted each other. Positioning them
+ * independently was the mistake; the name is the first line of the caption, so
+ * they share one container at the bottom of the frame and stack normally. */
+.dt-meet-plate {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+}
+.dt-meet-name {
+  margin: 0 0 6px;
+  font: 600 clamp(30px, 8vw, 46px)/1 Fraunces, Georgia, serif;
+  letter-spacing: -.01em;
+  color: #fbf6ea;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .8);
+}
+.dt-meet-role {
+  margin: 0;
+  font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--lamp, #e8a33d);
+}
+.dt-meet-said {
+  margin: 10px 0 0;
+}
+.dt-meet-words {
+  margin: 0;
+  font: 400 clamp(14px, 3.8vw, 17px)/1.55 Georgia, 'Times New Roman', serif;
+  color: #efe8db;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .9);
+}
+
+.dt-meet-controls {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0 0;
+  justify-content: center;
+}
+.dt-meet-controls .dt-btn { min-width: 132px; }
+
+/* Progress, as film sprockets: five marks, the one you are on is lit. */
+.dt-meet-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 18px 0 0;
+  flex-wrap: wrap;
+}
+.dt-meet-dot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 236, 223, .16);
+  background: rgba(242, 236, 223, .03);
+}
+.dt-meet-dot-t {
+  font: 500 9.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(242, 236, 223, .45);
+  white-space: nowrap;
+}
+.dt-meet-dot.is-met { border-color: rgba(232, 163, 61, .34); }
+.dt-meet-dot.is-met .dt-meet-dot-t { color: rgba(232, 163, 61, .8); }
+.dt-meet-dot.is-now {
+  background: rgba(232, 163, 61, .14);
+  border-color: var(--lamp, #e8a33d);
+}
+.dt-meet-dot.is-now .dt-meet-dot-t { color: var(--lamp-hot, #ffc061); }
+/* At 360 the five names do not fit; the marks stay and the names go. */
+@media (max-width: 430px) {
+  .dt-meet-dot-t { display: none; }
+  .dt-meet-dot { width: 30px; height: 8px; padding: 0; border-radius: 4px; }
+}
+
+.dt-meet-hint {
+  margin: 14px 0 0;
+  text-align: center;
+  font: 400 11.5px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: rgba(242, 236, 223, .42);
+}
