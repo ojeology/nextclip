@@ -248,6 +248,29 @@
 
   /* --------------------------------------------------------------- suspects -- */
 
+  /* WHICH ROUND A SUSPECT IS AT.
+   *
+   * This used to be hardcoded to 1 on every card, so after the player narrowed
+   * the field and earned a second interview, tapping a shortlisted suspect
+   * started their FIRST interview again - spending a gate to be told what they
+   * already knew. The round is now derived from the case state: once the
+   * player has narrowed the field, a shortlisted suspect gets their second
+   * interview, and one whose second round is already complete gets none.
+   */
+  function roundFor(sus) {
+    var s = State.state();
+    var inShortlist = (s.shortlist || []).indexOf(sus.id) !== -1;
+    if (!inShortlist) return 1;
+    var firstDone = State.statementsFor(sus.id, 1).length > 0;
+    var secondDone = State.statementsFor(sus.id, 2).length > 0;
+    if (firstDone && !secondDone) return 2;
+    /* A second interview with every reachable question already answered is
+     * done; the card shows as complete rather than opening an empty room. */
+    var secondQs = (sus.interviews && sus.interviews.second) || [];
+    if (secondDone && secondQs.length && secondDone >= secondQs.length) return 0;
+    return secondDone ? 2 : 1;
+  }
+
   function renderSuspects() {
     var s = State.state();
     var wrap = node('div', 'dt-shell');
@@ -261,7 +284,9 @@
 
     var list = node('div', 'dt-suspects');
     (CASE.suspects || []).forEach(function (sus) {
+      var round = roundFor(sus);
       var first = State.statementsFor(sus.id, 1);
+      var second = State.statementsFor(sus.id, 2);
       var total = (sus.interviews && sus.interviews.first ? sus.interviews.first.length : 0);
       var done = first.length >= total && total > 0;
 
@@ -275,15 +300,31 @@
       body.appendChild(node('span', 'dt-suspect-role', sus.role));
 
       var meta = node('span', 'dt-suspect-meta');
-      var count = node('span', 'dt-chip' + (done ? ' dt-chip--done' : ''),
-        done ? 'All statements taken' : (first.length + ' of ' + total + ' statements'));
-      meta.appendChild(count);
-      var gateLabel = sus.gate1 === 'connect' ? 'Word Connect' : 'Vocabulary Clash';
-      if (!done) meta.appendChild(node('span', 'dt-chip dt-chip--gate', gateLabel));
+      var label;
+      if (round === 2) {
+        label = 'Shortlisted · second interview' + (second.length ? ' (' + second.length + ' taken)' : '');
+      } else if (done) {
+        label = 'All statements taken';
+      } else {
+        label = first.length + ' of ' + total + ' statements';
+      }
+      meta.appendChild(node('span', 'dt-chip' + (done && round !== 2 ? ' dt-chip--done' : ''),
+        label));
+
+      if (round > 0) {
+        var gateType = round === 2 ? sus.gate2 : sus.gate1;
+        meta.appendChild(node('span', 'dt-chip dt-chip--gate',
+          gateType === 'connect' ? 'Word Connect' : 'Vocabulary Clash'));
+      }
       body.appendChild(meta);
 
       card.appendChild(body);
-      card.addEventListener('click', function () { startGate(sus.id, 1); });
+      if (round === 0) {
+        card.disabled = true;
+        card.style.opacity = '0.6';
+      } else {
+        card.addEventListener('click', function () { startGate(sus.id, round); });
+      }
       list.appendChild(card);
     });
 

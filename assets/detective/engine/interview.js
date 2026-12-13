@@ -173,6 +173,9 @@
     wrap.appendChild(answerBox);
 
     function showHook() {
+      /* The questions STAY on screen, marked as asked. Clearing them would
+       * leave the player looking at a summary with no record of what they
+       * actually covered - the notebook has it, but the room should too. */
       clear(answerBox);
       var hook = el('div', 'dt-hook');
       hook.appendChild(el('p', 'dt-hook-label', 'Noted'));

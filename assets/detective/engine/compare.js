@@ -69,20 +69,31 @@
    * a CONTRADICTION is right only if a rule names exactly these statements
    * (or a superset that the player has selected). Being right about a
    * contradiction the case does not contain would teach the wrong lesson. */
-  function judge(selectedIds, choice, rules) {
+  function judge(selectedIds, choice, rules, alreadyFound) {
     var set = {};
     selectedIds.forEach(function (id) { set[id] = 1; });
+    var found = alreadyFound || {};
 
-    var match = null;
+    /* MATCHING, AND WHY "ALREADY FOUND" MATTERS.
+     *
+     * A rule fires when the player has selected everything it names; extra
+     * selections are allowed, because a player who picks the whole board and
+     * says "contradiction" has still found the contradiction.
+     *
+     * That leniency created a bug: once one rule had been found, any LARGER
+     * selection still matched it first, so the player could never discover a
+     * second contradiction - every attempt was answered with the one they
+     * already had. Rules that are already in the notebook are therefore
+     * matched only if nothing new can be. */
+    var match = null, fallback = null;
     (rules || []).forEach(function (rule) {
       var ids = rule.compare || [];
       if (!ids.length) return;
-      var allSelected = ids.every(function (id) { return set[id]; });
-      /* The rule fires when the player has selected everything it names. Extra
-       * selections are allowed: a player who picks the whole board and says
-       * "contradiction" has still found the contradiction. */
-      if (allSelected && !match) match = rule;
+      if (!ids.every(function (id) { return set[id]; })) return;
+      if (found[rule.id]) { if (!fallback) fallback = rule; return; }
+      if (!match) match = rule;
     });
+    match = match || fallback;
 
     if (choice === 'contradiction') {
       if (match) {
@@ -203,7 +214,7 @@
 
     function classify(choice) {
       var ids = Object.keys(selected);
-      var verdict = judge(ids, choice, CASE.conflictRules);
+      var verdict = judge(ids, choice, CASE.conflictRules, found);
       clear(result);
 
       var box = el('div', 'dt-hook' + (verdict.correct === true ? ' is-good' : verdict.correct === false ? ' is-bad' : ''));
