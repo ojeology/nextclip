@@ -53,3 +53,7 @@ PLAY_BASE="http://127.0.0.1:$PORT" node tests/detective-funnel.js
 # an empty live region, and a 250px dead ad band. Every check here is one of
 # those four, at the four widths the brief names.
 PLAY_BASE="http://127.0.0.1:$PORT" node tests/detective-visual.js
+# HOW THE GAME IS ACTUALLY PLAYED. No speech, no storage, a mid-case refresh and
+# a case file that will not load are ordinary conditions, not edge cases - Safari
+# private browsing and an ad blocker produce two of them between them.
+PLAY_BASE="http://127.0.0.1:$PORT" node tests/detective-resilience.js
