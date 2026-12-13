@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Validate detective case files.
+
+The brief (Step 3) requires that the build FAILS on a malformed case rather
+than shipping one. A case is data, so a bad one is not a code bug that a test
+might catch - it is a JSON file that renders as a broken investigation at
+runtime, in front of a player.
+
+Checks, in the order that matters:
+
+  1. Structure  - required keys exist and have the right types.
+  2. Identity   - statement ids are unique across the WHOLE case, because the
+                  notebook, the conflict rules and the solution all address
+                  statements by id. Two statements sharing an id is a silent
+                  overwrite in the store.
+  3. Dangling   - every id named anywhere else (conflict rules, solution
+                  evidence, unlockedBy) must exist.
+  4. Integrity  - the solution's culprit is a real suspect; a conflict rule
+                  the solution names exists; every suspect has both gates.
+  5. Content    - every statement has 1-6 lab words and at least one fact.
+
+Run: python3 scripts/check-detective-case.py [path ...]
+Exit code 1 on any failure, so `npm run build` stops.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DEFAULT_DIR = ROOT / "assets" / "detective" / "data" / "cases"
+
+GATES = {"vocab", "connect"}
+
+
+def fail(errors: list[str], msg: str) -> None:
+    errors.append(msg)
+
+
+def check_case(path: pathlib.Path, errors: list[str]) -> dict:
+    tag = path.name
+    try:
+        case = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        fail(errors, f"{tag}: not valid JSON: {exc}")
+        return {}
+
+    # ---- 1. structure -------------------------------------------------------
+    for key, typ in (("id", str), ("title", str), ("claim", dict),
+                     ("suspects", list), ("conflictRules", list),
+                     ("solution", dict), ("accusation", dict)):
+        if key not in case:
+            fail(errors, f"{tag}: missing '{key}'")
+        elif not isinstance(case[key], typ):
+            fail(errors, f"{tag}: '{key}' is {type(case[key]).__name__}, expected {typ.__name__}")
+
+    if not case.get("suspects"):
+        fail(errors, f"{tag}: no suspects")
+        return case
+
+    for field in ("who", "text", "from", "to", "date"):
+        if field not in case.get("claim", {}):
+            fail(errors, f"{tag}: claim is missing '{field}'")
+
+    if "briefing" in case and not isinstance(case["briefing"], list):
+        fail(errors, f"{tag}: briefing must be a list")
+
+    # ---- 2/3. ids, dangling references --------------------------------------
+    suspect_ids: set[str] = set()
+    stmt_ids: set[str] = set()
+    all_stmts: list[dict] = []
+
+    for sus in case["suspects"]:
+        sid = sus.get("id")
+        if not sid:
+            fail(errors, f"{tag}: a suspect has no id")
+            continue
+        if sid in suspect_ids:
+            fail(errors, f"{tag}: duplicate suspect id '{sid}'")
+        suspect_ids.add(sid)
+
+        for g in ("gate1", "gate2"):
+            if sus.get(g) not in GATES:
+                fail(errors, f"{tag}: suspect '{sid}' {g} is {sus.get(g)!r}, expected one of {sorted(GATES)}")
+        if sus.get("gate1") == sus.get("gate2"):
+            fail(errors, f"{tag}: suspect '{sid}' uses the same gate type for both rounds")
+
+        iv = sus.get("interviews") or {}
+        for round_name in ("first", "second"):
+            qs = iv.get(round_name)
+            if qs is None:
+                fail(errors, f"{tag}: suspect '{sid}' has no '{round_name}' interviews")
+                continue
+            if not isinstance(qs, list):
+                fail(errors, f"{tag}: suspect '{sid}' '{round_name}' is not a list")
+                continue
+            if round_name == "first" and not qs:
+                fail(errors, f"{tag}: suspect '{sid}' has no first-interview questions")
+            for q in qs:
+                qid = q.get("id")
+                if not qid:
+                    fail(errors, f"{tag}: suspect '{sid}' has a question with no id")
+                    continue
+                if qid in stmt_ids:
+                    fail(errors, f"{tag}: duplicate statement id '{qid}'")
+                stmt_ids.add(qid)
+                all_stmts.append(dict(q, _witness=sid, _round=round_name))
+
+                # ---- 5. content ------------------------------------------
+                words = q.get("words")
+                if not isinstance(words, list) or not words:
+                    fail(errors, f"{tag}: '{qid}' has no lab words")
+                elif len(words) > 6:
+                    fail(errors, f"{tag}: '{qid}' has {len(words)} lab words (max 6)")
+                elif any((not isinstance(w, str)) or not w.strip() for w in words):
+                    fail(errors, f"{tag}: '{qid}' has a blank lab word")
+
+                if not isinstance(q.get("facts"), list):
+                    fail(errors, f"{tag}: '{qid}' has no facts list")
+                if not (q.get("q") or "").strip():
+                    fail(errors, f"{tag}: '{qid}' has no question text")
+                if not (q.get("a") or "").strip():
+                    fail(errors, f"{tag}: '{qid}' has no answer text")
+
+                if round_name == "second":
+                    ub = q.get("unlockedBy")
+                    if not isinstance(ub, list) or not ub:
+                        fail(errors, f"{tag}: round-2 question '{qid}' has no unlockedBy")
+
+    # conflict rules
+    rule_ids: set[str] = set()
+    for rule in case["conflictRules"]:
+        rid = rule.get("id")
+        if not rid:
+            fail(errors, f"{tag}: a conflict rule has no id")
+            continue
+        if rid in rule_ids:
+            fail(errors, f"{tag}: duplicate conflict rule id '{rid}'")
+        rule_ids.add(rid)
+        for ref in rule.get("compare") or []:
+            if ref not in stmt_ids:
+                fail(errors, f"{tag}: conflict '{rid}' compares unknown statement '{ref}'")
+        if not (rule.get("compare") or []):
+            fail(errors, f"{tag}: conflict '{rid}' compares nothing")
+        for ref in rule.get("unlocks") or []:
+            if ref not in stmt_ids:
+                fail(errors, f"{tag}: conflict '{rid}' unlocks unknown question '{ref}'")
+        for field in ("prompt", "explain"):
+            if not (rule.get(field) or "").strip():
+                fail(errors, f"{tag}: conflict '{rid}' has no '{field}'")
+
+    # a round-2 question must be reachable from at least one conflict rule
+    unlockable = {q for r in case["conflictRules"] for q in (r.get("unlocks") or [])}
+    for q in all_stmts:
+        if q["_round"] != "second":
+            continue
+        ub = q.get("unlockedBy") or []
+        reachable = any(
+            (u.startswith("conflict:") and u.split(":", 1)[1] in rule_ids) or u in unlockable
+            for u in ub
+        )
+        if not reachable:
+            fail(errors, f"{tag}: round-2 question '{q['id']}' is unlocked by nothing reachable")
+
+    # ---- 4. integrity -------------------------------------------------------
+    sol = case["solution"]
+    if sol.get("culprit") not in suspect_ids:
+        fail(errors, f"{tag}: solution culprit {sol.get('culprit')!r} is not a suspect")
+    if sol.get("keyContradiction") not in rule_ids:
+        fail(errors, f"{tag}: keyContradiction {sol.get('keyContradiction')!r} is not a conflict rule")
+    for ref in sol.get("evidence") or []:
+        if ref not in stmt_ids:
+            fail(errors, f"{tag}: solution evidence '{ref}' is not a statement")
+    if not sol.get("evidence"):
+        fail(errors, f"{tag}: the solution cites no evidence")
+    hints = sol.get("wrongVerdictHints") or {}
+    for sid in suspect_ids:
+        if sid not in hints:
+            fail(errors, f"{tag}: no wrong-verdict hint for suspect '{sid}'")
+
+    # accusation
+    acc = case["accusation"]
+    aq = acc.get("questions") or []
+    if not aq:
+        fail(errors, f"{tag}: the accusation has no questions")
+    for q in aq:
+        opts = q.get("options") or []
+        if len(opts) < 2:
+            fail(errors, f"{tag}: accusation '{q.get('id')}' has {len(opts)} options")
+        c = q.get("correct")
+        if not isinstance(c, int) or not (0 <= c < len(opts)):
+            fail(errors, f"{tag}: accusation '{q.get('id')}' correct index {c!r} is out of range")
+
+    return case
+
+
+def main(argv: list[str]) -> int:
+    paths = [pathlib.Path(p) for p in argv[1:]]
+    if not paths:
+        paths = sorted(DEFAULT_DIR.glob("*.json"))
+    if not paths:
+        print(f"check-detective-case: no case files found in {DEFAULT_DIR}")
+        return 1
+
+    errors: list[str] = []
+    for p in paths:
+        case = check_case(p, errors)
+        if errors:
+            continue
+        n_stmt = sum(len(s.get("interviews", {}).get(r, []))
+                     for s in case["suspects"] for r in ("first", "second"))
+        print(f"  {p.name}: {len(case['suspects'])} suspects, {n_stmt} statements, "
+              f"{len(case['conflictRules'])} conflict rules - OK")
+
+    if errors:
+        print("\ncheck-detective-case: FAILED")
+        for e in errors:
+            print("  - " + e)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
