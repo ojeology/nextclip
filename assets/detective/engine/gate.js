@@ -18,19 +18,119 @@
 (function (root) {
   'use strict';
 
+  /* ============================================ THE CASE AS THE QUESTION BANK
+   *
+   * Every suspect statement in case-001 carries `labClues`: the words that
+   * matter in what they said, each with the meaning it carries THERE.
+   *
+   * "Another word for left" is a weak clue on its own; quoted underneath Mrs.
+   * Blackwood's actual sentence - "I saw my husband leave the house at about
+   * 7:15 PM" - it becomes a question about the case: does the player understand
+   * what she is claiming, and how certain she is of it.
+   *
+   * Distractors are words from the SAME suspect's other statements, so the
+   * choice is between things this person actually said. Picking the wrong one is
+   * a plausible misreading of the testimony rather than a guess at a word list.
+   *
+   * Nothing here is invented: if a case carries no clues this returns [] and the
+   * general bank is used instead. */
+  function buildCaseBank(suspect, round) {
+    if (!suspect || !suspect.interviews) return [];
+    var rounds = round === 2 ? ['second', 'first'] : ['first', 'second'];
+    var pool = [];
+    rounds.forEach(function (rk) {
+      ((suspect.interviews && suspect.interviews[rk]) || []).forEach(function (q) {
+        (q.labClues || []).forEach(function (lc) {
+          if (!lc || !lc.word) return;
+          pool.push({
+            word: String(lc.word),
+            clue: String(lc.clue || ''),
+            fromLine: trimSentence(q.a, lc.word),
+            fromWho: suspect.name || '',
+            statementId: q.id
+          });
+        });
+      });
+    });
+    if (pool.length < 4) return [];
+
+    var vocabulary = [];
+    rounds.forEach(function (rk) {
+      ((suspect.interviews && suspect.interviews[rk]) || []).forEach(function (q) {
+        (q.words || []).forEach(function (w) {
+          if (w && vocabulary.indexOf(String(w)) === -1) vocabulary.push(String(w));
+        });
+      });
+    });
+
+    return pool.map(function (item, i) {
+      var wrong = [];
+      var candidates = vocabulary.concat(pool.map(function (x) { return x.word; }));
+      for (var k = 0; k < candidates.length && wrong.length < 3; k++) {
+        var cand = candidates[(k + i * 3) % candidates.length];
+        var low = String(cand).toLowerCase();
+        if (low === item.word.toLowerCase()) continue;
+        if (wrong.some(function (w) { return w.toLowerCase() === low; })) continue;
+        wrong.push(capitalise(cand));
+      }
+      return {
+        id: 'clue-' + (item.statementId || i) + '-' + item.word,
+        word: item.word,
+        prompt: 'What does \u201c' + item.word + '\u201d mean here? ' + item.clue,
+        options: [capitalise(item.word)].concat(wrong),
+        correct: 0,           /* the mechanic shuffles and carries it */
+        why: item.clue,
+        fromLine: item.fromLine,
+        fromWho: item.fromWho
+      };
+    });
+  }
+
+  /* The clause that contains the word, so a quotation on screen stays short
+   * enough to read at a glance. */
+  function trimSentence(sentence, word) {
+    if (!sentence) return '';
+    var s = String(sentence).trim();
+    if (s.length <= 150) return s;
+    var at = s.toLowerCase().indexOf(String(word).toLowerCase());
+    if (at < 0) return s.slice(0, 147) + '\u2026';
+    var start = Math.max(0, at - 70);
+    var end = Math.min(s.length, at + 90);
+    return (start > 0 ? '\u2026' : '') + s.slice(start, end).trim() +
+           (end < s.length ? '\u2026' : '');
+  }
+
+  function capitalise(w) {
+    var s = String(w);
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
   var MECHANICS = {
     vocab: {
-      label: 'Vocabulary Clash',
-      blurb: 'Ten questions. Answer eight to earn the interview.',
+      /* NOT A WORD TEST: THE READING BEFORE THE INTERVIEW.
+       *
+       * The label used to be "Vocabulary Clash", which named a mini-game the
+       * player had no reason to care about and made the interrogation feel like
+       * an interruption between rounds of a quiz app. What is happening is that
+       * a witness will not talk to a detective who has not read their account
+       * carefully - so the screen is framed as that reading, and the words asked
+       * are the ones the suspect actually said. */
+      label: 'Reading the statement',
+      blurb: 'The words they used, and what they meant by them.',
       /* Which bank to draw from. Set by the shell at boot so the gate does not
        * need to know how the page stages its data. */
       mount: function (container, opts) {
         var C = root.BRYMEClash;
         var D = root.BRYMEData;
         if (!C) return Promise.reject(new Error('Vocabulary Clash did not load'));
-        var ready = (opts.bank && opts.bank.length)
-          ? Promise.resolve(opts.bank)
-          : (D ? D.bank() : Promise.resolve([]));
+        /* THE CASE COMES FIRST. A general bank is only a fallback for a case
+         * that carries no clues of its own. */
+        var caseBank = buildCaseBank(opts.suspect, opts.round);
+        var ready = caseBank.length
+          ? Promise.resolve(caseBank)
+          : ((opts.bank && opts.bank.length)
+              ? Promise.resolve(opts.bank)
+              : (D ? D.bank() : Promise.resolve([])));
         return ready.then(function (bank) {
           if (!bank || !bank.length) {
             container.textContent = 'The question bank could not be loaded. ' +
@@ -115,6 +215,10 @@
       bank: cfg.bank || (root.BRYME_CLASH_BANK || []),
       recentIds: cfg.recentIds || [],
       suspectId: cfg.suspectId,
+      /* The suspect object itself, so the vocabulary gate can quote the
+       * statement a word came from. The MECHANIC still never learns who the
+       * culprit is - only what this one person said. */
+      suspect: cfg.suspect || null,
       onExit: cfg.onExit
     });
   }

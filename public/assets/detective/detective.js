@@ -442,9 +442,17 @@
         label));
 
       if (round > 0) {
+        /* THE CARD DESCRIBES WHAT YOU DO, NOT WHICH MINI-GAME IT IS.
+         *
+         * It used to advertise "Vocabulary Clash" or "Word Connect" by name -
+         * two product labels sitting on a suspect's photograph, which is the
+         * single clearest way to make a murder case look like an arcade menu.
+         * The chip now says what the meeting will actually be: reading their
+         * account before they will talk, or piecing their words together. Same
+         * mechanics, described in the fiction. */
         var gateType = round === 2 ? sus.gate2 : sus.gate1;
         meta.appendChild(node('span', 'dt-chip dt-chip--gate',
-          gateType === 'connect' ? 'Word Connect' : 'Vocabulary Clash'));
+          gateType === 'connect' ? 'Earn their words' : 'Read their account'));
       }
       body.appendChild(meta);
 

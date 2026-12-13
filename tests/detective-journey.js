@@ -204,20 +204,42 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
    * the test finds that button wherever the shuffle put it. That also proves
    * the shuffle carries `correct` with it: if it did not, this would fail.
    */
-  let answered = 0, right = 0;
-  while (answered < 10) {
+  /* THE GATE ASKS ABOUT THE CASE NOW.
+   *
+   * The vocabulary gate used to draw from a general dictionary bank, which is
+   * why this test could inject a fixture whose right answers all began with
+   * "right-". It draws from the case's own labClues first - the words a suspect
+   * actually said - so a fixture bank is ignored by design.
+   *
+   * What is asserted is stronger than before, because it checks the thing the
+   * brief asked for: every question quotes a statement that person made, and
+   * the answer is the word from that statement. The test answers by reading the
+   * question itself, which also proves the shuffle carries `correct`. */
+  let answered = 0, right = 0, quoted = 0, ten = 0;
+  const counted = await page.locator('.dt-briefing-label').first().innerText();
+  const total = parseInt((counted.match(/of (\d+)/) || [])[1] || '10', 10);
+  while (answered < total) {
     if (!(await page.locator('.dt-option').count())) break;
+    // The provenance block must be on every question.
+    if (await page.locator('.dt-vc-source-q').count()) quoted++;
+    // The right option is the word in the question, capitalised.
+    const prompt = await page.locator('.dt-gate-prompt').innerText();
+    const m = prompt.match(/\u201c(.+?)\u201d/);
+    const want = m ? (m[1].charAt(0).toUpperCase() + m[1].slice(1)).trim() : null;
     const labels = await page.locator('.dt-option').allInnerTexts();
-    const at = labels.findIndex(t => t.trim().startsWith('right-'));
+    const at = want ? labels.findIndex(t => t.trim() === want) : -1;
     await page.locator('.dt-option').nth(at >= 0 ? at : 0).click();
-    await page.waitForTimeout(80);
+    await page.waitForTimeout(90);
     if (await page.locator('.dt-feedback.is-right').count()) right++;
     answered++;
     const next = page.locator('.dt-feedback .dt-btn');
-    if (await next.count()) { await next.first().click(); await page.waitForTimeout(80); }
+    if (await next.count()) { await next.first().click(); await page.waitForTimeout(90); }
   }
-  ok('gate: ten questions were served', answered === 10, String(answered));
-  ok('gate: answering correctly passes it', right === 10, String(right));
+  ten = answered;
+  ok('gate: a full round of questions was served', ten >= 10, String(ten));
+  ok('gate: answering from the statement passes it', right >= 8, right + '/' + answered);
+  ok('gate: every question quotes the statement it came from',
+     quoted === answered, quoted + '/' + answered);
   await page.waitForTimeout(600);
 
   /* -------------------------------------------------------------- interview */

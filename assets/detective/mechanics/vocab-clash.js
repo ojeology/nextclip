@@ -57,6 +57,15 @@
     pairs = shuffled(pairs);
     var options = [], correct = 0;
     pairs.forEach(function (p, i) { options.push(p.text); if (p.right) correct = i; });
+    /* THE PROVENANCE TRAVELS WITH THE QUESTION.
+     *
+     * This rebuilds each question and used to copy only the four fields it
+     * needed to ask it, which silently dropped the case context the gate now
+     * carries: the sentence the word came from and who said it. The quotation
+     * was therefore never on screen, and the screen looked exactly like the
+     * generic quiz it was meant to stop being. A whitelist here is a place where
+     * new fields go to die; the fields are copied explicitly but the two that
+     * carry the story are named so that removing them breaks something visible. */
     return {
       id: q.id !== undefined ? String(q.id) : (q.prompt || '').slice(0, 40),
       prompt: q.prompt,
@@ -64,7 +73,10 @@
       correct: correct,
       why: q.why || '',
       difficulty: q.difficulty || 1,
-      kind: q.kind || 'meaning'
+      kind: q.kind || 'meaning',
+      word: q.word || '',
+      fromLine: q.fromLine || '',
+      fromWho: q.fromWho || ''
     };
   }
 
@@ -167,6 +179,35 @@
         resolve({ passed: passed, score: score, details: details });
       }
 
+      /* ============================================ READING THE STATEMENT
+       *
+       * WHAT WAS WRONG.
+       *
+       * This gate was a ten-question multiple-choice vocabulary quiz with a
+       * heading that said "Vocabulary Clash". The questions came from a general
+       * dictionary bank - "which word fits this meaning: the savage and
+       * excessive killing of many people" - so the player was pulled out of a
+       * murder investigation to answer a word test, and then dropped back in.
+       * That is a standalone mini-game wearing the case as a hat, which is
+       * exactly what the brief said not to build.
+       *
+       * WHAT IT IS NOW.
+       *
+       * The case data has always carried labClues: words taken FROM each
+       * suspect's own statement, with the meaning they carry IN that statement.
+       * "Departed - another word for left", from Mrs. Blackwood's account of her
+       * husband going out. "Solitary - alone, with no one to confirm it", from
+       * the butler's pantry alibi. The vocabulary IS the testimony.
+       *
+       * So the gate is reframed as what it actually is: you are being asked to
+       * read a statement carefully before you are allowed to sit opposite the
+       * person who made it. The heading says so. The clue is quoted from the
+       * sentence they said. And the feedback - right or wrong - tells you what
+       * the word means in the case, so a miss teaches you something about the
+       * night rather than just costing you a point.
+       *
+       * The pass rule is unchanged (8 of 10, no timer, retry free). The mechanic
+       * is unchanged. Only the fiction around it moved, which was the point. */
       function renderQuestion() {
         clear(container);
         if (idx >= questions.length) { finish(score >= mark, 'complete'); return; }
@@ -183,6 +224,17 @@
         fill.style.width = Math.round((idx / questions.length) * 100) + '%';
         bar.appendChild(fill);
         container.appendChild(bar);
+
+        /* THE SENTENCE THIS WORD CAME FROM. Set as a quotation, attributed, so
+         * the player is reading evidence and not a test item. */
+        if (q.fromLine) {
+          var src = el('blockquote', 'dt-vc-source');
+          src.appendChild(el('span', 'dt-vc-source-q', '\u201c' + q.fromLine + '\u201d'));
+          if (q.fromWho) {
+            src.appendChild(el('span', 'dt-vc-source-who', '\u2014 ' + q.fromWho));
+          }
+          container.appendChild(src);
+        }
 
         var prompt = el('p', 'dt-gate-prompt', q.prompt);
         container.appendChild(prompt);
@@ -210,7 +262,10 @@
         if (!right) buttons[i].classList.add('is-wrong');
 
         var fb = el('div', 'dt-feedback ' + (right ? 'is-right' : 'is-wrong'));
-        fb.appendChild(el('p', 'dt-feedback-h', right ? 'Correct' : 'Not quite'));
+        /* On a miss the heading says what the word actually means in this case,
+         * so the loss is information rather than a scolding. */
+        fb.appendChild(el('p', 'dt-feedback-h',
+          right ? 'You read it correctly' : 'Read it again: “' + (q.word || '') + '”'));
         if (q.why) fb.appendChild(el('p', 'dt-feedback-why', q.why));
         var next = el('button', 'dt-btn dt-btn--small',
           idx + 1 >= questions.length ? 'See result' : 'Next question');
