@@ -149,9 +149,17 @@
 .cd-body.is-playing[data-screen="wrong"] .cd-ad[data-adband="game-display"] {
   display: block;
 }
-/* ...but never re-reveal a band the loader has marked as having no creative.
- * This selector is as specific as the one above, so it has to come after it. */
-.cd-body.is-playing[data-screen="wrong"] .cd-ad[data-adband="game-display"]:has([data-ad-empty]) {
+/* ...but never re-reveal a band with no creative in it.
+ *
+ * TWO marks mean "nothing painted", and both must win here:
+ *   data-ad-empty   - set by the loader once it knows a creative never came;
+ *   data-ad-stalled - set by the band itself on a deadline, for when the loader
+ *                     is not on the page at all.
+ * The opt-back-in rule above is four classes deep, so a bare .cd-ad selector
+ * loses to it no matter where it sits in the file. Matching its depth is what
+ * makes this work, not the order. */
+.cd-body.is-playing[data-screen="wrong"] .cd-ad[data-adband="game-display"]:has([data-ad-empty]),
+.cd-body.is-playing[data-screen="wrong"] .cd-ad[data-adband="game-display"][data-ad-stalled] {
   display: none;
 }
 
@@ -1966,6 +1974,19 @@
  * invoke.js runs - so it marks a band whose creative never painted. Hide that
  * band outright: no labelled void, no reserved 300x250 of nothing. */
 .cd-ad:has([data-ad-empty]) { display: none; }
+/* THE BAND MUST COLLAPSE EVEN IF THE LOADER NEVER RUNS.
+ *
+ * data-ad-empty is set by /assets/adsterra-loader.js. When that script is
+ * absent - noindex page, consent refused, ad blocker, a network hiccup - the
+ * attribute never arrives and a labelled 300x250 void sat on the page. That is
+ * the exact failure the whole data-ad-empty mechanism exists to prevent, so it
+ * cannot depend on the mechanism being present.
+ *
+ * play-case.js stamps data-ad-stalled on the band if no creative has painted
+ * within a few seconds (see stallGameAd below). This is a page-level fallback,
+ * not a second ad policy: it makes the empty state look the same whether the
+ * loader ran or not. */
+.cd-ad[data-ad-stalled] { display: none; }
 /* The page's own band, when it is inside the game. Scoped to .cd-body so no
  * other page on the site is affected - a site-wide version of this rule would
  * change ad layout everywhere, which is outside this brief. */

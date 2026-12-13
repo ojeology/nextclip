@@ -1178,10 +1178,19 @@
   font: 600 13px/1.3 var(--sans, system-ui);
   padding: 12px 18px;
   border-radius: 999px;
+  /* AN EMPTY TOAST MUST COST NOTHING.
+   *
+   * opacity:0 alone still paints the pill's padding and its drop shadow, so an
+   * empty toast rendered as a small dark smudge near the bottom of every play
+   * page - most visible on the quieter screens where there is no game art
+   * around to draw the eye. visibility:hidden removes it from paint entirely
+   * while leaving the element in place for the transition; the shadow moves
+   * behind visibility as well so the two cannot disagree. */
   box-shadow: 0 12px 30px rgba(0,0,0,.22);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity .2s ease, transform .2s ease;
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
   /* BELOW the result overlay (z 90), not above it. A toast that floats over a
      completion card hides the Next level button and the last words in the list -
      which is exactly what it did before this changed. Its job is to answer
@@ -1193,6 +1202,7 @@
 
 .pl-toast.show {
   opacity: 1;
+  visibility: visible;
   transform: translateX(-50%) translateY(0);
 }
 
@@ -1769,7 +1779,53 @@
   justify-content: center;
   gap: 6px;
   margin: 2px 0 0;
-  flex-wrap: wrap;
+  /* NO WRAPPING - THE PAIRS MUST STAY TOGETHER.
+   *
+   * This row is two controls, each of which is a pill AND its own volume
+   * slider. With flex-wrap:wrap the row splayed into three lines at 360px and
+   * the two sliders ended up on a line of their own, so the only thing near
+   * them was each other and there was no way to tell which slider belonged to
+   * sound and which to music - one of the pair was even pushed off to the
+   * right. Grouping each pill with its slider (see .pl-snd-group) and refusing
+   * to wrap keeps them together and keeps the row to two lines on the
+   * narrowest phone the brief names.
+   *
+   * The labels shorten below 400px rather than the row breaking: the word on
+   * the pill is a nicety, the slider is the control. */
+  flex-wrap: nowrap;
+  max-width: 100%;
+}
+.pl-snd-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* THE ROW MUST FIT THE SPACE IT IS GIVEN.
+ *
+ * The masthead is a two-column flex with the brand on the left, so at 360px the
+ * controls get roughly 180px. Two labelled pills and two sliders need about
+ * 280px, and refusing to wrap (which is right - see above) turned that into 76px
+ * of horizontal overflow, i.e. a page that scrolls sideways, which the brief
+ * forbids outright.
+ *
+ * So below 560px the row takes a line of its own under the brand instead of
+ * being squeezed into the gap beside it. That is the honest fix: the controls
+ * are not decoration, they are the only way to mute the game, and hiding or
+ * shrinking them under a touch-target minimum to protect a two-column header is
+ * the wrong trade. The brand keeps its line; the sound row keeps its size. */
+@media (max-width: 559px) {
+  .pl-mast {
+    flex-wrap: wrap;
+  }
+  .pl-sound-host {
+    flex: 1 1 100%;
+  }
+  .pl-sound {
+    justify-content: flex-start;
+  }
 }
 
 /* 44px, not 34px.
@@ -1885,6 +1941,14 @@
 /* Below 360px the labels go and the glyphs stay: the state is still carried by
    aria-pressed for assistive tech, and a full mute control is worth more than
    the word "Sound". */
+/* 400px is where two labelled pills plus two sliders stop fitting inside a
+   one-line row. The labels go before the sliders shrink, because the slider is
+   the control and the word only names it. */
+@media (max-width: 400px) {
+  .pl-snd-vol { width: 54px; }
+  .pl-snd-btn { padding: 0 10px; }
+}
+
 @media (max-width: 359px) {
   .pl-snd-lbl { display: none; }
   .pl-snd-btn { padding: 0 9px; }

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Word Detective — the detective agency | BRYME Word Games</title>
 <meta name="description" content="Enter the agency. Solve five word puzzles to uncover the evidence, then name the culprit in a case built to be reasoned out. Free, and a fresh case to crack.">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f4efe5">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="https://thebryme.com/play/word-detective/">
+<link rel="canonical" href="https://thebryme.com/play/_engine-harness/word-detective/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BRYME">
 <meta property="og:title" content="Word Detective — the detective agency | BRYME Word Games">
@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/bryme-r3.css">
 <link rel="stylesheet" href="/assets/play.css">
 <link rel="stylesheet" href="/assets/play-case.css">
+<link rel="stylesheet" href="/assets/play-investigation.css">
 <link rel="preload" as="image" href="/assets/biro-sheet.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"BRYME Word Detective","url":"https://thebryme.com/play/word-detective/","description":"Solve five word puzzles to uncover five pieces of evidence, then name the culprit. An original detective mystery game.","genre":["Word game","Puzzle","Mystery","Educational"],"gamePlatform":"Web browser","playMode":"SinglePlayer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <!-- Google tag (gtag.js). Consent Mode v2 defaults live in /assets/gtag-init.js
@@ -29,7 +30,7 @@
 <script src="/assets/canonical-redirect.js"></script>
 <script src="/assets/gtag-init.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KEKJH9960"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thebryme.com/"},{"@type":"ListItem","position":2,"name":"BRYME Games","item":"https://thebryme.com/play/"},{"@type":"ListItem","position":3,"name":"Word Detective puzzle","item":"https://thebryme.com/play/word-detective/"}]}</script></head>
+</head>
 <body class="pl-body cd-body">
 <a class="skip-link" href="#main">Skip to content</a>
 <template id="nib-template"><span data-biro="sheet" data-src="/assets/biro-sheet.webp"></span></template>
@@ -40,6 +41,16 @@
 <div class="pl-sound-host" data-pl-sound></div>
   </header>
   <main id="main">
+
+<!-- THE INVESTIGATION LAYER.
+     The case engine below is the puzzle game: five word locks, five pieces of
+     evidence, a verdict. This is the layer above it - earning access to people,
+     collecting what they say, and weighing accounts against each other.
+     It owns its own root so the two engines never share an id. If
+     investigations.json is absent, this stays empty and the puzzle case engine
+     runs exactly as it did before. -->
+<div class="iv-app" id="iv-root" aria-label="Detection notebook"></div>
+<div class="iv-toastbar" id="iv-toast" role="status" aria-live="polite"></div>
 
 <div class="cd-app" id="cd-app" tabindex="-1" aria-label="BRYME Word Detective agency"></div>
 
@@ -79,14 +90,12 @@
 </section>
 </template>
 
-  <aside class="adband-game" data-adband="game-display" aria-label="Advertisement"><style>.adband-game{margin:22px 0 0;padding:0;display:block}.adband-game .adband-in{max-width:1100px;margin:0 auto;padding:0 20px}.adband-game .adband-label{display:block;font:500 11.5px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a8578;margin:0 0 8px;text-align:center}.adband-game .adband-slot-game{margin:0 auto;max-width:100%;border:0;display:block;overflow:hidden}.adband-game:has(.adband-slot-game:empty){display:none}</style><div class="adband-in"><span class="adband-label">Advertisement</span><div class="adband-slot adband-slot-game" data-ad-kind="display" data-ad-src="https://www.highrevenueformat.com/10aeabc178d8691f3dd0b82be8a9fc98/invoke.js" data-ad-key="10aeabc178d8691f3dd0b82be8a9fc98" data-ad-format="iframe" style="width:300px;height:250px;max-width:100%"></div></div></aside>
-<aside class="adband-native" data-adband="adsterra" data-placement="top" aria-label="Advertisement"><style>.adband-native{margin:0;padding:26px 0 0}.adband-native[data-placement="top"]{padding:14px 0 0}.adband-native .adband-in{max-width:1100px;margin:0 auto;padding:0 20px;overflow:hidden}.adband-native .adband-label{display:block;font:500 11.5px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a8578;margin:0 0 10px}.adband-native .adband-slot{margin:0 auto;max-width:100%;min-height:0}.adband-native{isolation:isolate}.adband-native:has(.adband-slot:empty){display:none}.adband-native::before{content:"";display:block;max-width:1100px;margin:0 auto 26px;padding:0 20px;border-top:1px solid rgba(0,0,0,.08)}.adband-native[data-placement="top"]::before{display:none}</style><div class="adband-in"><span class="adband-label">Advertisement</span><div class="adband-slot" id="container-7cf8bb4b0854f64ff4f20a3a19146e91" data-ad-src="https://pl31572329.profitableratecpmnetwork.com/7cf8bb4b0854f64ff4f20a3a19146e91/invoke.js"></div></div></aside>
-</main>
+  </main>
 </div>
 <div class="pl-toast" id="pl-toast" role="status" aria-live="polite"></div>
+
 <script src="/assets/play-data.js"></script>
 <script src="/assets/play-core.js"></script>
-<script src="/assets/play-sound.js" defer></script><script src="/assets/play-music.js" defer></script><script src="/assets/play-feel.js" defer></script><script src="/assets/play-momentum.js" defer></script><script src="/assets/play-nib.js" defer></script><script src="/assets/play-soundui.js" defer></script><script src="/assets/play-definitions.js" defer></script><script src="/assets/play-defpanel.js" defer></script><script src="/assets/bryme-promo.js" defer></script><script src="/assets/play-case.js" defer></script><script src="/assets/play-case-boot.js" defer></script>
-<script src="/assets/adsterra-loader.js" defer></script>
-<div data-adband="adsterra-social" data-ad-kind="social" data-ad-src="https://pl31572331.profitableratecpmnetwork.com/9d/30/54/9d3054f92545b438c60dac71c8c0c106.js" hidden aria-hidden="true"></div></body>
+<script src="/assets/play-sound.js" defer></script><script src="/assets/play-music.js" defer></script><script src="/assets/play-feel.js" defer></script><script src="/assets/play-momentum.js" defer></script><script src="/assets/play-nib.js" defer></script><script src="/assets/play-soundui.js" defer></script><script src="/assets/play-definitions.js" defer></script><script src="/assets/play-defpanel.js" defer></script><script src="/assets/bryme-promo.js" defer></script><script src="/assets/play-case.js" defer></script><script src="/assets/play-case-boot.js" defer></script><script src="/assets/play-investigation.js" defer></script><script src="/assets/play-investigation-boot.js" defer></script>
+</body>
 </html>

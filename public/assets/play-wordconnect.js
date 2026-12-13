@@ -783,7 +783,15 @@
     Feel.celebrate(document.querySelector('.pl-stage') || document.body);
 
     var hasNext = !dailyMode && levelIndex + 1 < D.levels.length;
-    var nextHref = hasNext ? '/play/word-connect/?level=' + (levelIndex + 2) : null;
+    /* SELF-RELATIVE, NOT ABSOLUTE.
+     *
+     * This used to hardcode '/play/word-connect/?level=N'. That was correct
+     * while the game owned that route and wrong the moment it stopped: the
+     * route now 301s, so "Next level" threw the player out of the game and into
+     * the product. Building the link from the page's own directory means the
+     * engine works wherever it is hosted - the retired harness, a preview
+     * route, or any future home - without knowing its own URL. */
+    var nextHref = hasNext ? (location.pathname + '?level=' + (levelIndex + 2)) : null;
     var buttons = [];
     if (hasNext) {
       buttons.push({ label: 'Next level', primary: true, action: function () {
@@ -804,7 +812,7 @@
         }}
       : { label: 'All levels', action: function () {
           cancelAdvance();
-          location.href = '/play/word-connect/#levels';
+          location.href = location.pathname + '#levels';
         }});
     buttons.push({ label: 'Share', action: function () {
       // One square per required word, filled when found, plus every bonus as a

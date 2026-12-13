@@ -91,10 +91,23 @@
       function (v) { S.setMusicVolume(v); },
       function () {});
 
-    row.appendChild(soundBtn);
-    row.appendChild(musicBtn);
-    row.appendChild(vol);
-    row.appendChild(mvol);
+    /* EACH PILL IS GROUPED WITH ITS OWN SLIDER.
+     *
+     * Four siblings in one flex row read as "two buttons, then two sliders",
+     * and on a narrow phone they wrapped into three lines with both sliders on
+     * a line of their own - so neither slider sat next to the thing it
+     * controlled, and one was pushed off to the right edge. Two groups fix
+     * that structurally: a slider can only ever be beside its own pill,
+     * whatever the width. */
+    function group(btn, slider) {
+      var g = document.createElement('span');
+      g.className = 'pl-snd-group';
+      g.appendChild(btn);
+      g.appendChild(slider);
+      return g;
+    }
+    row.appendChild(group(soundBtn, vol));
+    row.appendChild(group(musicBtn, mvol));
     host.appendChild(row);
 
     // Keep the controls in sync if something else changes the state (a game
