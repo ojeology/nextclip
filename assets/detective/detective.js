@@ -513,11 +513,36 @@
     mount = $('#dt-root');
     if (!mount) return;
 
-    var payload = root.BRYME_DETECTIVE_CASE;
-    if (!payload) {
-      mount.appendChild(node('p', 'dt-empty', 'The case file did not load.'));
-      return;
-    }
+    /* THE CASE IS FETCHED, NOT INLINED.
+     *
+     * The site sends script-src 'self' https: with no 'unsafe-inline', so an
+     * inline data block is blocked in production - and only in production,
+     * because the local test server sends no CSP. A same-origin fetch is the
+     * correct way to get 24KB of JSON into a page that forbids inline script,
+     * and it is cacheable, which the inline copy was not. */
+    var url = '/play/detective/case-001.json';
+    fetch(url, { credentials: 'same-origin' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (doc) { start(doc); })
+      .catch(function (err) {
+        clear(mount);
+        var w = node('div', 'dt-shell');
+        w.appendChild(node('h1', 'dt-screen-title', 'The case file did not load.'));
+        w.appendChild(node('p', 'dt-screen-lede',
+          'This is usually a connection problem. Reload to try again - nothing has been lost.'));
+        var again = node('button', 'dt-btn', 'Reload');
+        again.type = 'button';
+        again.addEventListener('click', function () { root.location.reload(); });
+        w.appendChild(again);
+        mount.appendChild(w);
+        if (root.console) root.console.warn('[detective] case fetch failed', err);
+      });
+  }
+
+  function start(payload) {
     CASE = payload;
     State.load(CASE.id);
 

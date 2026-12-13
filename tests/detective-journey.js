@@ -56,6 +56,7 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
 
   const go = async () => {
     await page.goto(BASE + URL_PATH, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(300);
     await page.waitForTimeout(500);
   };
 

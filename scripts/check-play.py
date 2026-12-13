@@ -150,8 +150,13 @@ def main() -> int:
         check(len(q["why"]) > 30, f"clash q{q['id']}: the explanation teaches nothing")
 
     # ---- shipped pages ----
-    routes = ["index.html", "word-connect/index.html", "word-detective/index.html",
-              "vocabulary-clash/index.html", "daily-challenge/index.html"]
+    # THE PUBLIC PRODUCT SET.
+    #
+    # The three standalone games moved to /play/_engine-harness/ when their
+    # routes retired (see RETIRED_HARNESS in build-play.py): they are still
+    # built, still tested, and no longer public. This list is what a PLAYER can
+    # reach, so it is the product and the daily, and nothing else.
+    routes = ["index.html", "detective/index.html", "daily-challenge/index.html"]
     for r in routes:
         f = PUB / r
         if not f.exists():
@@ -170,9 +175,13 @@ def main() -> int:
 
     # Each game script bails out silently if its mount is missing - that is how
     # a page shipped blank with no console error. Assert the mounts exist.
-    for r, mount in (("word-connect/index.html", "pl-connect"),
-                     ("word-detective/index.html", "pl-detective"),
-                     ("vocabulary-clash/index.html", "pl-clash")):
+    # The harness pages are still checked for their mounts: they are the only
+    # harness the three engines have, and a harness that ships blank tests
+    # nothing. They are asserted separately so a failure says "harness", not
+    # "product".
+    for r, mount in (("_engine-harness/word-connect/index.html", "pl-connect"),
+                     ("_engine-harness/word-detective/index.html", "pl-detective"),
+                     ("_engine-harness/vocabulary-clash/index.html", "pl-clash")):
         f = PUB / r
         if f.exists():
             check(f'id="{mount}"' in f.read_text(), f"public/play/{r}: missing mount #{mount} (page would be blank)")

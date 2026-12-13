@@ -45,7 +45,7 @@ def ok(name, cond, detail=""):
 # Word Detective
 # --------------------------------------------------------------------------
 
-DT = BASE + "/play/word-detective/"
+DT = BASE + "/play/_engine-harness/word-detective/"
 
 
 def detective_tests(page):
@@ -202,7 +202,7 @@ def detective_tests(page):
 # Vocabulary Clash
 # --------------------------------------------------------------------------
 
-CL = BASE + "/play/vocabulary-clash/"
+CL = BASE + "/play/_engine-harness/vocabulary-clash/"
 
 
 def clash_play_round(page, want_correct, log=None):
@@ -449,7 +449,7 @@ def clash_tests(page):
 # Word Connect: it must advance like the other two
 # --------------------------------------------------------------------------
 
-WC = BASE + "/play/word-connect/"
+WC = BASE + "/play/_engine-harness/word-connect/"
 
 
 def connect_tests(page):
@@ -496,7 +496,7 @@ def connect_tests(page):
 def sound_tests(page):
     print("\n== sound: first-gesture unlock ==")
 
-    page.goto(BASE + "/play/vocabulary-clash/?level=1", wait_until="domcontentloaded")
+    page.goto(BASE + "/play/_engine-harness/vocabulary-clash/?level=1", wait_until="domcontentloaded")
     page.wait_for_timeout(2500)
     page.evaluate("localStorage.clear()")
     page.reload(wait_until="domcontentloaded")
@@ -559,7 +559,7 @@ def detective_failure_tests(page):
         localStorage.setItem('bryme.play.v1', JSON.stringify(s));
     }""", ids)
 
-    page.goto(BASE + "/play/word-detective/?level=21", wait_until="domcontentloaded")
+    page.goto(BASE + "/play/_engine-harness/word-detective/?level=21", wait_until="domcontentloaded")
     page.wait_for_timeout(2400)
 
     ok("detective: a harder level withholds one clue",
@@ -597,7 +597,7 @@ def detective_failure_tests(page):
        hard["id"])
 
     # A SOLVE must still teach the word - the reward is the whole point.
-    page.goto(BASE + "/play/word-detective/?level=1", wait_until="domcontentloaded")
+    page.goto(BASE + "/play/_engine-harness/word-detective/?level=1", wait_until="domcontentloaded")
     page.wait_for_timeout(2200)
     page.fill("#dt-input", levels[0]["answer"])
     page.click("#dt-submit")
@@ -617,7 +617,7 @@ def music_tests(page):
     # auto-start path died silently - so the score only ever played if the
     # player found the Music toggle. Combined with music defaulting to OFF,
     # most players never heard it at all.
-    page.goto(BASE + "/play/vocabulary-clash/?level=1", wait_until="domcontentloaded")
+    page.goto(BASE + "/play/_engine-harness/vocabulary-clash/?level=1", wait_until="domcontentloaded")
     page.wait_for_timeout(2400)
     page.evaluate("localStorage.clear()")
     page.reload(wait_until="domcontentloaded")
@@ -656,7 +656,7 @@ def music_tests(page):
         themes[want] = page.evaluate("window.BRYMEMusic.currentTheme()")
     ok("music: each game has its own theme", themes == {k: k for k in themes}, themes)
 
-    page.goto(BASE + "/play/vocabulary-clash/?level=1", wait_until="domcontentloaded")
+    page.goto(BASE + "/play/_engine-harness/vocabulary-clash/?level=1", wait_until="domcontentloaded")
     page.wait_for_timeout(2000)
     page.evaluate("window.BRYMESound.setMusic(false)")
     page.wait_for_timeout(500)
@@ -680,7 +680,7 @@ def clash_default_mode_tests(page):
     # Clash by its plain address could clear it perfectly, forever, and the
     # campaign never advanced once - levelsDone stayed empty.
     page.evaluate("localStorage.clear()")
-    page.goto(BASE + "/play/vocabulary-clash/", wait_until="domcontentloaded")
+    page.goto(BASE + "/play/_engine-harness/vocabulary-clash/", wait_until="domcontentloaded")
     page.wait_for_selector(".pl-card", timeout=8000)
     page.wait_for_timeout(400)
     head = page.locator(".pl-card h2").first.inner_text()
@@ -689,7 +689,7 @@ def clash_default_mode_tests(page):
        "today" not in head.lower(), head)
     ok("clash: the campaign opens on a numbered level", "level" in head.lower(), head)
 
-    page.goto(BASE + "/play/vocabulary-clash/?daily=1", wait_until="domcontentloaded")
+    page.goto(BASE + "/play/_engine-harness/vocabulary-clash/?daily=1", wait_until="domcontentloaded")
     page.wait_for_selector(".pl-card", timeout=8000)
     page.wait_for_timeout(400)
     head2 = page.locator(".pl-card h2").first.inner_text()
@@ -711,7 +711,7 @@ def detective_default_mode_tests(page):
     # has to lead somewhere a player can progress. So this asserts progression,
     # not a particular puzzle.
     page.evaluate("localStorage.clear()")
-    page.goto(BASE + "/play/word-detective/", wait_until="domcontentloaded")
+    page.goto(BASE + "/play/_engine-harness/word-detective/", wait_until="domcontentloaded")
     page.wait_for_timeout(2800)
     body = page.locator("body").inner_text()
 
@@ -736,7 +736,7 @@ def detective_default_mode_tests(page):
 
     # The standalone campaign must still advance: it is the route under the
     # level map and under every existing bookmark.
-    page.goto(BASE + "/play/word-detective/?level=1", wait_until="domcontentloaded")
+    page.goto(BASE + "/play/_engine-harness/word-detective/?level=1", wait_until="domcontentloaded")
     page.wait_for_selector("#dt-input", timeout=8000)
     page.wait_for_timeout(400)
     answer = page.evaluate("window.BRYME_PLAY_DATA.detectiveLevels[0].answer")
@@ -752,7 +752,7 @@ def detective_default_mode_tests(page):
        "level=2" in page.url, page.url)
 
     # The daily must remain reachable by its own door.
-    page.goto(BASE + "/play/word-detective/?daily=1", wait_until="domcontentloaded")
+    page.goto(BASE + "/play/_engine-harness/word-detective/?daily=1", wait_until="domcontentloaded")
     page.wait_for_timeout(2600)
     ok("detective: ?daily=1 still opens the daily",
        "TODAY'S PUZZLE" in page.locator("body").inner_text())
@@ -766,7 +766,7 @@ def music_visibility_tests(page):
     # score kept playing in a background tab or a backgrounded phone. Browsers
     # throttle timers in a hidden tab rather than muting it.
     page.evaluate("localStorage.clear()")
-    page.goto(BASE + "/play/vocabulary-clash/?level=1", wait_until="domcontentloaded")
+    page.goto(BASE + "/play/_engine-harness/vocabulary-clash/?level=1", wait_until="domcontentloaded")
     page.wait_for_timeout(2400)
     page.mouse.click(200, 700)
     page.wait_for_timeout(1600)
@@ -812,7 +812,7 @@ def agency_tests(page):
     # stages, evidence board, verdict, archive - and the bare URL is now the
     # investigation's front door instead. ?classic=1 is the case engine's door,
     # and it is the same engine with the same state; only the address changed.
-    DT = BASE + "/play/word-detective/?classic=1"
+    DT = BASE + "/play/_engine-harness/word-detective/?classic=1"
 
     def fresh():
         page.evaluate("localStorage.clear(); sessionStorage.clear()")
@@ -1129,9 +1129,9 @@ def content_tests(page):
 # The mascot needs a stage to stand on. The agency entrance has none - there
 # is no .pl-nib until a case stage mounts a puzzle - so the detective entry
 # names the puzzle route, which is where he actually appears.
-GAMES = [("word-connect", "/play/word-connect/"),
-         ("word-detective", "/play/word-detective/?level=1"),
-         ("vocabulary-clash", "/play/vocabulary-clash/")]
+GAMES = [("word-connect", "/play/_engine-harness/word-connect/"),
+         ("word-detective", "/play/_engine-harness/word-detective/?level=1"),
+         ("vocabulary-clash", "/play/_engine-harness/vocabulary-clash/")]
 
 
 def mascot_tests(page):
@@ -1173,7 +1173,7 @@ def mascot_tests(page):
        [p[:40] if p else p for p in seen_painted])
 
     # --- reactions -------------------------------------------------------
-    page.goto(BASE + "/play/vocabulary-clash/?level=1", wait_until="domcontentloaded")
+    page.goto(BASE + "/play/_engine-harness/vocabulary-clash/?level=1", wait_until="domcontentloaded")
     page.wait_for_selector(".pl-card .pl-btn.primary", timeout=8000)
     page.wait_for_timeout(300)
     page.locator(".pl-card .pl-btn.primary").first.click()
@@ -1211,7 +1211,7 @@ def mascot_tests(page):
     ctx = page.context
     page2 = ctx.new_page()
     page2.emulate_media(reduced_motion="reduce")
-    page2.goto(BASE + "/play/vocabulary-clash/", wait_until="domcontentloaded")
+    page2.goto(BASE + "/play/_engine-harness/vocabulary-clash/", wait_until="domcontentloaded")
     page2.wait_for_timeout(1800)
     red = page2.evaluate(
         "() => !!(window.BRYMENib && window.BRYMENib.isReduced())")
@@ -1256,7 +1256,7 @@ def mascot_tests(page):
     # ...and prove the mechanism, not just the outcome: while a briefing card
     # is on screen the character is not painted.
     page3 = page.context.new_page()
-    page3.goto(BASE + "/play/vocabulary-clash/?level=1", wait_until="domcontentloaded")
+    page3.goto(BASE + "/play/_engine-harness/vocabulary-clash/?level=1", wait_until="domcontentloaded")
     page3.wait_for_selector(".pl-card .pl-btn.primary", timeout=8000)
     page3.wait_for_timeout(600)
     hidden = page3.evaluate("""() => {

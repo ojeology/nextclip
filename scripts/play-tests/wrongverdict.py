@@ -133,7 +133,7 @@ def main():
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
 
         # The case engine's own entrance; the bare URL is the investigation now.
-        page.goto(BASE + "/play/word-detective/?classic=1", wait_until="domcontentloaded")
+        page.goto(BASE + "/play/_engine-harness/word-detective/?classic=1", wait_until="domcontentloaded")
         page.wait_for_timeout(2500)
         page.get_by_role("button", name="CONTINUE WITHOUT SOUND").click()
         page.wait_for_timeout(650)
@@ -257,7 +257,7 @@ def main():
         # A new page in the same context has the same localStorage, which is the
         # browser-restart case as far as this code can observe.
         page2 = ctx.new_page()
-        page2.goto(BASE + "/play/word-detective/", wait_until="domcontentloaded")
+        page2.goto(BASE + "/play/_engine-harness/word-detective/", wait_until="domcontentloaded")
         page2.wait_for_timeout(2500)
         reopened = page2.evaluate("() => window.BRYMECase._clock.cooldownLeft('case-001')")
         ok("9. closing the game and returning keeps the cooldown",

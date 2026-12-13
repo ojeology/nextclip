@@ -67,9 +67,9 @@ def main():
                 lambda m: errors.append("console: " + m.text) if m.type == "error" else None)
 
         # ---------------------------------------------------------- sound ---
-        page.goto(f"{BASE}/play/word-connect/", wait_until="networkidle")
+        page.goto(f"{BASE}/play/_engine-harness/word-connect/", wait_until="networkidle")
         page.evaluate("localStorage.clear()")
-        page.goto(f"{BASE}/play/word-connect/", wait_until="networkidle")
+        page.goto(f"{BASE}/play/_engine-harness/word-connect/", wait_until="networkidle")
 
         ok("sound engine present", page.evaluate("typeof window.BRYMESound") == "object")
         ok("feel engine present", page.evaluate("typeof window.BRYMEFeel") == "object")
@@ -100,7 +100,7 @@ def main():
         # ------------------------------------------------- reduced motion ---
         rm = browser.new_page(viewport={"width": 390, "height": 844})
         rm.emulate_media(reduced_motion="reduce")
-        rm.goto(f"{BASE}/play/word-connect/", wait_until="networkidle")
+        rm.goto(f"{BASE}/play/_engine-harness/word-connect/", wait_until="networkidle")
         ok("reduced motion is detected",
            rm.evaluate("window.BRYMEFeel.isReduced()") is True)
         rm.locator(".pl-node").first.click()
@@ -109,7 +109,7 @@ def main():
         rm.close()
 
         # ------------------------------------------------------ word card ---
-        page.goto(f"{BASE}/play/word-connect/?level=1", wait_until="networkidle")
+        page.goto(f"{BASE}/play/_engine-harness/word-connect/?level=1", wait_until="networkidle")
         answers = level_answers(page, 0)
         target = sorted(answers, key=len)[0]
         type_word(page, target)
@@ -131,16 +131,16 @@ def main():
            page.locator("#wc-current").inner_text() != "")
 
         # ---------------------------------------------------------- recap ---
-        page.goto(f"{BASE}/play/word-connect/", wait_until="networkidle")
+        page.goto(f"{BASE}/play/_engine-harness/word-connect/", wait_until="networkidle")
         page.evaluate("localStorage.clear()")
-        page.goto(f"{BASE}/play/word-connect/", wait_until="networkidle")
+        page.goto(f"{BASE}/play/_engine-harness/word-connect/", wait_until="networkidle")
         page.evaluate("""() => {
             const B = window.BRYME, D = window.BRYME_PLAY_DATA;
             B.completeLevel('connect', D.levels[0].id, 30);
             B.completeLevel('connect', D.levels[1].id, 30);
             B.save();
         }""")
-        page.goto(f"{BASE}/play/word-connect/?level=3", wait_until="networkidle")
+        page.goto(f"{BASE}/play/_engine-harness/word-connect/?level=3", wait_until="networkidle")
         for w in level_answers(page, 2):
             type_word(page, w)
         page.wait_for_selector(".pl-overlay", timeout=8000)
@@ -214,12 +214,12 @@ def main():
                page.evaluate("() => !!document.querySelector('.pl-stage')"))
 
         # ------------------------------------------- detective verdict ---
-        page.goto(f"{BASE}/play/word-detective/", wait_until="domcontentloaded")
+        page.goto(f"{BASE}/play/_engine-harness/word-detective/", wait_until="domcontentloaded")
         page.evaluate("localStorage.clear()")
         # This block computes the DAILY's answer, so it must enter by ?daily=1.
         # It used the bare URL, which only worked while the bare URL wrongly
         # opened the daily; the bare URL is now the campaign.
-        page.goto(f"{BASE}/play/word-detective/?daily=1", wait_until="domcontentloaded")
+        page.goto(f"{BASE}/play/_engine-harness/word-detective/?daily=1", wait_until="domcontentloaded")
         page.wait_for_timeout(2200)
         answer = page.evaluate("""() => {
             const B = window.BRYME, D = window.BRYME_PLAY_DATA;
@@ -259,7 +259,7 @@ def main():
         # This solves a whole round and expects the daily's result card, so it
         # enters by ?daily=1. The bare URL is now the campaign, whose card ends
         # in a Next level button and an auto-advance instead.
-        page.goto(f"{BASE}/play/vocabulary-clash/?daily=1", wait_until="domcontentloaded")
+        page.goto(f"{BASE}/play/_engine-harness/vocabulary-clash/?daily=1", wait_until="domcontentloaded")
         page.wait_for_timeout(500)
         rule = page.locator(".cl-rule").inner_text()
         ok("clash states the scoring rule up front",
@@ -299,7 +299,7 @@ def main():
         page = fresh.new_page()
         # ?daily=1 because the pool it waits for is the DAILY pool; the bare
         # URL now opens the campaign, which never fetches it.
-        page.goto(f"{BASE}/play/word-detective/?daily=1", wait_until="domcontentloaded")
+        page.goto(f"{BASE}/play/_engine-harness/word-detective/?daily=1", wait_until="domcontentloaded")
         # Wait for the deferred pool to actually arrive rather than guessing a
         # delay. It is a separate fetch, and a fixed sleep is a flaky test.
         try:

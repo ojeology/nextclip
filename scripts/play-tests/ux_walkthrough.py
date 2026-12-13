@@ -7,7 +7,7 @@ obvious. Screenshots go to reports/ux/.
 from playwright.sync_api import sync_playwright
 import os, json
 
-BASE = os.environ.get("PLAY_BASE", "http://127.0.0.1:8899") + "/play/word-detective/"
+BASE = os.environ.get("PLAY_BASE", "http://127.0.0.1:8899") + "/play/_engine-harness/word-detective/"
 OUT = "reports/ux"
 os.makedirs(OUT, exist_ok=True)
 notes = []

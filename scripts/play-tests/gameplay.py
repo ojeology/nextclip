@@ -39,7 +39,7 @@ with sync_playwright() as pw:
     ok("landing: h1 present", page.locator("h1").inner_text().strip().upper() == "WORD DETECTIVE",
        page.locator("h1").inner_text())
     ok("landing: flagship CTA to the case",
-       page.locator(".pl-flag-cta").get_attribute("href") == "/play/word-detective/",
+       page.locator(".pl-flag-cta").get_attribute("href") == "/play/_engine-harness/word-detective/",
        page.locator(".pl-flag-cta").get_attribute("href"))
     ok("landing: 2 support tiles", page.locator(".pl-tile").count() == 2,
        page.locator(".pl-tile").count())

@@ -233,52 +233,61 @@ def landing() -> str:
 
     body = f"""
 <section class="pl-flagship" aria-labelledby="flagship-h">
-  <span class="pl-flag-kicker">BRYME Games</span>
-  <h1 id="flagship-h">WORD DETECTIVE</h1>
-  <p class="pl-flag-line">{n_suspects_word} suspects. Hidden evidence. One culprit. Can you solve the case?</p>
+  <span class="pl-flag-kicker">Episode 1 · The Blackwood Case</span>
+  <h1 id="flagship-h">BRYME DETECTIVE GAMES</h1>
+  <p class="pl-flag-line">Think beyond the obvious. Every statement matters.
+     Every clue tells a story.</p>
 
-  <a class="pl-flag-cta" href="/play/word-detective/" id="flagship-play">
-    <span>Start the investigation</span>
+  <a class="pl-flag-cta" href="/play/detective/" id="flagship-play">
+    <span>Enter the agency</span>
     <span class="pl-flag-arrow" aria-hidden="true">\u2192</span>
   </a>
-  <p class="pl-flag-sub">Free. No account. About ten minutes a case.</p>
+  <p class="pl-flag-sub">Free. No account. About fifteen minutes a case.</p>
 
   <dl class="pl-flag-facts">
-    <div><dt>Cases</dt><dd>{n_cases}</dd></div>
-    <div><dt>Suspects a case</dt><dd>{n_suspects}</dd></div>
-    <div><dt>Words to crack</dt><dd>5</dd></div>
+    <div><dt>Suspects</dt><dd>{n_suspects}</dd></div>
+    <div><dt>Interviews</dt><dd>Two rounds</dd></div>
+    <div><dt>Evidence</dt><dd>Every statement</dd></div>
   </dl>
 
   <p class="pl-flag-pitch">
-    Read the file. Work the five word locks that open each piece of evidence.
-    Cross-examine the people who were in the house that night. Then name the
-    one who did it - and live with the two minutes you wait if you are wrong.
+    Otto Blackwood was convicted of attempted murder. He says he was at home
+    between seven and eight on the evening of 14 November. Five people live
+    under his roof, and each of them knows something. Earn your way into an
+    interview, take down every statement, and weigh the accounts against each
+    other before you name the person responsible.
   </p>
 </section>
 
 <section class="pl-support" aria-labelledby="support-h">
-  <h2 class="pl-section-h" id="support-h">More to play</h2>
-  <p class="pl-support-lede">Shorter, quicker word games. Same free, no-account deal.</p>
+  <h2 class="pl-section-h" id="support-h">How the case is played</h2>
+  <p class="pl-support-lede">Three challenges, one job each. They open inside
+     the investigation, never as a separate game.</p>
 
-  <a class="pl-tile feature" href="/play/word-connect/">
+  <div class="pl-tile feature">
     <div class="pl-tile-icon" aria-hidden="true">Aa</div>
     <h3>Word Connect</h3>
-    <p>Drag across the letters to spell every word hiding in the set. Find the
-       required words, then hunt the bonus ones nobody expects you to spot.</p>
-    <div class="pl-tile-meta">
-      <span>{total_levels} levels</span><span class="pl-dot"></span>
-      <span>new set daily</span>
-    </div>
-  </a>
-  <a class="pl-tile" href="/play/vocabulary-clash/">
+    <p>Find every word hiding in the letters. It is how you earn your way
+       into an interview with some of the household.</p>
+    <div class="pl-tile-meta"><span>Gate</span><span class="pl-dot"></span>
+      <span>opens inline</span></div>
+  </div>
+  <div class="pl-tile">
     <div class="pl-tile-icon" aria-hidden="true">\u26a1</div>
     <h3>Vocabulary Clash</h3>
-    <p>Ten questions on meaning, spelling, grammar and the right word for
-       the job. Every answer explains itself.</p>
-    <div class="pl-tile-meta">
-      <span>{total_clash} levels</span><span class="pl-dot"></span><span>a fresh round daily</span>
-    </div>
-  </a>
+    <p>Ten questions, four options, eight to pass. The other way into an
+       interview - and every answer explains itself.</p>
+    <div class="pl-tile-meta"><span>Gate</span><span class="pl-dot"></span>
+      <span>ten questions</span></div>
+  </div>
+  <div class="pl-tile">
+    <div class="pl-tile-icon" aria-hidden="true">\u25c6</div>
+    <h3>Evidence analysis</h3>
+    <p>In the laboratory, take apart the words a witness actually used.
+       Every challenge comes from something somebody said to you.</p>
+    <div class="pl-tile-meta"><span>Laboratory</span><span class="pl-dot"></span>
+      <span>from your statements</span></div>
+  </div>
 </section>
 
 <section class="pl-daily" id="pl-daily" aria-labelledby="daily-h">
@@ -286,17 +295,17 @@ def landing() -> str:
     <h2 id="daily-h">Today's Word Challenge</h2>
     <time id="daily-date"></time>
   </div>
-  <a class="pl-daily-row" href="/play/word-connect/?daily=1" id="daily-connect">
+  <a class="pl-daily-row" href="/play/daily-challenge/" id="daily-connect">
     <span class="pl-daily-tick" aria-hidden="true">\u2713</span>
-    <b>Word Connect</b><small>today's set</small>
+    <b>Today's puzzles</b><small>all three, one page</small>
   </a>
-  <a class="pl-daily-row" href="/play/word-detective/" id="daily-detective">
+  <a class="pl-daily-row" href="/play/detective/" id="daily-detective">
     <span class="pl-daily-tick" aria-hidden="true">\u2713</span>
-    <b>Word Detective</b><small>one hidden word</small>
+    <b>The Blackwood Case</b><small>the full investigation</small>
   </a>
-  <a class="pl-daily-row" href="/play/vocabulary-clash/" id="daily-clash">
+  <a class="pl-daily-row" href="/play/profile/" id="daily-clash">
     <span class="pl-daily-tick" aria-hidden="true">\u2713</span>
-    <b>Vocabulary Clash</b><small>ten questions</small>
+    <b>Your record</b><small>XP and words learned</small>
   </a>
   <p class="pl-note" id="daily-summary"></p>
 </section>
@@ -592,6 +601,8 @@ def detective_games() -> str:
         _json.dumps(_levels, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (data_dest / "words.json").write_text(
         _json.dumps(_words, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (data_dest / "case-001.json").write_text(
+        _json.dumps(case_doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     mechanics_data = """
 <script src="/assets/detective/engine/data-loader.js" defer></script>"""
 
@@ -658,8 +669,13 @@ def detective_games() -> str:
         styles=["/assets/detective/detective.css"],
         body_class="dt-body",
         schema=schema,
-        pre_body=("<script>window.BRYME_DETECTIVE_CASE=" + case_js + ";</script>"
-                  + mechanics_data),
+        # NO INLINE SCRIPT. The site's CSP is script-src 'self' https: with no
+        # 'unsafe-inline', so an inline data block would be blocked in
+        # production - silently, and only in production, because the local test
+        # server sends no CSP at all. The case is written to a same-origin file
+        # and fetched before the shell boots; that is also cacheable, which the
+        # inline copy was not.
+        pre_body=mechanics_data,
     )
 
 
@@ -729,23 +745,24 @@ def daily_challenge() -> str:
     body = """
 <section class="pl-hero">
   <span class="pl-kicker">Today's Word Challenge</span>
-  <h1>The daily <em>three</em>.</h1>
-  <p>One Word Connect set, one Word Detective word and one Vocabulary Clash
-     round. Finish all three to keep your streak alive.</p>
+  <h1>Today's <em>case</em>.</h1>
+  <p>The Blackwood case is open. Vocabulary Clash, Word Connect and evidence
+     analysis are all inside it - they open where the investigation is, never
+     as a separate game.</p>
 </section>
 <section class="pl-daily" id="pl-daily">
   <div class="pl-daily-head">
     <h2>Today</h2>
     <time id="daily-date"></time>
   </div>
-  <a class="pl-daily-row" href="/play/word-connect/?daily=1" id="daily-connect">
-    <span class="pl-daily-tick" aria-hidden="true">✓</span><b>Word Connect</b><small>today's set</small>
+  <a class="pl-daily-row" href="/play/detective/" id="daily-detective">
+    <span class="pl-daily-tick" aria-hidden="true">✓</span><b>The Blackwood Case</b><small>the full investigation</small>
   </a>
-  <a class="pl-daily-row" href="/play/word-detective/" id="daily-detective">
-    <span class="pl-daily-tick" aria-hidden="true">✓</span><b>Word Detective</b><small>one hidden word</small>
+  <a class="pl-daily-row" href="/play/detective/" id="daily-connect">
+    <span class="pl-daily-tick" aria-hidden="true">✓</span><b>Today's challenges</b><small>inside the case</small>
   </a>
-  <a class="pl-daily-row" href="/play/vocabulary-clash/" id="daily-clash">
-    <span class="pl-daily-tick" aria-hidden="true">✓</span><b>Vocabulary Clash</b><small>ten questions</small>
+  <a class="pl-daily-row" href="/play/profile/" id="daily-clash">
+    <span class="pl-daily-tick" aria-hidden="true">✓</span><b>Your record</b><small>XP and words learned</small>
   </a>
   <p class="pl-note" id="daily-summary"></p>
 </section>
@@ -1001,15 +1018,43 @@ def emit_data() -> None:
           f"{len(payload.get('connectDaily', []))} daily puzzles)")
 
 
+# THE RETIRED ROUTES.
+#
+# Phase Seven makes one product: /play/detective/. Vocabulary Clash, Word
+# Connect and Word Detective survive as MECHANICS inside it, but their public
+# routes stop being games. render.yaml 301s them; that only works if the files
+# are gone, because on a static host a published file outranks a route rule
+# (validate-http enforces exactly this, and it is right to).
+#
+# THE ENGINES ARE NOT DELETED. Three things depend on those pages existing
+# somewhere real:
+#   1. the mechanics ported into assets/detective/mechanics/ are PORTS of
+#      these files, and a port needs a reference to diff against;
+#   2. eight test suites drive the real engines through the real pages, and
+#      they are the only thing testing 250 connect levels, 250 detective
+#      levels and 400 clash questions;
+#   3. if the new product has to be rolled back, the games are one flag away.
+#
+# So the pages are still BUILT - into a route nothing links to and nothing
+# indexes - and the suites are retargeted at it. The public routes are what is
+# retired, not the software.
+RETIRED_HARNESS = "play/_engine-harness"
+
 PAGES = [
     ("play/index.html", landing),
-    ("play/word-connect/index.html", word_connect),
-    ("play/word-detective/index.html", word_detective),
-    ("play/vocabulary-clash/index.html", vocabulary_clash),
+    (f"{RETIRED_HARNESS}/word-connect/index.html", word_connect),
+    (f"{RETIRED_HARNESS}/word-detective/index.html", word_detective),
+    (f"{RETIRED_HARNESS}/vocabulary-clash/index.html", vocabulary_clash),
     ("play/daily-challenge/index.html", daily_challenge),
     ("play/profile/index.html", profile_page),
     ("play/detective/index.html", detective_games),
 ]
+
+# Pages built for their tests only. They must not be indexable, must not appear
+# in a sitemap, and must not be advertised anywhere a player could arrive.
+HARNESS_ONLY = {f"{RETIRED_HARNESS}/word-connect/index.html",
+                f"{RETIRED_HARNESS}/word-detective/index.html",
+                f"{RETIRED_HARNESS}/vocabulary-clash/index.html"}
 
 
 def stage_assets() -> None:
@@ -1151,11 +1196,60 @@ def stage_assets() -> None:
           f"({len(live)} enabled) + {staged_imgs} card images")
 
 
+# THE THREE PUBLIC ROUTES, RETIRED.
+#
+# `render_pages` raises a file into place; nothing here deletes. That is the
+# right default for a static build - a delete-on-clean would gut a cached
+# Render workspace - but it means a route that stops being rendered keeps its
+# old file forever, and a published file beats a redirect rule.
+#
+# So the retirement is EXPLICIT and narrow: exactly these three directories,
+# named here, removed on every build. Anything else under public/play/ is
+# untouched, and the harness copies are untouched because they live elsewhere.
+RETIRED_PUBLIC_PATHS = (
+    "play/vocabulary-clash",
+    "play/word-connect",
+    "play/word-detective",
+)
+
+
+def purge_retired(verbose: bool = True) -> int:
+    removed = 0
+    for rel in RETIRED_PUBLIC_PATHS:
+        d = PUB / rel
+        if d.is_dir():
+            shutil.rmtree(d)
+            removed += 1
+            if verbose:
+                print(f"  purged retired public/{rel}/")
+    return removed
+
+
 def render_pages(verbose: bool = True) -> int:
+    import re as _re
     for rel, fn in PAGES:
         out = PUB / rel
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(fn(), encoding="utf-8")
+        html = fn()
+        if rel in HARNESS_ONLY:
+            # THE CANONICAL MUST POINT SOMEWHERE THAT EXISTS.
+            #
+            # These pages are built from the same builders as the old public
+            # games, so their canonical still names the retired route. On a
+            # noindexed test harness the canonical is not a ranking signal - it
+            # is a broken link, and check-internal-links is right to fail it.
+            # Point it at the harness page itself: honest about where it is,
+            # and harmless because nothing indexes it.
+            live_route = "/" + rel[:-len("index.html")]
+            html = _re.sub(r'<link rel="canonical" href="[^"]*">',
+                           f'<link rel="canonical" href="{ORIGIN}{live_route}">',
+                           html, count=1)
+            # A test harness must never be indexable. It is also disallowed in
+            # robots.txt below, but the meta tag is the one that actually holds:
+            # robots.txt is a request, a noindex is an instruction.
+            html = _re.sub(r'<meta name="robots" content="[^"]*">',
+                           '<meta name="robots" content="noindex,nofollow">', html, count=1)
+        out.write_text(html, encoding="utf-8")
         if verbose:
             print(f"  wrote public/{rel} ({out.stat().st_size:,} B)")
     return len(PAGES)
@@ -1209,6 +1303,8 @@ def main(stage_only: bool = False) -> int:
     # both passes keeps this script's only side effects identical every time,
     # which is what makes it safe to call in either position.
     n = render_pages(verbose=not stage_only)
+    if not stage_only:
+        purge_retired(verbose=True)
     print(f"play: {n} pages" + (" (early pass)" if stage_only else ""))
     # Only the final pass can be validated: the early pass runs before
     # build-routing.py has rebuilt public/, so its play pages do not exist yet.
