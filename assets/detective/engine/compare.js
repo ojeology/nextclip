@@ -246,6 +246,10 @@
     var result = el('div', 'dt-cmp-result');
     wrap.appendChild(result);
 
+    /* The shortlist lives here and is never cleared by a verdict. */
+    var narrowSlot = el('div', 'dt-cmp-narrow');
+    wrap.appendChild(narrowSlot);
+
     /* THE WAY OUT. There was none: the only button on this screen was "Open the
      * notebook", so a player weighing statements had no route back to the people
      * they might want to question next. Every screen with a decision on it needs
@@ -383,7 +387,14 @@
         shell.show('suspects');
       });
       box.appendChild(go);
-      result.appendChild(box);
+      /* INTO ITS OWN SLOT, NOT THE RESULT BOX.
+       *
+       * This was appended to `result`, which classify() clears at the top of
+       * every attempt - so the shortlist appeared for exactly as long as it took
+       * the player to try one more comparison, and then vanished mid-decision.
+       * A choice the player is part-way through making is not a verdict about the
+       * last comparison and must not be cleared like one. */
+      narrowSlot.appendChild(box);
     }
 
     var row = el('div', 'dt-briefing-controls');
