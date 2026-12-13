@@ -59,8 +59,34 @@
   /* A player who lands with a half-finished case goes back to where they were
    * rather than to the landing. The stage is the resume pointer; the guard
    * decides whether it is still legal. */
+  /* WHICH SCREEN DO WE OPEN ON.
+   *
+   * Two things compete: the link the player arrived on, and the progress they
+   * left behind. Both used to be resolved as "progress wins, always", which
+   * meant every address on the site - a shared link, a browser bookmark, the
+   * back button after a refresh - landed on the suspect board no matter what it
+   * said. Every hash a player can produce was either ignored or a lie.
+   *
+   * The order is now: the address if it is a place they are allowed to be, and
+   * the saved stage otherwise. The guard is NOT relaxed to make this work -
+   * `#/lab` for a player who has not finished round one still falls through to
+   * the board, because a URL is a request, not a key. */
+  function screenFromHash() {
+    var h = String((root.location && root.location.hash) || '');
+    var m = /^#\/?([a-z-]+)/.exec(h);
+    if (!m) return null;
+    var name = m[1];
+    if (name === 'landing' || name === 'meet' || name === 'briefing' ||
+        name === 'suspects' || name === 'interview' || name === 'notebook' ||
+        name === 'evidence' || name === 'lab' || name === 'compare' ||
+        name === 'accuse') return name;
+    return null;
+  }
+
   function resumeStage() {
     var s = State.state();
+    var asked = screenFromHash();
+    if (asked && canShow(asked)) return asked;
     if (!s.introSeen) return 'landing';
     if (s.accusation) return 'suspects';
     if (canShow('accuse')) return s.stage === 'accuse' ? 'accuse' : 'suspects';
@@ -643,6 +669,11 @@
    * the notebook, for one, is a utility the player can open at any time and
    * treating it as a step would put a spike in the middle of the path. */
   var FUNNEL = {
+    /* The household is the real first screen now: the landing's Enter leads
+     * here, and this is where a player commits to the story. It was missing
+     * from the funnel, so the single most important step of the whole game -
+     * five portraits and five voices - recorded nothing at all. */
+    meet: 'detective_meet',
     briefing: 'detective_briefing_start',
     suspects: 'detective_suspects',
     interview: 'detective_interview',
@@ -737,11 +768,21 @@
     clear(mount);
     var wrap = node('div', 'dt-shell');
     var head = node('div', 'dt-screen-head');
-    head.appendChild(node('h1', 'dt-screen-title', 'What the evidence says'));
+    head.appendChild(node('h1', 'dt-screen-title', 'The board'));
     head.appendChild(node('p', 'dt-screen-lede',
-      'Everything the witnesses have told you, gathered by what it is about. ' +
-      'Where two accounts of the same thing disagree, the board says so.'));
+      'Everyone in the house, and everything that has been said. Where two ' +
+      'accounts cannot both be true, the thread between them is red.'));
     wrap.appendChild(head);
+
+    /* THE WALL, FIRST. The pinboard is what a detective actually looks at; the
+     * written-up findings underneath are the same information in a form you can
+     * read. The board comes first because it is what the room is for. It draws
+     * only from State, so it cannot show a card the player has not earned. */
+    var wall = node('div', 'dt-board2-host');
+    wrap.appendChild(wall);
+    if (root.BRYMEBoard && root.BRYMEBoard.mount(wall, CASE, {})) {
+      wrap.appendChild(node('h2', 'dt-board-sub', 'In full'));
+    }
 
     var board = node('div', 'dt-ev-board');
     wrap.appendChild(board);

@@ -1,0 +1,44 @@
+[
+  {
+    "moment": "1. Agency entrance",
+    "seen": "A full-screen 'ROTATE YOUR PHONE' veil covers the entrance before the player has seen anything at all",
+    "next_action_obvious": false,
+    "issue": "The very first thing a portrait player meets is a demand to rotate, before any indication of what the game is. The entrance copy is behind it."
+  },
+  {
+    "moment": "1b. Entrance copy",
+    "seen": "BRYME WORD DETECTIVE |  | Welcome, Detective. |  | Every mystery leaves a trail. Every clue has a story. Your job is to discover the truth. |  | Five words unlock each case. What you uncover decides who walks free. |  | ENTER THE AGENCY",
+    "next_action_obvious": true,
+    "issue": ""
+  },
+  {
+    "moment": "2. Lobby",
+    "seen": "Rank badge, next case folder, taskbar: ['Cases', 'Board', 'Puzzles', 'Display'], CTA 'OPEN THE CASE'",
+    "next_action_obvious": true,
+    "issue": ""
+  },
+  {
+    "moment": "3. Case introduction",
+    "seen": "\u2190 Agency | CASE 001 | The Blackwood Study |  | A businessman is found dead in a locked study with a glass of port beside him. The butler poured it. Five people had a key. |  | Arthur Blackwood, 58, was found in his study at eleven last night. The door was locked from the inside, the window was shut,",
+    "next_action_obvious": true,
+    "issue": "buttons were ['\u266aSound on', '\u266bMusic on', '\u2190 Agency', 'BEGIN THE FIRST PUZZLE']"
+  },
+  {
+    "moment": "3b. Brief CTA",
+    "seen": "expected 'Open the first puzzle', found ['\u266aSound on', '\u266bMusic on', '\u2190 Agency', 'BEGIN THE FIRST PUZZLE']",
+    "next_action_obvious": false,
+    "issue": "Brief CTA label does not match the test's expectation - check wording"
+  },
+  {
+    "moment": "4. Puzzle screen",
+    "seen": "A word puzzle is embedded inside the agency shell",
+    "next_action_obvious": true,
+    "issue": ""
+  },
+  {
+    "moment": "4.1 Puzzle 1",
+    "seen": "slots=2 lead=''",
+    "next_action_obvious": true,
+    "issue": ""
+  }
+]

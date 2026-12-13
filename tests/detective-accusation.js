@@ -42,12 +42,17 @@ const ok = (n, c, d) => { c ? (pass++, console.log('  ok   ' + n)) : (fail++, co
      !(await p.locator('[data-accuse]').count()), await p.locator('[data-accuse]').count());
 
   /* ---- earn it the way a player does --------------------------------- */
+  /* The door is the household now: tap Enter, meet five people, and the last
+   * press opens the case. (This walked the retired briefing's Skip and Start.) */
   await p.locator('[data-dt=enter]').first().click();
   await p.waitForTimeout(900);
-  if (await p.locator('[data-dt=skip]').count()) await p.locator('[data-dt=skip]').first().click();
-  await p.waitForTimeout(400);
-  await p.locator('[data-dt=start]').first().click();
-  await p.waitForTimeout(600);
+  for (let i = 0; i < 5; i++) {
+    const n = p.locator('[data-meet-next]');
+    if (!(await n.count())) break;
+    await n.first().click();
+    await p.waitForTimeout(260);
+  }
+  await p.waitForTimeout(700);
 
   /* The round-2 unlock and the comparison are the two things standing between
    * the board and the accusation. Rather than fake a puzzle result, the test

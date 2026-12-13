@@ -53,21 +53,27 @@ const events = (pg) => pg.evaluate(() =>
      !afterIllegal.includes('detective_accuse') && !afterIllegal.includes('detective_lab'),
      afterIllegal);
 
-  // The real path begins at the tap.
+  /* THE REAL PATH BEGINS AT THE TAP, AND NOW IT LEADS THROUGH THE HOUSEHOLD.
+   *
+   * This test used to walk the old briefing's Skip-then-Start. The household
+   * scene replaced it as the entrance, so the funnel has to record the step the
+   * player actually takes. What is asserted is unchanged in spirit: the first
+   * screen after the tap is counted, the suspects screen is counted once, and
+   * a screen the guard refused is never counted. */
   await pg.locator('[data-dt=enter]').first().click();
   await pg.waitForTimeout(1600);
-  ok('the briefing is recorded on the tap', (await events(pg)).includes('detective_briefing_start'),
-     await events(pg));
+  ok('meeting the household is recorded on the tap',
+     (await events(pg)).includes('detective_meet'), await events(pg));
 
-  /* The briefing's Start button is the only door to the suspects, and it is
-   * disabled until the eight-line script has finished - by design. So skip the
-   * briefing (a real button a real player uses) and then press Start. */
-  const skip = pg.locator('[data-dt=skip]');
-  if (await skip.count()) { await skip.first().click(); await pg.waitForTimeout(600); }
-  const start = pg.locator('[data-dt=start]');
-  ok('the briefing ends in a Start control', (await start.count()) > 0);
-  await start.first().click();
-  await pg.waitForTimeout(700);
+  /* Walk the five suspects - a real player presses Next five times - and the
+   * last press opens the case. */
+  for (let i = 0; i < 5; i++) {
+    const next = pg.locator('[data-meet-next]');
+    if (!(await next.count())) break;
+    await next.first().click();
+    await pg.waitForTimeout(500);
+  }
+  await pg.waitForTimeout(800);
   ok('the suspects screen is recorded once the player reaches it',
      (await events(pg)).includes('detective_suspects'), await events(pg));
 

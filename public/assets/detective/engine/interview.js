@@ -115,14 +115,28 @@
     var asked = {};
     State.statementsFor(sus.id, round).forEach(function (st) { asked[st.id] = 1; });
 
-    /* ------------------------------------------------------------------ room */
-
+    /* ------------------------------------------------------------------ room --
+     *
+     * THE SCENE, NOT THE FORM.
+     *
+     * The room is now built as a shot: a lit frame with the suspect in it, the
+     * table edge across the bottom of frame, and the detective's questions
+     * rising out of the dark underneath like subtitles you can press. The three
+     * pieces are siblings inside .dt-room so the CSS can compose them as a
+     * stage - picture, table, script - rather than three boxes in a column.
+     *
+     * Nothing about the mechanic moved: same State calls, same unlock, same
+     * save-once-read rule. This replaced presentation only.
+     */
     var room = el('div', 'dt-room');
+    room.setAttribute('data-room', sus.id);
 
     /* THE FACE. Big, because this is the one screen in the game where the point
      * is a person. It is decorative - their name is directly beneath it in
      * text - so it carries no alt text rather than a redundant one. */
     var face = el('div', 'dt-room-face');
+    /* The lamp over the table. Decorative, no semantics. */
+    face.appendChild(el('div', 'dt-room-lamp'));
     if (sus.portrait) {
       var img = el('img', 'dt-room-portrait');
       img.src = sus.portrait;
@@ -139,23 +153,33 @@
       face.classList.add('is-fallback');
       face.textContent = (sus.initial || sus.name || '?').charAt(0);
     }
-    // The room names who is sitting in it, over their own shoulder.
-    var plate = el('div', 'dt-room-plate');
-    plate.appendChild(el('p', 'dt-room-name', sus.name));
-    plate.appendChild(el('p', 'dt-room-role', sus.role));
-    face.appendChild(plate);
     room.appendChild(face);
 
-    var lede = el('p', 'dt-room-lede',
+    /* WHO IS SITTING THERE, said in the lower third of the frame the way a film
+     * names a character - not stamped across their face. */
+    var banner = el('div', 'dt-room-banner');
+    banner.appendChild(el('p', 'dt-room-name', sus.name));
+    banner.appendChild(el('p', 'dt-room-role', sus.role));
+    banner.appendChild(el('p', 'dt-room-lede',
       round === 2 ? 'Second interview · the questions they hoped you would not ask.'
-                  : 'First interview · ask what you can.');
-    room.appendChild(lede);
+                  : 'First interview · ask what you can.'));
+    room.appendChild(banner);
+
+    /* The table edge, foreground. It gives the frame a bottom, which is the
+     * thing the old layout was missing: without it the suspect floats. */
+    room.appendChild(el('div', 'dt-room-table'));
 
     /* ------------------------------------------------------------ transcript */
 
+    /* The script: everything said, and everything you can still say. Wrapped in
+     * one element so the wide layout can place it as a single column beside the
+     * frame instead of managing two grid items that must agree about height. */
+    var script = el('div', 'dt-room-script');
+    room.appendChild(script);
+
     var transcript = el('div', 'dt-transcript');
     transcript.setAttribute('aria-live', 'polite');
-    room.appendChild(transcript);
+    script.appendChild(transcript);
 
     /* Whatever they have already told you is already in the room. Rebuilding the
      * transcript from saved statements rather than from a session array is what
@@ -178,7 +202,7 @@
     /* -------------------------------------------------------------- offering */
 
     var offer = el('div', 'dt-offer');
-    room.appendChild(offer);
+    script.appendChild(offer);
 
     function paintOffer() {
       clear(offer);

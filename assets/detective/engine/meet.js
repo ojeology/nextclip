@@ -207,10 +207,13 @@
       next.addEventListener('click', function () {
         stopVoice();
         if (last) {
-          /* THE CASE IS OPEN. The first interview lands on the suspect board
-           * with one unlocked, so the very first thing after meeting everyone
-           * is a choice rather than a locked grid. */
-          if (State.beginCase) State.beginCase();
+          /* THE CASE IS OPEN, AND THE CAST IS ON THE BOARD.
+           *
+           * The ids are passed explicitly because the store cannot know them -
+           * it holds progress, not the case file. Without this the board opened
+           * with five portraits and five locks. */
+          var cast = people.map(function (p) { return p.id; });
+          if (State.beginCase) State.beginCase(cast);
           else { var s = State.state(); s.introSeen = true; State.save(); }
           if (shell.afterHousehold) shell.afterHousehold();
           else shell.show('suspects');

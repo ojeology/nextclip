@@ -76,25 +76,44 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
     ok('landing: no horizontal scroll at 360px', m.sw <= m.cw, m.sw + ' > ' + m.cw);
   }
 
-  /* --------------------------------------------------------------- briefing */
+  /* ------------------------------------------------------- meet the household */
+  /* THE BRIEFING IS NO LONGER THE DOOR.
+   *
+   * This test used to walk the eight-line briefing and its Skip. The household
+   * scene replaced it: the player now meets five people, hears each one account
+   * for the evening in their own voice, and the last face opens the case. The
+   * assertions below are the same properties the briefing was held to - a scene
+   * opens on the tap, its text is in the DOM, it can be replayed, and it ends in
+   * a control that leads to the suspects - just applied to the scene that
+   * exists. */
   await page.locator('button[data-dt=enter]').click();
   await page.waitForTimeout(900);
-  ok('briefing: opens on the tap', await page.locator('.dt-briefing').count() === 1);
-  ok('briefing: all eight lines are in the DOM',
-     await page.locator('.dt-briefing-lines li').count() === 8);
-  ok('briefing: captions reveal progressively',
-     await page.locator('.dt-briefing-lines li.is-spoken').count() < 8);
-  ok('briefing: there is a mute control of its own',
-     await page.locator('button[data-dt=briefing-mute]').count() === 1);
+  ok('meet: opens on the tap', await page.locator('[data-meet]').count() === 1);
+  ok('meet: a portrait is on screen',
+     await page.locator('[data-meet] img.dt-meet-portrait').count() === 1);
+  ok('meet: the speaker is named in full',
+     (await page.locator('.dt-meet-name').innerText()).trim().length > 2);
+  ok('meet: their account is readable as text',
+     (await page.locator('.dt-meet-said').innerText()).trim().length > 40);
+  ok('meet: there is a way to hear it again',
+     await page.locator('[data-meet-again]').count() === 1);
+  ok('meet: five sprockets, one per person',
+     await page.locator('.dt-meet-dot').count() === 5);
 
-  await page.locator('button', { hasText: 'Skip briefing' }).click();
-  await page.waitForTimeout(250);
-  ok('briefing: skip reveals every caption',
-     await page.locator('.dt-briefing-lines li.is-spoken').count() === 8);
+  /* Walk all five. The last press says "Open the case" and is the only door to
+   * the suspects - the same role the briefing's Start button had. */
+  let walked = 0;
+  while (walked < 5) {
+    const next = page.locator('[data-meet-next]');
+    if (!(await next.count())) break;
+    await next.first().click();
+    await page.waitForTimeout(260);
+    walked++;
+  }
+  ok('meet: five people were introduced', walked === 5, String(walked));
+  await page.waitForTimeout(900);
 
   /* --------------------------------------------------------------- suspects */
-  await page.locator('button', { hasText: 'Start your first investigation' }).click();
-  await page.waitForTimeout(400);
   ok('suspects: five cards', await page.locator('.dt-suspect').count() === 5);
   {
     const names = await page.locator('.dt-suspect-name').allInnerTexts();

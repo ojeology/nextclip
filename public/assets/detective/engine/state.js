@@ -303,15 +303,38 @@
      * hands the player their first interview, so arriving at the suspect board
      * is a choice rather than a grid of locks. Idempotent: meeting the household
      * twice does not hand out two unlocks. */
-    beginCase: function () {
+    beginCase: function (suspectIds) {
       if (!state.introSeen) {
         state.introSeen = true;
         state.startedAt = Date.now();
-        if (!state.unlockedInterview) {
-          var first = null;
-          try { first = state.pendingFirst || null; } catch (e) {}
-          state.unlockedInterview = { suspectId: first || 'wife', round: 1 };
-        }
+      }
+
+      /* THE CAST HAS TO BE ON THE BOARD.
+       *
+       * This function used to open the case without ever filling
+       * `suspectsActive` - the array the suspect board and the gate both read to
+       * decide who exists. The result was a case that began with five portraits
+       * and five locks: the household finished, the player arrived at the board,
+       * and no one could be interviewed at all. The old `beginInvestigation()`
+       * in the shell did this correctly, which is why the pre-household flow
+       * worked and the new one did not.
+       *
+       * Idempotent and ADDITIVE: a returning player who has already met three
+       * people keeps the three they have; the cast is set once, never trimmed. */
+      if (Object.prototype.toString.call(suspectIds) === '[object Array]' &&
+          suspectIds.length && !state.suspectsActive.length) {
+        state.suspectsActive = suspectIds.slice();
+      }
+      /* If a caller could not supply the cast (the household module does not
+       * hold the case data), fall back to the saved roster rather than leaving
+       * the board locked. */
+      if (!state.suspectsActive.length && state.pendingCast &&
+          state.pendingCast.length) {
+        state.suspectsActive = state.pendingCast.slice();
+      }
+
+      if (!state.unlockedInterview) {
+        state.unlockedInterview = { suspectId: 'wife', round: 1 };
       }
       state.stage = 'suspects';
       state.updatedAt = Date.now();

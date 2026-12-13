@@ -251,14 +251,19 @@
 
 /* --------------------------------------------------------------- suspects -- */
 
+/* The head panel carries its own padding on all four sides. It used to have
+ * none horizontally, so the title ran to the panel's edge and looked clipped;
+ * and line-height 1.1 on a Fraunces descender clipped the "b" of "The board"
+ * against the top of the panel. */
 .dt-screen-head {
-  padding: 20px 0 14px;
+  padding: 18px 20px 16px;
   border-bottom: 1px solid rgba(38, 53, 47, 0.12);
   margin-bottom: 18px;
 }
 
 .dt-screen-title {
-  font: 700 clamp(22px, 6.4vw, 30px)/1.1 Fraunces, Georgia, serif;
+  font: 700 clamp(22px, 6.4vw, 30px)/1.28 Fraunces, Georgia, serif;
+  margin: 0;
   color: var(--navy, #26352f);
   margin: 0 0 6px;
 }
@@ -1829,46 +1834,10 @@ img.dt-cast-face {
   .dt-lab-progress,
   .dt-screen-head { max-width: 660px; margin-left: auto; margin-right: auto; }
 
-  /* The interview is a room. The person sits at the left and the conversation
-   * happens at the right, which is what a wide screen is FOR.
-   *
-   * The markup is four children in order - face, lede, transcript, offer - so
-   * the grid has to place all four explicitly. The first attempt placed only
-   * two and let the rest auto-flow, which put the lede in the right column of
-   * row one and left a viewport of empty paper under the portrait. */
-  .dt-room {
-    /* The phone layout caps the room at 720px. On a desk that cap is what kept
-     * a 1040px column rendering as a 688px one, with the grid inside it working
-     * perfectly and invisible. Overriding the width is part of the layout, not
-     * an afterthought. */
-    max-width: none;
-    margin: 0;
-    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 0px));
-    display: grid;
-    grid-template-columns: 380px 1fr;
-    grid-template-areas:
-      "face  lede"
-      "face  talk"
-      "face  ask";
-    grid-template-rows: auto 1fr auto;
-    gap: 0 32px;
-    align-items: start;
-  }
-  .dt-room-face { grid-area: face; position: sticky; top: 16px; }
-  .dt-room-lede { grid-area: lede; }
-  .dt-transcript { grid-area: talk; min-height: 34vh; }
-  .dt-offer { grid-area: ask; }
-
-  /* The portrait fills its column at this width instead of floating at 3:2 in
-   * the middle of it. */
-  .dt-room-face img,
-  .dt-room-portrait {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    display: block;
-  }
-  .dt-room-plate { position: absolute; left: 0; right: 0; bottom: 0; }
+  /* (The wide interview room is styled in the room block at the end of this
+   * file. The old named-area grid that lived here placed `face / lede /
+   * talk / ask` and silently overrode the new one, because a later rule
+   * cannot fix a grid whose areas do not exist any more.) */
 }
 
 /* ------------------------------------------------------- the moment of discovery --
@@ -2253,4 +2222,619 @@ img.dt-cast-face {
   text-align: center;
   font: 400 11.5px/1.5 ui-sans-serif, system-ui, sans-serif;
   color: rgba(242, 236, 223, .42);
+}
+
+/* ================================================= THE INVESTIGATION BOARD
+ *
+ * The laboratory has been standing in this room all along and never looked like
+ * it. A detective's room is not a stack of four-choice questions: it is a wall
+ * of faces, cards and string under a single lamp.
+ *
+ * LAYOUT CONTRACT - why this is positioned rather than flowed.
+ *
+ * String only means something between things at known coordinates. So the board
+ * is a fixed 4:3 stage with pins placed by percentage, and every thread lives in
+ * one SVG with viewBox="0 0 100 100" stretched over the whole thing. One
+ * consequence worth knowing: stroke-width is in those 100 units, so it is set
+ * deliberately thin and non-scaling, or every line becomes a rope on a wide
+ * screen. */
+.dt-board2 {
+  position: relative;
+  width: 100%;
+  /* A phone gets a taller, narrower wall so four cards still fit two across.
+   * 4:5 was too shallow and pushed the daughter's plate off the cork. */
+  aspect-ratio: 3 / 4;
+  margin: 18px auto 0;
+  border-radius: 4px;
+  background:
+    /* the lamp */
+    radial-gradient(58% 42% at 50% 6%, rgba(255, 192, 97, .20), transparent 64%),
+    /* cork */
+    repeating-linear-gradient(37deg, rgba(120, 78, 42, .10) 0 3px, transparent 3px 7px),
+    repeating-linear-gradient(-52deg, rgba(90, 58, 30, .09) 0 2px, transparent 2px 6px),
+    linear-gradient(180deg, #6b4a2f 0%, #573a24 100%);
+  box-shadow:
+    inset 0 0 0 10px #3a2717,
+    inset 0 0 0 12px rgba(232, 163, 61, .18),
+    inset 0 0 90px rgba(0, 0, 0, .6),
+    0 20px 50px rgba(0, 0, 0, .55);
+  overflow: hidden;
+}
+@media (min-width: 720px) { .dt-board2 { aspect-ratio: 16 / 10; } }
+
+/* The threads sit UNDER the pins and cards, and never eat a click. */
+.dt-threads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.dt-thread {
+  stroke: rgba(247, 240, 222, .82);
+  stroke-width: .38;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .85));
+}
+/* THE ARGUMENT IS THE ONLY RED THREAD ON THE WALL. It is drawn heavier and
+ * with a shadow broad enough to read as string rather than as a hairline: at
+ * 0.5 units on a stretched viewBox a red line over brown cork turns into a
+ * scratch. */
+.dt-thread--red {
+  stroke: #e8503f;
+  stroke-width: 1.1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .9));
+}
+.dt-thread--dashed { stroke-dasharray: 3.2 2.4; }
+
+/* --- a pinned person ------------------------------------------------------ */
+.dt-pin {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 86px;
+  font: inherit;
+  color: inherit;
+}
+.dt-pin--person { cursor: pointer; --tilt: -1.6deg; }
+.dt-pin--person:nth-of-type(even) { --tilt: 1.8deg; }
+.dt-pin-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #0d1420;
+  border: 3px solid #efe8da;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .55);
+}
+.dt-pin-face {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(.9) brightness(.92);
+}
+/* The pin itself: a red drawing-pin head. */
+.dt-pin-frame::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ff8f7a, #b3301f 62%, #6d1a12);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .6);
+}
+.dt-pin-name {
+  /* Desktop has room for a full name in two lines; the ellipsis rule that used
+   * to live here was written for the phone and quietly truncated every name on
+   * a 1280px wall to "Mrs. Blackw...". Wrapping is the default, and only the
+   * flow wall below opts into truncation. */
+  margin: 5px 0 1px;
+  max-width: 100%;
+  font: 600 10.5px/1.15 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .02em;
+  color: #f6f0e2;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .85);
+}
+.dt-pin-role {
+  max-width: 100%;
+  line-height: 1.25;
+  font: 500 8px/1.3 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: rgba(232, 163, 61, .9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .85);
+}
+.dt-pin-count {
+  position: absolute;
+  top: -6px;
+  /* INSIDE the frame's right edge, not outside it. The outer corner of the
+   * first pin sits at 9% of the cork and a badge hung off it fell through the
+   * board's overflow:hidden on a phone. */
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lamp, #e8a33d);
+  color: #23180a;
+  font: 700 10px/1 ui-sans-serif, system-ui, sans-serif;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .5);
+}
+
+/* --- the man already convicted -------------------------------------------- */
+.dt-pin--otto { width: 78px; --tilt: .8deg; z-index: 4; }
+.dt-pin-frame--otto { border-color: #d9d2c4; }
+.dt-pin-cross {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dt-cross-line {
+  stroke: #c1362b;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: .92;
+}
+.dt-pin-role--convicted {
+  color: #e2664f !important;
+  letter-spacing: .16em;
+}
+
+/* --- a finding, written up ------------------------------------------------ */
+.dt-card {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+  width: 15%;
+  min-width: 92px;
+  padding: 7px 8px 8px;
+  background: #f4eee0;
+  border-radius: 1px;
+  box-shadow: 0 7px 16px rgba(0, 0, 0, .45);
+  --tilt: .9deg;
+}
+.dt-card:nth-of-type(3n) { --tilt: -1.2deg; }
+.dt-card:nth-of-type(3n+1) { --tilt: .6deg; }
+/* A card with a disagreement on it is marked in red, and it is the only red
+ * thing on the board apart from the cross. */
+.dt-card.is-clash {
+  box-shadow: 0 7px 16px rgba(0, 0, 0, .45), inset 0 0 0 2px rgba(193, 54, 43, .55);
+}
+.dt-card-h {
+  margin: 0 0 3px;
+  font: 700 8px/1.2 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #4a3520;
+}
+.dt-card-v { margin: 0; }
+.dt-card-val {
+  font: 700 12px/1.15 Fraunces, Georgia, serif;
+  color: #1b1410;
+}
+.dt-card.is-clash .dt-card-val { color: #a82a20; }
+
+/* At 360 the cards are unreadable at 29% - they grow and the columns collapse
+ * to two, which is the honest trade: a board you cannot read is a poster. */
+@media (max-width: 560px) {
+  .dt-card { width: 30%; min-width: 0; padding: 5px 6px 6px; }
+  .dt-card-h { font-size: 6.5px; letter-spacing: .04em; }
+  .dt-card-val { font-size: 9.5px; }
+  .dt-pin { width: 56px; }
+  .dt-pin--otto { width: 52px; }
+  .dt-pin-name { font-size: 8px; }
+  .dt-pin-role { font-size: 6.5px; letter-spacing: .1em; }
+  .dt-pin-count { width: 16px; height: 16px; font-size: 8.5px; top: -4px; right: 1px; }
+}
+
+/* --- the readout under the board ------------------------------------------ */
+.dt-board2-legend { margin: 14px 0 0; }
+.dt-board2-stat {
+  margin: 0 0 8px;
+  font: 500 12.5px/1.4 ui-sans-serif, system-ui, sans-serif;
+  color: rgba(242, 236, 223, .8);
+}
+.dt-board2-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0;
+}
+.dt-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 9.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(242, 236, 223, .55);
+}
+.dt-key::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: rgba(238, 228, 205, .7);
+}
+.dt-key--red::before { background: #c1362b; height: 3px; }
+.dt-key--cross::before {
+  background: linear-gradient(45deg, transparent 42%, #c1362b 42%, #c1362b 58%, transparent 58%),
+              linear-gradient(-45deg, transparent 42%, #c1362b 42%, #c1362b 58%, transparent 58%);
+}
+/* Heading between the pinboard and the written-up findings. */
+.dt-board-sub {
+  margin: 26px 0 10px;
+  font: 400 15px/1 ui-serif, Georgia, serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(232, 163, 61, .75);
+}
+.dt-board2-more {
+  margin: 0 0 10px;
+  font: 500 11px/1.3 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .06em;
+  color: rgba(232, 163, 61, .85);
+}
+
+/* ============================================ THE WALL ON A PHONE (FLOW)
+ *
+ * Below 620px the board stops being a coordinate system and becomes a page.
+ * Percentages cannot hold five faces, Otto and four cards in 366px of cork
+ * without them landing on top of each other, so on a phone everything is in
+ * normal flow: a 3x2 grid of faces, then the findings in a single column. The
+ * string is measured from the laid-out rectangles by board.js.
+ *
+ * The one deliberate exception is the thread layer, which stays absolutely
+ * positioned over the whole cork - it has to, because a line between two boxes
+ * is not a box. */
+.dt-board2--flow {
+  aspect-ratio: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  padding: 16px 10px 18px;
+  align-items: flex-start;
+  justify-content: center;
+}
+.dt-board2--flow .dt-threads {
+  z-index: 1;
+}
+.dt-board2--flow .dt-pin {
+  position: static;
+  transform: rotate(var(--tilt, 0deg));
+  width: calc(33.333% - 8px);
+  max-width: 96px;
+  flex: 0 0 auto;
+  z-index: 3;
+}
+.dt-board2--flow .dt-pin--otto {
+  order: -1;
+  width: calc(50% - 6px);
+  max-width: 104px;
+}
+.dt-board2--flow .dt-pin-name,
+.dt-board2--flow .dt-pin-role {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+.dt-board2--flow .dt-pin-name { font-size: 9.5px; }
+.dt-board2--flow .dt-pin-role { font-size: 6.5px; line-height: 1.25; }
+
+/* The cards are a full-width column under the faces, so a finding can be as
+ * long as it needs to be and no card can ever cover a photograph. */
+.dt-board2--flow .dt-card {
+  position: static;
+  transform: rotate(var(--tilt, 0deg));
+  width: 100%;
+  min-width: 0;
+  margin: 2px 0 0;
+  flex: 0 0 100%;
+  z-index: 3;
+}
+.dt-board2--flow .dt-card-h { font-size: 8.5px; letter-spacing: .05em; }
+.dt-board2--flow .dt-card-val { font-size: 13px; }
+
+/* ==================================================== THE INTERVIEW ROOM
+ *
+ * A SHOT, NOT A FORM.
+ *
+ * The first rebuild of this screen put a 400px portrait in the top-left corner
+ * and three beige buttons in the middle of a 900px void. It was a form with a
+ * headshot on it, and nothing about it said "you are sitting opposite someone
+ * who does not want to be here".
+ *
+ * This is a stage instead: a FIXED-HEIGHT frame with the suspect in it, a dark
+ * table edge across the foreground, and the conversation in the column beside
+ * it. The fixed height is the important part - the first attempt let the room
+ * stretch to the page's min-height, which produced a 1000px panel holding a
+ * 600px photograph and 400px of nothing. A shot has a frame; the frame decides
+ * the size, and the script scrolls inside it.
+ *
+ * On a phone there is no room for two columns, so the frame sits on top and the
+ * script runs underneath it - the same film, projected smaller. */
+.dt-room {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #0a0e16;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .55);
+}
+
+/* --- the frame ------------------------------------------------------------ */
+.dt-room-face {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.35;
+  overflow: hidden;
+  background: #080c12;
+}
+.dt-room-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* A face is not a wallpaper. Sitting them slightly right of centre lets the
+   * lamp fall across one side of the frame. */
+  object-position: 52% 22%;
+  display: block;
+  filter: saturate(.95) contrast(1.05) brightness(.97);
+}
+.dt-room-face.is-fallback {
+  display: grid;
+  place-items: center;
+  font: 700 84px/1 Fraunces, Georgia, serif;
+  color: rgba(246, 241, 230, .18);
+}
+
+/* THE LAMP: a cone of warm light over the table and a vignette that pulls the
+ * corners down. Two gradients, no image. */
+.dt-room-lamp {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(44% 30% at 52% 0%, rgba(255, 196, 110, .30), transparent 70%),
+    radial-gradient(116% 84% at 52% 30%, transparent 46%, rgba(6, 9, 15, .66) 100%),
+    linear-gradient(180deg, rgba(6, 9, 15, .22) 0%, transparent 26%, transparent 66%, rgba(6, 9, 15, .78) 100%);
+}
+
+/* --- the table ------------------------------------------------------------ */
+/* Foreground, out of focus. It gives the shot a floor and puts the player on
+ * the near side of it, which is the whole grammar of an interrogation. */
+.dt-room-table {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 15%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(30, 20, 11, 0) 0%, rgba(32, 22, 13, .9) 40%, #191108 100%);
+  border-top: 1px solid rgba(232, 163, 61, .14);
+  box-shadow: 0 -16px 30px rgba(0, 0, 0, .4);
+}
+
+/* On a phone the frame is short, so the banner is anchored to its bottom edge
+ * and the script runs underneath with room for the fixed footer. Without this
+ * her name was simply not on the phone at all - the gradient started above the
+ * frame and everything in it was clipped away. */
+/* --- who is sitting there -------------------------------------------------- */
+/* INSIDE the frame's lower third, the way a film titles a character. The
+ * gradient behind it is deliberately soft - the first version used a hard
+ * opaque stop and it read as a black bar laid across the photograph. */
+.dt-room-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: 60px 22px 18px;
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 12, 19, .72) 58%, rgba(8, 12, 19, .92) 100%);
+}
+.dt-room-name {
+  margin: 0;
+  font: 600 clamp(27px, 6.4vw, 44px)/1.02 Fraunces, Georgia, serif;
+  letter-spacing: -.015em;
+  color: #f8f2e5;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, .85), 0 1px 2px rgba(0, 0, 0, .9);
+}
+.dt-room-role {
+  margin: 6px 0 0;
+  font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--lamp, #e8a33d);
+}
+.dt-room-lede {
+  margin: 8px 0 0;
+  font: 400 12.5px/1.45 ui-sans-serif, system-ui, sans-serif;
+  color: rgba(242, 236, 223, .58);
+  font-style: italic;
+}
+
+/* --- the script ----------------------------------------------------------- */
+.dt-room-script {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: 4px 0 0;
+  background: linear-gradient(180deg, #0a0e16 0%, #0b1019 100%);
+}
+.dt-transcript {
+  padding: 4px 20px 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.dt-turn {
+  padding: 15px 0 16px;
+  border-top: 1px solid rgba(232, 163, 61, .13);
+}
+.dt-turn:first-child { border-top: 0; padding-top: 8px; }
+
+/* What YOU said: small, warm, above the answer. */
+.dt-turn-q {
+  margin: 0 0 8px;
+  font: 600 10px/1.4 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(232, 163, 61, .9);
+}
+/* What THEY said: the biggest body text in the room, because it is the point. */
+.dt-turn-a {
+  margin: 0;
+  font: 400 clamp(16px, 2vw, 19px)/1.62 Fraunces, Georgia, serif;
+  color: #f1ebdd;
+  text-wrap: pretty;
+}
+.dt-turn.is-fresh .dt-turn-a { color: #fffbf2; }
+
+/* --- the questions, as dialogue ------------------------------------------- */
+.dt-offer { padding: 2px 20px 18px; }
+.dt-offer-label {
+  margin: 8px 0 10px;
+  font: 600 9.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(242, 236, 223, .4);
+}
+.dt-ask {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 13px 15px 13px 18px;
+  text-align: left;
+  cursor: pointer;
+  background: rgba(19, 28, 41, .85);
+  border: 1px solid rgba(232, 163, 61, .24);
+  border-left: 3px solid rgba(232, 163, 61, .7);
+  border-radius: 2px;
+  color: #f4eee1;
+  font: 400 clamp(14.5px, 1.85vw, 16.5px)/1.45 Fraunces, Georgia, serif;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.dt-ask:hover {
+  background: rgba(232, 163, 61, .14);
+  border-color: rgba(232, 163, 61, .62);
+  transform: translateX(3px);
+}
+.dt-ask:focus-visible { outline: 2px solid var(--lamp-hot, #ffc061); outline-offset: 2px; }
+.dt-ask-q { display: block; }
+.dt-offer-done {
+  margin: 10px 0;
+  font: 400 15px/1.5 Fraunces, Georgia, serif;
+  color: rgba(242, 236, 223, .64);
+  font-style: italic;
+}
+
+/* --- WIDE: one shot, two faces of the conversation ------------------------ */
+@media (min-width: 900px) {
+  .dt-room {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    /* THE FRAME DECIDES THE HEIGHT. A shot has a size; letting the page decide
+     * it produced a 1000px panel around a 600px photograph. */
+    height: clamp(470px, 64vh, 680px);
+  }
+  /* Explicit placement on BOTH axes. Auto-placement was putting the frame in
+   * column 1 and letting the column's aspect-ratio set the row height, which is
+   * how a 320px portrait ended up inside a 558px panel with 200px of black
+   * under the chin. `min-height:0` stops the grid treating the picture's
+   * intrinsic size as a floor. */
+  .dt-room-face {
+    grid-column: 1;
+    grid-row: 1;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .dt-room-portrait { object-position: 50% 18%; }
+  .dt-room-script {
+    height: 100%;
+    border-left: 1px solid rgba(232, 163, 61, .12);
+    overflow: hidden;
+  }
+  /* The transcript takes the leftover height and scrolls; the offer keeps its
+   * natural size at the bottom. That ordering matters - the questions must
+   * never be pushed out of the frame by a long record. */
+  .dt-transcript {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 18px 22px 0;
+  }
+  .dt-offer {
+    flex: 0 0 auto;
+    padding: 4px 22px 18px;
+    border-top: 1px solid rgba(232, 163, 61, .1);
+    background: rgba(8, 12, 19, .5);
+  }
+}
+
+/* ============================================ PHONE OVERRIDES, LAST
+ *
+ * These MUST come after the base .dt-room rules above. They were first written
+ * in the middle of the section, where the later base rule for .dt-room-banner
+ * (position: absolute) simply outranked them - so the phone kept an absolutely
+ * positioned banner hanging off the bottom of a 681px grid and her name was
+ * never visible. Cascade order is part of the design here, not a detail. */
+@media (max-width: 899px) {
+  .dt-room { position: relative; }
+  .dt-room-face { border-radius: 4px 4px 0 0; }
+  /* BELOW the frame, not overlapping it. Overlapping needs a negative margin
+   * and a stacking context, and the first attempt got the frame painted over the
+   * banner - her name was on the phone but invisible behind her own photograph.
+   * On a phone the name simply follows the picture, which is what a caption
+   * does anyway. */
+  .dt-room-banner {
+    position: relative;
+    margin-top: -46px;
+    padding: 46px 16px 14px;
+    z-index: 5;
+    background: linear-gradient(180deg, rgba(10, 14, 22, 0) 0%, rgba(10, 14, 22, .88) 34%, #0a0e16 100%);
+  }
+  .dt-room-name { font-size: 30px; }
+  .dt-room-lede { font-size: 11.5px; }
+  /* Clear the fixed footer, which otherwise sits on the last question. */
+  .dt-room-script { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .dt-transcript, .dt-offer { padding-left: 16px; padding-right: 16px; }
+
+  /* THE ROOM IS THE WIDTH OF THE PAGE ON A PHONE.
+   *
+   * The room carried a 720px cap inherited from an older layout plus the shell's
+   * own padding, so on a 390px screen the shot rendered 310px wide with the
+   * photograph inset from the grid. It should bleed to the gutters and no
+   * further. */
+  .dt-room {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .dt-room-face {
+    width: 100%;
+    border-radius: 0;
+  }
 }

@@ -43,27 +43,39 @@ async function board(browser, init) {
     });
     await p.locator('[data-dt=enter]').first().click();
     await p.waitForTimeout(1500);
-    /* What matters is not a class name but that the briefing PAGES ITSELF
-     * without a voice: lines appear, the sequence finishes, and Start becomes
-     * pressable. The engine's captioned fallback paces each line by its length
-     * (~14 chars/sec), so eight lines take a little under a minute - the test
-     * waits for the outcome rather than assuming a speed. */
+    /* WITHOUT SPEECH SYNTHESIS THE SCENE MUST STILL TELL THE STORY.
+     *
+     * The household is what plays on the tap now, and every line it speaks is
+     * ALSO set in type - that is the whole reason the account is a blockquote
+     * and not only a voice. So with speechSynthesis deleted the test asserts the
+     * thing a deaf player needs: the account is readable, the controls exist,
+     * and the player can walk all five people without a voice ever firing.
+     *
+     * This replaced an assertion about the eight-line briefing, which is no
+     * longer the entrance. */
     const st = await p.evaluate(() => ({
-      lines: document.querySelectorAll('.dt-briefing-lines li, .dt-briefing-lines > *').length,
-      caption: (document.querySelector('.dt-briefing-lines')?.innerText || '').slice(0, 80),
-      hasControls: !!document.querySelector('[data-dt=start]'),
+      faces: document.querySelectorAll('[data-meet]').length,
+      name: (document.querySelector('.dt-meet-name')?.textContent || ''),
+      said: (document.querySelector('.dt-meet-said')?.textContent || ''),
+      hasNext: !!document.querySelector('[data-meet-next]'),
+      hasAgain: !!document.querySelector('[data-meet-again]'),
     }));
-    ok('no speech: the briefing still shows its lines', st.lines >= 8, st.lines);
-    ok('no speech: the first line is readable on screen', st.caption.length > 20, st.caption);
-    ok('no speech: the player is not trapped (Skip is present)',
-       (await p.locator('[data-dt=skip]').count()) > 0 || st.hasControls, st.hasControls);
+    ok('no speech: the scene still shows the person', st.faces === 1, st.faces);
+    ok('no speech: the speaker is named in type', st.name.trim().length > 2, st.name);
+    ok('no speech: their account is readable as text', st.said.trim().length > 40, st.said.length);
+    ok('no speech: the player is not trapped (Next is present)',
+       st.hasNext && st.hasAgain, st);
 
-    // Does it advance on its own, and does it end?
-    const firstLine = st.caption;
-    await p.waitForTimeout(4000);
-    const moved = await p.evaluate(() =>
-      (document.querySelector('.dt-briefing-lines')?.innerText || '').slice(0, 120));
-    ok('no speech: the captions advance without a voice', moved !== firstLine, { firstLine, moved });
+    // And the five can be walked to the end without a voice.
+    let walkedNoVoice = 0;
+    while (walkedNoVoice < 5) {
+      const n = p.locator('[data-meet-next]');
+      if (!(await n.count())) break;
+      await n.first().click();
+      await p.waitForTimeout(240);
+      walkedNoVoice++;
+    }
+    ok('no speech: all five can be met without a voice', walkedNoVoice === 5, walkedNoVoice);
     ok('no speech: no page errors', errs.length === 0, errs);
     await p.close();
   }
@@ -100,9 +112,12 @@ async function board(browser, init) {
     // Walk to the suspects screen the legitimate way.
     await p.locator('[data-dt=enter]').first().click();
     await p.waitForTimeout(900);
-    if (await p.locator('[data-dt=skip]').count()) { await p.locator('[data-dt=skip]').first().click(); }
-    await p.waitForTimeout(500);
-    if (await p.locator('[data-dt=start]').count()) { await p.locator('[data-dt=start]').first().click(); }
+    for (let i = 0; i < 5; i++) {
+      const n = p.locator('[data-meet-next]');
+      if (!(await n.count())) break;
+      await n.first().click();
+      await p.waitForTimeout(260);
+    }
     await p.waitForTimeout(700);
     const before = await p.evaluate(() => ({
       screen: document.querySelector('.dt-screen-title')?.textContent || '',
