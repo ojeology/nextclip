@@ -369,25 +369,43 @@
   /* When clash cannot be embedded, the player leaves for its own page. On
    * return the verdict is read from what the game itself recorded, not from a
    * URL parameter - a URL parameter is a claim, and a claim is not evidence. */
-  function verifyReturnedPass(whoId, round) {
+  /* THE ONE RULE THAT DECIDES WHETHER A VERDICT ADMITS ANYONE.
+   *
+   * Every door into an interview goes through this, because the first version
+   * of the gate had the checks in two places and only one of them was written
+   * correctly: the "check my result" button enforced freshness, but arriving
+   * with ?gate= in the URL read the stored verdict and did not. A verdict from
+   * an hour earlier - or from yesterday, in a tab left open - opened the room.
+   *
+   * A pass is: a completed round, at or above the mark, less than ten minutes
+   * old, and not already spent on this exact interview. Anything else is not a
+   * pass, whatever the URL says.
+   */
+  var PASS_WINDOW_MS = 10 * 60 * 1000;
+
+  function verdictFor(whoId, round) {
     var last = readLastClash();
-    if (!last) {
-      toast('No completed round found. Play a full ten-question round first.');
-      return;
+    if (!last) return { ok: false, why: 'none' };
+    if (!last.passed) return { ok: false, why: 'failed', last: last };
+    if (Date.now() - last.at > PASS_WINDOW_MS) return { ok: false, why: 'stale', last: last };
+    if (last.consumed === whoId + ':' + round) return { ok: false, why: 'spent', last: last };
+    return { ok: true, last: last };
+  }
+
+  function explainVerdict(v) {
+    if (v.why === 'none') return 'No completed round found. Play a full ten-question round first.';
+    if (v.why === 'stale') return 'That round is more than ten minutes old. Pass a fresh one.';
+    if (v.why === 'failed') {
+      return 'That round was ' + v.last.correct + ' of ' + v.last.total + '. You need 8 of 10.';
     }
-    if (Date.now() - last.at > 10 * 60 * 1000) {
-      toast('That round is more than ten minutes old. Pass a fresh one.');
-      return;
-    }
-    if (!last.passed) {
-      toast('That round was ' + last.correct + ' of ' + last.total + '. You need 8 of 10.');
-      return;
-    }
-    if (last.consumed === whoId + ':' + round) {
-      toast('That pass has already been spent on this interview.');
-      return;
-    }
-    handOverPass(whoId, round, last);
+    if (v.why === 'spent') return 'That pass has already been spent on this interview.';
+    return '';
+  }
+
+  function verifyReturnedPass(whoId, round) {
+    var v = verdictFor(whoId, round);
+    if (!v.ok) { toast(explainVerdict(v)); return; }
+    handOverPass(whoId, round, v.last);
   }
 
   /* play-clash writes the verdict where the game can find it again. Ten
@@ -1549,10 +1567,10 @@
      */
     var token = gateTokenFromUrl();
     if (token) {
-      var last = readLastClash();
-      if (last && last.passed && last.consumed !== token.who + ':' + token.round) {
+      var v = verdictFor(token.who, token.round);
+      if (v.ok) {
         pendingGate = token;
-        showGateReturn(token);
+        showGateReturn(token, v.last);
         return true;
       }
     }
@@ -1575,13 +1593,13 @@
   /* The gate's own landing screen after a round. It shows what the round
    * actually scored and makes the player claim it - because a pass is spent
    * when used, and spending it should be a visible act. */
-  function showGateReturn(token) {
+  function showGateReturn(token, verdict) {
     var host = root();
     if (!host) return;
     clear(host);
     var m = member(token.who);
     if (!m) { showHub(); return; }
-    var last = readLastClash() || { correct: 0, total: 10 };
+    var last = verdict || { correct: 0, total: 10 };
 
     var wrap = el('div', 'iv-page iv-gate');
     wrap.appendChild(topBar('INTERROGATION ACCESS', backTo('hub')));
