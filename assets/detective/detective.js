@@ -117,6 +117,42 @@
     }
 
     wrap.appendChild(hero);
+
+    /* THE CAST, ON THE LANDING.
+     *
+     * Five names and five one-line hooks, straight from the case file. This is
+     * the page's argument: it is not a word game that happens to have a story,
+     * it is a case with five specific people in it. Without them the landing was
+     * a headline, a button and a paragraph - which is what it looked like, and
+     * what "images and all are still missing" meant.
+     *
+     * They are NOT buttons here. The suspects screen is where you choose who to
+     * question; the landing is where you find out there is anyone to choose.
+     * Tappable cards would let a player skip the briefing, which is the one
+     * thing the gate exists to prevent. */
+    if (CASE.suspects && CASE.suspects.length) {
+      var cast = node('div', 'dt-cast');
+      cast.appendChild(node('h2', 'dt-cast-h', 'The household'));
+      var grid = node('div', 'dt-cast-grid');
+      CASE.suspects.forEach(function (sus) {
+        var card = node('div', 'dt-cast-card');
+        card.setAttribute('data-cast', sus.id);
+        var face = node('span', 'dt-cast-face');
+        face.setAttribute('aria-hidden', 'true');
+        face.textContent = (sus.initial || sus.name || '?').charAt(0);
+        card.appendChild(face);
+        var who = node('span', 'dt-cast-who');
+        who.appendChild(node('span', 'dt-cast-name', sus.name));
+        who.appendChild(node('span', 'dt-cast-role', sus.role));
+        card.appendChild(who);
+        var hook = sus.hook || '';
+        if (hook) card.appendChild(node('p', 'dt-cast-hook', hook));
+        grid.appendChild(card);
+      });
+      cast.appendChild(grid);
+      wrap.appendChild(cast);
+    }
+
     return wrap;
   }
 
@@ -600,6 +636,14 @@
 
   function start(payload) {
     CASE = payload;
+    /* THE SHELL IS IN CHARGE NOW.
+     *
+     * Styles keyed on this flag do two things: hide the crawler-facing intro
+     * paragraph (which a real player does not need to read twice, having just
+     * been told the same thing by the hero) and drop the empty-shell height
+     * guard. Set before the first screen renders, so there is never a frame
+     * where a player sees the placeholder. */
+    try { document.documentElement.setAttribute('data-dt-booted', ''); } catch (e) {}
     State.load(CASE.id);
 
     /* Back button, forward button, and a hand-typed hash all re-enter here -

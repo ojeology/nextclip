@@ -23,7 +23,15 @@
    * mobile connection because there is nothing to download. */
   background:
     radial-gradient(120% 60% at 50% 0%, rgba(126, 82, 48, 0.06), transparent 70%);
-  min-height: 100dvh;
+  /* NOT 100dvh WHILE EMPTY.
+   *
+   * #dt-root ships as an empty shell for the boot-time fetch to fill. With a
+   * viewport-height minimum, the second between the hero painting and the fetch
+   * resolving was a ~900px blank the colour of the page - which read as a
+   * broken layout rather than as loading. Once a screen is in it, the usual
+   * viewport minimum is right again, because a short screen should still fill
+   * the window. */
+  min-height: 0;
 }
 
 /* ------------------------------------------------------------------ hero -- */
@@ -435,16 +443,38 @@
   transform: translateX(-50%) translateY(140%);
   z-index: 80;
   max-width: calc(100vw - 32px);
-  padding: 11px 18px;
   border-radius: 2px;
-  background: var(--navy, #26352f);
-  color: var(--paper, #f4efe5);
+  /* NOT PAINTED UNTIL IT HAS SOMETHING TO SAY.
+   *
+   * This used to carry its padding, background and typography at all times and
+   * hide itself with a transform. That is honest on most browsers - an offscreen
+   * box - but the box still occupied the paint tree with its own background, so
+   * an empty toast rendered as a small dark pill at the bottom of the page, and
+   * on a screen capture it looked like a rendering fault. It also meant the
+   * element was "visible" to anything measuring layout, including the
+   * no-sideways-scroll checks.
+   *
+   * opacity:0 with visibility:hidden is the pair that actually removes it: the
+   * aria-live region still exists and still announces (display:none would kill
+   * that), but nothing is painted. */
+  padding: 0;
+  background: transparent;
+  color: transparent;
   font: 500 13px/1.4 Inter, system-ui, sans-serif;
-  transition: transform 0.24s ease;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.24s ease, opacity 0.2s ease;
   pointer-events: none;
 }
 
-.dt-toast.is-up { transform: translateX(-50%) translateY(0); }
+.dt-toast.is-up {
+  transform: translateX(-50%) translateY(0);
+  padding: 11px 18px;
+  background: var(--navy, #26352f);
+  color: var(--paper, #f4efe5);
+  opacity: 1;
+  visibility: visible;
+}
 
 .dt-hide { display: none !important; }
 
@@ -886,4 +916,94 @@
   padding: 20px 16px 40px;
   font: 400 15px/1.6 Inter, system-ui, sans-serif;
   color: var(--muted, #4a544e);
+}
+/* THE PLACEHOLDER IS FOR CRAWLERS, NOT FOR PEOPLE.
+ *
+ * This paragraph block exists so a search engine and a no-script visitor can
+ * read what the game is. Once the shell has taken over it is a 426px slab of
+ * prose sitting under the hero, saying what the hero already said. The shell
+ * marks <html data-dt-booted> on its first paint, and this removes the block
+ * from that moment - so a real player never sees it twice, and a crawler (which
+ * runs no script) still gets all of it. */
+html[data-dt-booted] .dt-noscript-intro { display: none; }
+/* A shell with a screen in it fills the viewport again. */
+html[data-dt-booted] .dt-shell { min-height: 60dvh; }
+
+/* ------------------------------------------------------------------ cast -- */
+/* The five people, on the landing.
+ *
+ * A portrait is not an option here: there are no photographs, and inventing
+ * faces for a case where the reader is meant to judge these people would be
+ * doing the player's thinking for them. The initial in a brass ring is the
+ * house style the suspect cards already use, so the landing and the suspect
+ * list read as the same world rather than two designs.
+ *
+ * Single column at 360px, two at 560px. Nothing here is wider than the text
+ * beside it, so it cannot produce a sideways scroll. */
+.dt-cast {
+  margin: 8px 0 0;
+  padding: 26px 0 0;
+  border-top: 1px solid var(--rule, rgba(29, 37, 49, .14));
+}
+.dt-cast-h {
+  margin: 0 0 16px;
+  font: 600 12px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass, #8f6a1e);
+}
+.dt-cast-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 560px) {
+  .dt-cast-grid { grid-template-columns: 1fr 1fr; }
+}
+.dt-cast-card {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  grid-template-areas: "face who" "hook hook";
+  gap: 4px 12px;
+  align-items: center;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid var(--rule, rgba(29, 37, 49, .12));
+  border-radius: 10px;
+  min-width: 0;
+}
+.dt-cast-face {
+  grid-area: face;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(143, 106, 30, .38);
+  background: rgba(143, 106, 30, .08);
+  font: 600 17px/1 Georgia, "Times New Roman", serif;
+  color: var(--brass, #8f6a1e);
+}
+.dt-cast-who {
+  grid-area: who;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dt-cast-name {
+  font: 600 15.5px/1.25 Georgia, "Times New Roman", serif;
+  color: var(--ink, #1d2531);
+}
+.dt-cast-role {
+  font: 500 11px/1.4 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted, #4a544e);
+}
+.dt-cast-hook {
+  grid-area: hook;
+  margin: 6px 0 0;
+  font: 400 13.5px/1.5 Georgia, "Times New Roman", serif;
+  color: var(--muted, #4a544e);
+  overflow-wrap: break-word;
 }

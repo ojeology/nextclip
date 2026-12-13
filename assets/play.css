@@ -1178,10 +1178,19 @@
   font: 600 13px/1.3 var(--sans, system-ui);
   padding: 12px 18px;
   border-radius: 999px;
+  /* AN EMPTY TOAST MUST COST NOTHING.
+   *
+   * opacity:0 alone still paints the pill's padding and its drop shadow, so an
+   * empty toast rendered as a small dark smudge near the bottom of every play
+   * page - most visible on the quieter screens where there is no game art
+   * around to draw the eye. visibility:hidden removes it from paint entirely
+   * while leaving the element in place for the transition; the shadow moves
+   * behind visibility as well so the two cannot disagree. */
   box-shadow: 0 12px 30px rgba(0,0,0,.22);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity .2s ease, transform .2s ease;
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
   /* BELOW the result overlay (z 90), not above it. A toast that floats over a
      completion card hides the Next level button and the last words in the list -
      which is exactly what it did before this changed. Its job is to answer
@@ -1193,6 +1202,7 @@
 
 .pl-toast.show {
   opacity: 1;
+  visibility: visible;
   transform: translateX(-50%) translateY(0);
 }
 

@@ -46,3 +46,10 @@ PLAY_BASE="http://127.0.0.1:$PORT" node tests/phase6-gate.js
 # The funnel is a promise about what gets measured. It is invisible in a build
 # and looks identical to "nobody played" when it breaks, so it is checked here.
 PLAY_BASE="http://127.0.0.1:$PORT" node tests/detective-funnel.js
+# WHAT THE EYE CATCHES AND ASSERTIONS DO NOT.
+# The landing shipped with the right h1, the right gate, working ads and no
+# console errors - and looked broken: a 426px crawler paragraph under the hero,
+# a 900px void where the fetch had not landed yet, a dark toast pill painted on
+# an empty live region, and a 250px dead ad band. Every check here is one of
+# those four, at the four widths the brief names.
+PLAY_BASE="http://127.0.0.1:$PORT" node tests/detective-visual.js

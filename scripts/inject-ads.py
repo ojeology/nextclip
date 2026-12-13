@@ -259,7 +259,20 @@ def game_band(display: dict) -> str:
         'text-transform:uppercase;color:#8a8578;margin:0 0 8px;text-align:center}'
         '.adband-game .adband-slot-game{margin:0 auto;max-width:100%;border:0;display:block;'
         'overflow:hidden}'
+        # AN UNFILLED BAND MUST NOT RESERVE SPACE - the loader's mark, not just :empty.
+        #
+        # The :empty rule above was written for the native and display bands,
+        # where the slot stays a real :empty until a creative paints. This band
+        # is different: the loader appends the 300x250 iframe BEFORE invoke.js
+        # runs, so the slot stops being :empty immediately and that rule can
+        # never match. The result was a labelled 250px void on every game page -
+        # exactly what the :empty rule existed to prevent.
+        #
+        # The loader marks such a slot data-ad-empty="1" and clears the mark if a
+        # creative arrives late. Both selectors are needed: :empty for the units
+        # the loader never touched, data-ad-empty for the ones it did.
         '.adband-game:has(.adband-slot-game:empty){display:none}'
+        '.adband-game:has(.adband-slot[data-ad-empty]){display:none}'
         '</style>'
         '<div class="adband-in">'
         '<span class="adband-label">' + LABEL + '</span>'
