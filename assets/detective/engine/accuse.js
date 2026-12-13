@@ -88,8 +88,32 @@
       var b = el('button', 'dt-suspect');
       b.type = 'button';
       b.setAttribute('data-accuse', sus.id);
-      b.appendChild(el('span', 'dt-suspect-initial', (sus.initial || sus.name || '?').charAt(0)));
-      var body = el('span');
+      /* THE SAME FACE AS EVERY OTHER SCREEN.
+       *
+       * The accusation listed five grey letter tiles - W, B, S, S, D - while the
+       * board the player had just come from showed five engraved portraits.
+       * Naming a killer off a monogram after twenty minutes of looking at a
+       * person is a needless break, and it is the last screen: the one place the
+       * faces should be most present.
+       *
+       * Falls back to the initial if a portrait is missing, so a case with no
+       * art still renders. */
+      var face = el('span', 'dt-suspect-initial');
+      if (sus.portrait) {
+        var im = el('img', 'dt-suspect-initial');
+        im.src = sus.portrait;
+        im.alt = '';
+        im.setAttribute('aria-hidden', 'true');
+        im.addEventListener('error', function () {
+          im.remove();
+          face.textContent = (sus.initial || sus.name || '?').charAt(0);
+        });
+        b.appendChild(im);
+      } else {
+        face.textContent = (sus.initial || sus.name || '?').charAt(0);
+        b.appendChild(face);
+      }
+      var body = el('div', 'dt-suspect-body');
       body.appendChild(el('span', 'dt-suspect-name', sus.name));
       body.appendChild(el('span', 'dt-suspect-role', sus.role));
       b.appendChild(body);

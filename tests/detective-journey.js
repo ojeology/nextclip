@@ -269,6 +269,22 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
     await page.waitForTimeout(500);
   }
 
+  /* EVERY STEP OF THE CASE MUST BE ON THE BOARD.
+   *
+   * Three dead ends shipped in this game and all three were the same fault: a
+   * screen that existed, worked, and had no door. The laboratory was reachable
+   * only from inside the notebook; the comparison had no way out; the accusation
+   * had no way in at all. Each was built and tested by talking to it directly.
+   *
+   * This asserts the shape of the board rather than the state of any one step:
+   * if a future screen is added and not offered, or an existing one is dropped
+   * while being rebuilt, this fails. */
+  const steps = await page.evaluate(() =>
+    [...document.querySelectorAll('.dt-step')].map(s => s.getAttribute('data-step')));
+  ['evidence', 'lab', 'compare', 'accuse', 'notebook'].forEach(name => {
+    ok('board: offers the ' + name + ' step', steps.includes(name), steps.join(','));
+  });
+
   const labBtn = page.locator('[data-step=lab]');
   ok('lab: is offered on the case board', await labBtn.count() === 1);
   ok('lab: is open once statements exist', await labBtn.isEnabled());
