@@ -1522,3 +1522,117 @@ img.dt-cast-face {
   }
   .dt-ev-grid .dt-ev { margin: 0; }
 }
+
+/* ------------------------------------------------------------ a lab finding --
+ *
+ * The laboratory used to offer a crossword clue under a quotation. Now the
+ * question is about the quotation: this account fixes something, and four
+ * readings are offered, three of which a careless reader would actually pick.
+ *
+ * The testimony leads because the question is a question ABOUT it. The reading
+ * guide sits under the quote rather than above it, so the eye goes sentence ->
+ * what to look for -> the readings. */
+.dt-find {
+  margin: 0;
+}
+.dt-find-said {
+  margin: 0 0 16px;
+  padding: 16px 16px 14px 18px;
+  background: rgba(38, 53, 47, .045);
+  border-left: 3px solid rgba(126, 82, 48, .5);
+  border-radius: 0 2px 2px 0;
+}
+.dt-find-text {
+  margin: 0 0 8px;
+  font: 400 17px/1.55 Georgia, 'Times New Roman', serif;
+  color: var(--ink, #1d2531);
+}
+.dt-find-who {
+  margin: 0;
+  font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+}
+.dt-find-ask {
+  margin: 0 0 10px;
+  font: 400 14px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+}
+.dt-find-subject {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 9px 11px;
+  border: 1px solid rgba(38, 53, 47, .14);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+}
+.dt-find-subject-l {
+  font: 600 9.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted, #4a544e);
+}
+.dt-find-subject-v {
+  font: 600 14px/1.3 Fraunces, Georgia, serif;
+  color: var(--ink, #1d2531);
+}
+
+.dt-find-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dt-find-opt {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 15px;
+  border: 1px solid rgba(38, 53, 47, .2);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  cursor: pointer;
+  transition: border-color .12s ease, background .12s ease;
+}
+.dt-find-opt:hover:not(:disabled) { border-color: rgba(126, 82, 48, .55); }
+.dt-find-opt:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+.dt-find-opt-v {
+  font: 600 15px/1.3 Fraunces, Georgia, serif;
+  color: var(--ink, #1d2531);
+}
+.dt-find-opt-t {
+  flex: 0 0 auto;
+  font: 600 9px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted, #4a544e);
+}
+.dt-find-opt.is-right {
+  border-color: rgba(38, 74, 54, .55);
+  background: rgba(38, 74, 54, .07);
+}
+.dt-find-opt.is-right .dt-find-opt-t { color: #2c4a36; }
+.dt-find-opt.is-miss {
+  border-style: dashed;
+  opacity: .55;
+  text-decoration: line-through;
+  text-decoration-color: rgba(38, 53, 47, .35);
+}
+.dt-find-fb {
+  margin: 12px 0 0;
+  min-height: 1px;
+  font: 400 13px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+}
+.dt-find-fb.is-right { color: #2c4a36; }
+.dt-find-fb.is-miss { color: var(--muted, #4a544e); }
+.dt-find-next {
+  margin-top: 14px;
+  width: 100%;
+}

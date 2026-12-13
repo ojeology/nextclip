@@ -276,9 +276,30 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
     await labBtn.first().click();
     await page.waitForTimeout(800);
     ok('lab: opens', await page.locator('.dt-lab-progress').count() === 1);
-    const quote = await page.locator('.dt-lab-quote').innerText().catch(() => '');
-    ok('lab: the word comes from a collected statement', quote.length > 10, quote.slice(0, 40));
-    ok('lab: shows a clue', await page.locator('.dt-lab-clues li').count() >= 1);
+
+    /* THE LABORATORY IS A READING QUESTION NOW, NOT A CROSSWORD CLUE.
+     *
+     * It used to show a quotation and then ask for a synonym of a word that was
+     * usually not in the quotation at all - true of only 17 of its 75 challenges.
+     * The finding now asks what the account ESTABLISHES, so the assertion is
+     * that the testimony is on screen and that a question is asked about it. */
+    const said = await page.locator('.dt-find-text').innerText().catch(() => '');
+    ok('lab: shows the testimony being read', said.length > 20, said.slice(0, 40));
+    ok('lab: names the witness', await page.locator('.dt-find-who').count() === 1);
+    ok('lab: says what is being read out of it',
+      await page.locator('.dt-find-subject-v').count() === 1);
+    ok('lab: offers four readings', await page.locator('.dt-find-opt').count() === 4);
+    ok('lab: does not mark the right answer before it is chosen',
+      await page.locator('.dt-find-opt.is-right').count() === 0);
+
+    /* Answering it correctly must move the progress counter - the finding is
+     * recorded, not merely acknowledged. */
+    await page.locator('.dt-find-opt[data-right="1"]').first().click();
+    await page.waitForTimeout(250);
+    ok('lab: a right reading is confirmed',
+      await page.locator('.dt-find-fb.is-right').count() === 1);
+    ok('lab: the right reading is revealed afterwards',
+      await page.locator('.dt-find-opt.is-right').count() === 1);
   }
 
   /* ------------------------------------------------------------- statements */
