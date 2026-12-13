@@ -6,14 +6,15 @@
       "id": "case-001",
       "number": 1,
       "title": "The Blackwood Study",
-      "kind": "murder",
+      "kind": "attempted murder",
       "difficulty": "Introductory",
       "requires": null,
-      "logline": "A businessman is found dead in a locked study with a glass of port beside him. The butler poured it. Five people had a key.",
+      "logline": "Six years ago Otto Blackwood was convicted of poisoning his brother in a locked study. He has always said he was at home that evening. The widow who took the estate is the one asking you to look again.",
       "intro": [
-        "Arthur Blackwood, 58, was found in his study at eleven last night. The door was locked from the inside, the window was shut, and a glass of port stood half-finished on the desk.",
-        "The post-mortem puts his death at roughly nine o'clock. The butler, David Adeyemi, poured the port and carried it up at a quarter to nine. There were no marks on Arthur and nothing was taken.",
-        "There is no sign of a break-in. Five people had a key to the house that evening, and one of them is lying to you. Whatever killed Arthur was in the house before it was in the glass."
+        "Marcus Blackwood was found in the study of the family house at twenty past eight on the fourteenth of November, six years ago. He was alive when the doctor reached him at nine, and he has been in a coma ever since.",
+        "His brother Otto was convicted of the poisoning. Otto has never changed his story: that he remained in the house until eight o'clock and left after. Mrs Eleanor Blackwood, his wife, told the court she watched him go at a quarter past seven.",
+        "The man who opened the gate for him at twenty past seven has worked in that house for thirty years and is still there. The woman who carried the dinner tray, who has since become a teacher and a friend of this family, has spent six years wondering why she set two glasses for a man she says was alone.",
+        "Otto is out on appeal. Nobody has looked at that evening properly since the trial. Detective, this is the second look."
       ],
       "puzzles": [
         "d104",
@@ -26,107 +27,108 @@
         {
           "id": "eleanor",
           "name": "Mrs Eleanor Blackwood",
-          "role": "His wife of thirty years",
-          "profile": "Calm, precise, and dressed for a funeral before there was one to attend. Says she was upstairs with a migraine from eight until she heard the shouting.",
-          "motive": "The marriage had been cold for years, and Arthur had rewritten his will in the spring.",
-          "alibi": "Alone upstairs. Nobody can confirm it.",
+          "role": "Marcus's widow, and Otto's sister-in-law",
+          "profile": "Composed, dressed in mourning she has worn for six years. Gave evidence at the trial that placed Otto outside the house at a quarter past seven, and has never varied that account.",
+          "motive": "Her husband's estate passed to her. She has been paying for his care ever since, which she points out whenever anyone suggests she wanted him gone.",
+          "alibi": "Upstairs with a migraine from eight. Before that, alone in the drawing room. Nobody can confirm either.",
           "portrait": "suspect-eleanor.jpg",
-          "statement": "I was upstairs from eight o'clock with a migraine. I heard Thomas shouting at half past seven - the whole house did - and I did not come down. I was still in my room when the doctor arrived, and I was in my room when they found him."
+          "statement": "I was in the drawing room until eight and then upstairs with a migraine. I saw Otto leave at a quarter past seven. I heard Thomas shouting at half past, the whole house did, and I did not come down. When the shouting changed I came down and my husband was on the floor and Otto was not in that room."
         },
         {
           "id": "james",
           "name": "Dr James Okoro",
           "role": "The family doctor",
-          "profile": "Attended Arthur for his heart. Was called to the house that evening, he says, for a routine check.",
-          "motive": "Arthur had threatened to report him over a forged fitness certificate three weeks earlier.",
-          "alibi": "In the room with Arthur until half past eight.",
+          "profile": "Six years the family doctor, called at a quarter to nine and in the house by nine, to find Marcus alive. Certified the cause of death, and has been telling anyone who will listen that he should not have.",
+          "motive": "None, beyond a career he would rather not have ended on a certificate he did not fully earn.",
+          "alibi": "At his own surgery until he was called. His receptionist records the call.",
           "portrait": "suspect-okoro.jpg",
-          "statement": "I was called at eight thirty and I came at once. Arthur was alive when I examined him - irritable, flushed, entirely himself. I found nothing wrong with him and I left. I signed a fitness certificate three weeks ago; I did not examine him for it, and I should not have signed it."
+          "statement": "I was called at a quarter to nine, I arrived at nine, and Marcus was alive. On the timings used at the trial he should not have been. I certified what I saw and I did not examine what I did not see, and that is the sentence that has followed me for six years."
         },
         {
           "id": "thomas",
           "name": "Mr Thomas Bell",
-          "role": "Business partner",
-          "profile": "Loud, flushed, and still angry when the police arrived. Had come to argue about money Arthur pulled out of their company.",
-          "motive": "He was four days from losing everything.",
-          "alibi": "Left at twenty past eight, before the port was poured. The gate log agrees.",
+          "role": "Business partner, and the loudest man in the house",
+          "profile": "Was in the house that evening to confront one of the Blackwood brothers about the accounts, and made sure the whole household heard him do it.",
+          "motive": "Money. The partnership accounts do not reconcile, and he says one of the brothers was moving it.",
+          "alibi": "Left at twenty past eight, in front of the cook and the driver, and made certain of his witnesses.",
           "portrait": "suspect-bell.jpg",
-          "statement": "Yes, I called him a thief, and I meant it. He was cutting me out of a company I built with him. But I said it to his face, in front of the cook and the driver, and then I walked out of that gate at twenty past eight. I was in the street when he died."
+          "statement": "I came about the accounts and I said what I thought at half past seven in front of the cook and the driver. I left at twenty past eight and I made sure the whole house could swear to it, because I did not fancy being the man still here at a quarter to nine."
         },
         {
           "id": "david",
           "name": "Mr David Adeyemi",
-          "role": "The butler",
-          "profile": "Nine years in the house. Poured the port himself and carried it up on the tray. Nine years of being precisely where he was expected.",
-          "motive": "None found. Arthur had raised his wages in January.",
-          "alibi": "Below stairs, by his own account. The cook saw the tray go up at a quarter to nine.",
+          "role": "The butler, thirty years in the house",
+          "profile": "Still employed by the family. Gave evidence at the trial that he opened the gate for Otto at twenty past seven, and that the gate log shows nothing between then and the doctor's arrival.",
+          "motive": "None that anyone has ever established, which is the reason he was never charged and the reason he is still in that house.",
+          "alibi": "Alone in the pantry from eight until the shouting. Unobserved, and says so without being asked.",
           "portrait": "suspect-david.jpg",
-          "statement": "I took his port up at a quarter to nine, as I do every night. One glass on the tray, sir. He was at his desk and he was well. I came back at eleven with the cocoa and he was gone. I have served this house for nine years."
+          "statement": "I opened the main gate for Mr Blackwood at twenty past seven. He drove himself and did not speak to me. The gate log records one opening at twenty past seven and one at a quarter to nine when the doctor was called. Between eight and the shouting I was in the pantry, alone."
         },
         {
           "id": "sarah",
           "name": "Miss Sarah Vane",
-          "role": "A teacher, and a family friend",
-          "profile": "In the house most of the evening, helping with correspondence. Keeps a chemistry set for her school lessons and is proud of it.",
-          "motive": "Arthur had twice refused to fund her school's science department.",
-          "alibi": "Says she went home at half past eight. No record either way.",
+          "role": "Carried the dinner tray that night. Now a teacher",
+          "profile": "Nineteen when it happened. Left the household and trained as a teacher. Spent six years troubled by a detail the trial never asked her to explain.",
+          "motive": "None. She was a servant then and had no access to anything the family valued.",
+          "alibi": "She was working, in a house full of people, and can account for every minute of it.",
           "portrait": "suspect-sarah.jpg",
-          "statement": "I teach chemistry at the grammar school, so of course my name came up. My classroom stock is logged and sealed, and the porter will show you the register. I left at half past eight. I asked Arthur for money for the school twice that evening, and I am not ashamed of it."
+          "statement": "I served dinner to Mr Blackwood at a quarter to eight. I set two glasses because I was told to set two, and I never asked who the second was for. I put the tray down and said good evening and I did not look at the man at the desk, because I was carrying the second glass and the door. I could not swear which brother I served."
         }
       ],
       "evidence": {
         "d104": {
           "label": "The body",
-          "detail": "No wound, no bruise, no sign of a struggle. A strong heart that stopped between eight and nine, and stopped cleanly. Dr Okoro signed the death certificate at eleven and had signed Arthur fit for a company board meeting three weeks ago - a certificate Arthur's own partner says he was never examined for.",
-          "weight": "This was not violence. It was something given to him, slowly enough that he never fought it. And the doctor who called him healthy is the same doctor who called him dead."
+          "detail": "Marcus did not die in that study. He was alive at nine, when Dr Okoro reached him, and has been unconscious since. Whatever was given to him was meant to look like a death in a locked room, and the doctor who confirmed him alive is the doctor whose certificate sent his brother to prison.",
+          "weight": "strong"
         },
         "d056": {
           "label": "The method",
-          "detail": "The pathologist's word for it is 'insidious' - no taste, no smell, an hour of feeling perfectly well, and then nothing. The obvious name in the house is the teacher with a chemistry set; her classroom stock is logged, her bottles were sealed and full when the porter checked them, and nothing is missing from the register.",
-          "weight": "Whatever killed him could sit in a glass on a desk for an hour and look like port. It also did not come out of Miss Vane's cupboard."
+          "detail": "Whatever was in the glass took an hour to work and left a living man at the end of it. It did not come out of Miss Vane's cupboard, and it did not arrive by the front gate at the time the gate log records. Marcus was working in that study from half past seven; Sarah Vane carried his dinner up at a quarter to eight.",
+          "weight": "strong"
         },
         "d039": {
           "label": "The tray",
-          "detail": "Two glasses went up on the tray at a quarter to nine. One came back down empty. The second was found in the sideboard cabinet at eleven, washed, dried badly, and still damp to the touch. David's account of the evening mentions one glass. Mrs Blackwood says she was upstairs with a migraine from eight until the shouting; nobody saw her come down. Mr Bell had walked out of the gate at twenty past eight.",
-          "weight": "He reported a tray with one glass on it. There were two. And of the two people with a reason to be in that study tonight, only one of them was carrying crockery."
+          "detail": "Two glasses went up to the study and one came down. Sarah Vane set the second because she was told to set it, by someone whose name nobody asked her for in six years. Mr Adeyemi was in the pantry before seven and was still in the pantry when the tray was laid.",
+          "weight": "strong"
         },
         "d012": {
           "label": "The codicil",
-          "detail": "Three weeks ago Arthur instructed his solicitor to draft a codicil. It cut the household staff out of his estate - including a bequest of the Gatehouse, which David had been told was his - and it left everything to his wife. Three weeks ago is also when Arthur stopped drinking anything he had not poured himself, and began checking the locks after David had done them.",
-          "weight": "The wife gains by the codicil and the butler loses the only thing he had. Only one of them carries a tray."
+          "detail": "Marcus's will left the house and everything in it to his wife. Six weeks before that evening he had it rewritten to put the house in trust for his brother's children. Mrs Eleanor Blackwood had a reason, and she is the only witness who has kept watching Otto through six years of appeals. Mr Thomas Bell had a reason too, and it was money, and he was shouting it at half past seven in front of the cook.",
+          "weight": "circumstantial"
         },
         "d041": {
-          "label": "The argument",
-          "detail": "Thomas was vehement, and loudly so - the whole house heard him call Arthur a thief at half past seven. The cook heard it, the driver heard it, and the gate log shows him walking out at twenty past eight. He wanted everyone to hear the temper; he did not want anyone to see him go. Dr Okoro was called at eight thirty, found nothing wrong, and left a man who was still alive.",
-          "weight": "Bell is outside the gate before the port is poured, and the doctor who examined him at half eight found a living man. Neither of them is in that study at a quarter to nine."
+          "label": "The gate log",
+          "detail": "Two openings that evening: twenty past seven, when Otto Blackwood left and Mr Adeyemi signed him out; a quarter to nine, when Dr Okoro was called. Nobody came in or out between. Whoever staged that study was already inside the house, and the only man whose signature appears twice on that log is the butler.",
+          "weight": "strong"
         }
       },
       "solution": {
         "culprit": "david",
         "headline": "The butler, Mr David Adeyemi.",
         "reasoning": [
-          "The body and the method put the killing in the glass: no wound, no struggle, and a poison the pathologist calls insidious - tasteless, odourless, an hour of feeling perfectly well, then nothing. It was in the port, and the port was poured at a quarter to nine.",
-          "Four people can be taken out of that hour, and the evidence does it rather than the verdict. The argument card itself does most of it: Thomas Bell shouted in front of the cook and the driver and walked out of the gate at twenty past eight; Dr Okoro examined the living man at half past eight and left. Miss Vane's chemistry stock is sealed, logged and complete. Mrs Blackwood is a different case: her alibi is unconfirmed and she gains most from the codicil, so she is cleared not by where she was but by what the killer had to carry. None of the four is there at a quarter to nine with a tray in their hands.",
-          "The tray is the case. Two glasses went up; one came back empty; the second was found in the cabinet at eleven, washed, badly dried and still damp. David's own account says the tray carried one glass. He reported one and there were two - and he is the only person in that house who washes crockery at eleven at night.",
-          "The codicil supplies the why. Three weeks ago Arthur cut the staff out of his estate, including the Gatehouse that David had been promised, and in the same week he stopped trusting the house - pouring his own drinks, checking the locks after David. The wife gains by that codicil too, but a wife who never left her room cannot reach a wine glass in a study.",
-          "It also supplies the how. A man who has stopped taking a drink he did not pour is hard to poison - unless the person pouring it is the one man he still lets carry a tray. David did not need to break the trust. He needed it to be a quarter to nine, and for the second glass to go unmentioned."
+          "The method is the first thing that does not fit. No wound, no struggle, and a substance that took an hour to work and still left a living man at nine. A poison like that is not a weapon you hand to a stranger at a gate. It is something you put in a glass and carry upstairs, and the only person in that house whose work was carrying glasses upstairs is Mr Adeyemi.",
+          "The tray explains the second glass. Sarah Vane set two because she was told to set two, and she carried them up to a man she could not positively identify. Two glasses went into a study where one man was working, and one glass came down. Somebody intended a meeting to have happened in that room at a quarter to eight, and then removed the evidence of it.",
+          "The gate log closes the gate on everyone else. Two openings: Otto Blackwood at twenty past seven, the doctor at a quarter to nine. Nobody walked in between, so whoever set that study and then carried the second glass out was already living in the house - and the log records who opened the gate, not who went through it, and it is the butler who signs it.",
+          "The body at nine is what makes that possible rather than fatal. Dr Okoro found Marcus alive an hour after he should not have been, and his certificate is the reason nobody looked again. That certificate is not a murder. It is a hole in the evidence, and the butler has been standing in it for six years.",
+          "The codicil is the part of the case that points hardest at the wrong door, and it has to be said plainly. Mrs Eleanor Blackwood had a reason: the will was changed six weeks before, and the money went to her. But a reason is not a method, and she was not the person carrying crockery. Mr Thomas Bell had a reason too and made a public scene of it, and he was through that gate by twenty past eight. Neither of them had the one thing the butler had, which was the work of putting a glass in a man's hand.",
+          "Otto's account also survives. He said he remained until eight and departed after. The court heard that as a lie because his wife placed him outside at a quarter past seven, and both things can be true at once: he can have stayed in the house until eight, and still be recorded at the gate at twenty past seven, because the person who opens the gate for a man is not necessarily the person who watches him walk through it."
         ],
         "whyNot": {
-          "james": "He signed a certificate he never examined him for, and that is a career-ending lie he will have to answer for. But the doctor was called at half past eight and examined a living man, then left. Malpractice is a motive to hide; it is not a quarter to nine in a study.",
+          "james": "He signed a certificate he never examined Marcus for, and that is a career-ending failure he will have to answer for. But the doctor was called at a quarter to nine, examined a living man, and left. Malpractice is a motive to hide something; it is not two glasses in a study at a quarter to eight.",
           "eleanor": "The codicil gives her the estate, which is the best motive in the file, and the codicil is also the reason her account is never confirmed - she was alone upstairs all evening and no one saw her come down. So she is not cleared by an alibi; she has not got one. She is cleared by what the killer had to do. Two glasses went up on that tray and only one came down, and the tray was carried by the one person in the house who carries trays. A woman alone in her room cannot put a second glass into that study. Motive without means is an ugly reason, not a murder.",
           "thomas": "He was gone at twenty past eight, made sure the whole house could swear to his temper, and was in the street a full twenty-five minutes before the drink was poured. Losing his money made him a bad man that evening, not a murderer.",
-          "sarah": "The chemistry set is the most obvious object in the case, and it is a dead end: the stock is logged, the bottles were sealed, and the register is clean. A teacher with access to a lab and no missing compounds is a red herring with a receipt."
+          "sarah": "She carried the tray, and she is the one person in that house whose movements are beyond dispute: she was working, in a full house, and every minute of it is accounted for. A woman carrying two glasses up a staircase in front of the whole household is not a woman poisoning one of them. She set two because she was told to set two, and nobody asked her who told her."
         }
       },
-      "closing": "Arthur Blackwood never told anyone what frightened him. He stopped trusting his own house, and the one man he still let carry his drink was the one who had most to lose by the codicil.",
+      "closing": "Otto Blackwood never told anyone which private meeting he left for that night, and the man he was meeting never came forward. He has been doing his own six years without a lawyer, which is exactly what the person who wrote that gate log was counting on.",
       "scene": {
         "image": "blackwood-study.jpg",
         "voice": "vo-case.mp3",
         "statement": [
-          "Arthur Blackwood, a wealthy businessman, has been found dead in his private study.",
-          "Five people had access to him. Each has given an account of their movements - and something about those accounts does not fit together.",
-          "Your task is to investigate the evidence, examine the suspects, and discover who is responsible.",
-          "Detective, your investigation begins now."
+          "Marcus Blackwood was found in his study at twenty past eight, six years ago. He was alive when the doctor reached him at nine. He has never woken up.",
+          "His brother Otto was convicted of poisoning him. Otto has always said he was at home until eight and left after. His wife has always said she watched him go at a quarter past seven.",
+          "Five people were in that house that evening. Every one of them has given an account, and the accounts do not contradict each other in the way the court thought they did.",
+          "Detective, the second look begins now."
         ]
       }
     },

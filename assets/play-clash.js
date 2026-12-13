@@ -95,6 +95,20 @@
    */
   var dailyParam = params.get('daily') === '1';
   var levelParam = parseInt(params.get('level'), 10);
+
+  /* THE INTERROGATION GATE.
+   *
+   * The investigation layer needs a round of Clash before it will let the
+   * player into an interview. Rather than reimplement ten questions inside
+   * another file, the gate sends the player HERE with ?gate=<who>:<round>, and
+   * the real game runs. The verdict is written where the gate can read it, and
+   * the player is offered the way back.
+   *
+   * Nothing about Clash's own behaviour changes: with no gate parameter this
+   * branch is inert, and the round plays and is scored exactly as before.
+   */
+  var gateParam = params.get('gate');
+  if (gateParam && !/^[a-z0-9_-]{1,20}:\d{1,2}$/i.test(gateParam)) gateParam = null;
   if (!dailyParam && !(levelParam > 0) && LEVELS.length) {
     // Continue where the player left off, rather than always at level 1.
     var _ids = LEVELS.map(function (l) { return l.id; });
@@ -741,6 +755,42 @@
     var result;
     var mark = passMark(total);
     var passed = correct >= mark;
+
+    /* THE RESULT, ANNOUNCED ONCE.
+     *
+     * Clash is also the interrogation gate in the investigation layer, and a
+     * gate has to know whether the round was passed without re-reading the
+     * player's score, re-counting the questions, or guessing from the DOM.
+     * One event, carrying exactly what the round decided, fired after the
+     * verdict is final and before anything is written to storage - so a
+     * listener can never observe half a round.
+     *
+     * Firing this does not change Clash's own behaviour by a single frame:
+     * save(), XP and achievements all happen below and do not read it.
+     */
+    /* WHAT THE GATE READS ON RETURN.
+     *
+     * Written by the game, read by the investigation layer, and spent on use.
+     * It is a record of a round that actually happened - not a URL flag - which
+     * is why the gate can trust it.
+     */
+    if (gateParam) {
+      try {
+        window.localStorage.setItem('bryme.clash.last', JSON.stringify({
+          correct: correct, total: total, passed: passed,
+          at: Date.now(), consumed: null,
+        }));
+      } catch (e) {}
+    }
+
+    if (window.BRYME && window.BRYME.fire) {
+      window.BRYME.fire('clash:round', {
+        correct: correct, total: total, mark: mark, passed: passed,
+        mode: LEVEL_MODE ? 'campaign' : 'daily',
+        levelId: LEVEL_MODE ? level.id : null,
+      });
+    }
+
     if (LEVEL_MODE) {
       // Level XP pays by performance, on a first clear. completeLevel applies
       // the replay rule, so a level cannot be farmed.
@@ -973,6 +1023,28 @@
         location.href = '/play/vocabulary-clash/#levels';
       });
       ctl.appendChild(all);
+    }
+
+    /* THE WAY BACK.
+     *
+     * A round that was played for an interrogation must not leave the player on
+     * a results card with no door. This takes them straight back to the person
+     * they were trying to question, carrying the verdict with them.
+     *
+     * A PASS still requires the player to press "check my result" on the other
+     * side - the token records that a round happened, it does not by itself
+     * open a room.
+     */
+    if (gateParam) {
+      var backToCase = document.createElement('button');
+      backToCase.type = 'button';
+      backToCase.className = 'pl-btn primary';
+      backToCase.textContent = passed ? 'Return to the interview' : 'Return to try again';
+      backToCase.addEventListener('click', function () {
+        cancelAdvance();
+        location.href = '/play/word-detective/?gate=' + encodeURIComponent(gateParam);
+      });
+      ctl.appendChild(backToCase);
     }
 
     var share = document.createElement('button');

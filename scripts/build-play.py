@@ -418,6 +418,16 @@ def word_detective() -> str:
     """
     # ---- the agency shell --------------------------------------------------
     agency = """
+<!-- THE INVESTIGATION LAYER.
+     The case engine below is the puzzle game: five word locks, five pieces of
+     evidence, a verdict. This is the layer above it - earning access to people,
+     collecting what they say, and weighing accounts against each other.
+     It owns its own root so the two engines never share an id. If
+     investigations.json is absent, this stays empty and the puzzle case engine
+     runs exactly as it did before. -->
+<div class="iv-app" id="iv-root" aria-label="Detection notebook"></div>
+<div class="iv-toastbar" id="iv-toast" role="status" aria-live="polite"></div>
+
 <div class="cd-app" id="cd-app" tabindex="-1" aria-label="BRYME Word Detective agency"></div>
 
 <!-- The template a case stage clones for each puzzle.
@@ -482,8 +492,14 @@ def word_detective() -> str:
         # never appear - which is the kind of silent absence a test cannot
         # distinguish from "no promotion was eligible".
         scripts=["/assets/bryme-promo.js",
-                 "/assets/play-case.js", "/assets/play-case-boot.js"],
-        styles=["/assets/play-case.css"],
+                 "/assets/play-case.js", "/assets/play-case-boot.js",
+                 # The investigation layer runs last: it reads
+                 # window.BRYME_PLAY_DETAILS, which play-definitions.js fills in
+                 # asynchronously, and it must not mount before the deferred
+                 # payload has landed.
+                 "/assets/play-investigation.js",
+                 "/assets/play-investigation-boot.js"],
+        styles=["/assets/play-case.css", "/assets/play-investigation.css"],
         body_class="cd-body",
         schema=schema,
     )
@@ -688,7 +704,8 @@ def emit_data() -> None:
                     ("clash-daily.json", "clashDaily"),  # -> detail file
                     ("clash-bank.json", "clashBank"),
                     ("clash-levels.json", "clashLevels"),
-                    ("cases.json", "cases")):
+                    ("cases.json", "cases"),
+                    ("investigations.json", "investigations")):
         payload[key] = json.loads((cdir / fn).read_text())
 
     # Ship only the definitions a player can actually reach. definitions.json
@@ -807,6 +824,9 @@ def emit_data() -> None:
         # The case campaigns. Only the agency page needs them, so they travel
         # with the other deferred data rather than in every visitor's payload.
         "cases": payload.get("cases", {"cases": []}),
+        # The investigation layer's own data. Deferred with the cases, for the
+        # same reason: only the agency page needs it.
+        "investigations": payload.get("investigations", {"cases": []}),
     }
     detail.write_text(
         "/* BRYME Play detail data. Generated - do not edit.\n"
@@ -857,7 +877,10 @@ def stage_assets() -> None:
              "play-case.js", "play-case.css", "play-case-boot.js",
              # BRYME house promotions - the first-party card, shared by the
              # case engine and the landing page. Not an ad component.
-             "bryme-promo.js"]
+             "bryme-promo.js",
+             # The investigation layer: interviews, statements, contradictions.
+             "play-investigation.js", "play-investigation.css",
+             "play-investigation-boot.js"]
     dest = PUB / "assets"
     dest.mkdir(parents=True, exist_ok=True)
     for n in names:
@@ -876,10 +899,28 @@ def stage_assets() -> None:
     # image because the layout reserves space for it.
     case_names = [
         "blackwood-study.jpg",
-        "suspect-eleanor.jpg", "suspect-okoro.jpg", "suspect-bell.jpg",
-        "suspect-david.jpg", "suspect-sarah.jpg",
+        # Portraits for the cases. These are DERIVED from the case files below
+        # rather than listed by hand: the investigation layer and the case
+        # engine both point at portraits by name, and a hand-written list is a
+        # second source of truth that drifts the moment a case gains a suspect.
+        # The drift is invisible in development - the file is in assets/ - and
+        # shows up in production as a broken image with reserved space, which
+        # is exactly the failure the explicit list was meant to prevent.
         "vo-welcome.mp3", "vo-case.mp3", "vo-solved.mp3",
     ]
+    for _doc_name in ("cases.json", "investigations.json"):
+        _f = ROOT / "content" / "play" / _doc_name
+        if not _f.exists():
+            continue
+        try:
+            _doc = json.loads(_f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for _case in (_doc.get("cases") or []):
+            for _s in (_case.get("suspects") or []) + (_case.get("cast") or []):
+                _p = _s.get("portrait")
+                if _p and _p not in case_names:
+                    case_names.append(_p)
     case_src = ROOT / "assets" / "case"
     case_dest = dest / "case"
     case_dest.mkdir(parents=True, exist_ok=True)

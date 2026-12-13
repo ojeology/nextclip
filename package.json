@@ -1,7 +1,7 @@
 {
   "name": "bryme-root",
   "version": "2.1.0",
-  "description": "BRYME Writers \u2014 deterministic build and release-quality gates.",
+  "description": "BRYME Writers — deterministic build and release-quality gates.",
   "private": true,
   "scripts": {
     "start": "node server/server.js",
@@ -23,7 +23,7 @@
     "check:brand": "python3 scripts/audit-brand-consistency.py",
     "check:adsense": "python3 scripts/audit-adsense-readiness.py",
     "check:ai": "python3 scripts/check-ai-discovery.py",
-    "check:play": "python3 scripts/check-play.py && python3 scripts/check-cases.py",
+    "check:play": "python3 scripts/check-play.py && python3 scripts/check-cases.py && python3 scripts/check-investigation.py",
     "test:play": "bash scripts/play-tests/run.sh"
   },
   "engines": {

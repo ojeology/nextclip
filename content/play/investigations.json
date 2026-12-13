@@ -1,0 +1,732 @@
+{
+  "_readme": [
+    "BRYME Word Detective — the investigation layer.",
+    "",
+    "WHY THIS IS A SEPARATE FILE FROM cases.json.",
+    "cases.json is the puzzle case: five word locks, five pieces of evidence, a verdict.",
+    "That engine works and is play-tested. What this file adds is the part cases.json was",
+    "never designed for - people you must earn the right to question, statements you collect,",
+    "statements that disagree with each other, and a final accusation you have to support",
+    "with evidence rather than a lucky click.",
+    "",
+    "Keeping them apart means the existing engine keeps running untouched for cases 002 and",
+    "003, and this one can be extended for later cases without touching a working game.",
+    "",
+    "A case here is data. The engine reads it; it does not know Otto from anyone else.",
+    "",
+    "SHAPE",
+    "  precinct   - locations the investigation moves between",
+    "  cast       - everyone questionable, with per-round question sets",
+    "  timeline   - the case's accepted facts, used by the contradiction rules",
+    "  contradictions - each one is a PAIR of statement ids plus what it means",
+    "  checkpoints - where the lab (timed Word Detective) sits in the flow",
+    "  accusation - the evidence questions asked before a name is accepted",
+    "",
+    "CONTRADICTIONS ARE NOT GUESSES. Every entry names two statement ids that exist.",
+    "tools/check-investigation.py fails the build if one does not, if an answer is not",
+    "among its options, or if a checkpoint asks for more statements than the case holds."
+  ],
+  "version": 1,
+  "cases": [
+    {
+      "id": "case-001",
+      "number": 1,
+      "title": "The Otto Blackwood Investigation",
+      "kind": "attempted-murder",
+      "difficulty": "Standard",
+      "requires": null,
+      "logline": "Convicted of a killing he swears he did not commit, Otto Blackwood has four hours and one detective. You are the detective.",
+      "intro": [
+        "Otto Blackwood is serving life for the attempted murder of his brother Marcus. He says he was home until eight and then went to a private meeting. The court did not believe him.",
+        "Two things were never accounted for. Marcus was found at a quarter to nine in the study of the house Otto says he was not at. And a serving tray carried two glasses into that room. Only one came back down.",
+        "The appeal lands on your desk with one instruction: establish what happened on the fourteenth of November, from the people who were in that house. Nobody has talked to them since the trial.",
+        "Start with Otto. He is your client, not your suspect - for now."
+      ],
+      "precinct": {
+        "hub": {
+          "name": "Blackwood House",
+          "sub": "Home of the Blackwood family. Marcus was found in the study.",
+          "background": "blackwood-study.jpg"
+        },
+        "lab": {
+          "name": "Detective Laboratory",
+          "sub": "Where the language of the evidence gets taken apart.",
+          "background": "blackwood-study.jpg"
+        }
+      },
+      "timeline": [
+        {
+          "time": "19:00",
+          "fact": "Otto says he was at home from seven in the evening."
+        },
+        {
+          "time": "19:15",
+          "fact": "A witness puts Otto leaving the house."
+        },
+        {
+          "time": "19:20",
+          "fact": "The gate was opened for Otto."
+        },
+        {
+          "time": "19:45",
+          "fact": "Dinner was served to Otto, according to a witness."
+        },
+        {
+          "time": "19:50",
+          "fact": "A witness returned and says Otto's chair was empty."
+        },
+        {
+          "time": "20:00",
+          "fact": "Otto says he was still at home at eight."
+        },
+        {
+          "time": "20:45",
+          "fact": "Marcus was found in the study."
+        }
+      ],
+      "cast": [
+        {
+          "id": "otto",
+          "name": "Otto Blackwood",
+          "role": "The convicted man",
+          "relation": "Brother of the victim",
+          "portrait": "suspect-otto.jpg",
+          "profile": "Twelve years older than when the trial began, and still angry in a way that reads as honest. He answers quickly, which is either innocence or practice.",
+          "desc": "Six years into a sentence for poisoning a brother he says he left alive. Answers fast, which is either innocence or practice.",
+          "rounds": [
+            {
+              "round": 1,
+              "label": "First interview",
+              "gate": "Mr Blackwood is available for questioning. Pass Vocabulary Clash to gain access to this interview.",
+              "questions": [
+                {
+                  "q": "Where were you on the evening of the fourteenth of November?",
+                  "a": "I was at home, here, from seven until eight. I did not leave that house until after eight.",
+                  "statement": {
+                    "id": "otto-s1",
+                    "time": "19:00-20:00",
+                    "claim": "Otto was at home between 7:00 and 8:00 PM.",
+                    "kind": "alibi"
+                  }
+                },
+                {
+                  "q": "And after eight?",
+                  "a": "I left for a private meeting. I did not tell anyone where. That was the mistake I made, and it cost me everything.",
+                  "statement": {
+                    "id": "otto-s2",
+                    "time": "20:00+",
+                    "claim": "Otto left the house after eight for a meeting he will not name.",
+                    "kind": "account"
+                  }
+                },
+                {
+                  "q": "Did anybody see you between eight and a quarter to nine?",
+                  "a": "No. That is the whole problem. The one evening I go somewhere alone is the evening my brother needs me accounted for.",
+                  "statement": {
+                    "id": "otto-s3",
+                    "time": "20:00-20:45",
+                    "claim": "Otto has no alibi of his own for the half hour before Marcus was found.",
+                    "kind": "gap"
+                  }
+                },
+                {
+                  "q": "You kept saying you remained at home. Why that word?",
+                  "a": "Because I did remain. I stayed in that house until eight o'clock and then I departed. I have said the same sentence for six years and nobody has heard it.",
+                  "statement": {
+                    "id": "otto-s4",
+                    "time": "19:00-20:00",
+                    "claim": "Otto insists he remained until 8:00 and departed after.",
+                    "kind": "account"
+                  }
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "label": "Second interview",
+              "gate": "Mr Blackwood has more to say. Pass Vocabulary Clash again to reopen the interview.",
+              "questions": [
+                {
+                  "q": "Mrs Blackwood says you left at a quarter past seven. The gate was opened for you at twenty past. What do you say to that?",
+                  "a": "Eleanor has never once in thirty years known what time anything happened. Ask her sister. But if David opened the gate for me, then David knew I was leaving, and I did not tell David I was leaving.",
+                  "statement": {
+                    "id": "otto-s5",
+                    "time": "19:15-19:20",
+                    "claim": "Otto denies the 7:15 departure but accepts the gate was opened in his name.",
+                    "kind": "clarify"
+                  }
+                },
+                {
+                  "q": "You say you were at home. Sarah says she served you dinner at a quarter to eight.",
+                  "a": "Sarah is telling the truth about the tray. She is not telling it about the man. I was not in that chair at a quarter to eight, and she did not look up.",
+                  "statement": {
+                    "id": "otto-s6",
+                    "time": "19:45",
+                    "claim": "Otto accepts dinner was served but denies he was present to receive it.",
+                    "kind": "dispute"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "eleanor",
+          "name": "Mrs Eleanor Blackwood",
+          "role": "Marcus's widow",
+          "relation": "Wife of Otto, of thirty years",
+          "portrait": "suspect-eleanor.jpg",
+          "profile": "Calm, precise, and dressed for a funeral before there was one to attend. Every answer arrives already put in order.",
+          "desc": "She told the court she watched Otto leave at a quarter past seven, and has never varied it in six years. She is also the woman who took the estate when Marcus's will was read.",
+          "rounds": [
+            {
+              "round": 1,
+              "label": "First interview",
+              "gate": "Mrs Blackwood is available for questioning. Pass Vocabulary Clash to gain access to this interview.",
+              "questions": [
+                {
+                  "q": "When did you last see your husband that evening?",
+                  "a": "I saw him leave the house at approximately a quarter past seven. He departed without a word, which was not unusual that year.",
+                  "statement": {
+                    "id": "eleanor-s1",
+                    "time": "19:15",
+                    "claim": "Eleanor saw Otto leave the house at approximately 7:15 PM.",
+                    "kind": "sighting"
+                  }
+                },
+                {
+                  "q": "Where were you yourself between seven and nine?",
+                  "a": "Upstairs, with a migraine, from eight o'clock. Before that I was in the drawing room, alone. Nobody can confirm either, and I am aware of how that sounds.",
+                  "statement": {
+                    "id": "eleanor-s2",
+                    "time": "19:00-21:00",
+                    "claim": "Eleanor was alone all evening and cannot be corroborated.",
+                    "kind": "alibi"
+                  }
+                },
+                {
+                  "q": "Did Marcus visit that night?",
+                  "a": "Marcus was in the study from about half past seven. He and Otto had not spoken in a year. I did not see him arrive, only that the light was on.",
+                  "statement": {
+                    "id": "eleanor-s3",
+                    "time": "19:30",
+                    "claim": "Marcus was in the study from about 7:30 PM.",
+                    "kind": "sighting"
+                  }
+                },
+                {
+                  "q": "Did anything about the evening strike you as wrong?",
+                  "a": "Only the tray. Two glasses went up at a quarter to nine and I heard one come down. I assumed I had miscounted. I have assumed it for six years.",
+                  "statement": {
+                    "id": "eleanor-s4",
+                    "time": "20:45",
+                    "claim": "Two glasses went up to the study and one came down.",
+                    "kind": "observation"
+                  }
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "label": "Second interview",
+              "gate": "Mrs Blackwood will see you again. Pass Vocabulary Clash to reopen the interview.",
+              "questions": [
+                {
+                  "q": "You say half past seven for Marcus. The study key register says the room was opened at a quarter to eight.",
+                  "a": "Then the register is right and my memory is an approximation. I did not look at a clock. I am telling you a light was on, not a minute.",
+                  "statement": {
+                    "id": "eleanor-s5",
+                    "time": "19:45",
+                    "claim": "Eleanor concedes her time was approximate, not witnessed on a clock.",
+                    "kind": "clarify"
+                  }
+                },
+                {
+                  "q": "Who else knew the tray was going up?",
+                  "a": "Whoever carried it. Sarah carried it. She will tell you she handed it to Otto, and she will be describing a man in a chair she did not look at.",
+                  "statement": {
+                    "id": "eleanor-s6",
+                    "time": "19:45",
+                    "claim": "Eleanor says Sarah carried the tray and did not look at the man she served.",
+                    "kind": "accusation-of-omission"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "david",
+          "name": "Mr David Adeyemi",
+          "role": "The butler",
+          "relation": "Has run the house for nineteen years",
+          "portrait": "suspect-david.jpg",
+          "profile": "Immaculate, unhurried, and never once surprised by a question. He answers exactly what is asked and not a syllable more.",
+          "desc": "He holds the household log, the gate, and everyone's movements in his head.",
+          "rounds": [
+            {
+              "round": 1,
+              "label": "First interview",
+              "gate": "Mr Adeyemi is available for questioning. Pass Vocabulary Clash to gain access to this interview.",
+              "questions": [
+                {
+                  "q": "Did you open the gate for Mr Blackwood?",
+                  "a": "I opened the main gate for Mr Blackwood at approximately twenty past seven. He did not speak to me. He drove himself.",
+                  "statement": {
+                    "id": "david-s1",
+                    "time": "19:20",
+                    "claim": "David opened the gate for Otto at approximately 7:20 PM.",
+                    "kind": "corroboration"
+                  }
+                },
+                {
+                  "q": "Did you see him come back?",
+                  "a": "I did not. The gate log records one opening at twenty past seven and one at a quarter to nine, when the doctor was called.",
+                  "statement": {
+                    "id": "david-s2",
+                    "time": "19:20-20:45",
+                    "claim": "The gate was opened twice: 7:20 PM and 8:45 PM.",
+                    "kind": "record"
+                  }
+                },
+                {
+                  "q": "Who had access to the study?",
+                  "a": "Myself, Mrs Blackwood, and Mr Marcus. The register requires a signature for the key and it has three names on it that week.",
+                  "statement": {
+                    "id": "david-s3",
+                    "time": "19:00-21:00",
+                    "claim": "Three people could enter the study: David, Eleanor and Marcus.",
+                    "kind": "record"
+                  }
+                },
+                {
+                  "q": "What did you do between eight and nine?",
+                  "a": "I laid the dinner service, then I was in the pantry until the shouting. Nobody was with me. The pantry has no clock and neither, apparently, do I.",
+                  "statement": {
+                    "id": "david-s4",
+                    "time": "20:00-20:45",
+                    "claim": "David was alone in the pantry and unobserved from 8:00 PM.",
+                    "kind": "alibi"
+                  }
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "label": "Second interview",
+              "gate": "Mr Adeyemi has agreed to a second interview. Pass Vocabulary Clash to reopen it.",
+              "questions": [
+                {
+                  "q": "The trial heard the tray carried one glass. You say nothing about a tray at all.",
+                  "a": "I did not carry the tray. That is why I say nothing about it. I am not in the habit of describing other people's work.",
+                  "statement": {
+                    "id": "david-s5",
+                    "time": "19:45",
+                    "claim": "David denies carrying the tray and declines to describe it.",
+                    "kind": "denial"
+                  }
+                },
+                {
+                  "q": "Two glasses went up. One came down. Who washed the second?",
+                  "a": "I wash everything at eleven. If a glass came down unwashed it would be in my sink, and my sink was empty. That is all I can tell you.",
+                  "statement": {
+                    "id": "david-s6",
+                    "time": "23:00",
+                    "claim": "David washed everything at 11:00 PM and his sink was empty.",
+                    "kind": "record"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sarah",
+          "name": "Miss Sarah Vane",
+          "role": "Household employee",
+          "relation": "Serves at table; trains in the kitchen",
+          "portrait": "suspect-sarah.jpg",
+          "profile": "Young, anxious to be helpful, and terrified of saying the wrong thing. She corrects herself mid-sentence and then apologises for it.",
+          "desc": "Nineteen, in her second year at the house, and the person who carried the tray.",
+          "rounds": [
+            {
+              "round": 1,
+              "label": "First interview",
+              "gate": "Miss Vane is available for questioning. Pass Vocabulary Clash to gain access to this interview.",
+              "questions": [
+                {
+                  "q": "Tell me about the dinner tray.",
+                  "a": "I served dinner to Mr Blackwood at a quarter to eight. I put the tray down on the desk and he said thank you, and I left. I did not look at him properly, I was carrying the second glass.",
+                  "statement": {
+                    "id": "sarah-s1",
+                    "time": "19:45",
+                    "claim": "Sarah served dinner to Otto at 7:45 PM and carried two glasses.",
+                    "kind": "sighting"
+                  }
+                },
+                {
+                  "q": "You carried two glasses to a man alone?",
+                  "a": "That is what I have wondered about for six years. I was told to set two. I did not ask who the second was for and nobody has ever asked me.",
+                  "statement": {
+                    "id": "sarah-s2",
+                    "time": "19:45",
+                    "claim": "Sarah was instructed to set two glasses and never asked why.",
+                    "kind": "record"
+                  }
+                },
+                {
+                  "q": "Did you see Mr Blackwood's face?",
+                  "a": "I saw a man at a desk. I could not swear to which man, if I am honest, and the court did not like that answer.",
+                  "statement": {
+                    "id": "sarah-s3",
+                    "time": "19:45",
+                    "claim": "Sarah cannot positively identify the man she served.",
+                    "kind": "uncertainty"
+                  }
+                },
+                {
+                  "q": "Who told you to set two glasses?",
+                  "a": "I do not remember. I think it was in the pantry, before. I have been asked this and I have genuinely lost it.",
+                  "statement": {
+                    "id": "sarah-s4",
+                    "time": "19:30",
+                    "claim": "Sarah cannot recall who instructed her to set two glasses.",
+                    "kind": "gap"
+                  }
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "label": "Second interview",
+              "gate": "Miss Vane has asked to speak to you again. Pass Vocabulary Clash to reopen the interview.",
+              "questions": [
+                {
+                  "q": "You said the instruction came in the pantry. Who else was in the pantry before seven?",
+                  "a": "Mr Adeyemi was in the pantry. He was in the pantry a great deal that week. I remember because he told me to set the second glass, and I remember the way he said it now that you ask.",
+                  "statement": {
+                    "id": "sarah-s5",
+                    "time": "19:30",
+                    "claim": "Sarah now recalls David instructing the second glass.",
+                    "kind": "reveal"
+                  }
+                },
+                {
+                  "q": "Why did that take six years?",
+                  "a": "Because nobody ever asked me who, they asked me what. I was nineteen and I was frightened and I answered the question in front of me.",
+                  "statement": {
+                    "id": "sarah-s6",
+                    "time": "19:30",
+                    "claim": "The identity of the instructor was never asked for at trial.",
+                    "kind": "explanation"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "james",
+          "name": "Dr James Okoro",
+          "role": "The family doctor",
+          "relation": "Attended Marcus",
+          "portrait": "suspect-okoro.jpg",
+          "profile": "Courteous and tired. Answers medical questions generously and every other kind of question not at all.",
+          "desc": "Called at a quarter to nine. Signed a certificate that has been doubted ever since.",
+          "rounds": [
+            {
+              "round": 1,
+              "label": "First interview",
+              "gate": "Dr Okoro is available for questioning. Pass Vocabulary Clash to gain access to this interview.",
+              "questions": [
+                {
+                  "q": "When were you called?",
+                  "a": "At a quarter to nine. I arrived at nine and Marcus was alive, though not by much, and not for long.",
+                  "statement": {
+                    "id": "james-s1",
+                    "time": "20:45",
+                    "claim": "Dr Okoro arrived at 9:00 PM and Marcus was alive.",
+                    "kind": "sighting"
+                  }
+                },
+                {
+                  "q": "Is that consistent with the poison in the trial evidence?",
+                  "a": "No, and I have said so. On those timings the man should have been dead before I was called. Either the timings are wrong or the substance is, and I have stopped being able to tell you which.",
+                  "statement": {
+                    "id": "james-s2",
+                    "time": "20:45",
+                    "claim": "Okoro says the poison timing is inconsistent with when he was called.",
+                    "kind": "expert"
+                  }
+                },
+                {
+                  "q": "You signed a certificate. Was that wise?",
+                  "a": "It was wrong and I have never hidden it. I certified what I saw. I did not examine what I did not see. That is a career-ending sentence and I have had six years to learn it.",
+                  "statement": {
+                    "id": "james-s3",
+                    "time": "21:00",
+                    "claim": "Okoro admits certifying without a full examination.",
+                    "kind": "admission"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "thomas",
+          "name": "Mr Thomas Bell",
+          "role": "Business partner",
+          "relation": "Partner of Otto and Marcus",
+          "portrait": "suspect-bell.jpg",
+          "profile": "Loud, aggrieved, and convinced he is the only honest man in the file. Every answer comes with an insult attached.",
+          "desc": "Was in the house that evening to argue about money, and does not pretend otherwise.",
+          "rounds": [
+            {
+              "round": 1,
+              "label": "First interview",
+              "gate": "Mr Bell is available for questioning. Pass Vocabulary Clash to gain access to this interview.",
+              "questions": [
+                {
+                  "q": "Why were you in the house that night?",
+                  "a": "Money. The accounts do not agree and one of those brothers was moving it. I said so at the top of my voice at half past seven, in front of the cook and the driver, and then I left.",
+                  "statement": {
+                    "id": "thomas-s1",
+                    "time": "19:30",
+                    "claim": "Bell was in the house arguing about money at 7:30 PM.",
+                    "kind": "sighting"
+                  }
+                },
+                {
+                  "q": "When did you leave?",
+                  "a": "Twenty past eight. Ask the cook. Ask the driver. I made sure the whole house could swear to my temper, because I did not fancy being the man who was here at a quarter to nine.",
+                  "statement": {
+                    "id": "thomas-s2",
+                    "time": "20:20",
+                    "claim": "Bell left at 8:20 PM with witnesses to his leaving.",
+                    "kind": "alibi"
+                  }
+                },
+                {
+                  "q": "Who was moving the money?",
+                  "a": "Otto. Marcus. One of them. If either could keep a ledger straight we would not be speaking.",
+                  "statement": {
+                    "id": "thomas-s3",
+                    "time": "n/a",
+                    "claim": "Bell accuses one of the brothers of moving money, without saying which.",
+                    "kind": "accusation"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "marcus",
+          "name": "Mr Marcus Blackwood",
+          "role": "The victim",
+          "relation": "Brother of Otto",
+          "portrait": "suspect-marcus.jpg",
+          "profile": "Not available for interview. Marcus has been in a coma since the fourteenth of November.",
+          "desc": "The man in the study. Alive at nine, unconscious ever since, and no use to anyone as a witness.",
+          "unavailable": "Marcus is in a coma. He can only be read through what he left behind.",
+          "rounds": []
+        }
+      ],
+      "contradictions": [
+        {
+          "id": "c-departure",
+          "statements": [
+            "otto-s1",
+            "eleanor-s1"
+          ],
+          "title": "Otto says he was at home. Eleanor watched him leave.",
+          "why": "Both accounts cover the same window, 7:00 to 8:00 PM. One of them is describing a man in a house and the other is describing a man walking out of it. They cannot both be complete.",
+          "weight": "core",
+          "resolves": "Otto was not at home for the whole hour he claims. Eleanor's account and the gate log both place him outside the house from 7:15-7:20.",
+          "requires": [
+            "otto-s1",
+            "eleanor-s1"
+          ]
+        },
+        {
+          "id": "c-tray",
+          "statements": [
+            "sarah-s1",
+            "otto-s6"
+          ],
+          "title": "Sarah served dinner to a man Otto says was not there.",
+          "why": "Sarah is certain about the tray and honest about not having looked at the man. Otto is certain he was not in the chair. That is not a lie - it is a gap in the identification.",
+          "weight": "core",
+          "resolves": "The tray proves a man was served at 7:45. It does not prove which brother it was. This is the hinge of the case.",
+          "requires": [
+            "sarah-s1",
+            "otto-s6"
+          ]
+        },
+        {
+          "id": "c-gate",
+          "statements": [
+            "eleanor-s1",
+            "david-s1"
+          ],
+          "title": "7:15 and 7:20 are not a contradiction.",
+          "why": "A man who leaves a drawing room at a quarter past seven and is let out of a gate five minutes later is doing something perfectly ordinary. Shown together, the two accounts corroborate rather than conflict.",
+          "weight": "consistent",
+          "resolves": "This is the trap. Two accounts that look like a discrepancy are in fact the same account at two stages.",
+          "requires": [
+            "eleanor-s1",
+            "david-s1"
+          ]
+        },
+        {
+          "id": "c-pantry",
+          "statements": [
+            "david-s2",
+            "david-s4"
+          ],
+          "title": "David logged the gate. David also says he was in the pantry.",
+          "why": "The gate log records an opening in his own hand at 8:45 - he was not unobserved when the doctor was called. His alibi covers 8:00 to 8:45, and he has described it as covering the whole hour.",
+          "weight": "core",
+          "resolves": "David's alibi is twenty minutes shorter than he implied.",
+          "requires": [
+            "david-s2",
+            "david-s4"
+          ]
+        },
+        {
+          "id": "c-glasses",
+          "statements": [
+            "eleanor-s4",
+            "sarah-s5"
+          ],
+          "title": "Two glasses, one instruction, and a sink that was empty.",
+          "why": "Sarah now names David as the person who told her to set two. David says his sink was empty at eleven. A second glass was washed by the one person who washes crockery - or it was never washed at all.",
+          "weight": "core",
+          "resolves": "The second glass was handled by the only man whose hand the household saw on the tray service.",
+          "requires": [
+            "eleanor-s4",
+            "sarah-s5"
+          ]
+        },
+        {
+          "id": "c-time",
+          "statements": [
+            "james-s1",
+            "james-s2"
+          ],
+          "title": "The victim was alive when the doctor arrived, and should not have been.",
+          "why": "If Marcus was alive at nine, the substance in the trial evidence cannot have been given at the time the prosecution argued. The court's timeline is built on the hour before nine.",
+          "weight": "supporting",
+          "resolves": "The window is earlier and narrower than the prosecution claimed - which is what makes the 8:00-8:45 gap in David's account load-bearing.",
+          "requires": [
+            "james-s1",
+            "james-s2"
+          ]
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "lab-1",
+          "after": "round-1",
+          "title": "Analysis: what the witnesses actually said",
+          "lede": "Five statements on the board. Before you weigh them, take the language apart - the words people used are part of the evidence.",
+          "puzzles": [
+            "d012",
+            "d104",
+            "d039"
+          ],
+          "requiresStatements": 5,
+          "requiresCases": [
+            "otto-s1",
+            "eleanor-s1",
+            "david-s1",
+            "sarah-s1",
+            "thomas-s1"
+          ]
+        },
+        {
+          "id": "lab-2",
+          "after": "round-2",
+          "title": "Analysis: the second version",
+          "lede": "The same people, asked again, saying different things. The words have changed. That is the point.",
+          "puzzles": [
+            "d056",
+            "d041"
+          ],
+          "requiresStatements": 8,
+          "requiresCases": [
+            "sarah-s5",
+            "david-s5",
+            "otto-s6"
+          ]
+        }
+      ],
+      "accusation": {
+        "culprit": "david",
+        "intro": "Name the person responsible, and then show me why. A name without evidence is a guess, and you did not spend four interviews on a guess.",
+        "questions": [
+          {
+            "id": "aq-1",
+            "q": "Which account places a man outside this house at a time he swears he was inside it?",
+            "options": [
+              "Eleanor's sighting at 7:15, corroborated by the gate log at 7:20",
+              "Sarah's uncertainty about the face she served",
+              "Thomas Bell's account of leaving at 8:20",
+              "Otto's own account of a meeting he will not name"
+            ],
+            "correct": 0,
+            "why": "Two independent records - a witness and a signed gate log - place Otto outside the house in the window he claims to have spent inside it."
+          },
+          {
+            "id": "aq-2",
+            "q": "What does the second glass prove?",
+            "options": [
+              "That Otto was drinking in the study",
+              "That somebody set up a meeting with a man who was never in the chair",
+              "That Sarah was lying about the tray",
+              "That Marcus had a visitor nobody has mentioned"
+            ],
+            "correct": 1,
+            "why": "Two glasses, and a man who was not there to drink from the second. Someone arranged the appearance of a meeting in that study at a quarter to nine."
+          },
+          {
+            "id": "aq-3",
+            "q": "Whose account of the evening has the shortest honest alibi?",
+            "options": [
+              "Eleanor, alone upstairs, unconfirmed",
+              "David, alone in the pantry from eight until the shouting",
+              "Thomas Bell, witnessed leaving at 8:20",
+              "Dr Okoro, called at 8:45"
+            ],
+            "correct": 1,
+            "why": "David's alibi is real but it ends at 8:45, when his own gate log shows him at the gate. The twenty minutes after it are the ones that matter."
+          },
+          {
+            "id": "aq-4",
+            "q": "Who washed the second glass?",
+            "options": [
+              "Eleanor, before she went upstairs",
+              "Sarah, after clearing the tray",
+              "The only person in the house who washes crockery at eleven at night",
+              "Nobody - it was never washed"
+            ],
+            "correct": 2,
+            "why": "Sarah carried it up. David says his sink was empty at eleven. The single person whose stated routine touches that glass is the man who denies touching the tray."
+          }
+        ],
+        "whyNot": {
+          "otto": "He was outside the house at the hour he claims to have been inside it, and that is the lie that convicted him. But the evidence places him outside, not in the study. A man who leaves is not a man who poisons a glass.",
+          "eleanor": "She has the shortest corroboration in the file and nobody saw her come down the stairs. But a woman alone upstairs cannot arrange two glasses in a study she says herself she heard but did not see.",
+          "sarah": "She carried the tray and she is the only person who touched the second glass with her hands. She is also the only person in the file who volunteered the thing that damages her, twice, six years apart.",
+          "james": "He signed a certificate he had not earned, and he will answer for it. But he was called at a quarter to nine, and the man he examined was alive. Late is not guilty.",
+          "thomas": "He was gone at twenty past eight with the cook and the driver watching him leave. A temper in front of witnesses is a poor murder and a good alibi."
+        },
+        "epilogue": [
+          "David Adeyemi set two glasses on a tray for a meeting that never happened, and told a nineteen-year-old to carry it. What he did not plan was that Marcus would be alive when the doctor arrived, or that his own gate log would put him at the gate in the twenty minutes he had described as spent in a pantry.",
+          "Otto Blackwood was outside the house at seven twenty. He has spent six years being told that made him a murderer. It made him a man who left."
+        ]
+      }
+    }
+  ]
+}
