@@ -1681,6 +1681,15 @@ img.dt-cast-face {
  * find the buttons is two journeys for one decision. On a phone it is the same
  * pattern as the interview pad, which is the one piece of this game that has
  * always been in the right place. */
+/* THE STICKY BAR WAS COVERING THE CARDS IT ACTS ON.
+ *
+ * Pinning a ~150px decision bar to the bottom of a scrolling list of seventeen
+ * cards means the last card of every screenful sits underneath it. A player can
+ * still scroll the list, but the card nearest the bottom cannot be tapped until
+ * they think to move the page again - and in testing it swallowed clicks
+ * outright. The list reserves the bar's height at its end so the final card can
+ * always be brought clear of it. */
+.dt-cmp-table { padding-bottom: 8px; }
 .dt-cmp-bar {
   position: sticky;
   bottom: 0;
@@ -1860,4 +1869,76 @@ img.dt-cast-face {
     display: block;
   }
   .dt-room-plate { position: absolute; left: 0; right: 0; bottom: 0; }
+}
+
+/* ------------------------------------------------------- the moment of discovery --
+ *
+ * Finding a contradiction and confirming that two accounts AGREE were reported
+ * by the same grey box, so the one genuine event in the middle of the game read
+ * as a form receipt. The discovery has its own shape now: the two accounts that
+ * cannot both be true, set against each other, with the sentence underneath.
+ *
+ * It is the only element in the game with a brass border on all four sides and
+ * a shadow, because it is the only one that is a finding rather than a note. */
+.dt-hook.is-find {
+  border: 1px solid rgba(126, 82, 48, .42);
+  border-left-width: 4px;
+  background: rgba(126, 82, 48, .045);
+  box-shadow: 0 2px 0 rgba(38, 53, 47, .05), 0 0 0 4px rgba(126, 82, 48, .045);
+  padding: 16px 16px 15px;
+}
+.dt-hook.is-find .dt-hook-label {
+  font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+}
+.dt-find-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 10px 0 12px;
+  border-top: 1px solid rgba(126, 82, 48, .2);
+}
+.dt-find-side {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(126, 82, 48, .2);
+}
+.dt-find-hour {
+  margin: 0 0 3px;
+  font: 600 17px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .01em;
+  color: var(--brass, #7e5230);
+}
+.dt-find-name {
+  margin: 0 0 3px;
+  font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted, #4a544e);
+}
+.dt-find-words {
+  margin: 0;
+  font: 400 14px/1.5 Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  color: #3a443f;
+}
+.dt-find-verdict {
+  margin: 0 0 10px;
+  font: 600 15px/1.3 Fraunces, Georgia, serif;
+  color: var(--ink, #1d2531);
+}
+
+@media (min-width: 720px) {
+  .dt-find-pair {
+    flex-direction: row;
+    gap: 0;
+    border-bottom: 1px solid rgba(126, 82, 48, .2);
+  }
+  .dt-find-side {
+    flex: 1 1 0;
+    padding: 12px 14px;
+    border-bottom: 0;
+  }
+  .dt-find-side + .dt-find-side { border-left: 1px solid rgba(126, 82, 48, .2); }
 }

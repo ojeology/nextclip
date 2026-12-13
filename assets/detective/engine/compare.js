@@ -287,20 +287,57 @@
         else if (verdict.correct === false) CS.miss();
       }
 
-      var box = el('div', 'dt-hook' + (verdict.correct === true ? ' is-good' : verdict.correct === false ? ' is-bad' : ''));
-      var label = CLASSES.filter(function (c) { return c.id === choice; })[0];
+      /* IS THIS A NEW DISCOVERY?
+       *
+       * Finding a contradiction is the biggest thing that happens in this game,
+       * and it used to be reported by the same grey "AGREED" box as confirming
+       * that two accounts agree, followed by a footnote saying it had been
+       * recorded. A player could not tell the moment of discovery from the
+       * paperwork afterwards. The discovery now gets its own shape: the two
+       * accounts that cannot both be true, named, side by side, and said out
+       * loud.
+       *
+       * It is computed BEFORE the box is built so the box can be the discovery
+       * rather than a receipt for one. */
+      var isDiscovery = verdict.correct === true && !!verdict.ruleId && !found[verdict.ruleId];
+
+      var box = el('div', 'dt-hook' + (isDiscovery ? ' is-find'
+        : verdict.correct === true ? ' is-good'
+        : verdict.correct === false ? ' is-bad' : ''));
       box.appendChild(el('p', 'dt-hook-label',
-        verdict.correct === true ? 'Agreed' : verdict.correct === false ? 'Not that' : 'Noted'));
+        isDiscovery ? 'A contradiction'
+        : verdict.correct === true ? 'Agreed'
+        : verdict.correct === false ? 'Not that' : 'Noted'));
+
+      if (isDiscovery) {
+        /* The two accounts, as they were selected, so the player sees exactly
+         * what they put together rather than being told they got it right. */
+        var rows = collectedRows(CASE).filter(function (r) {
+          return ids.indexOf(r.id) !== -1;
+        });
+        if (rows.length) {
+          var pair = el('div', 'dt-find-pair');
+          rows.forEach(function (r) {
+            var side = el('div', 'dt-find-side');
+            if (r.timeText) side.appendChild(el('p', 'dt-find-hour', r.timeText));
+            side.appendChild(el('p', 'dt-find-name', r.witness));
+            side.appendChild(el('p', 'dt-find-words', '“' + r.answer + '”'));
+            pair.appendChild(side);
+          });
+          box.appendChild(pair);
+        }
+        box.appendChild(el('p', 'dt-find-verdict', 'These cannot both be true.'));
+      }
+
       box.appendChild(el('p', 'dt-answer-text', verdict.explain));
 
-      if (verdict.correct === true && verdict.ruleId && !found[verdict.ruleId]) {
+      if (isDiscovery) {
         found[verdict.ruleId] = 1;
         s.contradictions = Object.keys(found);
         s.comparisons.push({ ruleId: verdict.ruleId, round: round, at: Date.now() });
         s.stage = 'compare';
         State.save();
-        var note = el('p', 'dt-vo-note', 'Recorded in your notebook.');
-        box.appendChild(note);
+        box.appendChild(el('p', 'dt-vo-note', 'Saved to the evidence board and the notebook.'));
       }
 
       result.appendChild(box);
