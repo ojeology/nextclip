@@ -39,7 +39,8 @@ def page(*, title: str, description: str, route: str, body: str,
          scripts: list[str], schema: dict | None = None,
          h1: str = "", noindex: bool = False,
          styles: list[str] | None = None, body_class: str = "",
-         pre_body: str = "") -> str:
+         pre_body: str = "",
+         og_image: str = "/assets/og/default.png") -> str:
     """The play shell: brand masthead, the game surface, the lane links."""
     # Analytics and the ad loader are injected by later build steps
     # (inject-analytics.py, inject-ads.py) on every indexable, non-stub page.
@@ -137,7 +138,7 @@ def page(*, title: str, description: str, route: str, body: str,
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{ORIGIN}{route}">
-<meta property="og:image" content="{ORIGIN}/assets/og/default.png">
+<meta property="og:image" content="{ORIGIN}{og_image}">
 <meta name="twitter:card" content="summary_large_image">
 <script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/bryme-r3.css">
@@ -650,6 +651,8 @@ def detective_games() -> str:
         description="A detective word game: interrogate five suspects, collect "
                     "every statement, and prove who is lying in the Blackwood case.",
         route="/play/detective/",
+        # The game shares as a case, not as a writing site.
+        og_image="/assets/og/detective.png",
         body=body + '<div class="dt-noscript-intro">' + intro + "</div>",
         scripts=[
             "/assets/detective/engine/data-loader.js",

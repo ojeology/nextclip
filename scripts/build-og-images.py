@@ -67,8 +67,8 @@ def wrap(draw, text: str, font, max_w: int, max_lines: int = 4) -> list[str]:
     return lines
 
 
-def card(path: Path, title: str, eyebrow: str) -> None:
-    h = hashlib.sha1(f"{DESIGN_VERSION}|{title}|{eyebrow}".encode()).hexdigest()
+def card(path: Path, title: str, eyebrow: str, tagline: str = "For writers, about writing.") -> None:
+    h = hashlib.sha1(f"{DESIGN_VERSION}|{title}|{eyebrow}|{tagline}".encode()).hexdigest()
     marker = path.with_suffix(".hash")
     if path.exists() and marker.exists() and marker.read_text() == h:
         return
@@ -98,7 +98,7 @@ def card(path: Path, title: str, eyebrow: str) -> None:
     d.line([72, H - 116, W - 72, H - 116], fill=HAIRLINE, width=2)
     d.text((72, H - 94), urlparse(cfg.site_url()).netloc,
            font=ImageFont.truetype(FONT_BOLD, 27), fill=INK)
-    tag = "For writers, about writing."
+    tag = tagline
     tag_f = ImageFont.truetype(FONT_REG, 25)
     tw = d.textlength(tag, font=tag_f)
     d.text((W - 72 - tw, H - 93), tag, font=tag_f, fill=MUTED)
@@ -130,6 +130,13 @@ def main() -> None:
         n += 1
     card(OUT / "default.png", "BRYME — for writers, about writing",
          "guides · tools · verified opportunities")
+    n += 1
+    # The detective product gets its own card. It is the one page on the site
+    # that is a game rather than an essay, so the default writing card is the
+    # wrong promise to make in a share preview - a link to a murder case should
+    # not unfurl as "for writers, about writing".
+    card(OUT / "detective.png", "Episode 1: The Blackwood Case",
+         "Bryme Detective Games", "Think beyond the obvious.")
     n += 1
     # mirror into public/ (build-public-dir stages most dirs; og is generated
     # before it now, and again after, so copy explicitly for safety)
