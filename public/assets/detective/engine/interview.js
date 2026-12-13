@@ -1,0 +1,316 @@
+/* The interview room.
+ *
+ * One suspect, one round, one question at a time.
+ *
+ * WHAT CHANGED AND WHY.
+ *
+ * This used to render the room as a LIST of question buttons with the answer
+ * appearing underneath - which is a form. It read as a form because it WAS one:
+ * three text boxes, tap one, read a paragraph, tap the next. Nothing on screen
+ * said "you are sitting opposite a person who does not want to be here".
+ *
+ * Now the room is a scene. The suspect's face fills the top of the screen at
+ * the size a face should be when you are talking to it. The questions are the
+ * only things you can do, and each one is offered as a line of dialogue you are
+ * about to say, not a checkbox. Asking it commits: the question goes up, the
+ * answer comes back, and the transcript builds underneath like a conversation.
+ *
+ * WHAT DID NOT CHANGE, DELIBERATELY.
+ *
+ * The record. A statement is still saved only once its answer has finished
+ * arriving (see typeOut's callback), because the notebook should contain what
+ * the player actually received, not what they clicked toward. The guard, the
+ * unlock spend, the round-2 filtering and the leave-interview rule are all
+ * untouched: this was a rebuild of presentation, and the mechanic underneath it
+ * was already correct.
+ *
+ * ROUND 2 IS STILL FILTERED BY WHAT THE PLAYER FOUND. A second-round question
+ * only appears once the conflict it depends on has been confirmed - which is
+ * what makes the second interview a consequence of the first rather than a
+ * rerun with harder words.
+ */
+(function (root) {
+  'use strict';
+
+  var State = root.BRYMEDetectiveState;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+  function reduced() {
+    return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  /* The answer arrives the way speech does: progressively, at reading speed,
+   * with the rest of the room held still while it does.
+   *
+   * A long answer is not typed out - it would take four seconds to start and
+   * the player would be reading a frozen half-sentence. Past 260 characters it
+   * lands whole, which is also the only correct behaviour under
+   * prefers-reduced-motion. */
+  function typeOut(node, text, done) {
+    if (reduced() || text.length > 260) { node.textContent = text; if (done) done(); return; }
+    var i = 0;
+    node.textContent = '';
+    var t = setInterval(function () {
+      i += 2;
+      node.textContent = text.slice(0, i);
+      if (i >= text.length) { clearInterval(t); if (done) done(); }
+    }, 16);
+  }
+
+  function show(opt, shell) {
+    opt = opt || {};
+    var CASE = shell.caseData();
+    var sus = shell.suspectById(opt.suspectId);
+    if (!sus) { shell.show('suspects'); return; }
+
+    var round = opt.round === 2 ? 2 : 1;
+
+    /* Being let into a room has a sound, and it is the only cue in the game that
+     * is a door. Quiet: it plays while the player is arriving and reading. */
+    if (root.BRYMECaseSound) root.BRYMECaseSound.door();
+
+    /* Guard first, consume second. Asking permission and then consuming in the
+     * same call would let a refused player lose their unlock for nothing. */
+    if (!State.canEnter('interview', { suspectId: sus.id, round: round })) {
+      shell.toast('That interview is not open.');
+      shell.show('suspects');
+      return;
+    }
+    var resuming = State.state().inInterview &&
+      State.state().inInterview.suspectId === sus.id &&
+      State.state().inInterview.round === round;
+    if (!resuming) {
+      State.consumeUnlock();
+      State.enterInterview(sus.id, round);
+    }
+
+    var s = State.state();
+    s.stage = round === 2 ? 'second' : 'interview';
+    State.save();
+
+    var questions = (sus.interviews && sus.interviews[round === 2 ? 'second' : 'first']) || [];
+    if (round === 2) {
+      var found = {};
+      (s.contradictions || []).forEach(function (id) { found[id] = 1; });
+      questions = questions.filter(function (q) {
+        var need = q.unlockedBy || [];
+        if (!need.length) return true;
+        return need.some(function (u) {
+          if (u.indexOf('conflict:') === 0) return found[u.split(':')[1]] === 1;
+          return true;      /* a statement-id trigger is always satisfiable */
+        });
+      });
+    }
+
+    var mount = document.getElementById('dt-root');
+    clear(mount);
+
+    var asked = {};
+    State.statementsFor(sus.id, round).forEach(function (st) { asked[st.id] = 1; });
+
+    /* ------------------------------------------------------------------ room */
+
+    var room = el('div', 'dt-room');
+
+    /* THE FACE. Big, because this is the one screen in the game where the point
+     * is a person. It is decorative - their name is directly beneath it in
+     * text - so it carries no alt text rather than a redundant one. */
+    var face = el('div', 'dt-room-face');
+    if (sus.portrait) {
+      var img = el('img', 'dt-room-portrait');
+      img.src = sus.portrait;
+      img.alt = '';
+      img.width = 400;
+      img.height = 400;
+      img.decoding = 'async';
+      img.addEventListener('error', function () {
+        face.classList.add('is-fallback');
+        face.textContent = (sus.initial || sus.name || '?').charAt(0);
+      });
+      face.appendChild(img);
+    } else {
+      face.classList.add('is-fallback');
+      face.textContent = (sus.initial || sus.name || '?').charAt(0);
+    }
+    // The room names who is sitting in it, over their own shoulder.
+    var plate = el('div', 'dt-room-plate');
+    plate.appendChild(el('p', 'dt-room-name', sus.name));
+    plate.appendChild(el('p', 'dt-room-role', sus.role));
+    face.appendChild(plate);
+    room.appendChild(face);
+
+    var lede = el('p', 'dt-room-lede',
+      round === 2 ? 'Second interview · the questions they hoped you would not ask.'
+                  : 'First interview · ask what you can.');
+    room.appendChild(lede);
+
+    /* ------------------------------------------------------------ transcript */
+
+    var transcript = el('div', 'dt-transcript');
+    transcript.setAttribute('aria-live', 'polite');
+    room.appendChild(transcript);
+
+    /* Whatever they have already told you is already in the room. Rebuilding the
+     * transcript from saved statements rather than from a session array is what
+     * makes coming back from the notebook look like you never left. */
+    questions.forEach(function (q) {
+      if (asked[q.id]) addLine(q.q, q.a, true);
+    });
+
+    function addLine(question, answer, instant) {
+      var turn = el('div', 'dt-turn');
+      turn.appendChild(el('p', 'dt-turn-q', question));
+      var a = el('p', 'dt-turn-a');
+      turn.appendChild(a);
+      transcript.appendChild(turn);
+      if (instant) { a.textContent = answer; return a; }
+      typeOut(a, answer);
+      return a;
+    }
+
+    /* -------------------------------------------------------------- offering */
+
+    var offer = el('div', 'dt-offer');
+    room.appendChild(offer);
+
+    function paintOffer() {
+      clear(offer);
+      var left = questions.filter(function (q) { return !asked[q.id]; });
+
+      if (!left.length) {
+        offer.appendChild(el('p', 'dt-offer-done', 'You have everything they will give you.'));
+        return offer;
+      }
+
+      offer.appendChild(el('p', 'dt-offer-label', left.length === 1 ? 'One question left' : 'Ask'));
+
+      left.forEach(function (q) {
+        var b = el('button', 'dt-ask');
+        b.type = 'button';
+        b.setAttribute('data-q', q.id);
+        // The line you are about to say, quoting it - so the button reads as
+        // dialogue rather than as a menu item.
+        b.appendChild(el('span', 'dt-ask-q', '“' + q.q + '”'));
+        b.addEventListener('click', function () { ask(q); });
+        offer.appendChild(b);
+      });
+      return offer;
+    }
+
+    function ask(q) {
+      if (asked[q.id]) return;
+      // The offer is withdrawn the moment a question is committed: you have
+      // asked it, and you cannot ask it again.
+      clear(offer);
+
+      var turn = el('div', 'dt-turn is-fresh');
+      turn.appendChild(el('p', 'dt-turn-q', q.q));
+      var a = el('p', 'dt-turn-a');
+      turn.appendChild(a);
+      transcript.appendChild(turn);
+      turn.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+
+      typeOut(a, q.a, function () {
+        /* The statement is saved when the answer has been READ, not when the
+         * question was tapped - the record should exist only once the player
+         * has actually received it. */
+        var saved = State.saveStatement({
+          id: q.id,
+          witness: sus.id,
+          date: (CASE.claim && CASE.claim.date) || '',
+          time: (firstTime(q.facts) || ''),
+          claim: q.a,
+          question: q.q,
+          answer: q.a,
+          source: round === 2 ? 'second' : 'first',
+          round: round
+        });
+        asked[q.id] = 1;
+        if (!saved) shell.toast('That statement was already on record.');
+        /* A statement going on the record is the smallest meaningful event in
+         * the game and it had no sound at all. Soft paper, not a chime. */
+        if (saved && root.BRYMECaseSound) root.BRYMECaseSound.paper();
+
+        var doneNow = questions.every(function (x) { return asked[x.id]; });
+        if (doneNow) showHook();
+        else paintOffer();
+      });
+    }
+
+    function firstTime(facts) {
+      if (!facts) return '';
+      for (var i = 0; i < facts.length; i++) {
+        if (facts[i].kind === 'time' && facts[i].value) return facts[i].value;
+      }
+      return '';
+    }
+
+    function showHook() {
+      clear(offer);
+      var hook = el('div', 'dt-hook');
+      hook.appendChild(el('p', 'dt-hook-label', 'Noted'));
+      hook.appendChild(el('p', 'dt-answer-text', sus.hook ||
+        'That is everything they will say for now.'));
+
+      var row = el('div', 'dt-briefing-controls');
+      var next = el('button', 'dt-btn dt-btn--small',
+        round === 2 ? 'Back to the case' : 'Back to the suspects');
+      next.type = 'button';
+      next.addEventListener('click', function () { shell.show('suspects'); });
+      row.appendChild(next);
+
+      var nb = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Open the notebook');
+      nb.type = 'button';
+      nb.setAttribute('data-dt', 'notebook');
+      nb.addEventListener('click', function () { shell.show('notebook'); });
+      row.appendChild(nb);
+
+      hook.appendChild(row);
+      offer.appendChild(hook);
+      hook.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+    }
+
+    paintOffer();
+    mount.appendChild(room);
+
+    /* THE NOTEBOOK IS REACHABLE FROM HERE, ALWAYS.
+     *
+     * It used to appear only after every question had been asked, which is the
+     * one moment a player is least likely to want it: mid-interview is exactly
+     * when you want to check what somebody else already said. The notebook is
+     * read-only and could never let anyone skip a stage, so there is no reason
+     * to withhold it.
+     *
+     * The two room controls are pinned to the bottom of the screen rather than
+     * left in the scroll, so a player deep in a transcript does not have to
+     * scroll back up to leave.
+     */
+    var pad = el('div', 'dt-room-pad');
+    var nbAlways = el('button', 'dt-pad-btn', 'Notebook');
+    nbAlways.type = 'button';
+    nbAlways.setAttribute('data-dt', 'notebook');
+    nbAlways.addEventListener('click', function () {
+      shell.show('notebook', { from: 'interview', fromOpts: { suspectId: sus.id, round: round } });
+    });
+    pad.appendChild(nbAlways);
+    var back = el('button', 'dt-pad-btn', 'Leave the room');
+    back.type = 'button';
+    back.addEventListener('click', function () {
+      State.leaveInterview();
+      shell.show('suspects');
+    });
+    pad.appendChild(back);
+    mount.appendChild(pad);
+  }
+
+  var api = { show: show };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.BRYMEInterview = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);

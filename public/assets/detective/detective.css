@@ -1,0 +1,1944 @@
+/* BRYME Detective Games — the product's own surface.
+ *
+ * Loads AFTER bryme-r3.css and play.css, so it inherits the brand tokens
+ * (paper #f4efe5, ink #252b29, brass #7e5230, Fraunces/Inter) rather than
+ * inventing a second design language. Every selector is scoped under .dt- or
+ * .iv- so nothing here can leak into the rest of the site.
+ *
+ * MOBILE-FIRST AT 360PX. The brief (Part A rule 7) requires every screen to
+ * work at 360px with no horizontal scroll. That is not a media query at the
+ * bottom of the file - it is the base case. Wide layouts are the exception,
+ * added at the end.
+ *
+ * The feel is a case file, not a quiz: warm paper, a brass rule, serif
+ * headings, and generous space. Nothing bounces, nothing flashes, and no
+ * control is closer than 44px to another.
+ */
+
+/* BORDER-BOX, SCOPED TO THIS PRODUCT.
+ *
+ * The site's older CSS is content-box throughout, which is fine for prose and
+ * wrong for a game UI built out of full-width panels: any element with
+ * width:100% and padding computes WIDER than its column. That is exactly what
+ * happened to the gate overlay - .dt-overlay-inner was 422px inside a 390px
+ * overlay - and it was invisible because an ancestor's overflow-x:hidden
+ * clipped the excess instead of scrolling it. The result was a CLOSE button and
+ * a score counter sliced off the right edge on every phone, with no way to
+ * reach them and nothing to indicate they were there.
+ *
+ * Scoped to .dt- and .iv- so it cannot change the blog, the guides, or any
+ * other part of the site - which the brief forbids touching.
+ */
+.dt-body *, .dt-body *::before, .dt-body *::after,
+.dt-overlay *, .dt-overlay *::before, .dt-overlay *::after {
+  box-sizing: border-box;
+}
+
+.dt-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px 64px;
+  /* Paper grain: a faint radial wash, not an image. Cheap on a Nigerian
+   * mobile connection because there is nothing to download. */
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(126, 82, 48, 0.06), transparent 70%);
+  /* NOT 100dvh WHILE EMPTY.
+   *
+   * #dt-root ships as an empty shell for the boot-time fetch to fill. With a
+   * viewport-height minimum, the second between the hero painting and the fetch
+   * resolving was a ~900px blank the colour of the page - which read as a
+   * broken layout rather than as loading. Once a screen is in it, the usual
+   * viewport minimum is right again, because a short screen should still fill
+   * the window. */
+  min-height: 0;
+}
+
+/* ------------------------------------------------------------------ hero -- */
+
+.dt-hero {
+  padding: 28px 0 8px;
+  text-align: center;
+}
+
+.dt-kicker {
+  font: 600 11px/1.4 Inter, system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 14px;
+}
+
+.dt-title {
+  font: 700 clamp(34px, 11vw, 54px)/0.98 Fraunces, Georgia, serif;
+  letter-spacing: -0.02em;
+  color: var(--navy, #26352f);
+  margin: 0 0 6px;
+  text-wrap: balance;
+}
+
+.dt-subtitle {
+  font: 500 clamp(15px, 4.2vw, 19px)/1.35 Fraunces, Georgia, serif;
+  font-style: italic;
+  color: var(--brass, #7e5230);
+  margin: 0 0 18px;
+}
+
+.dt-rule {
+  width: 44px;
+  height: 2px;
+  background: var(--brass, #7e5230);
+  margin: 0 auto 18px;
+  border: 0;
+}
+
+.dt-pitch {
+  font: 400 16px/1.55 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  max-width: 34ch;
+  margin: 0 auto 26px;
+  text-wrap: pretty;
+}
+
+.dt-pitch strong {
+  color: var(--ink, #252b29);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- buttons -- */
+
+.dt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* 52px so a thumb can hit it while walking; the brief asks for 44 minimum
+   * and the extra 8px costs nothing. */
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid var(--navy, #26352f);
+  border-radius: 2px;
+  background: var(--navy, #26352f);
+  color: var(--paper, #f4efe5);
+  font: 600 15px/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.dt-btn:hover { background: var(--navy-deep, #1b2621); }
+.dt-btn:active { transform: translateY(1px); }
+.dt-btn:focus-visible {
+  outline: 2px solid var(--brass, #7e5230);
+  outline-offset: 3px;
+}
+
+.dt-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.dt-btn--ghost {
+  background: transparent;
+  color: var(--navy, #26352f);
+  border-color: rgba(38, 53, 47, 0.28);
+}
+
+.dt-btn--ghost:hover { background: rgba(38, 53, 47, 0.06); }
+
+.dt-btn--wide { width: 100%; }
+
+.dt-btn--small {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.dt-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* -------------------------------------------------------------- briefing -- */
+
+.dt-briefing {
+  margin: 24px 0 0;
+  border: 1px solid rgba(38, 53, 47, 0.12);
+  border-left: 3px solid var(--brass, #7e5230);
+  background: var(--sheet, #fbf8f1);
+  padding: 18px 18px 16px;
+  text-align: left;
+}
+
+.dt-briefing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dt-briefing-label {
+  font: 600 10px/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim, #59645d);
+}
+
+.dt-briefing-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dt-briefing-lines li {
+  font: 400 15px/1.5 Inter, system-ui, sans-serif;
+  color: var(--ink, #252b29);
+  padding-left: 22px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+/* A line appears when it is SPOKEN, not all at once - the caption has to keep
+ * pace with the voice or it becomes a transcript instead of a briefing. */
+.dt-briefing-lines li.is-spoken {
+  opacity: 1;
+  transform: none;
+}
+
+.dt-briefing-lines li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brass-deco, #b47b50);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.dt-briefing-lines li.is-spoken::before { opacity: 1; }
+
+.dt-briefing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(38, 53, 47, 0.1);
+}
+
+.dt-vo-note {
+  font: 400 12px/1.4 Inter, system-ui, sans-serif;
+  color: var(--dim, #59645d);
+  margin: 10px 0 0;
+}
+
+/* --------------------------------------------------------------- suspects -- */
+
+.dt-screen-head {
+  padding: 20px 0 14px;
+  border-bottom: 1px solid rgba(38, 53, 47, 0.12);
+  margin-bottom: 18px;
+}
+
+.dt-screen-title {
+  font: 700 clamp(22px, 6.4vw, 30px)/1.1 Fraunces, Georgia, serif;
+  color: var(--navy, #26352f);
+  margin: 0 0 6px;
+}
+
+.dt-screen-lede {
+  font: 400 14px/1.5 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  margin: 0;
+}
+
+.dt-suspects {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dt-suspect {
+  display: grid;
+  /* 64px, the size of the portrait. Same reason as the cast cards: a track
+     narrower than the face puts the face on top of the name. */
+  grid-template-columns: 64px 1fr;
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+  text-align: left;
+  padding: 15px 16px;
+  border: 1px solid rgba(38, 53, 47, 0.14);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.08s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dt-suspect:hover { border-color: var(--brass, #7e5230); }
+.dt-suspect:active { transform: translateY(1px); }
+.dt-suspect:focus-visible {
+  outline: 2px solid var(--brass, #7e5230);
+  outline-offset: 3px;
+}
+
+.dt-suspect-initial {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(38, 53, 47, 0.07);
+  border: 1px solid rgba(38, 53, 47, 0.14);
+  font: 700 20px/1 Fraunces, Georgia, serif;
+  color: var(--brass, #7e5230);
+  flex: 0 0 auto;
+}
+img.dt-suspect-initial {
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.dt-suspect-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dt-suspect-name {
+  display: block;
+  font: 700 17px/1.2 Fraunces, Georgia, serif;
+  color: var(--navy, #26352f);
+  margin: 0 0 2px;
+}
+
+.dt-suspect-role {
+  display: block;
+  font: 500 11px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 7px;
+}
+
+.dt-suspect-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(38, 53, 47, 0.06);
+  font: 500 11px/1.4 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+}
+
+.dt-chip--done {
+  background: rgba(31, 107, 71, 0.12);
+  color: var(--green, #1f6b47);
+}
+
+.dt-chip--gate {
+  background: rgba(126, 82, 48, 0.1);
+  color: var(--brass, #7e5230);
+}
+
+/* ------------------------------------------------------------------- gate -- */
+
+.dt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper, #f4efe5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dt-overlay-inner {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.dt-overlay-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(38, 53, 47, 0.12);
+  margin-bottom: 16px;
+}
+
+.dt-overlay-title {
+  font: 700 19px/1.2 Fraunces, Georgia, serif;
+  color: var(--navy, #26352f);
+  margin: 0 0 3px;
+}
+
+.dt-overlay-sub {
+  font: 400 13px/1.4 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  margin: 0;
+}
+
+.dt-gate-body { flex: 1; }
+
+/* --------------------------------------------------------------- notebook -- */
+
+.dt-notebook {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dt-nb-section {
+  border-top: 1px solid rgba(38, 53, 47, 0.12);
+  padding-top: 14px;
+}
+
+.dt-nb-h {
+  font: 600 11px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 10px;
+}
+
+.dt-stmt {
+  border-left: 2px solid rgba(126, 82, 48, 0.35);
+  padding: 0 0 0 13px;
+  margin: 0 0 14px;
+}
+
+.dt-stmt-q {
+  font: 500 13px/1.45 Inter, system-ui, sans-serif;
+  color: var(--dim, #59645d);
+  margin: 0 0 4px;
+}
+
+.dt-stmt-a {
+  font: 400 15px/1.5 Fraunces, Georgia, serif;
+  color: var(--ink, #252b29);
+  margin: 0 0 5px;
+}
+
+.dt-stmt-meta {
+  font: 500 10px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim, #59645d);
+}
+
+.dt-empty {
+  font: 400 14px/1.5 Inter, system-ui, sans-serif;
+  color: var(--dim, #59645d);
+  font-style: italic;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ misc -- */
+
+.dt-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%) translateY(140%);
+  z-index: 80;
+  max-width: calc(100vw - 32px);
+  border-radius: 2px;
+  /* NOT PAINTED UNTIL IT HAS SOMETHING TO SAY.
+   *
+   * This used to carry its padding, background and typography at all times and
+   * hide itself with a transform. That is honest on most browsers - an offscreen
+   * box - but the box still occupied the paint tree with its own background, so
+   * an empty toast rendered as a small dark pill at the bottom of the page, and
+   * on a screen capture it looked like a rendering fault. It also meant the
+   * element was "visible" to anything measuring layout, including the
+   * no-sideways-scroll checks.
+   *
+   * opacity:0 with visibility:hidden is the pair that actually removes it: the
+   * aria-live region still exists and still announces (display:none would kill
+   * that), but nothing is painted. */
+  padding: 0;
+  background: transparent;
+  color: transparent;
+  font: 500 13px/1.4 Inter, system-ui, sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.24s ease, opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.dt-toast.is-up {
+  transform: translateX(-50%) translateY(0);
+  padding: 11px 18px;
+  background: var(--navy, #26352f);
+  color: var(--paper, #f4efe5);
+  opacity: 1;
+  visibility: visible;
+}
+
+.dt-hide { display: none !important; }
+
+/* Reduced motion: the brief requires it. Nothing here animates meaningfully,
+ * but a player who asked for less motion should get no transitions at all. */
+@media (prefers-reduced-motion: reduce) {
+  .dt-briefing-lines li,
+  .dt-toast,
+  .dt-btn,
+  .dt-suspect {
+    transition: none !important;
+  }
+  .dt-btn:active,
+  .dt-suspect:active { transform: none; }
+}
+
+/* Wider screens: two columns of suspects, and a hero that does not stretch. */
+@media (min-width: 640px) {
+  .dt-suspects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dt-actions {
+    flex-direction: row;
+    justify-content: center;
+    max-width: none;
+  }
+  .dt-actions .dt-btn { width: auto; min-width: 200px; }
+}
+
+/* ============================================================================
+ * THE GATE — the mechanic, drawn inside the scene.
+ *
+ * There is no separate page for a gate and there never will be again: these
+ * styles exist so Vocabulary Clash and Word Connect look like something that
+ * belongs in an interrogation, not like a form that was dropped on top of one.
+ * ========================================================================== */
+
+.dt-gate-head {
+  padding: 0 0 14px;
+  border-bottom: 1px solid rgba(38, 53, 47, 0.12);
+  margin-bottom: 16px;
+}
+
+.dt-gate-title {
+  font: 700 20px/1.2 Fraunces, Georgia, serif;
+  color: var(--navy, #26352f);
+  margin: 0 0 3px;
+}
+
+.dt-gate-blurb {
+  font: 400 13px/1.45 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  margin: 0;
+}
+
+.dt-gate-progress {
+  height: 3px;
+  background: rgba(38, 53, 47, 0.1);
+  margin: 10px 0 20px;
+  overflow: hidden;
+}
+
+.dt-gate-progress i {
+  display: block;
+  height: 100%;
+  background: var(--brass, #7e5230);
+  transition: width 0.3s ease;
+}
+
+.dt-gate-prompt {
+  font: 500 clamp(17px, 4.8vw, 21px)/1.35 Fraunces, Georgia, serif;
+  color: var(--ink, #252b29);
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+
+.dt-gate-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* 52px tall, full width, one per line: on a 360px screen four options in a row
+ * would be four unreadable slivers and four unhittable targets. */
+.dt-option {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  text-align: left;
+  border: 1px solid rgba(38, 53, 47, 0.2);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  color: var(--ink, #252b29);
+  font: 500 15px/1.35 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.dt-option:hover:not([disabled]) { border-color: var(--brass, #7e5230); }
+.dt-option:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+.dt-option[disabled] { cursor: default; }
+
+.dt-option.is-right {
+  border-color: var(--green, #1f6b47);
+  background: rgba(31, 107, 71, 0.1);
+  font-weight: 600;
+}
+
+.dt-option.is-wrong {
+  border-color: var(--red, #9c3b2f);
+  background: rgba(156, 59, 47, 0.08);
+}
+
+.dt-feedback {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--brass, #7e5230);
+  background: var(--sheet, #fbf8f1);
+}
+
+.dt-feedback.is-right { border-left-color: var(--green, #1f6b47); }
+.dt-feedback.is-wrong { border-left-color: var(--red, #9c3b2f); }
+
+.dt-feedback-h {
+  font: 700 13px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 5px;
+  color: var(--navy, #26352f);
+}
+
+.dt-feedback-why {
+  font: 400 14px/1.5 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  margin: 0 0 12px;
+}
+
+.dt-gate-feedback {
+  font: 500 14px/1.4 Inter, system-ui, sans-serif;
+  color: var(--brass, #7e5230);
+  min-height: 20px;
+  margin: 10px 0 4px;
+}
+
+/* ---- word connect ------------------------------------------------------- */
+
+.dt-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+  margin: 4px 0 18px;
+}
+
+.dt-tile {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(38, 53, 47, 0.2);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  font: 700 19px/1 Fraunces, Georgia, serif;
+  color: var(--navy, #26352f);
+}
+
+.dt-inputrow {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.dt-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid rgba(38, 53, 47, 0.25);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink, #252b29);
+  font: 500 17px/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dt-input:focus {
+  outline: 2px solid var(--brass, #7e5230);
+  outline-offset: 1px;
+  border-color: var(--brass, #7e5230);
+}
+
+.dt-found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+/* ---- interview ---------------------------------------------------------- */
+
+.dt-suspect-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0 8px;
+}
+
+.dt-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 14px 0 18px;
+}
+
+.dt-question {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  text-align: left;
+  border: 1px solid rgba(38, 53, 47, 0.18);
+  border-left: 3px solid var(--brass, #7e5230);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  color: var(--ink, #252b29);
+  font: 500 15px/1.4 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.dt-question:hover:not([disabled]) { background: #fff; }
+.dt-question:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+
+.dt-question.is-done {
+  border-left-color: rgba(31, 107, 71, 0.5);
+  color: var(--dim, #59645d);
+  background: transparent;
+  cursor: default;
+}
+
+.dt-question.is-done::after {
+  content: " · asked";
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green, #1f6b47);
+}
+
+.dt-answer {
+  margin: 8px 0 4px;
+}
+
+.dt-answer-q {
+  font: 500 13px/1.45 Inter, system-ui, sans-serif;
+  color: var(--dim, #59645d);
+  font-style: italic;
+  margin: 0 0 8px;
+}
+
+.dt-answer-text {
+  font: 400 17px/1.55 Fraunces, Georgia, serif;
+  color: var(--ink, #252b29);
+  margin: 0 0 10px;
+  min-height: 1.2em;
+}
+
+.dt-hook {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid rgba(126, 82, 48, 0.25);
+  border-left: 3px solid var(--brass, #7e5230);
+  background: var(--sheet, #fbf8f1);
+}
+
+.dt-hook.is-good { border-left-color: var(--green, #1f6b47); }
+.dt-hook.is-bad { border-left-color: var(--red, #9c3b2f); }
+
+.dt-hook-label {
+  font: 600 10px/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 8px;
+}
+
+.dt-hook.is-good .dt-hook-label { color: var(--green, #1f6b47); }
+.dt-hook.is-bad .dt-hook-label { color: var(--red, #9c3b2f); }
+
+/* ---- notebook timeline and compare -------------------------------------- */
+
+.dt-tl-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(38, 53, 47, 0.07);
+}
+
+.dt-tl-time {
+  font: 600 13px/1.4 Inter, system-ui, sans-serif;
+  color: var(--brass, #7e5230);
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-tl-event {
+  font: 400 14px/1.45 Fraunces, Georgia, serif;
+  color: var(--ink, #252b29);
+}
+
+.dt-tl-who {
+  font: 500 12px/1.4 Inter, system-ui, sans-serif;
+  color: var(--dim, #59645d);
+}
+
+.dt-cmp-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 6px 0 16px;
+}
+
+.dt-cmp-card {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid rgba(38, 53, 47, 0.16);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dt-cmp-card.is-picked {
+  border-color: var(--brass, #7e5230);
+  box-shadow: inset 3px 0 0 var(--brass, #7e5230);
+  background: #fff;
+}
+
+.dt-cmp-card:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+
+.dt-cmp-who {
+  font: 600 10px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 5px;
+}
+
+.dt-cmp-say {
+  font: 400 14px/1.5 Fraunces, Georgia, serif;
+  color: var(--ink, #252b29);
+  margin: 0;
+}
+
+.dt-cmp-time {
+  font: 600 11px/1.3 Inter, system-ui, sans-serif;
+  color: var(--dim, #59645d);
+  margin: 5px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-cmp-count {
+  font: 500 13px/1.4 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  margin: 0 0 8px;
+}
+
+.dt-cmp-classes,
+.dt-cmp-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.dt-cmp-class {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 2px;
+  border: 1px solid rgba(38, 53, 47, 0.2);
+  background: var(--sheet, #fbf8f1);
+  font: 500 13px/1 Inter, system-ui, sans-serif;
+  color: var(--ink, #252b29);
+  cursor: pointer;
+}
+
+.dt-cmp-class[disabled] { opacity: 0.4; cursor: not-allowed; }
+.dt-cmp-class.is-picked { border-color: var(--brass, #7e5230); background: rgba(126, 82, 48, 0.1); }
+.dt-cmp-class:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+
+.dt-lab-quote {
+  margin: 0 0 15px;
+  padding: 12px 14px;
+  border-left: 3px solid rgba(126, 82, 48, 0.4);
+  background: rgba(126, 82, 48, 0.05);
+}
+
+.dt-lab-quote p { margin: 0; }
+
+.dt-lab-clues {
+  list-style: none;
+  margin: 12px 0 16px;
+  padding: 0;
+}
+
+.dt-lab-clues li {
+  font: 400 15px/1.5 Inter, system-ui, sans-serif;
+  color: var(--ink, #252b29);
+  padding: 7px 0 7px 20px;
+  position: relative;
+  border-bottom: 1px dotted rgba(38, 53, 47, 0.12);
+}
+
+.dt-lab-clues li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--brass-deco, #b47b50);
+}
+
+.dt-lab-progress {
+  font: 600 11px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 14px;
+}
+
+.dt-noscript-intro {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  font: 400 15px/1.6 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+}
+/* THE PLACEHOLDER IS FOR CRAWLERS, NOT FOR PEOPLE.
+ *
+ * This paragraph block exists so a search engine and a no-script visitor can
+ * read what the game is. Once the shell has taken over it is a 426px slab of
+ * prose sitting under the hero, saying what the hero already said. The shell
+ * marks <html data-dt-booted> on its first paint, and this removes the block
+ * from that moment - so a real player never sees it twice, and a crawler (which
+ * runs no script) still gets all of it. */
+html[data-dt-booted] .dt-noscript-intro { display: none; }
+/* A shell with a screen in it fills the viewport again. */
+html[data-dt-booted] .dt-shell { min-height: 60dvh; }
+
+/* ------------------------------------------------------------------ cast -- */
+/* The five people, on the landing.
+ *
+ * A portrait is not an option here: there are no photographs, and inventing
+ * faces for a case where the reader is meant to judge these people would be
+ * doing the player's thinking for them. The initial in a brass ring is the
+ * house style the suspect cards already use, so the landing and the suspect
+ * list read as the same world rather than two designs.
+ *
+ * Single column at 360px, two at 560px. Nothing here is wider than the text
+ * beside it, so it cannot produce a sideways scroll. */
+.dt-cast {
+  margin: 8px 0 0;
+  padding: 26px 0 0;
+  border-top: 1px solid var(--rule, rgba(29, 37, 49, .14));
+}
+.dt-cast-h {
+  margin: 0 0 16px;
+  font: 600 12px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass, #8f6a1e);
+}
+.dt-cast-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 560px) {
+  .dt-cast-grid { grid-template-columns: 1fr 1fr; }
+}
+.dt-cast-card {
+  display: grid;
+  /* The face column must be as wide as the face. It was 40px while the face
+     was 40px; the portraits are 56px, and leaving the track at 40 made every
+     portrait overflow onto its own name - which is exactly what a screenshot
+     showed and no assertion did. */
+  grid-template-columns: 56px 1fr;
+  grid-template-areas: "face who" "hook hook";
+  gap: 4px 12px;
+  align-items: center;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid var(--rule, rgba(29, 37, 49, .12));
+  border-radius: 10px;
+  min-width: 0;
+}
+.dt-cast-face {
+  grid-area: face;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(143, 106, 30, .38);
+  background: rgba(143, 106, 30, .08);
+  font: 600 17px/1 Georgia, "Times New Roman", serif;
+  color: var(--brass, #8f6a1e);
+}
+
+/* A portrait in the ring.
+ *
+ * object-fit:cover so the 400px square fills the circle without squashing, and
+ * the ring's own border stays on top so five portraits of different darkness
+ * still read as one set of five. The paper background is kept underneath: while
+ * the webp decodes, the ring shows its brass tint rather than a white hole. */
+img.dt-cast-face {
+  object-fit: cover;
+  object-position: 50% 22%;
+  background: rgba(143, 106, 30, .08);
+}
+.dt-cast-who {
+  grid-area: who;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dt-cast-name {
+  font: 600 15.5px/1.25 Georgia, "Times New Roman", serif;
+  color: var(--ink, #1d2531);
+}
+.dt-cast-role {
+  font: 500 11px/1.4 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted, #4a544e);
+}
+.dt-cast-hook {
+  grid-area: hook;
+  margin: 6px 0 0;
+  font: 400 13.5px/1.5 Georgia, "Times New Roman", serif;
+  color: var(--muted, #4a544e);
+  overflow-wrap: break-word;
+}
+
+/* ----------------------------------------------------------------- briefing cast -- */
+/* Five faces in a row, during the briefing.
+ *
+ * Sized to sit under the title without competing with the lines being read:
+ * small enough that the text is still the subject, large enough that the five
+ * are recognisable when the suspect board appears seconds later. It wraps to
+ * nothing on very narrow screens rather than shrinking to dots - five 44px
+ * circles fit inside 320px with room for the gaps. */
+.dt-briefing-cast {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 18px;
+  flex-wrap: wrap;
+}
+.dt-briefing-face {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border: 1px solid rgba(143, 106, 30, .34);
+  background: rgba(143, 106, 30, .08);
+  display: grid;
+  place-items: center;
+  font: 600 15px/1 Georgia, "Times New Roman", serif;
+  color: var(--brass, #8f6a1e);
+  flex: 0 0 auto;
+}
+
+/* ============================================================ the room ====== */
+/* The interview, rebuilt as a scene rather than a form.
+ *
+ * The old screen was three text boxes in a column. This one is built around the
+ * person you are talking to: their face at the top at a size a face should be,
+ * their name over their shoulder, and the conversation accumulating below it
+ * like a transcript. The only things you can DO are the lines you are about to
+ * say, offered as quotes.
+ *
+ * Structure:
+ *   .dt-room            the scene, padded for a phone
+ *   .dt-room-face       portrait + nameplate, 3:2-ish on mobile
+ *   .dt-transcript      what has been said, in order
+ *   .dt-offer           the questions still available
+ *   .dt-room-pad        pinned controls: notebook, leave
+ */
+
+.dt-room {
+  max-width: 720px;
+  margin: 0 auto;
+  /* Room for the pinned pad at the bottom, so the last line of a transcript is
+   * never hidden underneath it. */
+  padding: 0 16px calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+/* --- the face ------------------------------------------------------------- */
+
+.dt-room-face {
+  position: relative;
+  margin: 4px 0 18px;
+  /* A wide, short crop: the subject's eyes stay on the upper third, which is
+   * where a portrait wants them, and the plate sits over the shoulder. */
+  aspect-ratio: 3 / 2;
+  max-height: 320px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(38, 53, 47, .06);
+  border: 1px solid rgba(38, 53, 47, .12);
+}
+.dt-room-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Upper-third framing: these portraits are head-and-shoulders squares, so
+   * the face sits high in the frame. */
+  object-position: 50% 18%;
+  /* The engraving is warm paper and dark ink; a hair of contrast makes it read
+   * as a printed plate rather than a photograph. */
+  filter: contrast(1.04);
+}
+.dt-room-face.is-fallback {
+  display: grid;
+  place-items: center;
+  font: 700 64px/1 Fraunces, Georgia, serif;
+  color: var(--brass, #7e5230);
+  background: rgba(143, 106, 30, .07);
+}
+/* The name, on a scrim over the bottom of the portrait. A gradient rather than
+ * a solid bar: it has to be legible over five different engravings, three of
+ * which are pale at the bottom and two of which are dark. */
+.dt-room-plate {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 34px 16px 12px;
+  background: linear-gradient(to top,
+    rgba(24, 30, 28, .88) 0%,
+    rgba(24, 30, 28, .72) 45%,
+    rgba(24, 30, 28, 0) 100%);
+  color: #f6f2e8;
+}
+.dt-room-name {
+  margin: 0;
+  font: 700 24px/1.1 Fraunces, Georgia, serif;
+  letter-spacing: -.01em;
+}
+.dt-room-role {
+  margin: 3px 0 0;
+  font: 500 11px/1.3 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 232, .74);
+}
+
+.dt-room-lede {
+  margin: 0 0 18px;
+  font: 400 14px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  text-align: center;
+}
+
+/* --- the transcript ------------------------------------------------------- */
+
+.dt-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0 0 22px;
+}
+
+/* One exchange. The question is the player's line - set small, in the sans,
+ * quoted - and the answer is theirs, in the serif at reading size. The visual
+ * hierarchy says who is who without labelling it. */
+.dt-turn {
+  padding-left: 14px;
+  border-left: 2px solid rgba(143, 106, 30, .28);
+}
+.dt-turn.is-fresh {
+  border-left-color: var(--brass, #7e5230);
+}
+.dt-turn-q {
+  margin: 0 0 6px;
+  font: 500 12.5px/1.4 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .01em;
+  color: var(--muted, #4a544e);
+}
+.dt-turn-a {
+  margin: 0;
+  font: 400 17px/1.55 Fraunces, Georgia, serif;
+  color: var(--ink, #1d2531);
+  /* Reserving three lines stops the transcript jumping as each answer types
+   * itself out - the layout must not move under a reader's eyes. */
+  min-height: 2.6em;
+}
+.dt-turn-a:empty::after {
+  content: '';
+}
+
+/* --- the offer ------------------------------------------------------------ */
+
+.dt-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+.dt-offer-label {
+  margin: 0 0 2px;
+  font: 600 11px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+}
+.dt-offer-done {
+  margin: 0;
+  font: 400 14px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+}
+
+/* A question you are about to ask. It reads as a line of dialogue you are
+ * holding, not a menu item: quoted, full-width, with a brass edge that fills in
+ * on press. 52px tall so it is a comfortable thumb target. */
+.dt-ask {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  text-align: left;
+  background: var(--sheet, #fbf8f1);
+  border: 1px solid rgba(38, 53, 47, .18);
+  border-left: 3px solid var(--brass, #7e5230);
+  border-radius: 2px;
+  color: var(--ink, #1d2531);
+  font: 400 16px/1.4 Fraunces, Georgia, serif;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.dt-ask:hover { background: #fffdf7; border-color: rgba(126, 82, 48, .5); }
+.dt-ask:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+.dt-ask:active { background: rgba(143, 106, 30, .07); }
+
+/* --- pinned room controls ------------------------------------------------- */
+
+/* Notebook and Leave sit at the bottom of the viewport while a transcript
+ * grows above them. Fixed rather than sticky: a sticky element inside a
+ * scrolling transcript ends up adrift at the bottom of the document. */
+.dt-room-pad {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--paper, #f4efe5) 62%, rgba(244, 239, 229, 0));
+  pointer-events: none;
+}
+.dt-room-pad > * { pointer-events: auto; }
+.dt-pad-btn {
+  flex: 1 1 0;
+  max-width: 220px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(38, 53, 47, .22);
+  border-radius: 2px;
+  background: var(--paper, #f4efe5);
+  color: var(--ink, #1d2531);
+  font: 600 12px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.dt-pad-btn:active { background: rgba(38, 53, 47, .06); }
+.dt-pad-btn:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+
+@media (min-width: 640px) {
+  .dt-room-face { aspect-ratio: 16 / 9; }
+  .dt-turn-a { font-size: 18px; }
+}
+
+/* ------------------------------------------------------------- the case board -- */
+/* What is available next, in the order the case is played.
+ *
+ * This replaces a single ghost button. The board exists because the second half
+ * of the game was unreachable: the laboratory lived behind a link inside the
+ * notebook, so a player who had finished the interviews had no way forward and
+ * no indication that there was one. */
+.dt-board {
+  margin: 26px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid rgba(38, 53, 47, .14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dt-board-h {
+  margin: 0 0 2px;
+  font: 600 11px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+}
+.dt-step {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border: 1px solid rgba(38, 53, 47, .16);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  cursor: pointer;
+}
+.dt-step.is-locked {
+  background: transparent;
+  border-style: dashed;
+  cursor: default;
+  opacity: .72;
+}
+.dt-step.is-ready:hover { border-color: rgba(126, 82, 48, .55); }
+.dt-step.is-ready:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+.dt-step-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.dt-step-title {
+  font: 600 16px/1.25 Fraunces, Georgia, serif;
+  color: var(--ink, #1d2531);
+}
+.dt-step.is-locked .dt-step-title { color: var(--muted, #4a544e); }
+.dt-step-lock {
+  flex: 0 0 auto;
+  font: 600 9.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted, #4a544e);
+  border: 1px solid rgba(38, 53, 47, .2);
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+.dt-step-blurb {
+  display: block;
+  font: 400 13px/1.45 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+}
+
+/* ---------------------------------------------------------- the evidence board --
+ *
+ * The case is about times that do not agree. Before this board existed the
+ * times were scattered across twenty minutes of reading, one per statement, and
+ * the only way to compare two of them was to remember both. The board groups
+ * every account of the same event, so the disagreement is visible rather than
+ * remembered.
+ *
+ * The card that conflicts is the one the eye should land on, so it carries the
+ * brass rule down the left edge and a hairline shadow - pinned paper, not a row
+ * in a table. Cards that agree stay quiet. */
+.dt-ev-sum {
+  margin: 0 0 18px;
+  font: 400 13.5px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+}
+.dt-ev-sum-n {
+  font: 600 15px/1 ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink, #1d2531);
+}
+
+.dt-ev {
+  position: relative;
+  margin: 0 0 12px;
+  padding: 16px 16px 14px 18px;
+  background: var(--sheet, #fbf8f1);
+  border: 1px solid rgba(38, 53, 47, .13);
+  border-radius: 2px;
+}
+.dt-ev.is-conflict {
+  border-color: rgba(126, 82, 48, .34);
+  box-shadow: 0 1px 0 rgba(38, 53, 47, .06), 0 0 0 3px rgba(126, 82, 48, .05);
+}
+.dt-ev.is-conflict::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--brass, #7e5230);
+  border-radius: 2px 0 0 2px;
+}
+
+/* The flag sits UNDER a long title rather than crushing it: "When Otto
+ * Blackwood was at home" plus a pill on one line leaves the title three words
+ * wide on a phone. Wrapping is the honest fix. */
+.dt-ev-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin: 0 0 3px;
+}
+.dt-ev-title {
+  margin: 0;
+  font: 600 15.5px/1.3 Fraunces, Georgia, serif;
+  color: var(--ink, #1d2531);
+}
+.dt-ev-flag {
+  flex: 0 0 auto;
+  font: 600 9px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  border: 1px solid rgba(126, 82, 48, .3);
+  border-radius: 999px;
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+
+/* "Five minutes apart" - the sentence the screen exists to be able to say. */
+.dt-ev-gap {
+  margin: 0 0 11px;
+  font: 600 12px/1.3 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .02em;
+  color: var(--brass, #7e5230);
+}
+
+.dt-ev-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dt-ev-claim {
+  padding: 0;
+}
+.dt-ev-claim.is-var {
+  padding-left: 11px;
+  border-left: 1px solid rgba(38, 53, 47, .14);
+}
+.dt-ev-claim-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dt-ev-value {
+  font: 600 15px/1.25 Fraunces, Georgia, serif;
+  color: var(--ink, #1d2531);
+}
+.dt-ev-claim.is-var .dt-ev-value { color: var(--brass, #7e5230); }
+.dt-ev-count {
+  font: 500 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted, #4a544e);
+  opacity: .85;
+}
+.dt-ev-who {
+  margin: 2px 0 0;
+  font: 500 11px/1.4 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .04em;
+  color: var(--muted, #4a544e);
+}
+.dt-ev-witness { font-weight: 600; }
+.dt-ev-r2 {
+  margin-left: 3px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: rgba(38, 53, 47, .09);
+  font-size: 8.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.dt-ev-said {
+  margin: 6px 0 0;
+  padding: 0 0 0 9px;
+  border-left: 2px solid rgba(38, 53, 47, .13);
+  font: 400 12.5px/1.55 Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  color: #3a443f;
+}
+.dt-ev-note {
+  margin: 11px 0 0;
+  font: 400 11.5px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  font-style: italic;
+}
+
+/* Two columns once there is room - the board should read as a wall, not a
+ * column of forms. */
+@media (min-width: 720px) {
+  .dt-ev-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .dt-ev-grid .dt-ev { margin: 0; }
+}
+
+/* ------------------------------------------------------------ a lab finding --
+ *
+ * The laboratory used to offer a crossword clue under a quotation. Now the
+ * question is about the quotation: this account fixes something, and four
+ * readings are offered, three of which a careless reader would actually pick.
+ *
+ * The testimony leads because the question is a question ABOUT it. The reading
+ * guide sits under the quote rather than above it, so the eye goes sentence ->
+ * what to look for -> the readings. */
+.dt-find {
+  margin: 0;
+}
+.dt-find-said {
+  margin: 0 0 16px;
+  padding: 16px 16px 14px 18px;
+  background: rgba(38, 53, 47, .045);
+  border-left: 3px solid rgba(126, 82, 48, .5);
+  border-radius: 0 2px 2px 0;
+}
+.dt-find-text {
+  margin: 0 0 8px;
+  font: 400 17px/1.55 Georgia, 'Times New Roman', serif;
+  color: var(--ink, #1d2531);
+}
+.dt-find-who {
+  margin: 0;
+  font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+}
+.dt-find-ask {
+  margin: 0 0 10px;
+  font: 400 14px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+}
+.dt-find-subject {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 9px 11px;
+  border: 1px solid rgba(38, 53, 47, .14);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+}
+.dt-find-subject-l {
+  font: 600 9.5px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted, #4a544e);
+}
+.dt-find-subject-v {
+  font: 600 14px/1.3 Fraunces, Georgia, serif;
+  color: var(--ink, #1d2531);
+}
+
+.dt-find-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dt-find-opt {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 15px;
+  border: 1px solid rgba(38, 53, 47, .2);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  cursor: pointer;
+  transition: border-color .12s ease, background .12s ease;
+}
+.dt-find-opt:hover:not(:disabled) { border-color: rgba(126, 82, 48, .55); }
+.dt-find-opt:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+.dt-find-opt-v {
+  font: 600 15px/1.3 Fraunces, Georgia, serif;
+  color: var(--ink, #1d2531);
+}
+.dt-find-opt-t {
+  flex: 0 0 auto;
+  font: 600 9px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted, #4a544e);
+}
+.dt-find-opt.is-right {
+  border-color: rgba(38, 74, 54, .55);
+  background: rgba(38, 74, 54, .07);
+}
+.dt-find-opt.is-right .dt-find-opt-t { color: #2c4a36; }
+.dt-find-opt.is-miss {
+  border-style: dashed;
+  opacity: .55;
+  text-decoration: line-through;
+  text-decoration-color: rgba(38, 53, 47, .35);
+}
+.dt-find-fb {
+  margin: 12px 0 0;
+  min-height: 1px;
+  font: 400 13px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+}
+.dt-find-fb.is-right { color: #2c4a36; }
+.dt-find-fb.is-miss { color: var(--muted, #4a544e); }
+.dt-find-next {
+  margin-top: 14px;
+  width: 100%;
+}
+
+/* ----------------------------------------------------- comparison as a timeline --
+ *
+ * Seventeen quotations in a column is a filing cabinet. The same seventeen
+ * stamped with the hour they describe is a night, and a night is what the case
+ * turns on. The hour sits at the top of each card in the largest type on the
+ * screen, so scanning for a clash does not require reading a word. */
+.dt-cmp-card.has-time { padding-top: 12px; }
+.dt-cmp-stamp { margin: 0 0 4px; }
+.dt-cmp-hour {
+  display: inline-block;
+  font: 600 13px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .04em;
+  color: var(--brass, #7e5230);
+  padding: 4px 7px;
+  border: 1px solid rgba(126, 82, 48, .28);
+  border-radius: 2px;
+  background: rgba(126, 82, 48, .05);
+}
+.dt-cmp-card.is-picked .dt-cmp-hour {
+  background: rgba(126, 82, 48, .14);
+  border-color: rgba(126, 82, 48, .45);
+}
+.dt-cmp-exit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(38, 53, 47, .14);
+}
+.dt-cmp-exit .dt-btn { flex: 1 1 auto; }
+
+/* --------------------------------------------------- the comparison decision bar --
+ *
+ * The bar and its result box had NO styling at all - unstyled markup sitting
+ * after seventeen cards, which is why the counting line read as page furniture
+ * and the verdict arrived somewhere further down. A decision the player has to
+ * make should be attached to the act of choosing.
+ *
+ * It is pinned to the bottom of the viewport while the player is inside the
+ * list, because choosing two statements out of seventeen and then scrolling to
+ * find the buttons is two journeys for one decision. On a phone it is the same
+ * pattern as the interview pad, which is the one piece of this game that has
+ * always been in the right place. */
+/* THE STICKY BAR WAS COVERING THE CARDS IT ACTS ON.
+ *
+ * Pinning a ~150px decision bar to the bottom of a scrolling list of seventeen
+ * cards means the last card of every screenful sits underneath it. A player can
+ * still scroll the list, but the card nearest the bottom cannot be tapped until
+ * they think to move the page again - and in testing it swallowed clicks
+ * outright. The list reserves the bar's height at its end so the final card can
+ * always be brought clear of it. */
+.dt-cmp-table { padding-bottom: 8px; }
+.dt-cmp-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  margin: 14px -2px 0;
+  padding: 12px 2px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--paper, #f7f4ec) 78%, rgba(247, 244, 236, 0));
+  border-top: 1px solid rgba(38, 53, 47, .12);
+}
+.dt-cmp-count {
+  margin: 0 0 8px;
+  font: 600 12px/1.4 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .03em;
+  color: var(--ink, #1d2531);
+}
+.dt-cmp-classes { margin-bottom: 0; }
+.dt-cmp-class:not([disabled]):hover {
+  border-color: rgba(126, 82, 48, .55);
+  background: rgba(126, 82, 48, .06);
+}
+.dt-cmp-class[data-class=contradiction]:not([disabled]) {
+  border-color: rgba(126, 82, 48, .4);
+  color: var(--brass, #7e5230);
+  font-weight: 600;
+}
+
+/* The verdict. It sits directly under the bar, and it is the loudest thing on
+   the screen once it exists - a player who has just committed to an accusation
+   should not have to hunt for the answer to it. */
+.dt-cmp-result { margin: 12px 0 0; }
+.dt-cmp-result .dt-hook { margin: 0; } 
+.dt-cmp-result .dt-hook-label {
+  font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 6px;
+}
+.dt-cmp-result .dt-hook.is-good { border-left: 3px solid #2c4a36; }
+.dt-cmp-result .dt-hook.is-bad { border-left: 3px solid rgba(126, 82, 48, .55); }
+
+/* ------------------------------------------------------------- the desk layout --
+ *
+ * The game was built on a phone and then shipped to a 1280px monitor, where it
+ * sat as a 688px column with 296px of empty paper either side. That is not a
+ * desktop layout; it is a phone screenshot with margins.
+ *
+ * The fix is not "make the column wider" - long measure is unreadable and a
+ * 1200px line of serif is worse than a 688px one. The fix is to give the extra
+ * width to things that are SIDE BY SIDE in the fiction:
+ *
+ *   the suspect list    becomes a grid of cards, because five people are five
+ *                       people, not a queue
+ *   the evidence board  is a wall of pinned findings, so it gets two columns
+ *   the comparison      is a timeline down the left and the means to weigh it
+ *                       on the right, which is how it is done on paper
+ *   the laboratory      keeps one column, because you read one statement
+ *
+ * Nothing here is a rewrite - these are all layout rules over markup that
+ * already exists, which is the point: the screens were assembled from blocks
+ * that stack, and stacking blocks is exactly what a grid replaces.
+ */
+/* THE REAL CONSTRAINT WAS NOT .dt-shell.
+ *
+ * .dt-shell was widened first and nothing moved, because the shared play layout
+ * wraps every page in .pl-wrap at max-width 720px - so the game was capped two
+ * levels above the element that was being edited. The precedent already existed
+ * in play-case.css, which unsets it for its own body class. This is the same
+ * override, scoped to the detective body only, so no other play page changes. */
+@media (min-width: 1000px) {
+  .dt-body .pl-wrap {
+    max-width: none;
+    padding: 0 32px 40px;
+  }
+  .dt-shell {
+    max-width: 1040px;
+    padding: 0 0 96px;
+  }
+
+  /* The five people, as a cast rather than a queue. */
+  .dt-suspect-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .dt-suspect-list .dt-suspect { margin: 0; }
+  /* An odd number of suspects leaves one card alone on the last row; it spans
+   * the full width rather than sitting half-empty like a missing tooth. */
+  .dt-suspect-list .dt-suspect:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* With the last card spanning, the row it sits in must not stretch the cards
+   * above it - the detail card is a row of its own, not a taller person. */
+  .dt-suspect-list { align-items: start; }
+
+  /* The case board is a footer strip of steps - one row at this width, with the
+   * notebook taking the full width underneath when it is the fourth item. A
+   * three-column grid holding four cards left the last one stranded in a column
+   * of its own, which reads as a mistake rather than as an emphasis. */
+  .dt-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+  .dt-board-h { grid-column: 1 / -1; margin-bottom: 0; }
+  .dt-board .dt-step:last-child:nth-child(even) { grid-column: 1 / -1; }
+
+  /* The evidence board is a wall. Two columns of findings, conflicts first, so
+   * the things that disagree are the first two cards the eye meets. */
+  .dt-ev-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .dt-ev-board > .dt-ev-sum { grid-column: 1 / -1; margin-bottom: 4px; }
+  .dt-ev { margin: 0; }
+  .dt-ev.is-conflict { grid-column: 1 / -1; }
+  .dt-ev.is-conflict .dt-ev-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* Weighing evidence on paper is a two-handed job: the timeline on the left,
+   * the decision on the right. The comparison finally does that. */
+  .dt-cmp-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .dt-cmp-card { margin: 0; }
+
+  /* The laboratory stays one column AND stays centred - a statement is read,
+   * not scanned, and a 1000px line would be a regression dressed as a feature. */
+  .dt-lab-stage,
+  .dt-lab-progress,
+  .dt-screen-head { max-width: 660px; margin-left: auto; margin-right: auto; }
+
+  /* The interview is a room. The person sits at the left and the conversation
+   * happens at the right, which is what a wide screen is FOR.
+   *
+   * The markup is four children in order - face, lede, transcript, offer - so
+   * the grid has to place all four explicitly. The first attempt placed only
+   * two and let the rest auto-flow, which put the lede in the right column of
+   * row one and left a viewport of empty paper under the portrait. */
+  .dt-room {
+    /* The phone layout caps the room at 720px. On a desk that cap is what kept
+     * a 1040px column rendering as a 688px one, with the grid inside it working
+     * perfectly and invisible. Overriding the width is part of the layout, not
+     * an afterthought. */
+    max-width: none;
+    margin: 0;
+    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    grid-template-areas:
+      "face  lede"
+      "face  talk"
+      "face  ask";
+    grid-template-rows: auto 1fr auto;
+    gap: 0 32px;
+    align-items: start;
+  }
+  .dt-room-face { grid-area: face; position: sticky; top: 16px; }
+  .dt-room-lede { grid-area: lede; }
+  .dt-transcript { grid-area: talk; min-height: 34vh; }
+  .dt-offer { grid-area: ask; }
+
+  /* The portrait fills its column at this width instead of floating at 3:2 in
+   * the middle of it. */
+  .dt-room-face img,
+  .dt-room-portrait {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    display: block;
+  }
+  .dt-room-plate { position: absolute; left: 0; right: 0; bottom: 0; }
+}
+
+/* ------------------------------------------------------- the moment of discovery --
+ *
+ * Finding a contradiction and confirming that two accounts AGREE were reported
+ * by the same grey box, so the one genuine event in the middle of the game read
+ * as a form receipt. The discovery has its own shape now: the two accounts that
+ * cannot both be true, set against each other, with the sentence underneath.
+ *
+ * It is the only element in the game with a brass border on all four sides and
+ * a shadow, because it is the only one that is a finding rather than a note. */
+.dt-hook.is-find {
+  border: 1px solid rgba(126, 82, 48, .42);
+  border-left-width: 4px;
+  background: rgba(126, 82, 48, .045);
+  box-shadow: 0 2px 0 rgba(38, 53, 47, .05), 0 0 0 4px rgba(126, 82, 48, .045);
+  padding: 16px 16px 15px;
+}
+.dt-hook.is-find .dt-hook-label {
+  font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+}
+.dt-find-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 10px 0 12px;
+  border-top: 1px solid rgba(126, 82, 48, .2);
+}
+.dt-find-side {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(126, 82, 48, .2);
+}
+.dt-find-hour {
+  margin: 0 0 3px;
+  font: 600 17px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .01em;
+  color: var(--brass, #7e5230);
+}
+.dt-find-name {
+  margin: 0 0 3px;
+  font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted, #4a544e);
+}
+.dt-find-words {
+  margin: 0;
+  font: 400 14px/1.5 Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  color: #3a443f;
+}
+.dt-find-verdict {
+  margin: 0 0 10px;
+  font: 600 15px/1.3 Fraunces, Georgia, serif;
+  color: var(--ink, #1d2531);
+}
+
+@media (min-width: 720px) {
+  .dt-find-pair {
+    flex-direction: row;
+    gap: 0;
+    border-bottom: 1px solid rgba(126, 82, 48, .2);
+  }
+  .dt-find-side {
+    flex: 1 1 0;
+    padding: 12px 14px;
+    border-bottom: 0;
+  }
+  .dt-find-side + .dt-find-side { border-left: 1px solid rgba(126, 82, 48, .2); }
+}
