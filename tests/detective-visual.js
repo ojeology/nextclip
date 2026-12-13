@@ -35,12 +35,28 @@ const ok = (n, c, d) => { c ? (pass++, console.log('  ok   ' + n)) : (fail++, co
       // the empty shell must not reserve a screen between hero paint and fetch
       shellH: (() => { const r = document.querySelector('#dt-root');
                        return r ? Math.round(r.getBoundingClientRect().height) : 0; })(),
+      /* THE PORTRAITS. Two separate faults, both seen in screenshots and
+       * neither visible to an assertion about text: a portrait that fails to
+       * decode (folded section, wrong path) and a portrait painted over the
+       * name beside it because the grid track was left at the size of the old
+       * initial it replaced. */
+      faces: [...document.querySelectorAll('[data-cast]')].map(c => {
+        const f = c.querySelector('.dt-face'), n = c.querySelector('.dt-cast-name');
+        return {
+          ok: !!f && (!f.src || (f.complete && f.naturalWidth > 0)),
+          overlaps: !!(f && n && f.getBoundingClientRect().right > n.getBoundingClientRect().left + 0.5),
+        };
+      }),
     }));
     ok(vw + ': five suspects are on the landing', s.cast === 5, s.cast);
     ok(vw + ': the crawler paragraph is not shown to a player', s.intro === 'none', s.intro);
     ok(vw + ': no empty painted toast', s.emptyPainted === 0, s.emptyPainted);
     ok(vw + ': a dead ad band holds no space', s.deadAdH === 0, s.deadAdH);
     ok(vw + ': no sideways scroll', s.overflow === 0, s.overflow);
+    ok(vw + ': every portrait decodes', s.faces.length === 5 && s.faces.every(f => f.ok),
+       s.faces.filter(f => !f.ok).length + ' failed');
+    ok(vw + ': no portrait is painted over its name', s.faces.every(f => !f.overlaps),
+       s.faces.filter(f => f.overlaps).length + ' overlapping');
     await p.close();
   }
   console.log(`\nvisual: ${pass} passed, ${fail} failed`);

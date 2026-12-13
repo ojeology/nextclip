@@ -137,10 +137,7 @@
       CASE.suspects.forEach(function (sus) {
         var card = node('div', 'dt-cast-card');
         card.setAttribute('data-cast', sus.id);
-        var face = node('span', 'dt-cast-face');
-        face.setAttribute('aria-hidden', 'true');
-        face.textContent = (sus.initial || sus.name || '?').charAt(0);
-        card.appendChild(face);
+        card.appendChild(portrait(sus, 'dt-cast-face'));
         var who = node('span', 'dt-cast-who');
         who.appendChild(node('span', 'dt-cast-name', sus.name));
         who.appendChild(node('span', 'dt-cast-role', sus.role));
@@ -179,6 +176,26 @@
     muteBtn.setAttribute('aria-pressed', 'false');
     headRow.appendChild(muteBtn);
     panel.appendChild(headRow);
+
+    /* THE HOUSEHOLD, WHILE YOU ARE TOLD ABOUT IT.
+     *
+     * The briefing names five people and, until now, showed none of them - a
+     * player heard "his wife, his butler, a household employee, his son and his
+     * daughter" while looking at text. A row of faces here means the five are
+     * established before the suspect board asks the player to choose between
+     * them, and it costs one row of small images that are already in cache from
+     * the landing in the returning-player case.
+     *
+     * Purely decorative: the names are in the spoken line and the caption, so
+     * the faces carry aria-hidden rather than repeating five alts. */
+    if (CASE.suspects && CASE.suspects.length) {
+      var strip = node('div', 'dt-briefing-cast');
+      strip.setAttribute('aria-hidden', 'true');
+      CASE.suspects.forEach(function (sus) {
+        strip.appendChild(portrait(sus, 'dt-briefing-face'));
+      });
+      panel.appendChild(strip);
+    }
 
     var list = node('ul', 'dt-briefing-lines');
     panel.appendChild(list);
@@ -309,6 +326,37 @@
     return secondDone ? 2 : 1;
   }
 
+  /* A FACE, OR AN HONEST STAND-IN.
+   *
+   * Every suspect has a portrait. If the file is ever missing the card must not
+   * collapse or show a broken-image glyph, so the fallback is the initial in the
+   * brass ring the cards used before there were portraits - the same object,
+   * not a different idea. loading="lazy" because the landing shows five of these
+   * below the fold and the case screen can show more.
+   */
+  function portrait(sus, cls) {
+    var face = sus.portrait ? node('img', cls + ' dt-face') : node('span', cls + ' dt-face');
+    if (sus.portrait) {
+      face.src = sus.portrait;
+      face.alt = '';
+      face.width = 200;
+      face.height = 200;
+      face.loading = 'lazy';
+      face.decoding = 'async';
+      face.addEventListener('error', function () {
+        /* The promise above, kept: swap in the ring rather than show a hole. */
+        var ring = node('span', cls + ' dt-face');
+        ring.setAttribute('aria-hidden', 'true');
+        ring.textContent = (sus.initial || sus.name || '?').charAt(0);
+        if (face.parentNode) face.parentNode.replaceChild(ring, face);
+      });
+    } else {
+      face.setAttribute('aria-hidden', 'true');
+      face.textContent = (sus.initial || sus.name || '?').charAt(0);
+    }
+    return face;
+  }
+
   function renderSuspects() {
     var s = State.state();
     var wrap = node('div', 'dt-shell');
@@ -332,7 +380,7 @@
       card.type = 'button';
       card.setAttribute('data-suspect', sus.id);
 
-      card.appendChild(node('span', 'dt-suspect-initial', (sus.initial || sus.name || '?').charAt(0)));
+      card.appendChild(portrait(sus, 'dt-suspect-initial'));
       var body = node('span');
       body.appendChild(node('span', 'dt-suspect-name', sus.name));
       body.appendChild(node('span', 'dt-suspect-role', sus.role));
