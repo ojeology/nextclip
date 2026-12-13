@@ -1721,3 +1721,143 @@ img.dt-cast-face {
 }
 .dt-cmp-result .dt-hook.is-good { border-left: 3px solid #2c4a36; }
 .dt-cmp-result .dt-hook.is-bad { border-left: 3px solid rgba(126, 82, 48, .55); }
+
+/* ------------------------------------------------------------- the desk layout --
+ *
+ * The game was built on a phone and then shipped to a 1280px monitor, where it
+ * sat as a 688px column with 296px of empty paper either side. That is not a
+ * desktop layout; it is a phone screenshot with margins.
+ *
+ * The fix is not "make the column wider" - long measure is unreadable and a
+ * 1200px line of serif is worse than a 688px one. The fix is to give the extra
+ * width to things that are SIDE BY SIDE in the fiction:
+ *
+ *   the suspect list    becomes a grid of cards, because five people are five
+ *                       people, not a queue
+ *   the evidence board  is a wall of pinned findings, so it gets two columns
+ *   the comparison      is a timeline down the left and the means to weigh it
+ *                       on the right, which is how it is done on paper
+ *   the laboratory      keeps one column, because you read one statement
+ *
+ * Nothing here is a rewrite - these are all layout rules over markup that
+ * already exists, which is the point: the screens were assembled from blocks
+ * that stack, and stacking blocks is exactly what a grid replaces.
+ */
+/* THE REAL CONSTRAINT WAS NOT .dt-shell.
+ *
+ * .dt-shell was widened first and nothing moved, because the shared play layout
+ * wraps every page in .pl-wrap at max-width 720px - so the game was capped two
+ * levels above the element that was being edited. The precedent already existed
+ * in play-case.css, which unsets it for its own body class. This is the same
+ * override, scoped to the detective body only, so no other play page changes. */
+@media (min-width: 1000px) {
+  .dt-body .pl-wrap {
+    max-width: none;
+    padding: 0 32px 40px;
+  }
+  .dt-shell {
+    max-width: 1040px;
+    padding: 0 0 96px;
+  }
+
+  /* The five people, as a cast rather than a queue. */
+  .dt-suspect-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .dt-suspect-list .dt-suspect { margin: 0; }
+  /* An odd number of suspects leaves one card alone on the last row; it spans
+   * the full width rather than sitting half-empty like a missing tooth. */
+  .dt-suspect-list .dt-suspect:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* With the last card spanning, the row it sits in must not stretch the cards
+   * above it - the detail card is a row of its own, not a taller person. */
+  .dt-suspect-list { align-items: start; }
+
+  /* The case board is a footer strip of steps - one row at this width, with the
+   * notebook taking the full width underneath when it is the fourth item. A
+   * three-column grid holding four cards left the last one stranded in a column
+   * of its own, which reads as a mistake rather than as an emphasis. */
+  .dt-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+  .dt-board-h { grid-column: 1 / -1; margin-bottom: 0; }
+  .dt-board .dt-step:last-child:nth-child(even) { grid-column: 1 / -1; }
+
+  /* The evidence board is a wall. Two columns of findings, conflicts first, so
+   * the things that disagree are the first two cards the eye meets. */
+  .dt-ev-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .dt-ev-board > .dt-ev-sum { grid-column: 1 / -1; margin-bottom: 4px; }
+  .dt-ev { margin: 0; }
+  .dt-ev.is-conflict { grid-column: 1 / -1; }
+  .dt-ev.is-conflict .dt-ev-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* Weighing evidence on paper is a two-handed job: the timeline on the left,
+   * the decision on the right. The comparison finally does that. */
+  .dt-cmp-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .dt-cmp-card { margin: 0; }
+
+  /* The laboratory stays one column AND stays centred - a statement is read,
+   * not scanned, and a 1000px line would be a regression dressed as a feature. */
+  .dt-lab-stage,
+  .dt-lab-progress,
+  .dt-screen-head { max-width: 660px; margin-left: auto; margin-right: auto; }
+
+  /* The interview is a room. The person sits at the left and the conversation
+   * happens at the right, which is what a wide screen is FOR.
+   *
+   * The markup is four children in order - face, lede, transcript, offer - so
+   * the grid has to place all four explicitly. The first attempt placed only
+   * two and let the rest auto-flow, which put the lede in the right column of
+   * row one and left a viewport of empty paper under the portrait. */
+  .dt-room {
+    /* The phone layout caps the room at 720px. On a desk that cap is what kept
+     * a 1040px column rendering as a 688px one, with the grid inside it working
+     * perfectly and invisible. Overriding the width is part of the layout, not
+     * an afterthought. */
+    max-width: none;
+    margin: 0;
+    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    grid-template-areas:
+      "face  lede"
+      "face  talk"
+      "face  ask";
+    grid-template-rows: auto 1fr auto;
+    gap: 0 32px;
+    align-items: start;
+  }
+  .dt-room-face { grid-area: face; position: sticky; top: 16px; }
+  .dt-room-lede { grid-area: lede; }
+  .dt-transcript { grid-area: talk; min-height: 34vh; }
+  .dt-offer { grid-area: ask; }
+
+  /* The portrait fills its column at this width instead of floating at 3:2 in
+   * the middle of it. */
+  .dt-room-face img,
+  .dt-room-portrait {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    display: block;
+  }
+  .dt-room-plate { position: absolute; left: 0; right: 0; bottom: 0; }
+}

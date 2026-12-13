@@ -128,8 +128,35 @@
   /* A value, said in English. Times get the clock treatment; everything else is
    * shown as written, because "pantry 20:00-21:00" and "dark coat" are already
    * the way a witness would say them. */
+  /* CASE DATA STORES PEOPLE AS IDS JOINED WITH COMMAS - "butler,wife,marcus".
+   * That is a database value, and it was reaching the board as an answer. A
+   * person is "the butler", "his wife" and "Mr. Marcus" in English. */
+  var NAMES = {
+    butler: 'the butler',
+    wife: 'his wife',
+    marcus: 'Mr. Marcus',
+    sarah: 'Sarah',
+    son: 'his son',
+    daughter: 'his daughter',
+    otto: 'Otto Blackwood',
+    nobody: 'nobody',
+    none: 'nobody'
+  };
+
+  function peopleText(v) {
+    var parts = String(v).split(/\s*,\s*/).filter(Boolean);
+    var named = parts.map(function (p) {
+      var k = p.toLowerCase().trim();
+      return NAMES[k] || p;
+    });
+    if (named.length === 1) return named[0];
+    if (named.length === 2) return named[0] + ' and ' + named[1];
+    return named.slice(0, -1).join(', ') + ' and ' + named[named.length - 1];
+  }
+
   function valueText(kind, value) {
     var v = String(value);
+    if (kind === 'person' && /,/.test(v)) return peopleText(v);
     /* A time fact is USUALLY a bare "19:50", but the case data also writes
      * "absent at 19:50" - a clock with a sentence around it. Cleaning only bare
      * values left the raw 24-hour string visible on the board, which is exactly

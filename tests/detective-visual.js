@@ -69,6 +69,37 @@ const ok = (n, c, d) => { c ? (pass++, console.log('  ok   ' + n)) : (fail++, co
        s.faces.filter(f => !f.ok).length + ' failed');
     ok(vw + ': no portrait is painted over its name', s.faces.every(f => !f.overlaps),
        s.faces.filter(f => f.overlaps).length + ' overlapping');
+    /* THE DESK LAYOUT, ASSERTED RATHER THAN ASSUMED.
+     *
+     * Widening this game for a 1280px monitor failed three times in a row for
+     * three different reasons, and every one of them was invisible to a
+     * screenshot of a screen I had not reached yet:
+     *
+     *   1. .pl-wrap - the SHARED play layout - caps pages at 720px, two levels
+     *      above the element being widened.
+     *   2. .dt-room carries its own max-width:720px from the phone build, so a
+     *      correct grid rendered inside a 688px box.
+     *   3. the media query was right the whole time; the build had not been
+     *      re-run, so the browser was reading the previous CSS.
+     *
+     * The lesson is not "widen more carefully". It is that a layout claim needs
+     * a measurement at the width it claims. */
+    if (vw >= 1000) {
+      const width = await p.evaluate(() => {
+        const shell = document.querySelector('.dt-shell');
+        const wrap = document.querySelector('.pl-wrap');
+        const r = shell ? shell.getBoundingClientRect() : null;
+        return {
+          shell: r ? Math.round(r.width) : 0,
+          wrapMax: wrap ? getComputedStyle(wrap).maxWidth : 'absent',
+          centred: r ? Math.abs((r.x + r.width / 2) - document.documentElement.clientWidth / 2) < 2 : false,
+        };
+      });
+      ok(vw + ': the desk layout uses the width it has', width.shell > 900, width);
+      ok(vw + ': the shared play column is released', width.wrapMax === 'none', width.wrapMax);
+      ok(vw + ': the game column stays centred', width.centred, width);
+    }
+
     await p.close();
   }
   console.log(`\nvisual: ${pass} passed, ${fail} failed`);
