@@ -604,7 +604,7 @@
     var canAdvance = LEVEL_MODE && wasSolved && !CASE &&
                      levelIndex + 1 < LEVELS.length;
     var nextHref = canAdvance
-      ? '/play/word-detective/?level=' + (levelIndex + 2)
+      ? (location.pathname + '?level=' + (levelIndex + 2))
       : null;
 
     // Every manual control cancels the pending auto-advance first. If the
@@ -634,7 +634,7 @@
       });
       addBtn(ctl, 'All levels', '', function () {
         cancelAdvance();
-        location.href = '/play/word-detective/#levels';
+        location.href = location.pathname + '#levels';
       });
     }
     addBtn(ctl, 'Share result', LEVEL_MODE ? '' : 'primary', function () {

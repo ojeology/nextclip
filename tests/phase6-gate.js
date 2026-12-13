@@ -13,7 +13,15 @@
 const { chromium } = require('playwright');
 
 const BASE = process.env.PLAY_BASE || 'http://localhost:8801';
-const HUB = '/play/word-detective/';
+/* The engine's home, not the retired public route.
+ *
+ * /play/word-detective/ 301s to /play/detective/ now. These four assertions are
+ * about the ?gate= seam - a pass earned at one table opening exactly that
+ * interview - which is engine behaviour and has to be tested where the engine
+ * lives. Against the retired route the page was a 404, so every check read
+ * nothing and failed; that is a stale address, not a broken gate.
+ */
+const HUB = '/play/_engine-harness/word-detective/';
 
 let pass = 0;
 let fail = 0;

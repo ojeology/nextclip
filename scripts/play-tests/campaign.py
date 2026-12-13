@@ -651,7 +651,7 @@ def music_tests(page):
     for slug, want in [("word-connect", "connect"),
                        ("word-detective", "detective"),
                        ("vocabulary-clash", "clash")]:
-        page.goto(BASE + "/play/" + slug + "/?level=1", wait_until="domcontentloaded")
+        page.goto(BASE + "/play/_engine-harness/" + slug + "/?level=1", wait_until="domcontentloaded")
         page.wait_for_timeout(2000)
         themes[want] = page.evaluate("window.BRYMEMusic.currentTheme()")
     ok("music: each game has its own theme", themes == {k: k for k in themes}, themes)

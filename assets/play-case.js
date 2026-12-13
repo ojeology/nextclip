@@ -1219,7 +1219,7 @@
     b.appendChild(el('small', null, hint));
     b.addEventListener('click', function () {
       sfx('tap');
-      if (kind === 'puzzles') { location.href = '/play/word-detective/?level=1'; return; }
+      if (kind === 'puzzles') { location.href = location.pathname + '?level=1'; return; }
       if (kind === 'display') { openDisplay(); return; }
       if (kind === 'board') {
         var active = state.active ? caseById(state.active) : null;
@@ -2245,6 +2245,37 @@
     slot.style.height = '250px';
     slot.style.maxWidth = '100%';
     aside.appendChild(slot);
+
+    /* THE BAND COLLAPSES EVEN WHEN NOTHING ARRIVES.
+     *
+     * The loader marks a band with no creative and CSS hides it - but that only
+     * works when the loader is there to do the marking. With no loader (a
+     * noindex harness, a refused consent, an ad blocker) the band stayed a
+     * labelled 300x250 void, which is precisely the thing the marking was added
+     * to prevent. So the band also gives itself a deadline: if nothing has
+     * painted by DATA_AD_DEADLINE ms, hide it. A creative that lands later
+     * clears the flag and the band comes back on its own.
+     *
+     * This measures nothing and reports nothing - it is a layout decision made
+     * in the visitor's own browser, and it never blocks the slot from filling.
+     */
+    var AD_DEADLINE_MS = 6000;
+    window.setTimeout(function () {
+      if (slot.querySelector('iframe')) return;      // a creative did arrive
+      slot.setAttribute('data-ad-stalled', '1');
+      aside.setAttribute('data-ad-stalled', '1');
+      // A creative can still arrive; the flag is not permanent.
+      if (window.MutationObserver) {
+        var mo = new MutationObserver(function () {
+          if (!slot.querySelector('iframe')) return;
+          slot.removeAttribute('data-ad-stalled');
+          aside.removeAttribute('data-ad-stalled');
+          mo.disconnect();
+        });
+        mo.observe(slot, { childList: true });
+      }
+    }, AD_DEADLINE_MS);
+
     return aside;
   }
 

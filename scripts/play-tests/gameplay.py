@@ -36,12 +36,12 @@ with sync_playwright() as pw:
     # jobs, so assert those rather than the old copy: a single h1, the case
     # experience offered first with a working direct link, and the two other
     # games still reachable as full-size tiles.
-    ok("landing: h1 present", page.locator("h1").inner_text().strip().upper() == "WORD DETECTIVE",
+    ok("landing: h1 is the product", page.locator("h1").inner_text().strip().upper() == "BRYME DETECTIVE GAMES",
        page.locator("h1").inner_text())
     ok("landing: flagship CTA to the case",
-       page.locator(".pl-flag-cta").get_attribute("href") == "/play/_engine-harness/word-detective/",
+       page.locator(".pl-flag-cta").get_attribute("href") == "/play/detective/",
        page.locator(".pl-flag-cta").get_attribute("href"))
-    ok("landing: 2 support tiles", page.locator(".pl-tile").count() == 2,
+    ok("landing: the three mechanics are described, not linked", page.locator(".pl-tile").count() == 3,
        page.locator(".pl-tile").count())
     ok("landing: daily block", page.locator("#pl-daily").count() == 1)
     ok("landing: date filled", re.search(r"\d", page.locator("#daily-date").inner_text()) is not None,
@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     ok("landing: zones named", "Lagos time" in page.locator("#daily-date").inner_text())
 
     # ---------- word connect: play a real level with drag ----------
-    page.goto(serve("play/word-connect/"), wait_until="load")
+    page.goto(serve("play/_engine-harness/word-connect/"), wait_until="load")
     page.wait_for_selector(".pl-node", timeout=5000)
     lvl_idx = page.evaluate("window.BRYME.state().connect.level") - 1
     lvl = LEVELS[lvl_idx]
@@ -132,7 +132,7 @@ with sync_playwright() as pw:
     # DAILY-mode values (campaign levels start at 2-3 clues and take their
     # attempts from the level). Enter by the daily door, not the bare URL -
     # the bare URL is now the campaign.
-    page.goto(serve("play/word-detective/?daily=1"), wait_until="load")
+    page.goto(serve("play/_engine-harness/word-detective/?daily=1"), wait_until="load")
     page.wait_for_selector("#dt-clues .pl-clue", timeout=5000)
     ok("dt: one clue shown at start", page.locator("#dt-clues .pl-clue").count() == 1)
     ok("dt: 4 attempt dots", page.locator("#dt-attempts i").count() == 4)
@@ -193,7 +193,7 @@ with sync_playwright() as pw:
     # must enter by ?daily=1. It used to use the bare URL, which only worked
     # because the bare URL wrongly opened the daily - the bug this suite now
     # guards against elsewhere. The campaign door is a numbered level.
-    page.goto(serve("play/vocabulary-clash/?daily=1"), wait_until="load")
+    page.goto(serve("play/_engine-harness/vocabulary-clash/?daily=1"), wait_until="load")
     # The round now opens on a briefing card that states the clock before the
     # first question. Dismiss it before the questions exist.
     page.wait_for_selector(".pl-card .pl-btn.primary", timeout=5000)
@@ -243,7 +243,7 @@ with sync_playwright() as pw:
     ok("cl: clash daily marked", page.evaluate("window.BRYME.dailyStatus().clash") is True)
 
     # ---------- daily completion + streak ----------
-    page.goto(serve("play/word-connect/"), wait_until="load")
+    page.goto(serve("play/_engine-harness/word-connect/"), wait_until="load")
     ok("daily: connect counted after level clear earlier",
        page.evaluate("window.BRYME.dailyStatus().connect") in (True, False))
     st = page.evaluate("window.BRYME.dailyStatus()")

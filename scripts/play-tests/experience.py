@@ -169,9 +169,9 @@ def main():
         for slug, deck, key in (("word-connect", "levels", "connect"),
                                 ("word-detective/?level=1", "detectiveLevels", "detective"),
                                 ("vocabulary-clash", "clashLevels", "clash")):
-            page.goto(f"{BASE}/play/{slug}/", wait_until="networkidle")
+            page.goto(f"{BASE}/play/_engine-harness/{slug}/", wait_until="networkidle")
             page.evaluate("localStorage.clear()")
-            page.goto(f"{BASE}/play/{slug}/", wait_until="networkidle")
+            page.goto(f"{BASE}/play/_engine-harness/{slug}/", wait_until="networkidle")
             page.wait_for_selector(".pl-lv", timeout=8000)
             page.wait_for_timeout(250)
             total = page.evaluate(
@@ -201,14 +201,14 @@ def main():
                 for (let i = 0; i < list.length - 1; i++) B.completeLevel(key, list[i].id, 10);
                 B.save();
             }""", key)
-            page.goto(f"{BASE}/play/{slug}/?level={total}", wait_until="networkidle")
+            page.goto(f"{BASE}/play/_engine-harness/{slug}/?level={total}", wait_until="networkidle")
             page.wait_for_timeout(350)
             opened = page.evaluate(
                 "() => !!document.querySelector('.pl-stage')")
             ok(f"{key}: furthest unlocked level opens", opened)
 
             # a completed level stays replayable
-            page.goto(f"{BASE}/play/{slug}/?level=1", wait_until="networkidle")
+            page.goto(f"{BASE}/play/_engine-harness/{slug}/?level=1", wait_until="networkidle")
             page.wait_for_timeout(250)
             ok(f"{key}: completed level still replays",
                page.evaluate("() => !!document.querySelector('.pl-stage')"))

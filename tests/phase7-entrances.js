@@ -17,7 +17,16 @@
 const { chromium } = require('playwright');
 
 const BASE = process.env.PLAY_BASE || 'http://localhost:8801';
-const ROUTE = '/play/word-detective/';
+/* THE ROUTE MOVED, THE CONTRACT DID NOT.
+ *
+ * /play/word-detective/ was retired - it now 301s to /play/detective/ - and the
+ * engine that served it lives on at the harness. The four modes below are
+ * properties of the ENGINE, not of the public route, so this keeps testing them
+ * where the engine actually is. Pointing it at the retired route made every
+ * assertion read a blank 404 and fail with all-false state; that is the test
+ * being correctly unhappy about a stale address, not a regression.
+ */
+const ROUTE = '/play/_engine-harness/word-detective/';
 
 let pass = 0, fail = 0;
 function ok(name, cond, detail) {

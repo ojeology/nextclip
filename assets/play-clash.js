@@ -1020,7 +1020,7 @@
       all.textContent = 'All levels';
       all.addEventListener('click', function () {
         cancelAdvance();
-        location.href = '/play/vocabulary-clash/#levels';
+        location.href = location.pathname + '#levels';
       });
       ctl.appendChild(all);
     }
@@ -1042,7 +1042,7 @@
       backToCase.textContent = passed ? 'Return to the interview' : 'Return to try again';
       backToCase.addEventListener('click', function () {
         cancelAdvance();
-        location.href = '/play/word-detective/?gate=' + encodeURIComponent(gateParam);
+        location.href = '/play/_engine-harness/word-detective/?gate=' + encodeURIComponent(gateParam);
       });
       ctl.appendChild(backToCase);
     }
@@ -1158,7 +1158,7 @@
       all.className = 'pl-btn';
       all.textContent = 'All levels';
       all.addEventListener('click', function () {
-        location.href = '/play/vocabulary-clash/#levels';
+        location.href = location.pathname + '#levels';
       });
       ctl.appendChild(all);
     }
