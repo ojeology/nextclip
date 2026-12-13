@@ -356,6 +356,32 @@
     return card;
   }
 
+  /* A second finding read out of a statement that is already on the board. It is
+   * appended under that statement's quotation as one more line, without repeating
+   * the words. */
+  function appendFinding(card, g) {
+    var list = card.querySelector('.dt-ev-extra');
+    if (!list) {
+      list = el('ul', 'dt-ev-list dt-ev-extra');
+      card.appendChild(list);
+    }
+    g.distinct.forEach(function (d) {
+      var li = el('li', 'dt-ev-claim is-var');
+      var top = el('div', 'dt-ev-claim-top');
+      top.appendChild(el('span', 'dt-ev-value', d.display));
+      top.appendChild(el('span', 'dt-ev-count', labelFor(g.event)));
+      li.appendChild(top);
+      list.appendChild(li);
+    });
+    if (g.conflict && !card.classList.contains('is-conflict')) {
+      card.classList.add('is-conflict');
+      var head = card.querySelector('.dt-ev-head');
+      if (head && !head.querySelector('.dt-ev-flag')) {
+        head.appendChild(el('span', 'dt-ev-flag', 'accounts differ'));
+      }
+    }
+  }
+
   /* mount(container, CASE, opt) - renders the whole board into a node. */
   function mount(container, CASE, opt) {
     opt = opt || {};
@@ -379,9 +405,25 @@
         : ' · nothing contradicts yet')));
     container.appendChild(sum);
 
+    /* ONE QUOTATION, ONE PLACE ON THE BOARD.
+     *
+     * A single answer can establish several things: "Two glasses went up to the
+     * study at a quarter to nine, and I heard one come down" fixes a time AND
+     * two separate counts. Shown per-finding, that sentence appeared three times
+     * in a row with a different number above it - which reads as the board
+     * repeating itself rather than as three things learnt from one sentence.
+     *
+     * Consecutive groups quoting the same statement are drawn as one card with
+     * its findings listed under a single quotation: the sentence is the evidence,
+     * and everything read out of it belongs to it. */
+    var shown = {};
     ev.groups.forEach(function (g) {
       if (opt.limit && container.querySelectorAll('.dt-ev').length >= opt.limit) return;
-      container.appendChild(groupEl(g, opt));
+      var key = (g.rows[0] && g.rows[0].statementId) || g.event;
+      if (shown[key]) { appendFinding(shown[key], g); return; }
+      var card = groupEl(g, opt);
+      shown[key] = card;
+      container.appendChild(card);
     });
     return ev;
   }
