@@ -462,6 +462,11 @@
       return b;
     }
 
+    board.appendChild(step('evidence', 'The evidence board',
+      collected + ' findings gathered by event' + (contradictions ? ' · ' + contradictions + ' contradiction' + (contradictions === 1 ? '' : 's') + ' found' : '') + '.',
+      collected > 0, 'The board fills as you take statements.',
+      function () { show('evidence'); }));
+
     board.appendChild(step('lab', 'The laboratory',
       collected + ' statement' + (collected === 1 ? '' : 's') + ' to analyse.',
       canLab, 'Question someone first - analysis needs words they actually said.',
@@ -660,6 +665,10 @@
       if (!root.BRYMENotebook) return notReady('notebook');
       return root.BRYMENotebook.show(opt, api);
     }
+    if (screen === 'evidence') {
+      if (!root.BRYMEEvidence) return notReady('evidence');
+      return screenEvidence(opt);
+    }
     if (screen === 'lab') {
       if (!root.BRYMELab) return notReady('lab');
       return root.BRYMELab.show(opt, api);
@@ -684,6 +693,43 @@
       var url = '#/' + screen;
       if (root.location.hash !== url) history.pushState({ screen: screen }, '', url);
     } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------------ evidence -- */
+
+  /* The evidence board. Plain DOM here rather than in a module of its own because
+   * it has no mechanics: it is a view over state that cannot be won or lost. */
+  function screenEvidence(opt) {
+    var mount = document.getElementById('dt-root');
+    clear(mount);
+    var wrap = node('div', 'dt-shell');
+    var head = node('div', 'dt-screen-head');
+    head.appendChild(node('h1', 'dt-screen-title', 'What the evidence says'));
+    head.appendChild(node('p', 'dt-screen-lede',
+      'Everything the witnesses have told you, gathered by what it is about. ' +
+      'Where two accounts of the same thing disagree, the board says so.'));
+    wrap.appendChild(head);
+
+    var board = node('div', 'dt-ev-board');
+    wrap.appendChild(board);
+    var ev = root.BRYMEEvidence.mount(board, CASE, { quotes: true });
+
+    /* Collecting is the only way to fill this board, so if it is thin the way
+     * out is back to the people, not to the laboratory. */
+    var row = node('div', 'dt-briefing-controls');
+    row.style.marginTop = '22px';
+    var sus = node('button', 'dt-btn dt-btn--small', 'Back to the suspects');
+    sus.type = 'button';
+    sus.addEventListener('click', function () { show('suspects'); });
+    row.appendChild(sus);
+    if (ev && ev.conflicts.length) {
+      var cmp = node('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Weigh them in the comparison');
+      cmp.type = 'button';
+      cmp.addEventListener('click', function () { show('compare', { round: 1 }); });
+      row.appendChild(cmp);
+    }
+    wrap.appendChild(row);
+    mount.appendChild(wrap);
   }
 
   function notReady(what) {

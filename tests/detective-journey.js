@@ -239,6 +239,36 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
    * made the entire second half of the case undiscoverable. It is a step on the
    * case board now, and this asserts exactly that - because "the test knows
    * where the door is" is what let the dead end ship in the first place. */
+  /* The evidence board. This screen did not exist when the case was written and
+   * its absence is why two timings that sit five minutes apart were twenty
+   * minutes of reading apart. It is asserted here for the same reason the lab is:
+   * a screen nobody can reach is a screen that does not exist. */
+  const evBtn = page.locator('[data-step=evidence]');
+  ok('evidence: is offered on the case board', await evBtn.count() === 1);
+  if (await evBtn.count()) {
+    await evBtn.first().click();
+    await page.waitForTimeout(700);
+    ok('evidence: opens', await page.locator('.dt-ev').count() > 0);
+    const boardText = await page.locator('.dt-ev-board').innerText().catch(() => '');
+    /* The board must be built from what was said, not from filler. */
+    ok('evidence: quotes the witnesses', /[“"]/.test(boardText));
+    /* A clash needs two people to clash. This point in the journey has heard
+     * from one witness, so the honest assertion is that the board knows the
+     * difference - it says "nothing contradicts yet" rather than inventing a
+     * conflict out of one person's account. The multi-witness case, where a gap
+     * really is measured in minutes, is covered in tests/detective-evidence.js. */
+    const many = /\d+ witnesses/.test(boardText) && !/from 1 witness/.test(boardText);
+    if (many) {
+      ok('evidence: states the clash in minutes', /minutes? apart/i.test(boardText),
+        boardText.slice(0, 60));
+    } else {
+      ok('evidence: with one witness it does not invent a conflict',
+        /nothing contradicts yet/i.test(boardText), boardText.slice(0, 80));
+    }
+    await page.locator('button', { hasText: 'Back to the suspects' }).first().click();
+    await page.waitForTimeout(500);
+  }
+
   const labBtn = page.locator('[data-step=lab]');
   ok('lab: is offered on the case board', await labBtn.count() === 1);
   ok('lab: is open once statements exist', await labBtn.isEnabled());

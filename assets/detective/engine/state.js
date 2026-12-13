@@ -244,6 +244,12 @@
          * inside the case at all. A player on the landing has no notebook. */
         return s.introSeen === true;
 
+      case 'evidence':
+        /* Read-only, like the notebook: it shows what has already been said and
+         * can never be used to skip a stage. Available as soon as the case has
+         * begun, because a board with nothing on it is an honest answer. */
+        return s.introSeen === true;
+
       case 'lab': {
         var round = opt.round === 2 ? 2 : 1;
         var need = round === 2 ? 'second' : 'first';

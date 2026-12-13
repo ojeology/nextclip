@@ -179,6 +179,10 @@
     row.appendChild(back);
 
     if (s.introSeen) {
+      var evb = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'The evidence board');
+      evb.type = 'button';
+      evb.addEventListener('click', function () { shell.show('evidence'); });
+      row.appendChild(evb);
       var lab = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Go to the laboratory');
       lab.type = 'button';
       lab.addEventListener('click', function () { shell.show('lab', { round: s.labPassed.r1 ? 2 : 1 }); });
