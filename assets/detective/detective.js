@@ -1,0 +1,485 @@
+/* BRYME Detective Games — the shell.
+ *
+ * One page, one entrance, and a router that asks the guard before it shows
+ * anything. Every screen in the product is reachable from here, and nothing is
+ * reachable without permission (engine/state.js canEnter).
+ *
+ * This file owns three things and nothing else:
+ *   1. the landing and the voiced briefing
+ *   2. suspect selection
+ *   3. the router that mounts the other screens
+ *
+ * The mechanics are NOT here. A gate is mounted by engine/gate.js, which is the
+ * only module that talks to Vocabulary Clash or Word Connect. Keeping the story
+ * out of the mechanics is the architecture, not a style preference: it is what
+ * lets a second case ship as a JSON file.
+ */
+(function (root) {
+  'use strict';
+
+  var State = root.BRYMEDetectiveState;
+  var VO = root.BRYMEVoiceover;
+
+  var el = root.document;
+  if (!el || !State) return;
+
+  var CASE = null;
+  var mount = null;
+  var toastTimer = null;
+  var briefingHandle = null;
+
+  /* ------------------------------------------------------------------ util -- */
+
+  function $(sel, ctx) { return (ctx || el).querySelector(sel); }
+
+  function node(tag, cls, text) {
+    var n = el.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+  function toast(msg) {
+    var t = $('#dt-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('is-up');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-up'); }, 2600);
+  }
+
+  function suspectById(id) {
+    var list = (CASE && CASE.suspects) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  /* A player who lands with a half-finished case goes back to where they were
+   * rather than to the landing. The stage is the resume pointer; the guard
+   * decides whether it is still legal. */
+  function resumeStage() {
+    var s = State.state();
+    if (!s.introSeen) return 'landing';
+    if (s.accusation) return 'suspects';
+    if (canShow('accuse')) return s.stage === 'accuse' ? 'accuse' : 'suspects';
+    if (s.stage === 'second') return 'suspects';
+    return 'suspects';
+  }
+
+  function canShow(screen, opt) {
+    return State.canEnter(screen, opt || {});
+  }
+
+  /* ---------------------------------------------------------------- landing -- */
+
+  function renderLanding() {
+    var s = State.state();
+    var returning = !!s.introSeen;
+    var wrap = node('div', 'dt-shell');
+    var hero = node('div', 'dt-hero');
+
+    hero.appendChild(node('p', 'dt-kicker', 'Episode 1 · The Blackwood Case'));
+    var h1 = node('h1', 'dt-title', 'BRYME Detective Games');
+    hero.appendChild(h1);
+    hero.appendChild(node('p', 'dt-subtitle', 'The Blackwood Case'));
+    hero.appendChild(node('hr', 'dt-rule'));
+
+    var pitch = node('p', 'dt-pitch');
+    pitch.appendChild(node('strong', null, 'Think beyond the obvious.'));
+    pitch.appendChild(el.createTextNode(' Every statement matters. Every clue tells a story.'));
+    hero.appendChild(pitch);
+
+    if (returning) {
+      var acts = node('div', 'dt-actions');
+      var go = node('button', 'dt-btn dt-btn--wide', 'Go to the suspects');
+      go.type = 'button';
+      go.addEventListener('click', function () { show('suspects'); });
+      var replay = node('button', 'dt-btn dt-btn--ghost dt-btn--wide', 'Replay briefing');
+      replay.type = 'button';
+      replay.addEventListener('click', function () { show('briefing'); });
+      acts.appendChild(go);
+      acts.appendChild(replay);
+      hero.appendChild(acts);
+    } else {
+      var enter = node('button', 'dt-btn dt-btn--wide', 'Enter the agency');
+      enter.type = 'button';
+      enter.setAttribute('data-dt', 'enter');
+      enter.addEventListener('click', function () {
+        /* THE TAP IS THE USER GESTURE. Mobile browsers refuse to speak before
+         * one, so the briefing starts inside this handler and nowhere else. */
+        show('briefing');
+      });
+      var actsWrap = node('div', 'dt-actions');
+      actsWrap.appendChild(enter);
+      hero.appendChild(actsWrap);
+    }
+
+    wrap.appendChild(hero);
+    return wrap;
+  }
+
+  /* --------------------------------------------------------------- briefing -- */
+
+  function renderBriefing() {
+    var wrap = node('div', 'dt-shell');
+    var head = node('div', 'dt-hero');
+    head.appendChild(node('p', 'dt-kicker', 'The briefing'));
+    head.appendChild(node('h1', 'dt-title', 'Before you begin'));
+    head.appendChild(node('hr', 'dt-rule'));
+    wrap.appendChild(head);
+
+    var panel = node('div', 'dt-briefing');
+    var headRow = node('div', 'dt-briefing-head');
+    headRow.appendChild(node('span', 'dt-briefing-label', 'Spoken briefing'));
+
+    var muteBtn = node('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Briefing sound on');
+    muteBtn.type = 'button';
+    /* Named for the BRIEFING, not for the site: the HUD already has a "Sound
+     * on" control for game audio, and two identically labelled buttons on one
+     * screen is a coin toss for the player. */
+    muteBtn.setAttribute('data-dt', 'briefing-mute');
+    muteBtn.setAttribute('aria-pressed', 'false');
+    headRow.appendChild(muteBtn);
+    panel.appendChild(headRow);
+
+    var list = node('ul', 'dt-briefing-lines');
+    panel.appendChild(list);
+
+    var controls = node('div', 'dt-briefing-controls');
+    var skip = node('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Skip briefing');
+    skip.type = 'button';
+    var startBtn = node('button', 'dt-btn dt-btn--small', 'Start your first investigation');
+    startBtn.type = 'button';
+    startBtn.disabled = true;
+    startBtn.addEventListener('click', beginInvestigation);
+    controls.appendChild(skip);
+    controls.appendChild(startBtn);
+    panel.appendChild(controls);
+
+    var note = node('p', 'dt-vo-note', '');
+    panel.appendChild(note);
+    wrap.appendChild(panel);
+
+    var lines = (CASE.briefing || []);
+    var spoken = 0;
+
+    /* Build the caption list up front, hidden. A line is revealed when it is
+     * spoken, so the caption always matches the voice - the failure mode of
+     * the old recorded clips was that the two could disagree. */
+    lines.forEach(function (text) {
+      var li = node('li', null, text);
+      list.appendChild(li);
+    });
+
+    function reveal(i) {
+      var li = list.children[i];
+      if (li) li.classList.add('is-spoken');
+      spoken = Math.max(spoken, i + 1);
+    }
+
+    function finishBriefing() {
+      for (var i = 0; i < lines.length; i++) reveal(i);
+      startBtn.disabled = false;
+      skip.textContent = 'Skip briefing';
+    }
+
+    function play() {
+      if (briefingHandle) briefingHandle.stop();
+      if (muteBtn.getAttribute('aria-pressed') === 'true') {
+        /* Muted: reveal on a timer so the briefing still paces itself. */
+        var i = 0;
+        (function step() {
+          if (i >= lines.length) { finishBriefing(); return; }
+          reveal(i++);
+          briefingHandle = { stop: function () {} , _t: setTimeout(step, 2200) };
+        })();
+        return;
+      }
+      briefingHandle = VO.speak(lines, {
+        onLine: reveal,
+        onDone: finishBriefing
+      });
+    }
+
+    muteBtn.addEventListener('click', function () {
+      var muted = muteBtn.getAttribute('aria-pressed') === 'true';
+      muteBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+      muteBtn.textContent = muted ? 'Briefing sound on' : 'Briefing sound off';
+      if (briefingHandle) { try { briefingHandle.stop(); } catch (e) {} }
+      VO.stopAll();
+      play();
+    });
+
+    skip.addEventListener('click', function () {
+      if (briefingHandle) { try { briefingHandle.stop(); } catch (e) {} }
+      VO.stopAll();
+      finishBriefing();
+    });
+
+    /* Start it. The click that got us here is the gesture; this runs in the
+     * same frame chain, which is what makes it legal on iOS. */
+    play();
+
+    if (!VO.available()) {
+      note.textContent = 'Your browser has no speech support, so the briefing is shown as captions.';
+      muteBtn.classList.add('dt-hide');
+    } else {
+      note.textContent = 'You can skip the briefing or turn sound off at any time.';
+    }
+
+    return wrap;
+  }
+
+  function beginInvestigation() {
+    var s = State.state();
+    if (!s.introSeen) {
+      s.introSeen = true;
+      s.stage = 'suspects';
+      var ids = [];
+      (CASE.suspects || []).forEach(function (x) { ids.push(x.id); });
+      s.suspectsActive = ids;
+      State.save();
+    }
+    VO.stopAll();
+    show('suspects');
+  }
+
+  /* --------------------------------------------------------------- suspects -- */
+
+  function renderSuspects() {
+    var s = State.state();
+    var wrap = node('div', 'dt-shell');
+
+    var head = node('div', 'dt-screen-head');
+    head.appendChild(node('h1', 'dt-screen-title', 'Who do you want to question?'));
+    var lede = node('p', 'dt-screen-lede',
+      'Each of them will test you before they talk. Pass, and the interview is yours.');
+    head.appendChild(lede);
+    wrap.appendChild(head);
+
+    var list = node('div', 'dt-suspects');
+    (CASE.suspects || []).forEach(function (sus) {
+      var first = State.statementsFor(sus.id, 1);
+      var total = (sus.interviews && sus.interviews.first ? sus.interviews.first.length : 0);
+      var done = first.length >= total && total > 0;
+
+      var card = node('button', 'dt-suspect');
+      card.type = 'button';
+      card.setAttribute('data-suspect', sus.id);
+
+      card.appendChild(node('span', 'dt-suspect-initial', (sus.initial || sus.name || '?').charAt(0)));
+      var body = node('span');
+      body.appendChild(node('span', 'dt-suspect-name', sus.name));
+      body.appendChild(node('span', 'dt-suspect-role', sus.role));
+
+      var meta = node('span', 'dt-suspect-meta');
+      var count = node('span', 'dt-chip' + (done ? ' dt-chip--done' : ''),
+        done ? 'All statements taken' : (first.length + ' of ' + total + ' statements'));
+      meta.appendChild(count);
+      var gateLabel = sus.gate1 === 'connect' ? 'Word Connect' : 'Vocabulary Clash';
+      if (!done) meta.appendChild(node('span', 'dt-chip dt-chip--gate', gateLabel));
+      body.appendChild(meta);
+
+      card.appendChild(body);
+      card.addEventListener('click', function () { startGate(sus.id, 1); });
+      list.appendChild(card);
+    });
+
+    wrap.appendChild(list);
+
+    /* The notebook is always reachable once the case has begun - it is
+     * read-only, so it can never be used to skip a stage. */
+    var nb = node('div', 'dt-actions');
+    var nbBtn = node('button', 'dt-btn dt-btn--ghost dt-btn--wide', 'Open the notebook');
+    nbBtn.type = 'button';
+    nbBtn.setAttribute('data-dt', 'notebook');
+    nbBtn.addEventListener('click', function () { show('notebook'); });
+    nb.appendChild(nbBtn);
+    var pad = node('div', 'dt-actions');
+    pad.style.marginTop = '14px';
+    pad.appendChild(nbBtn);
+    wrap.appendChild(pad);
+
+    return wrap;
+  }
+
+  /* ------------------------------------------------------------------ gates -- */
+
+  function startGate(suspectId, round) {
+    var sus = suspectById(suspectId);
+    if (!sus) return;
+    var type = round === 2 ? sus.gate2 : sus.gate1;
+    if (!canShow('gate', { suspectId: suspectId })) {
+      toast('That interview is not open yet.');
+      return;
+    }
+    var Gate = root.BRYMEGate;
+    if (!Gate) {
+      toast('The gate engine is still loading.');
+      return;
+    }
+    var overlay = buildOverlay(
+      'Earning an interview',
+      sus.name + ' will talk once you prove you are paying attention.'
+    );
+    var body = $('.dt-gate-body', overlay);
+    Gate.mount({
+      type: type,
+      suspectId: suspectId,
+      round: round,
+      suspect: sus,
+      container: body,
+      config: CASE.config || {},
+      onExit: function () { closeOverlay(overlay); show('suspects'); }
+    }).then(function (res) {
+      if (!res || !res.passed) return;             /* the gate draws its own retry UI */
+      State.grantUnlock(suspectId, round);
+      closeOverlay(overlay);
+      show('interview', { suspectId: suspectId, round: round });
+    });
+  }
+
+  function buildOverlay(title, sub) {
+    var o = node('div', 'dt-overlay');
+    o.setAttribute('role', 'dialog');
+    o.setAttribute('aria-modal', 'true');
+    var inner = node('div', 'dt-overlay-inner');
+    var head = node('div', 'dt-overlay-head');
+    var left = node('div');
+    left.appendChild(node('h2', 'dt-overlay-title', title));
+    left.appendChild(node('p', 'dt-overlay-sub', sub || ''));
+    head.appendChild(left);
+    var close = node('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Close');
+    close.type = 'button';
+    close.addEventListener('click', function () { closeOverlay(o); });
+    head.appendChild(close);
+    inner.appendChild(head);
+    inner.appendChild(node('div', 'dt-gate-body'));
+    o.appendChild(inner);
+    el.body.appendChild(o);
+    return o;
+  }
+
+  function closeOverlay(o) {
+    if (o && o.parentNode) o.parentNode.removeChild(o);
+  }
+
+  /* ----------------------------------------------------------------- router -- */
+
+  var SCREENS = {
+    landing: renderLanding,
+    briefing: renderBriefing,
+    suspects: renderSuspects
+  };
+
+  function show(screen, opt) {
+    opt = opt || {};
+    if (briefingHandle) { try { briefingHandle.stop(); } catch (e) {} }
+    VO.stopAll();
+
+    /* The guard is asked for EVERY screen that is not the landing or the
+     * briefing itself. The briefing is a presentation of the landing, not a
+     * game stage, so it is not gated - but it cannot be used to skip ahead
+     * either, because Start only ever leads to the suspects. */
+    if (screen !== 'landing' && screen !== 'briefing') {
+      if (!State.canEnter(screen, opt)) {
+        toast('You have not earned that yet.');
+        screen = State.state().introSeen ? 'suspects' : 'landing';
+        opt = {};
+      }
+    }
+
+    /* Screens owned by other modules. If the module is not present yet, say so
+     * honestly rather than rendering an empty page. */
+    if (screen === 'interview') {
+      if (!root.BRYMEInterview) return notReady('interview');
+      return root.BRYMEInterview.show(opt, api);
+    }
+    if (screen === 'notebook') {
+      if (!root.BRYMENotebook) return notReady('notebook');
+      return root.BRYMENotebook.show(opt, api);
+    }
+    if (screen === 'lab') {
+      if (!root.BRYMELab) return notReady('lab');
+      return root.BRYMELab.show(opt, api);
+    }
+    if (screen === 'compare') {
+      if (!root.BRYMECompare) return notReady('compare');
+      return root.BRYMECompare.show(opt, api);
+    }
+    if (screen === 'accuse') {
+      if (!root.BRYMEAccuse) return notReady('accuse');
+      return root.BRYMEAccuse.show(opt, api);
+    }
+
+    var render = SCREENS[screen] || SCREENS.landing;
+    clear(mount);
+    mount.appendChild(render());
+
+    /* Every screen change is a new position in history, so the Android back
+     * button behaves like a back button instead of leaving the site. The
+     * screen itself is still guarded on the way in, so back cannot skip. */
+    try {
+      var url = '#/' + screen;
+      if (root.location.hash !== url) history.pushState({ screen: screen }, '', url);
+    } catch (e) {}
+  }
+
+  function notReady(what) {
+    clear(mount);
+    var w = node('div', 'dt-shell');
+    w.appendChild(node('h1', 'dt-screen-title', 'Not ready yet'));
+    w.appendChild(node('p', 'dt-screen-lede',
+      'The ' + what + ' screen is not in this build. Everything so far is saved.'));
+    var back = node('button', 'dt-btn', 'Back to the suspects');
+    back.type = 'button';
+    back.addEventListener('click', function () { show('suspects'); });
+    w.appendChild(back);
+    mount.appendChild(w);
+  }
+
+  /* Synthetic clicks from tests and from a typing user hit the same handler as
+   * a tap, because it IS the same handler. Nothing here is fake. */
+  function boot() {
+    mount = $('#dt-root');
+    if (!mount) return;
+
+    var payload = root.BRYME_DETECTIVE_CASE;
+    if (!payload) {
+      mount.appendChild(node('p', 'dt-empty', 'The case file did not load.'));
+      return;
+    }
+    CASE = payload;
+    State.load(CASE.id);
+
+    /* Back button, forward button, and a hand-typed hash all re-enter here -
+     * and all of them meet the guard. */
+    root.addEventListener('popstate', function (ev) {
+      var st = (ev.state && ev.state.screen) || 'landing';
+      show(st);
+    });
+
+    var initial = resumeStage();
+    show(initial);
+  }
+
+  /* Public surface for the other engine modules: they navigate through this,
+   * so the guard is never bypassed by a module calling a render function
+   * directly. */
+  var api = {
+    show: show,
+    toast: toast,
+    caseData: function () { return CASE; },
+    suspectById: suspectById,
+    refresh: function () { show(State.state().stage || 'suspects'); }
+  };
+  root.BRYMEDetective = api;
+
+  if (el.readyState === 'loading') {
+    el.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);

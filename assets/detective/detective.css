@@ -1,0 +1,889 @@
+/* BRYME Detective Games — the product's own surface.
+ *
+ * Loads AFTER bryme-r3.css and play.css, so it inherits the brand tokens
+ * (paper #f4efe5, ink #252b29, brass #7e5230, Fraunces/Inter) rather than
+ * inventing a second design language. Every selector is scoped under .dt- or
+ * .iv- so nothing here can leak into the rest of the site.
+ *
+ * MOBILE-FIRST AT 360PX. The brief (Part A rule 7) requires every screen to
+ * work at 360px with no horizontal scroll. That is not a media query at the
+ * bottom of the file - it is the base case. Wide layouts are the exception,
+ * added at the end.
+ *
+ * The feel is a case file, not a quiz: warm paper, a brass rule, serif
+ * headings, and generous space. Nothing bounces, nothing flashes, and no
+ * control is closer than 44px to another.
+ */
+
+.dt-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px 64px;
+  /* Paper grain: a faint radial wash, not an image. Cheap on a Nigerian
+   * mobile connection because there is nothing to download. */
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(126, 82, 48, 0.06), transparent 70%);
+  min-height: 100dvh;
+}
+
+/* ------------------------------------------------------------------ hero -- */
+
+.dt-hero {
+  padding: 28px 0 8px;
+  text-align: center;
+}
+
+.dt-kicker {
+  font: 600 11px/1.4 Inter, system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 14px;
+}
+
+.dt-title {
+  font: 700 clamp(34px, 11vw, 54px)/0.98 Fraunces, Georgia, serif;
+  letter-spacing: -0.02em;
+  color: var(--navy, #26352f);
+  margin: 0 0 6px;
+  text-wrap: balance;
+}
+
+.dt-subtitle {
+  font: 500 clamp(15px, 4.2vw, 19px)/1.35 Fraunces, Georgia, serif;
+  font-style: italic;
+  color: var(--brass, #7e5230);
+  margin: 0 0 18px;
+}
+
+.dt-rule {
+  width: 44px;
+  height: 2px;
+  background: var(--brass, #7e5230);
+  margin: 0 auto 18px;
+  border: 0;
+}
+
+.dt-pitch {
+  font: 400 16px/1.55 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  max-width: 34ch;
+  margin: 0 auto 26px;
+  text-wrap: pretty;
+}
+
+.dt-pitch strong {
+  color: var(--ink, #252b29);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- buttons -- */
+
+.dt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* 52px so a thumb can hit it while walking; the brief asks for 44 minimum
+   * and the extra 8px costs nothing. */
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid var(--navy, #26352f);
+  border-radius: 2px;
+  background: var(--navy, #26352f);
+  color: var(--paper, #f4efe5);
+  font: 600 15px/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.dt-btn:hover { background: var(--navy-deep, #1b2621); }
+.dt-btn:active { transform: translateY(1px); }
+.dt-btn:focus-visible {
+  outline: 2px solid var(--brass, #7e5230);
+  outline-offset: 3px;
+}
+
+.dt-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.dt-btn--ghost {
+  background: transparent;
+  color: var(--navy, #26352f);
+  border-color: rgba(38, 53, 47, 0.28);
+}
+
+.dt-btn--ghost:hover { background: rgba(38, 53, 47, 0.06); }
+
+.dt-btn--wide { width: 100%; }
+
+.dt-btn--small {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.dt-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* -------------------------------------------------------------- briefing -- */
+
+.dt-briefing {
+  margin: 24px 0 0;
+  border: 1px solid rgba(38, 53, 47, 0.12);
+  border-left: 3px solid var(--brass, #7e5230);
+  background: var(--sheet, #fbf8f1);
+  padding: 18px 18px 16px;
+  text-align: left;
+}
+
+.dt-briefing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dt-briefing-label {
+  font: 600 10px/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim, #59645d);
+}
+
+.dt-briefing-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dt-briefing-lines li {
+  font: 400 15px/1.5 Inter, system-ui, sans-serif;
+  color: var(--ink, #252b29);
+  padding-left: 22px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+/* A line appears when it is SPOKEN, not all at once - the caption has to keep
+ * pace with the voice or it becomes a transcript instead of a briefing. */
+.dt-briefing-lines li.is-spoken {
+  opacity: 1;
+  transform: none;
+}
+
+.dt-briefing-lines li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brass-deco, #b47b50);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.dt-briefing-lines li.is-spoken::before { opacity: 1; }
+
+.dt-briefing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(38, 53, 47, 0.1);
+}
+
+.dt-vo-note {
+  font: 400 12px/1.4 Inter, system-ui, sans-serif;
+  color: var(--dim, #59645d);
+  margin: 10px 0 0;
+}
+
+/* --------------------------------------------------------------- suspects -- */
+
+.dt-screen-head {
+  padding: 20px 0 14px;
+  border-bottom: 1px solid rgba(38, 53, 47, 0.12);
+  margin-bottom: 18px;
+}
+
+.dt-screen-title {
+  font: 700 clamp(22px, 6.4vw, 30px)/1.1 Fraunces, Georgia, serif;
+  color: var(--navy, #26352f);
+  margin: 0 0 6px;
+}
+
+.dt-screen-lede {
+  font: 400 14px/1.5 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  margin: 0;
+}
+
+.dt-suspects {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dt-suspect {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+  text-align: left;
+  padding: 15px 16px;
+  border: 1px solid rgba(38, 53, 47, 0.14);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.08s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dt-suspect:hover { border-color: var(--brass, #7e5230); }
+.dt-suspect:active { transform: translateY(1px); }
+.dt-suspect:focus-visible {
+  outline: 2px solid var(--brass, #7e5230);
+  outline-offset: 3px;
+}
+
+.dt-suspect-initial {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(38, 53, 47, 0.07);
+  border: 1px solid rgba(38, 53, 47, 0.14);
+  font: 700 20px/1 Fraunces, Georgia, serif;
+  color: var(--brass, #7e5230);
+}
+
+.dt-suspect-name {
+  font: 700 17px/1.2 Fraunces, Georgia, serif;
+  color: var(--navy, #26352f);
+  margin: 0 0 2px;
+}
+
+.dt-suspect-role {
+  font: 500 11px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 7px;
+}
+
+.dt-suspect-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(38, 53, 47, 0.06);
+  font: 500 11px/1.4 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+}
+
+.dt-chip--done {
+  background: rgba(31, 107, 71, 0.12);
+  color: var(--green, #1f6b47);
+}
+
+.dt-chip--gate {
+  background: rgba(126, 82, 48, 0.1);
+  color: var(--brass, #7e5230);
+}
+
+/* ------------------------------------------------------------------- gate -- */
+
+.dt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper, #f4efe5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dt-overlay-inner {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.dt-overlay-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(38, 53, 47, 0.12);
+  margin-bottom: 16px;
+}
+
+.dt-overlay-title {
+  font: 700 19px/1.2 Fraunces, Georgia, serif;
+  color: var(--navy, #26352f);
+  margin: 0 0 3px;
+}
+
+.dt-overlay-sub {
+  font: 400 13px/1.4 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  margin: 0;
+}
+
+.dt-gate-body { flex: 1; }
+
+/* --------------------------------------------------------------- notebook -- */
+
+.dt-notebook {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dt-nb-section {
+  border-top: 1px solid rgba(38, 53, 47, 0.12);
+  padding-top: 14px;
+}
+
+.dt-nb-h {
+  font: 600 11px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 10px;
+}
+
+.dt-stmt {
+  border-left: 2px solid rgba(126, 82, 48, 0.35);
+  padding: 0 0 0 13px;
+  margin: 0 0 14px;
+}
+
+.dt-stmt-q {
+  font: 500 13px/1.45 Inter, system-ui, sans-serif;
+  color: var(--dim, #59645d);
+  margin: 0 0 4px;
+}
+
+.dt-stmt-a {
+  font: 400 15px/1.5 Fraunces, Georgia, serif;
+  color: var(--ink, #252b29);
+  margin: 0 0 5px;
+}
+
+.dt-stmt-meta {
+  font: 500 10px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim, #59645d);
+}
+
+.dt-empty {
+  font: 400 14px/1.5 Inter, system-ui, sans-serif;
+  color: var(--dim, #59645d);
+  font-style: italic;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ misc -- */
+
+.dt-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%) translateY(140%);
+  z-index: 80;
+  max-width: calc(100vw - 32px);
+  padding: 11px 18px;
+  border-radius: 2px;
+  background: var(--navy, #26352f);
+  color: var(--paper, #f4efe5);
+  font: 500 13px/1.4 Inter, system-ui, sans-serif;
+  transition: transform 0.24s ease;
+  pointer-events: none;
+}
+
+.dt-toast.is-up { transform: translateX(-50%) translateY(0); }
+
+.dt-hide { display: none !important; }
+
+/* Reduced motion: the brief requires it. Nothing here animates meaningfully,
+ * but a player who asked for less motion should get no transitions at all. */
+@media (prefers-reduced-motion: reduce) {
+  .dt-briefing-lines li,
+  .dt-toast,
+  .dt-btn,
+  .dt-suspect {
+    transition: none !important;
+  }
+  .dt-btn:active,
+  .dt-suspect:active { transform: none; }
+}
+
+/* Wider screens: two columns of suspects, and a hero that does not stretch. */
+@media (min-width: 640px) {
+  .dt-suspects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dt-actions {
+    flex-direction: row;
+    justify-content: center;
+    max-width: none;
+  }
+  .dt-actions .dt-btn { width: auto; min-width: 200px; }
+}
+
+/* ============================================================================
+ * THE GATE — the mechanic, drawn inside the scene.
+ *
+ * There is no separate page for a gate and there never will be again: these
+ * styles exist so Vocabulary Clash and Word Connect look like something that
+ * belongs in an interrogation, not like a form that was dropped on top of one.
+ * ========================================================================== */
+
+.dt-gate-head {
+  padding: 0 0 14px;
+  border-bottom: 1px solid rgba(38, 53, 47, 0.12);
+  margin-bottom: 16px;
+}
+
+.dt-gate-title {
+  font: 700 20px/1.2 Fraunces, Georgia, serif;
+  color: var(--navy, #26352f);
+  margin: 0 0 3px;
+}
+
+.dt-gate-blurb {
+  font: 400 13px/1.45 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  margin: 0;
+}
+
+.dt-gate-progress {
+  height: 3px;
+  background: rgba(38, 53, 47, 0.1);
+  margin: 10px 0 20px;
+  overflow: hidden;
+}
+
+.dt-gate-progress i {
+  display: block;
+  height: 100%;
+  background: var(--brass, #7e5230);
+  transition: width 0.3s ease;
+}
+
+.dt-gate-prompt {
+  font: 500 clamp(17px, 4.8vw, 21px)/1.35 Fraunces, Georgia, serif;
+  color: var(--ink, #252b29);
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+
+.dt-gate-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* 52px tall, full width, one per line: on a 360px screen four options in a row
+ * would be four unreadable slivers and four unhittable targets. */
+.dt-option {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  text-align: left;
+  border: 1px solid rgba(38, 53, 47, 0.2);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  color: var(--ink, #252b29);
+  font: 500 15px/1.35 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.dt-option:hover:not([disabled]) { border-color: var(--brass, #7e5230); }
+.dt-option:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+.dt-option[disabled] { cursor: default; }
+
+.dt-option.is-right {
+  border-color: var(--green, #1f6b47);
+  background: rgba(31, 107, 71, 0.1);
+  font-weight: 600;
+}
+
+.dt-option.is-wrong {
+  border-color: var(--red, #9c3b2f);
+  background: rgba(156, 59, 47, 0.08);
+}
+
+.dt-feedback {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--brass, #7e5230);
+  background: var(--sheet, #fbf8f1);
+}
+
+.dt-feedback.is-right { border-left-color: var(--green, #1f6b47); }
+.dt-feedback.is-wrong { border-left-color: var(--red, #9c3b2f); }
+
+.dt-feedback-h {
+  font: 700 13px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 5px;
+  color: var(--navy, #26352f);
+}
+
+.dt-feedback-why {
+  font: 400 14px/1.5 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  margin: 0 0 12px;
+}
+
+.dt-gate-feedback {
+  font: 500 14px/1.4 Inter, system-ui, sans-serif;
+  color: var(--brass, #7e5230);
+  min-height: 20px;
+  margin: 10px 0 4px;
+}
+
+/* ---- word connect ------------------------------------------------------- */
+
+.dt-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+  margin: 4px 0 18px;
+}
+
+.dt-tile {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(38, 53, 47, 0.2);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  font: 700 19px/1 Fraunces, Georgia, serif;
+  color: var(--navy, #26352f);
+}
+
+.dt-inputrow {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.dt-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid rgba(38, 53, 47, 0.25);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink, #252b29);
+  font: 500 17px/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dt-input:focus {
+  outline: 2px solid var(--brass, #7e5230);
+  outline-offset: 1px;
+  border-color: var(--brass, #7e5230);
+}
+
+.dt-found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+/* ---- interview ---------------------------------------------------------- */
+
+.dt-suspect-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0 8px;
+}
+
+.dt-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 14px 0 18px;
+}
+
+.dt-question {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  text-align: left;
+  border: 1px solid rgba(38, 53, 47, 0.18);
+  border-left: 3px solid var(--brass, #7e5230);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  color: var(--ink, #252b29);
+  font: 500 15px/1.4 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.dt-question:hover:not([disabled]) { background: #fff; }
+.dt-question:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+
+.dt-question.is-done {
+  border-left-color: rgba(31, 107, 71, 0.5);
+  color: var(--dim, #59645d);
+  background: transparent;
+  cursor: default;
+}
+
+.dt-question.is-done::after {
+  content: " · asked";
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green, #1f6b47);
+}
+
+.dt-answer {
+  margin: 8px 0 4px;
+}
+
+.dt-answer-q {
+  font: 500 13px/1.45 Inter, system-ui, sans-serif;
+  color: var(--dim, #59645d);
+  font-style: italic;
+  margin: 0 0 8px;
+}
+
+.dt-answer-text {
+  font: 400 17px/1.55 Fraunces, Georgia, serif;
+  color: var(--ink, #252b29);
+  margin: 0 0 10px;
+  min-height: 1.2em;
+}
+
+.dt-hook {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid rgba(126, 82, 48, 0.25);
+  border-left: 3px solid var(--brass, #7e5230);
+  background: var(--sheet, #fbf8f1);
+}
+
+.dt-hook.is-good { border-left-color: var(--green, #1f6b47); }
+.dt-hook.is-bad { border-left-color: var(--red, #9c3b2f); }
+
+.dt-hook-label {
+  font: 600 10px/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 8px;
+}
+
+.dt-hook.is-good .dt-hook-label { color: var(--green, #1f6b47); }
+.dt-hook.is-bad .dt-hook-label { color: var(--red, #9c3b2f); }
+
+/* ---- notebook timeline and compare -------------------------------------- */
+
+.dt-tl-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(38, 53, 47, 0.07);
+}
+
+.dt-tl-time {
+  font: 600 13px/1.4 Inter, system-ui, sans-serif;
+  color: var(--brass, #7e5230);
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-tl-event {
+  font: 400 14px/1.45 Fraunces, Georgia, serif;
+  color: var(--ink, #252b29);
+}
+
+.dt-tl-who {
+  font: 500 12px/1.4 Inter, system-ui, sans-serif;
+  color: var(--dim, #59645d);
+}
+
+.dt-cmp-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 6px 0 16px;
+}
+
+.dt-cmp-card {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid rgba(38, 53, 47, 0.16);
+  border-radius: 2px;
+  background: var(--sheet, #fbf8f1);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dt-cmp-card.is-picked {
+  border-color: var(--brass, #7e5230);
+  box-shadow: inset 3px 0 0 var(--brass, #7e5230);
+  background: #fff;
+}
+
+.dt-cmp-card:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+
+.dt-cmp-who {
+  font: 600 10px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 5px;
+}
+
+.dt-cmp-say {
+  font: 400 14px/1.5 Fraunces, Georgia, serif;
+  color: var(--ink, #252b29);
+  margin: 0;
+}
+
+.dt-cmp-time {
+  font: 600 11px/1.3 Inter, system-ui, sans-serif;
+  color: var(--dim, #59645d);
+  margin: 5px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-cmp-count {
+  font: 500 13px/1.4 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+  margin: 0 0 8px;
+}
+
+.dt-cmp-classes,
+.dt-cmp-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.dt-cmp-class {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 2px;
+  border: 1px solid rgba(38, 53, 47, 0.2);
+  background: var(--sheet, #fbf8f1);
+  font: 500 13px/1 Inter, system-ui, sans-serif;
+  color: var(--ink, #252b29);
+  cursor: pointer;
+}
+
+.dt-cmp-class[disabled] { opacity: 0.4; cursor: not-allowed; }
+.dt-cmp-class.is-picked { border-color: var(--brass, #7e5230); background: rgba(126, 82, 48, 0.1); }
+.dt-cmp-class:focus-visible { outline: 2px solid var(--brass, #7e5230); outline-offset: 2px; }
+
+.dt-lab-quote {
+  margin: 0 0 15px;
+  padding: 12px 14px;
+  border-left: 3px solid rgba(126, 82, 48, 0.4);
+  background: rgba(126, 82, 48, 0.05);
+}
+
+.dt-lab-quote p { margin: 0; }
+
+.dt-lab-clues {
+  list-style: none;
+  margin: 12px 0 16px;
+  padding: 0;
+}
+
+.dt-lab-clues li {
+  font: 400 15px/1.5 Inter, system-ui, sans-serif;
+  color: var(--ink, #252b29);
+  padding: 7px 0 7px 20px;
+  position: relative;
+  border-bottom: 1px dotted rgba(38, 53, 47, 0.12);
+}
+
+.dt-lab-clues li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--brass-deco, #b47b50);
+}
+
+.dt-lab-progress {
+  font: 600 11px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass, #7e5230);
+  margin: 0 0 14px;
+}
+
+.dt-noscript-intro {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  font: 400 15px/1.6 Inter, system-ui, sans-serif;
+  color: var(--muted, #4a544e);
+}

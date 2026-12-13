@@ -30,6 +30,11 @@
       /* The single interview unlock the player currently holds. Consumed on
        * entry: leaving the room requires earning another gate. */
       unlockedInterview: null,
+      /* The interview the player is CURRENTLY inside. Separate from
+       * unlockedInterview because the unlock is consumed on entry: without
+       * this, opening the notebook mid-interview would cost the player the
+       * interview they had already paid for with a gate. */
+      inInterview: null,
       /* Statements are keyed by id and are APPEND-ONLY. Nothing in this file
        * can edit an existing record - saveStatement refuses to overwrite. */
       statements: {},
@@ -165,6 +170,18 @@
     return u;
   }
 
+  /* Entering the room marks it in progress; LEAVING it clears. The notebook is
+   * neither, which is why a player can read their notes and come back. */
+  function enterInterview(suspectId, round) {
+    state.inInterview = { suspectId: suspectId, round: round === 2 ? 2 : 1 };
+    save();
+  }
+
+  function leaveInterview() {
+    state.inInterview = null;
+    save();
+  }
+
   /* ------------------------------------------------------------------ guard */
 
   /* THE ANTI-BYPASS GUARD.
@@ -206,9 +223,15 @@
 
       case 'interview': {
         var want = opt.round === 2 ? 2 : 1;
+        if (!opt.suspectId) return false;
+        /* RESUME: an interview already entered may be re-entered. The unlock
+         * was spent getting in; it is not spent again by reading the notebook
+         * and coming back. Leaving the room (not the notebook) clears this. */
+        if (s.inInterview &&
+            s.inInterview.suspectId === opt.suspectId &&
+            s.inInterview.round === want) return true;
         var u = s.unlockedInterview;
         if (!u) return false;
-        if (!opt.suspectId) return false;
         if (u.suspectId !== opt.suspectId) return false;
         if (u.round !== want) return false;
         /* Round 2 additionally requires the comparison that unlocked it. */
@@ -264,6 +287,8 @@
     allStatements: allStatements,
     grantUnlock: grantUnlock,
     consumeUnlock: consumeUnlock,
+    enterInterview: enterInterview,
+    leaveInterview: leaveInterview,
     canEnter: canEnter,
     blank: blank
   };

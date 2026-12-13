@@ -38,7 +38,8 @@ def cfg() -> dict:
 def page(*, title: str, description: str, route: str, body: str,
          scripts: list[str], schema: dict | None = None,
          h1: str = "", noindex: bool = False,
-         styles: list[str] | None = None, body_class: str = "") -> str:
+         styles: list[str] | None = None, body_class: str = "",
+         pre_body: str = "") -> str:
     """The play shell: brand masthead, the game surface, the lane links."""
     # Analytics and the ad loader are injected by later build steps
     # (inject-analytics.py, inject-ads.py) on every indexable, non-stub page.
@@ -158,6 +159,7 @@ def page(*, title: str, description: str, route: str, body: str,
   </main>
 </div>
 <div class="pl-toast" id="pl-toast" role="status" aria-live="polite"></div>
+{pre_body}
 <script src="/assets/play-data.js"></script>
 <script src="/assets/play-core.js"></script>
 {js}
@@ -502,6 +504,162 @@ def word_detective() -> str:
         styles=["/assets/play-case.css", "/assets/play-investigation.css"],
         body_class="cd-body",
         schema=schema,
+    )
+
+
+# ------------------------------------------------------ detective games ---
+def detective_games() -> str:
+    """The one product: BRYME Detective Games.
+
+    /play/detective/ is the landing, and it is also every screen after it. The
+    shell (assets/detective/detective.js) mounts one root and swaps screens into
+    it, so a gate opens where the player already is instead of navigating them
+    to another route and back - which is the whole point of the rebuild.
+
+    The case file is EMBEDDED, not fetched. It is ~24KB of JSON, it is needed
+    before the first screen can render, and a fetch would put a network round
+    trip between the tap and the hero. build-play.py reads it from the source
+    tree and inlines it, so the page cannot ship with a case that disagrees
+    with the file on disk.
+    """
+    import json as _json
+    case_path = ROOT / "assets" / "detective" / "data" / "cases" / "case-001.json"
+    if not case_path.exists():
+        raise SystemExit(f"build-play: missing {case_path} - the detective page "
+                         "cannot render without Case 001")
+    case_doc = _json.loads(case_path.read_text(encoding="utf-8"))
+    # </script> inside a JSON string would close the tag early. The only
+    # occurrence risk is in prose, but escaping is one replace and removes the
+    # class of bug entirely.
+    case_js = (_json.dumps(case_doc, ensure_ascii=False, separators=(",", ":"))
+               .replace("</", "<\\/"))
+
+    # THE MECHANICS' DATA, from the same source files the old pages used.
+    #
+    # The brief says port the existing banks, not invent new ones, so the
+    # question bank, the connect levels and the dictionary are read from
+    # content/play/ exactly as the standalone games read them. They are inlined
+    # for the same reason the case is: the first gate must not wait on a fetch.
+    cdir = ROOT / "content" / "play"
+
+    def _load(name, fallback):
+        f = cdir / name
+        if not f.exists():
+            return fallback
+        return _json.loads(f.read_text(encoding="utf-8"))
+
+    # Dedupe by prompt. The raw files contain 804 questions that collapse to
+    # 400 unique ones; shipping the duplicates would let a single attempt draw
+    # the same question twice under two ids, which is exactly the "no duplicate
+    # inside an attempt" rule the brief sets out.
+    _seen, _bank = set(), []
+    for _name in ("clash-bank.json", "clash-extra.json", "clash.json"):
+        for _q in _load(_name, []):
+            if not isinstance(_q, dict):
+                continue
+            _key = (_q.get("prompt") or "").strip().lower()
+            if not _key or _key in _seen:
+                continue
+            if not (isinstance(_q.get("options"), list) and len(_q["options"]) == 4):
+                continue
+            if not isinstance(_q.get("correct"), int):
+                continue
+            _seen.add(_key)
+            _bank.append({
+                "id": "v%d" % len(_bank),
+                "prompt": _q["prompt"],
+                "options": _q["options"],
+                "correct": _q["correct"],
+                "why": _q.get("why", ""),
+                "kind": _q.get("kind", "meaning"),
+                "difficulty": _q.get("difficulty", 1),
+            })
+    # The mechanics' data is FETCHED, not inlined.
+    #
+    # Inlining put 327KB into the document: the 400-question bank plus 250
+    # connect levels plus the dictionary. That is a quarter of a megabyte
+    # before the hero paints, on the connection most of this site's players
+    # have. The case file stays inline (24KB, needed to render the first
+    # screen); the mechanics' data is only needed once a gate opens, so it is
+    # fetched then and cached by the browser.
+    _levels = _load("levels.json", [])
+    _words = (cdir / "words.txt").read_text().split() if (cdir / "words.txt").exists() else []
+    data_dest = PUB / "play" / "detective"
+    data_dest.mkdir(parents=True, exist_ok=True)
+    (data_dest / "vocab-bank.json").write_text(
+        _json.dumps(_bank, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (data_dest / "connect-sets.json").write_text(
+        _json.dumps(_levels, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (data_dest / "words.json").write_text(
+        _json.dumps(_words, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    mechanics_data = """
+<script src="/assets/detective/engine/data-loader.js" defer></script>"""
+
+    body = """
+<div class="dt-shell" id="dt-root">
+  <noscript>
+    <h1>BRYME Detective Games</h1>
+    <p>Otto Blackwood was convicted of attempted murder. He says he was at home
+       between seven and eight on the evening of 14 November. Five people live
+       under his roof, and every one of them knows something.</p>
+    <p>This is a word game played in a browser: interrogate five suspects by
+       passing vocabulary and word-connect challenges, then weigh their
+       statements against each other and name the person responsible.</p>
+    <p>Please enable JavaScript to play.</p>
+  </noscript>
+</div>
+<div class="dt-toast" id="dt-toast" role="status" aria-live="polite"></div>
+"""
+    intro = (
+        "<p>BRYME Detective Games is a word puzzle and detective story in one. "
+        "Otto Blackwood has been convicted of attempted murder and says he was "
+        "at home between seven and eight on the evening of 14 November. "
+        "Interrogate five suspects - his wife, his butler, a household employee "
+        "named Sarah, his son and his daughter - by passing vocabulary and "
+        "word-connect challenges, record every statement in your notebook, "
+        "analyze the evidence in the laboratory, and weigh each account against "
+        "the others before you name the person responsible.</p>"
+    )
+
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "BRYME Detective Games",
+        "url": ORIGIN + "/play/detective/",
+        "description": "A detective word game. Interrogate five suspects, collect "
+                       "statements, and solve the Blackwood case.",
+        "genre": ["Word game", "Puzzle", "Mystery", "Educational"],
+        "gamePlatform": "Web browser",
+        "playMode": "SinglePlayer",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+
+    return page(
+        title="Word Detective. Think beyond the obvious. | BRYME Detective Games",
+        description="A detective word game: interrogate five suspects, collect "
+                    "every statement, and prove who is lying in the Blackwood case.",
+        route="/play/detective/",
+        body=body + '<div class="dt-noscript-intro">' + intro + "</div>",
+        scripts=[
+            "/assets/detective/engine/data-loader.js",
+            "/assets/detective/engine/state.js",
+            "/assets/detective/engine/voiceover.js",
+            "/assets/detective/engine/gate.js",
+            "/assets/detective/engine/interview.js",
+            "/assets/detective/engine/notebook.js",
+            "/assets/detective/engine/lab.js",
+            "/assets/detective/engine/compare.js",
+            "/assets/detective/engine/accuse.js",
+            "/assets/detective/mechanics/vocab-clash.js",
+            "/assets/detective/mechanics/word-connect.js",
+            "/assets/detective/mechanics/word-detective.js",
+            "/assets/detective/detective.js",
+        ],
+        styles=["/assets/detective/detective.css"],
+        body_class="dt-body",
+        schema=schema,
+        pre_body=("<script>window.BRYME_DETECTIVE_CASE=" + case_js + ";</script>"
+                  + mechanics_data),
     )
 
 
@@ -850,6 +1008,7 @@ PAGES = [
     ("play/vocabulary-clash/index.html", vocabulary_clash),
     ("play/daily-challenge/index.html", daily_challenge),
     ("play/profile/index.html", profile_page),
+    ("play/detective/index.html", detective_games),
 ]
 
 

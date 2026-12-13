@@ -1,0 +1,244 @@
+#!/usr/bin/env node
+/* The full journey, played the way a player plays it.
+ *
+ * HOW A GATE IS PASSED HERE, AND WHY THIS IS HONEST.
+ *
+ * A test cannot know which option is correct - the bank is 400 questions and
+ * the correct index is shuffled on every draw. Faking the verdict would test
+ * nothing, and a test seam in the product would be a bypass waiting to be
+ * found by a player.
+ *
+ * Instead the test INTERCEPTS the request for vocab-bank.json and serves a
+ * small bank whose answers it knows. Every line of product code runs exactly
+ * as it runs for a player: the same draw, the same shuffle, the same scoring,
+ * the same pass mark, the same transition into the interview. Only the data
+ * differs, which is precisely what a test fixture is.
+ *
+ * USAGE: PLAY_BASE=http://127.0.0.1:8899 node tests/detective-journey.js
+ */
+'use strict';
+
+const { chromium } = require('/home/user/bryme/node_modules/playwright');
+
+const BASE = process.env.PLAY_BASE || 'http://127.0.0.1:8899';
+const URL_PATH = '/play/detective/';
+
+let pass = 0, fail = 0;
+const fails = [];
+
+function ok(name, cond, detail) {
+  if (cond) { pass++; }
+  else { fail++; fails.push(name + (detail !== undefined ? '  [' + detail + ']' : '')); }
+}
+
+/* A bank where option 0 is always right. The test picks option 0 and passes. */
+const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
+  id: 'k' + i,
+  prompt: 'Known question ' + (i + 1) + ': which word means “test ' + i + '”?',
+  options: ['right-' + i, 'wrong-a-' + i, 'wrong-b-' + i, 'wrong-c-' + i],
+  correct: 0,
+  why: 'It is the right one.',
+  kind: 'meaning',
+  difficulty: (i % 3) + 1
+}));
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 780 } });
+  const page = await ctx.newPage();
+
+  const errors = [];
+  page.on('pageerror', e => errors.push('pageerror: ' + e));
+
+  /* Serve the known bank wherever the real one is fetched. */
+  await page.route('**/play/detective/vocab-bank.json', route =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(KNOWN_BANK) }));
+
+  const go = async () => {
+    await page.goto(BASE + URL_PATH, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(500);
+  };
+
+  /* ---------------------------------------------------------------- landing */
+  await go();
+  ok('landing: the hero is present', await page.locator('h1.dt-title').count() === 1);
+  ok('landing: the title is BRYME Detective Games',
+     (await page.locator('h1.dt-title').innerText()).trim() === 'BRYME Detective Games');
+  ok('landing: the positioning line is present',
+     (await page.locator('.dt-pitch').innerText()).includes('Every statement matters'));
+  ok('landing: one button, Enter the agency',
+     await page.locator('button[data-dt=enter]').count() === 1);
+  {
+    const m = await page.evaluate(() => ({
+      sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth
+    }));
+    ok('landing: no horizontal scroll at 360px', m.sw <= m.cw, m.sw + ' > ' + m.cw);
+  }
+
+  /* --------------------------------------------------------------- briefing */
+  await page.locator('button[data-dt=enter]').click();
+  await page.waitForTimeout(900);
+  ok('briefing: opens on the tap', await page.locator('.dt-briefing').count() === 1);
+  ok('briefing: all eight lines are in the DOM',
+     await page.locator('.dt-briefing-lines li').count() === 8);
+  ok('briefing: captions reveal progressively',
+     await page.locator('.dt-briefing-lines li.is-spoken').count() < 8);
+  ok('briefing: there is a mute control of its own',
+     await page.locator('button[data-dt=briefing-mute]').count() === 1);
+
+  await page.locator('button', { hasText: 'Skip briefing' }).click();
+  await page.waitForTimeout(250);
+  ok('briefing: skip reveals every caption',
+     await page.locator('.dt-briefing-lines li.is-spoken').count() === 8);
+
+  /* --------------------------------------------------------------- suspects */
+  await page.locator('button', { hasText: 'Start your first investigation' }).click();
+  await page.waitForTimeout(400);
+  ok('suspects: five cards', await page.locator('.dt-suspect').count() === 5);
+  {
+    const names = await page.locator('.dt-suspect-name').allInnerTexts();
+    const want = ['Mrs. Blackwood', 'The butler', 'Sarah', 'His son', 'His daughter'];
+    ok('suspects: the brief\'s five, by name',
+       want.every(w => names.includes(w)), names.join('|'));
+  }
+
+  /* ------------------------------------------------------------------- gate */
+  await page.locator('[data-suspect=wife]').click();
+  await page.waitForTimeout(900);
+  ok('gate: opens INLINE, no navigation',
+     page.url().endsWith(URL_PATH) || page.url().endsWith(URL_PATH + '#/suspects'),
+     page.url());
+  ok('gate: named on screen', await page.locator('.dt-gate-title').count() === 1);
+  ok('gate: shows the first question', await page.locator('.dt-gate-prompt').count() === 1);
+  ok('gate: four options', await page.locator('.dt-option').count() === 4);
+
+  /* Play it — CORRECTLY.
+   *
+   * The engine shuffles option positions on every draw, which is exactly what
+   * the brief asks for and exactly why "click the first button" is not a test
+   * of anything. The fixture's right answer is the text beginning "right-", so
+   * the test finds that button wherever the shuffle put it. That also proves
+   * the shuffle carries `correct` with it: if it did not, this would fail.
+   */
+  let answered = 0, right = 0;
+  while (answered < 10) {
+    if (!(await page.locator('.dt-option').count())) break;
+    const labels = await page.locator('.dt-option').allInnerTexts();
+    const at = labels.findIndex(t => t.trim().startsWith('right-'));
+    await page.locator('.dt-option').nth(at >= 0 ? at : 0).click();
+    await page.waitForTimeout(80);
+    if (await page.locator('.dt-feedback.is-right').count()) right++;
+    answered++;
+    const next = page.locator('.dt-feedback .dt-btn');
+    if (await next.count()) { await next.first().click(); await page.waitForTimeout(80); }
+  }
+  ok('gate: ten questions were served', answered === 10, String(answered));
+  ok('gate: answering correctly passes it', right === 10, String(right));
+  await page.waitForTimeout(600);
+
+  /* -------------------------------------------------------------- interview */
+  ok('interview: opens after the pass', await page.locator('.dt-questions').count() === 1);
+  {
+    const qs = await page.locator('.dt-question').count();
+    ok('interview: the first-round questions are listed', qs >= 3, String(qs));
+  }
+  await page.locator('.dt-question').first().click();
+  await page.waitForTimeout(1200);
+  ok('interview: the answer is shown as dialogue', await page.locator('.dt-answer-text').count() >= 1);
+  {
+    const st = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('bryme-detective-case-001') || '{}'));
+    const n = Object.keys(st.statements || {}).length;
+    ok('interview: the statement was saved', n === 1, String(n));
+    const rec = Object.values(st.statements || {})[0] || {};
+    ok('interview: the record has its source round', rec.round === 1, String(rec.round));
+    ok('interview: the record quotes the answer', !!rec.answer);
+  }
+
+  /* Take the rest of the questions. */
+  for (let i = 0; i < 6; i++) {
+    const q = page.locator('.dt-question:not([disabled])').first();
+    if (!(await q.count())) break;
+    await q.click();
+    await page.waitForTimeout(1100);
+  }
+  {
+    const st = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('bryme-detective-case-001') || '{}'));
+    const n = Object.keys(st.statements || {}).length;
+    ok('interview: every question asked was recorded', n >= 3, String(n));
+  }
+
+  /* --------------------------------------------------------------- notebook */
+  const nbBtn = page.locator('button', { hasText: 'Open the notebook' });
+  if (await nbBtn.count()) { await nbBtn.first().click(); await page.waitForTimeout(400); }
+  ok('notebook: opens from the interview', await page.locator('.dt-notebook').count() === 1);
+  {
+    /* innerText comes back UPPERCASED because the headings are text-transform:
+     * uppercase - that is a rendering style, not the content. Compare lower. */
+    const body = (await page.locator('.dt-notebook').innerText()).toLowerCase();
+    ok('notebook: lists the statements', body.includes('statements'));
+    ok('notebook: builds a timeline', body.includes('timeline'));
+    ok('notebook: shows the claim under dispute',
+       body.includes('19:00') && body.includes('20:00'));
+    ok('notebook: the collected statement is quoted',
+       body.includes('sitting room'));
+    ok('notebook: the timeline row carries its witness',
+       body.includes('mrs. blackwood'));
+  }
+  {
+    const before = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('bryme-detective-case-001') || '{}').statements);
+    await page.locator('button', { hasText: 'Back' }).first().click();
+    await page.waitForTimeout(300);
+    const after = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('bryme-detective-case-001') || '{}').statements);
+    ok('notebook: opening it never changes the case',
+       JSON.stringify(before) === JSON.stringify(after));
+  }
+
+  /* -------------------------------------------------------------- anti-bypass */
+  {
+    /* Type the accusation URL directly. The guard must refuse it. */
+    await page.evaluate(() => { location.hash = '#/accuse'; });
+    await page.waitForTimeout(500);
+    await page.goto(BASE + URL_PATH + '#/accuse', { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(700);
+    const onAccuse = await page.locator('.dt-suspects').count() > 0 &&
+                     await page.locator('h1', { hasText: 'Name the person responsible' }).count() > 0;
+    ok('anti-bypass: a typed accusation URL does not open the accusation', !onAccuse);
+  }
+
+  /* ------------------------------------------------------------------ refresh */
+  await go();
+  await page.waitForTimeout(500);
+  {
+    const seen = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('bryme-detective-case-001') || '{}').introSeen);
+    ok('refresh: the case survives a reload', seen === true, String(seen));
+    ok('refresh: a returning player gets the suspects, not the landing',
+       await page.locator('.dt-suspect').count() === 5);
+  }
+
+  /* ------------------------------------------------------------------- lab */
+  await page.locator('button', { hasText: 'Open the notebook' }).first().click();
+  await page.waitForTimeout(300);
+  const labBtn = page.locator('button', { hasText: 'Go to the laboratory' });
+  ok('lab: is offered from the notebook', await labBtn.count() === 1);
+  if (await labBtn.count()) {
+    await labBtn.first().click();
+    await page.waitForTimeout(700);
+    ok('lab: opens', await page.locator('.dt-lab-progress').count() === 1);
+    const quote = await page.locator('.dt-lab-quote').innerText().catch(() => '');
+    ok('lab: the word comes from a collected statement', quote.length > 10, quote.slice(0, 40));
+    ok('lab: shows a clue', await page.locator('.dt-lab-clues li').count() >= 1);
+  }
+
+  /* ------------------------------------------------------------- statements */
+  ok('no uncaught page errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+
+  console.log('\njourney: ' + pass + ' passed, ' + fail + ' failed');
+  if (fail) fails.forEach(f => console.log('  FAILED: ' + f));
+  await browser.close();
+  process.exit(fail ? 1 : 0);
+})();
