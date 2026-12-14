@@ -24,8 +24,9 @@
   ],
   "config": {
     "labWordsPerRound": 3,
-    "shortlistSize": 3,
-    "comparisonsToNarrow": 2
+    "shortlistSize": 2,
+    "comparisonsToNarrow": 2,
+    "bucketSize": 2
   },
   "suspects": [
     {
@@ -1084,7 +1085,7 @@
     }
   },
   "accusation": {
-    "intro": "Name the person responsible, and then show me why. A name without evidence is a guess, and you did not spend this long on a guess.",
+    "intro": "Two accounts are still standing, and only one of them can be true. Name the person who could not keep his story straight \u2014 a name without evidence is a guess, and you did not spend this long on a guess.",
     "questions": [
       {
         "id": "aq-1",
@@ -1129,6 +1130,518 @@
           "Nobody; the daughter misheard"
         ],
         "correct": 2
+      }
+    ]
+  },
+  "trial": {
+    "label": "Reading the accounts against each other",
+    "intro": "Detective, the statements are in. Before you can weigh one account against another you have to be sure you have read the words they actually used. Ten of them, from the statements you took.",
+    "passMark": 8,
+    "total": 10,
+    "items": [
+      {
+        "id": "vt-01",
+        "word": "departed",
+        "ask": "same",
+        "from": "wife-1a",
+        "options": [
+          "Left",
+          "Arrived",
+          "Waited",
+          "Refused"
+        ],
+        "correct": 0,
+        "why": "He departed at 7:15 — he left."
+      },
+      {
+        "id": "vt-02",
+        "word": "approximately",
+        "ask": "same",
+        "from": "butler-1a",
+        "options": [
+          "About",
+          "Exactly",
+          "Never",
+          "Loudly"
+        ],
+        "correct": 0,
+        "why": "Approximately is about, not exactly."
+      },
+      {
+        "id": "vt-03",
+        "word": "observed",
+        "ask": "same",
+        "from": "wife-1a",
+        "options": [
+          "Watched",
+          "Ignored",
+          "Followed",
+          "Denied"
+        ],
+        "correct": 0,
+        "why": "She observed him leave: she watched him."
+      },
+      {
+        "id": "vt-04",
+        "word": "hurried",
+        "ask": "same",
+        "from": "sarah-1b",
+        "options": [
+          "Rushed",
+          "Stopped",
+          "Returned",
+          "Whispered"
+        ],
+        "correct": 0,
+        "why": "Hurried and rushed are the same act."
+      },
+      {
+        "id": "vt-05",
+        "word": "curious",
+        "ask": "same",
+        "from": "wife-1c",
+        "options": [
+          "Strange",
+          "Ordinary",
+          "Certain",
+          "Deliberate"
+        ],
+        "correct": 0,
+        "why": "She found it curious — odd, strange."
+      },
+      {
+        "id": "vt-06",
+        "word": "disturbing",
+        "ask": "same",
+        "from": "wife-1c",
+        "options": [
+          "Unsettling",
+          "Healing",
+          "Expected",
+          "Silent"
+        ],
+        "correct": 0,
+        "why": "What disturbs you unsettles you."
+      },
+      {
+        "id": "vt-07",
+        "word": "lingered",
+        "ask": "same",
+        "from": "wife-2b",
+        "options": [
+          "Stayed",
+          "Departed",
+          "Faded",
+          "Repeated"
+        ],
+        "correct": 0,
+        "why": "The question lingered: it stayed with her."
+      },
+      {
+        "id": "vt-08",
+        "word": "unaccounted",
+        "ask": "same",
+        "from": "wife-2b",
+        "options": [
+          "Unexplained",
+          "Recorded",
+          "Arranged",
+          "Repeated"
+        ],
+        "correct": 0,
+        "why": "A glass unaccounted for is one nobody explains."
+      },
+      {
+        "id": "vt-09",
+        "word": "precisely",
+        "ask": "same",
+        "from": "butler-1a",
+        "options": [
+          "Exactly",
+          "Roughly",
+          "Quietly",
+          "Later"
+        ],
+        "correct": 0,
+        "why": "Precisely and exactly are the same measure."
+      },
+      {
+        "id": "vt-10",
+        "word": "solitary",
+        "ask": "same",
+        "from": "butler-1c",
+        "options": [
+          "Alone",
+          "Together",
+          "Early",
+          "Careless"
+        ],
+        "correct": 0,
+        "why": "A solitary hour is spent alone."
+      },
+      {
+        "id": "vt-11",
+        "word": "immaculate",
+        "ask": "same",
+        "from": "butler-2a",
+        "options": [
+          "Spotless",
+          "Cluttered",
+          "Broken",
+          "Damp"
+        ],
+        "correct": 0,
+        "why": "He keeps his kitchen immaculate — spotless."
+      },
+      {
+        "id": "vt-12",
+        "word": "evaded",
+        "ask": "same",
+        "from": "butler-2b",
+        "options": [
+          "Dodged",
+          "Answered",
+          "Confessed",
+          "Returned"
+        ],
+        "correct": 0,
+        "why": "He evaded the question: he dodged it."
+      },
+      {
+        "id": "vt-13",
+        "word": "reluctant",
+        "ask": "same",
+        "from": "sarah-2a",
+        "options": [
+          "Unwilling",
+          "Eager",
+          "Certain",
+          "Amused"
+        ],
+        "correct": 0,
+        "why": "Reluctant to stay means unwilling to stay."
+      },
+      {
+        "id": "vt-14",
+        "word": "frequently",
+        "ask": "same",
+        "from": "sarah-2b",
+        "options": [
+          "Often",
+          "Never",
+          "Once",
+          "Slowly"
+        ],
+        "correct": 0,
+        "why": "Frequently means often."
+      },
+      {
+        "id": "vt-15",
+        "word": "recollection",
+        "ask": "same",
+        "from": "sarah-2b",
+        "options": [
+          "Memory",
+          "Silence",
+          "Rumour",
+          "Question"
+        ],
+        "correct": 0,
+        "why": "Her recollection is her memory of it."
+      },
+      {
+        "id": "vt-16",
+        "word": "unhurried",
+        "ask": "same",
+        "from": "son-2a",
+        "options": [
+          "Leisurely",
+          "Rushed",
+          "Silent",
+          "Angry"
+        ],
+        "correct": 0,
+        "why": "He was unhurried — he did not rush."
+      },
+      {
+        "id": "vt-17",
+        "word": "muffled",
+        "ask": "same",
+        "from": "daughter-1c",
+        "options": [
+          "Dulled",
+          "Piercing",
+          "Distant",
+          "Clear"
+        ],
+        "correct": 0,
+        "why": "Muffled voices are dulled by the door."
+      },
+      {
+        "id": "vt-18",
+        "word": "absorbed",
+        "ask": "same",
+        "from": "daughter-1a",
+        "options": [
+          "Engrossed",
+          "Bored",
+          "Interrupted",
+          "Ready"
+        ],
+        "correct": 0,
+        "why": "Absorbed in revision means engrossed by it."
+      },
+      {
+        "id": "vt-19",
+        "word": "dismissed",
+        "ask": "same",
+        "from": "daughter-1c",
+        "options": [
+          "Disregarded",
+          "Investigated",
+          "Repeated",
+          "Invited"
+        ],
+        "correct": 0,
+        "why": "She dismissed it: she disregarded it."
+      },
+      {
+        "id": "vt-20",
+        "word": "distant",
+        "ask": "same",
+        "from": "daughter-1b",
+        "options": [
+          "Faint",
+          "Nearby",
+          "Loud",
+          "Certain"
+        ],
+        "correct": 0,
+        "why": "A distant sound is a faint one."
+      },
+      {
+        "id": "vt-21",
+        "word": "departed",
+        "ask": "opposite",
+        "from": "wife-1a",
+        "options": [
+          "Arrived",
+          "Left",
+          "Vanished",
+          "Went"
+        ],
+        "correct": 0,
+        "why": "To depart is to leave; its opposite is to arrive."
+      },
+      {
+        "id": "vt-22",
+        "word": "curious",
+        "ask": "opposite",
+        "from": "wife-1c",
+        "options": [
+          "Ordinary",
+          "Strange",
+          "Odd",
+          "Unusual"
+        ],
+        "correct": 0,
+        "why": "Curious here means odd; its opposite is ordinary."
+      },
+      {
+        "id": "vt-23",
+        "word": "unaccounted",
+        "ask": "opposite",
+        "from": "wife-2b",
+        "options": [
+          "Explained",
+          "Missing",
+          "Unclear",
+          "Absent"
+        ],
+        "correct": 0,
+        "why": "Unaccounted means unexplained; its opposite is explained."
+      },
+      {
+        "id": "vt-24",
+        "word": "solitary",
+        "ask": "opposite",
+        "from": "butler-1c",
+        "options": [
+          "Accompanied",
+          "Alone",
+          "Silent",
+          "Hidden"
+        ],
+        "correct": 0,
+        "why": "Solitary means alone; its opposite is accompanied."
+      },
+      {
+        "id": "vt-25",
+        "word": "evaded",
+        "ask": "opposite",
+        "from": "butler-2b",
+        "options": [
+          "Confronted",
+          "Dodged",
+          "Ducked",
+          "Avoided"
+        ],
+        "correct": 0,
+        "why": "To evade is to dodge; its opposite is to confront."
+      },
+      {
+        "id": "vt-26",
+        "word": "reluctant",
+        "ask": "opposite",
+        "from": "sarah-2a",
+        "options": [
+          "Eager",
+          "Unwilling",
+          "Hesitant",
+          "Slow"
+        ],
+        "correct": 0,
+        "why": "Reluctant means unwilling; its opposite is eager."
+      },
+      {
+        "id": "vt-27",
+        "word": "frequently",
+        "ask": "opposite",
+        "from": "sarah-2b",
+        "options": [
+          "Rarely",
+          "Often",
+          "Always",
+          "Repeatedly"
+        ],
+        "correct": 0,
+        "why": "Frequently means often; its opposite is rarely."
+      },
+      {
+        "id": "vt-28",
+        "word": "unhurried",
+        "ask": "opposite",
+        "from": "son-2a",
+        "options": [
+          "Rushed",
+          "Leisurely",
+          "Calm",
+          "Slow"
+        ],
+        "correct": 0,
+        "why": "Unhurried means without haste; its opposite is rushed."
+      },
+      {
+        "id": "vt-29",
+        "word": "immaculate",
+        "ask": "opposite",
+        "from": "butler-2a",
+        "options": [
+          "Filthy",
+          "Spotless",
+          "Tidy",
+          "Polished"
+        ],
+        "correct": 0,
+        "why": "Immaculate means spotless; its opposite is filthy."
+      },
+      {
+        "id": "vt-30",
+        "word": "absorbed",
+        "ask": "opposite",
+        "from": "daughter-1a",
+        "options": [
+          "Distracted",
+          "Engrossed",
+          "Focused",
+          "Buried"
+        ],
+        "correct": 0,
+        "why": "Absorbed means taken up; its opposite is distracted."
+      },
+      {
+        "id": "vt-31",
+        "word": "untouched",
+        "ask": "opposite",
+        "from": "sarah-1b",
+        "options": [
+          "Eaten",
+          "Ignored",
+          "Plated",
+          "Cold"
+        ],
+        "correct": 0,
+        "why": "Untouched food is not eaten; its opposite is eaten."
+      },
+      {
+        "id": "vt-32",
+        "word": "unopened",
+        "ask": "opposite",
+        "from": "daughter-2a",
+        "options": [
+          "Opened",
+          "Sealed",
+          "Shut",
+          "Locked"
+        ],
+        "correct": 0,
+        "why": "Unopened means never opened; its opposite is opened."
+      },
+      {
+        "id": "vt-33",
+        "word": "distant",
+        "ask": "opposite",
+        "from": "daughter-1b",
+        "options": [
+          "Close",
+          "Faint",
+          "Far",
+          "Muffled"
+        ],
+        "correct": 0,
+        "why": "Distant means far off; its opposite is close."
+      },
+      {
+        "id": "vt-34",
+        "word": "silent",
+        "ask": "opposite",
+        "from": "son-1c",
+        "options": [
+          "Noisy",
+          "Quiet",
+          "Speechless",
+          "Mute"
+        ],
+        "correct": 0,
+        "why": "Silent means saying nothing; its opposite is noisy."
+      },
+      {
+        "id": "vt-35",
+        "word": "empty",
+        "ask": "opposite",
+        "from": "son-1b",
+        "options": [
+          "Full",
+          "Vacant",
+          "Bare",
+          "Cleared"
+        ],
+        "correct": 0,
+        "why": "Empty means with nothing in it; its opposite is full."
+      },
+      {
+        "id": "vt-36",
+        "word": "dismissed",
+        "ask": "opposite",
+        "from": "daughter-1c",
+        "options": [
+          "Considered",
+          "Ignored",
+          "Dropped",
+          "Forgot"
+        ],
+        "correct": 0,
+        "why": "To dismiss is to disregard; its opposite is to consider."
       }
     ]
   }

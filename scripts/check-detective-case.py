@@ -168,6 +168,66 @@ def check_case(path: pathlib.Path, errors: list[str]) -> dict:
                     if not isinstance(ub, list) or not ub:
                         fail(errors, f"{tag}: round-2 question '{qid}' has no unlockedBy")
 
+    # ---- the synonym / antonym trial
+    #
+    # The endgame opens with a ten-question reading trial: each item shows a word
+    # a witness used and asks which offered word means the same (or the
+    # opposite). Two things can go wrong and both are invisible to the browser
+    # suite, so they are checked here:
+    #
+    #   1. the ANSWER appears among the options more than once, or the correct
+    #      index points at nothing - the player cannot pass a question that has
+    #      no right answer;
+    #   2. an option is the word itself, or differs from it only by case - which
+    #      turns "which word means the same" into "which word is printed above".
+    #
+    # Both are the same class of defect the vocabulary gate shipped with, so it
+    # is caught at build time rather than by a player.
+    trial = case.get("trial")
+    if trial is not None:
+        items = trial.get("items") or []
+        if not items:
+            fail(errors, f"{tag}: 'trial' has no items")
+        if len(items) < int(trial.get("total") or 10):
+            fail(errors, f"{tag}: 'trial' has {len(items)} items but total="
+                         f"{trial.get('total')}")
+        if not isinstance(trial.get("passMark"), int) or not (0 < trial["passMark"] <= len(items)):
+            fail(errors, f"{tag}: 'trial' passMark must be 1..{len(items)}")
+        tids: set[str] = set()
+        for it in items:
+            tid2 = it.get("id")
+            if not tid2:
+                fail(errors, f"{tag}: a trial item has no id")
+                continue
+            if tid2 in tids:
+                fail(errors, f"{tag}: duplicate trial item id '{tid2}'")
+            tids.add(tid2)
+            word = str(it.get("word") or "").strip()
+            if not word:
+                fail(errors, f"{tag}: trial '{tid2}' has no word")
+            if it.get("ask") not in ("same", "opposite"):
+                fail(errors, f"{tag}: trial '{tid2}' ask must be same|opposite")
+            src = it.get("from")
+            if src not in stmt_ids:
+                fail(errors, f"{tag}: trial '{tid2}' quotes unknown statement '{src}'")
+            opts = it.get("options") or []
+            if len(opts) != 4:
+                fail(errors, f"{tag}: trial '{tid2}' must offer 4 options, has {len(opts)}")
+            low = [str(o).strip().lower() for o in opts]
+            if len(set(low)) != len(low):
+                fail(errors, f"{tag}: trial '{tid2}' repeats an option")
+            if word.lower() in low:
+                fail(errors, f"{tag}: trial '{tid2}' offers the word itself as an option")
+            idx = it.get("correct")
+            if not isinstance(idx, int) or not (0 <= idx < len(opts)):
+                fail(errors, f"{tag}: trial '{tid2}' correct index {idx!r} is out of range")
+            if not (it.get("why") or "").strip():
+                fail(errors, f"{tag}: trial '{tid2}' has no explanation")
+        # The trial must be able to draw a full paper: ten distinct pieces of
+        # evidence, out of the statements the player actually took.
+        if len(items) < 10:
+            fail(errors, f"{tag}: 'trial' needs at least 10 items to set a paper")
+
     # conflict rules
     rule_ids: set[str] = set()
     for rule in case["conflictRules"]:

@@ -45,6 +45,12 @@
       statements: {},
       suspectsActive: [],
       labPassed: {},
+      /* THE TRIAL. The endgame opens with a ten-question synonym/antonym reading
+       * of the player's own statements; eight passes. Recorded in full rather
+       * than as a bare boolean because the score is worth showing back to the
+       * player on the case-complete screen, and because a retry should be able to
+       * say what the last attempt scored. */
+      trial: null,
       comparisons: [],
       contradictions: [],
       shortlist: [],
@@ -160,6 +166,31 @@
   function allStatements() {
     return statementsFor(null, null);
   }
+
+  /* HAVE ALL THE FIRST STATEMENTS BEEN TAKEN FROM EVERYONE?
+   *
+   * The case file is the authority on how many there are - not the save, which
+   * only knows what has been collected. `caseData` is handed in by the shell at
+   * boot and kept here, so the guard can answer "is the evidence complete?"
+   * without the shell having to pass the case on every call.
+   *
+   * A missing case file returns false: a guard that says yes when it cannot see
+   * the evidence is a guard that opens the endgame on an empty notebook. */
+  function allRoundsComplete(round) {
+    if (!caseData || !caseData.suspects) return false;
+    var want = round === 'second' ? 'second' : 'first';
+    for (var i = 0; i < caseData.suspects.length; i++) {
+      var sus = caseData.suspects[i];
+      var qs = (sus.interviews && sus.interviews[want]) || [];
+      for (var j = 0; j < qs.length; j++) {
+        if (!state.statements[qs[j].id]) return false;
+      }
+    }
+    return true;
+  }
+
+  var caseData = null;
+  function setCase(c) { caseData = c || null; }
 
   /* ------------------------------------------------------------------- gates */
 
@@ -279,8 +310,34 @@
         return need === 'first' || need === 'second';
       }
 
+      case 'trial': {
+        /* THE TRIAL OPENS WHEN THE STATEMENTS ARE IN.
+         *
+         * The player asked for this explicitly: once every statement has been
+         * taken, the screen should say "well done, now let us compare
+         * statements" and the comparison should be a reading trial rather than
+         * a classification exercise. So the trial's only precondition is the
+         * evidence - every first-round statement from the five people.
+         *
+         * Deliberately NOT gated on the laboratory. The lab is a different kind
+         * of reading (the words inside one statement); the trial is reading the
+         * statements against each other, and the player's whole point was that
+         * the comparison should not be unlocked by yet more hoops. */
+        var need = 0, got = 0;
+        return allStatements().length > 0 &&
+               allRoundsComplete('first');
+      }
+
       case 'compare': {
         var r = opt.round === 2 ? 2 : 1;
+        /* THE TRIAL STANDS BETWEEN THE EVIDENCE AND THE COMPARISON.
+         *
+         * Round 1 comparison is now unreachable until the player has read their
+         * own statements correctly - that is the "well done, detective" moment
+         * the brief asks for, and it is the only thing standing between the
+         * interviews and the contradiction. Lab completion is kept as well, so a
+         * save from before this change still has to have done its analysis. */
+        if (!s.trial || !s.trial.passed) return false;
         if (!s.labPassed['r' + r]) return false;
         return allStatements().length >= 2;
       }
@@ -290,6 +347,16 @@
 
       case 'accuse':
         return !!(s.labPassed.r2 && s.comparisons.length > 0);
+
+      case 'ending':
+        /* THE ENDING BELONGS TO A CLOSED CASE AND TO NOTHING ELSE.
+         *
+         * It reveals who did it, so a player who has not named the right person
+         * must not be able to read it by typing the hash - the accusation is the
+         * only door in. Once the verdict is correct it is always reusable, which
+         * is what lets a returning player reopen the file on the ending rather
+         * than on a board of interviews already taken. */
+        return !!(s.accusation && s.accusation.correct);
 
       default:
         return false;
@@ -357,6 +424,8 @@
     enterInterview: enterInterview,
     leaveInterview: leaveInterview,
     canEnter: canEnter,
+    allRoundsComplete: allRoundsComplete,
+    setCase: setCase,
     blank: blank
   };
 

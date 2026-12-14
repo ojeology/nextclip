@@ -145,20 +145,44 @@
       u.lang = 'en-GB';
       var v = pickVoice();
       if (v) u.voice = v;
-      u.onend = function () { if (!stopped) sayNext(); };
-      u.onerror = function () {
-        /* A line that fails to speak must not strand the briefing. This fires
-         * for a cancelled utterance too, so the guard is `stopped`, not the
-         * error type. */
-        if (stopped) return;
+      /* THE CAPTIONS MUST NOT DEPEND ON `onend`.
+       *
+       * Speech synthesis is the least reliable API in the browser: onend never
+       * fires at all when there is no audio device, fires twice on some Safari
+       * builds, and silently never arrives if the tab was backgrounded when the
+       * utterance started. The briefing got away with trusting it because a
+       * stalled briefing is a nuisance; the ENDING cannot, because a stalled
+       * ending leaves the player looking at a frozen half-revealed page with
+       * the episode-2 door still hidden - and a screenshot showed exactly that.
+       *
+       * So a timer runs alongside the utterance and advances the line whether or
+       * not onend ever arrives. `onend` still wins when it fires first, because
+       * it clears the timer; if it never fires the timer moves on by itself
+       * after a generous estimate of the spoken length (speech runs at ~0.92
+       * rate, so ~65ms per character, floored at 2.2s so a short line is still
+       * readable). Whichever arrives first advances the script, and a guard
+       * keeps a late `onend` from advancing a line that has already gone. */
+      var advanced = false;
+      function advance() {
+        if (advanced || stopped) return;
+        advanced = true;
         clearTimer();
-        timer = setTimeout(sayNext, Math.max(900, text.length * 55));
+        sayNext();
+      }
+      u.onend = advance;
+      u.onerror = function () {
+        if (stopped) return;
+        if (advanced) return;
+        clearTimer();
+        timer = setTimeout(advance, Math.max(900, text.length * 55));
       };
       try {
         s.speak(u);
+        clearTimer();
+        timer = setTimeout(advance, Math.max(2200, text.length * 65));
       } catch (e) {
         clearTimer();
-        timer = setTimeout(sayNext, Math.max(900, text.length * 55));
+        timer = setTimeout(advance, Math.max(900, text.length * 55));
       }
     }
 

@@ -78,8 +78,8 @@
     var name = m[1];
     if (name === 'landing' || name === 'otto' || name === 'meet' || name === 'briefing' ||
         name === 'suspects' || name === 'interview' || name === 'notebook' ||
-        name === 'evidence' || name === 'lab' || name === 'compare' ||
-        name === 'accuse') return name;
+        name === 'evidence' || name === 'lab' || name === 'trial' ||
+        name === 'compare' || name === 'accuse' || name === 'ending') return name;
     return null;
   }
 
@@ -100,6 +100,13 @@
 
     if (asked && canShow(asked)) return asked;
     if (!s.introSeen) return 'landing';
+    /* A CLOSED CASE REOPENS ON ITS ENDING.
+     *
+     * Once the verdict is in, the case is over - sending the player back to a
+     * board of interviews they have already taken is asking them to wander
+     * around a finished game. They get the ending again, which is where the
+     * "episode 2" door lives. */
+    if (s.accusation && s.accusation.correct) return 'ending';
     if (s.accusation) return 'suspects';
     if (canShow('accuse')) return s.stage === 'accuse' ? 'accuse' : 'suspects';
     if (s.stage === 'second') return 'suspects';
@@ -396,6 +403,16 @@
     return face;
   }
 
+  /* How many first-round statements exist in the case - the denominator for
+   * "12 of 17 are in". */
+  function totalFirstStatements() {
+    var n = 0;
+    (CASE.suspects || []).forEach(function (sus) {
+      n += ((sus.interviews && sus.interviews.first) || []).length;
+    });
+    return n;
+  }
+
   function renderSuspects() {
     var s = State.state();
     var wrap = node('div', 'dt-shell');
@@ -519,10 +536,38 @@
       canLab, 'Question someone first - analysis needs words they actually said.',
       function () { show('lab', { round: State.state().labPassed && State.state().labPassed.r1 ? 2 : 1 }); }));
 
+    /* THE TRIAL IS THE DOOR THE PLAYER ASKED FOR.
+     *
+     * "Once all statements has been gotten the screen should say detective well
+     * done now let's compare statements" - so the reading trial is a step of its
+     * own, it opens the moment the evidence is complete, and it is the only way
+     * into the comparison. It sits between the interviews and the weighing
+     * because that is the order a detective actually works in: collect, read
+     * closely, then hold one account against another.
+     *
+     * Its title says what is about to happen rather than naming a mechanic. */
+    var evidenceIn = State.allRoundsComplete('first');
+    var trialPassed = !!(State.state().trial && State.state().trial.passed);
+    var trialScore = State.state().trial && State.state().trial.score;
+    board.appendChild(step('trial',
+      trialPassed ? 'The trial · passed' : 'The trial',
+      trialPassed
+        ? 'Read correctly' + (typeof trialScore === 'number' ? ' (' + trialScore + ' of 10)' : '') +
+          '. Now weigh one account against another.'
+        : 'Ten words from their statements. Say which mean the same and which mean the opposite.',
+      evidenceIn,
+      collected === 0
+        ? 'Question someone first - the trial reads your statements back to you.'
+        : 'Take the rest of the statements first. ' + collected + ' of ' +
+          totalFirstStatements() + ' are in.',
+      function () { show('trial'); }));
+
     board.appendChild(step('compare', 'Compare the statements',
       contradictions ? contradictions + ' contradiction' +
         (contradictions === 1 ? '' : 's') + ' found.' : 'Weigh one account against another.',
-      canCompare, 'Collect at least two statements to put side by side.',
+      canCompare && trialPassed,
+      !trialPassed ? 'Pass the trial first - it is how you earn the reading.'
+                   : 'Collect at least two statements to put side by side.',
       function () { show('compare', { round: 1 }); }));
 
     /* THE LAST STEP HAD NO DOOR EITHER.
@@ -797,6 +842,10 @@
       if (!root.BRYMELab) return notReady('lab');
       return root.BRYMELab.show(opt, api);
     }
+    if (screen === 'trial') {
+      if (!root.BRYMETrial) return notReady('trial');
+      return root.BRYMETrial.show(opt, api);
+    }
     if (screen === 'compare') {
       if (!root.BRYMECompare) return notReady('compare');
       return root.BRYMECompare.show(opt, api);
@@ -804,6 +853,11 @@
     if (screen === 'accuse') {
       if (!root.BRYMEAccuse) return notReady('accuse');
       return root.BRYMEAccuse.show(opt, api);
+    }
+    /* THE ENDING. Otto walking out, narrated, with the door to episode 2 on it. */
+    if (screen === 'ending') {
+      if (!root.BRYMEEnding) return notReady('ending');
+      return root.BRYMEEnding.show(opt, api);
     }
 
     var render = SCREENS[screen] || SCREENS.landing;
@@ -937,7 +991,15 @@
      * guard. Set before the first screen renders, so there is never a frame
      * where a player sees the placeholder. */
     try { document.documentElement.setAttribute('data-dt-booted', ''); } catch (e) {}
+    /* THE GUARD NEEDS THE CASE FILE, NOT JUST THE SAVE.
+     *
+     * canEnter('trial') has to answer "has every first-round statement been
+     * taken?", and only the case file knows how many there are. The save knows
+     * what was collected; the case knows the target. Passing it once at boot
+     * keeps the guard self-contained instead of making every caller supply it. */
+    try { State.setCase(CASE); } catch (e) {}
     State.load(CASE.id);
+    try { State.setCase(CASE); } catch (e) {}
 
     /* Back button, forward button, and a hand-typed hash all re-enter here -
      * and all of them meet the guard. */

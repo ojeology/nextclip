@@ -349,53 +349,199 @@
       maybeNarrow();
     }
 
-    /* Narrowing the field: the brief asks for five suspects to become a
-     * shortlist once enough has been found. The threshold is in case data. */
-    function maybeNarrow() {
-      var needCmp = (CASE.config && CASE.config.comparisonsToNarrow) || 2;
-      if ((s.comparisons || []).length < needCmp) return;
-      if ((s.shortlist || []).length) return;
+    /* ============================ WHO THE CONTRADICTIONS ARE ABOUT
+     *
+     * WHAT WAS HERE: a free-choice shortlist. Once the player had confirmed two
+     * comparisons the screen offered all five people and asked them to pick
+     * three, which was a coin toss dressed as deduction - nothing about the
+     * evidence decided it, and a player could shortlist the two people whose
+     * accounts agreed with each other while leaving the liar at home.
+     *
+     * WHAT THE PLAYER ASKED FOR: "you are shown people which statements
+     * contradicting so the remaining people you investigate them again till it
+     * remains two people". So the contradictions DO the choosing. Every rule the
+     * player has confirmed names the statements it compares; the statements name
+     * the people who said them. Those people have contradicted themselves or each
+     * other, and they are the ones who get questioned again.
+     *
+     * The screen shows the accusation each contradiction makes, in the words of
+     * the two accounts, and then names the people it implicates. Nobody is
+     * labelled guilty - a contradiction is still a fact about two accounts, not a
+     * verdict about a person - but it is now the evidence, not the player's
+     * hunch, that decides who comes back.
+     */
+    function contradictionWitnesses() {
+      var byId = {};
+      collectedRows(CASE).forEach(function (r) { byId[r.id] = r; });
+      var people = [];
+      var seen = {};
+      var entries = [];
 
-      var box = el('div', 'dt-hook');
-      box.appendChild(el('p', 'dt-hook-label', 'Narrow the field'));
-      box.appendChild(el('p', 'dt-answer-text',
-        'You have enough to stop asking everyone everything. Which three still need closer questioning?'));
-
-      var list = el('div', 'dt-cmp-list');
-      var picked = {};
-      var size = (CASE.config && CASE.config.shortlistSize) || 3;
-
-      (CASE.suspects || []).forEach(function (sus) {
-        var b = el('button', 'dt-chip dt-cmp-class', sus.name);
-        b.type = 'button';
-        b.addEventListener('click', function () {
-          if (picked[sus.id]) { delete picked[sus.id]; b.classList.remove('is-picked'); }
-          else if (Object.keys(picked).length < size) { picked[sus.id] = 1; b.classList.add('is-picked'); }
-          go.disabled = Object.keys(picked).length !== size;
+      (CASE.conflictRules || []).forEach(function (rule) {
+        if (!found[rule.id]) return;
+        var rows = (rule.compare || []).map(function (id) { return byId[id]; })
+          .filter(Boolean);
+        if (!rows.length) return;
+        /* The LEFT and RIGHT of the contradiction, as they will be drawn. */
+        entries.push({ rule: rule, rows: rows });
+        rows.forEach(function (r) {
+          if (seen[r.suspectId]) return;
+          seen[r.suspectId] = 1;
+          people.push(r.suspectId);
         });
-        list.appendChild(b);
       });
-      box.appendChild(list);
+      return { entries: entries, people: people };
+    }
 
-      var go = el('button', 'dt-btn dt-btn--small', 'These three');
-      go.type = 'button';
-      go.disabled = true;
-      go.addEventListener('click', function () {
-        s.shortlist = Object.keys(picked);
-        s.stage = 'second';
-        State.save();
-        shell.show('suspects');
+    function paintContradictions() {
+      clear(narrowSlot);
+      var found_ = contradictionWitnesses();
+      if (!found_.entries.length) return;
+
+      var box = el('div', 'dt-hook is-find');
+      box.appendChild(el('p', 'dt-hook-label', 'What the statements prove'));
+
+      var wrap2 = el('div', 'dt-reveal');
+      found_.entries.forEach(function (e) {
+        var row = el('div', 'dt-reveal-row');
+        var head = el('p', 'dt-reveal-head');
+        head.appendChild(el('span', 'dt-reveal-name', e.rule.label || 'A contradiction'));
+        row.appendChild(head);
+
+        var pair = el('div', 'dt-reveal-pair');
+        e.rows.forEach(function (r) {
+          var side = el('div', 'dt-reveal-side');
+          if (r.timeText) side.appendChild(el('p', 'dt-find-hour', r.timeText));
+          side.appendChild(el('p', 'dt-find-name', r.witness));
+          side.appendChild(el('p', 'dt-find-words', '\u201c' + r.answer + '\u201d'));
+          pair.appendChild(side);
+        });
+        row.appendChild(pair);
+        row.appendChild(el('p', 'dt-reveal-explain', e.rule.explain || ''));
+        wrap2.appendChild(row);
       });
-      box.appendChild(go);
-      /* INTO ITS OWN SLOT, NOT THE RESULT BOX.
+      box.appendChild(wrap2);
+
+      /* THE PEOPLE. Faces, not a checklist - the same portraits as the board and
+       * the accusation, because these are the people the player is about to sit
+       * down with again. */
+      var whoBox = el('div', 'dt-reveal-who');
+      whoBox.appendChild(el('p', 'dt-hook-label', 'Question these again'));
+      var faces = el('div', 'dt-reveal-faces');
+      found_.people.forEach(function (id) {
+        var sus = shell.suspectById(id);
+        if (!sus) return;
+        var face = el('div', 'dt-reveal-face');
+        if (sus.portrait) {
+          var im = el('img');
+          im.src = sus.portrait;
+          im.alt = sus.name;
+          face.appendChild(im);
+        }
+        face.appendChild(el('span', 'dt-reveal-face-name', sus.name));
+        faces.appendChild(face);
+      });
+      whoBox.appendChild(faces);
+      box.appendChild(whoBox);
+
+      /* TWO LEFT, AND YOU CHOOSE.
        *
-       * This was appended to `result`, which classify() clears at the top of
-       * every attempt - so the shortlist appeared for exactly as long as it took
-       * the player to try one more comparison, and then vanished mid-decision.
-       * A choice the player is part-way through making is not a verdict about the
-       * last comparison and must not be cleared like one. */
+       * The brief is explicit: keep reinvestigating the contradicted people
+       * until two remain, then name one and live with it. If the contradictions
+       * implicate more than two, the field is still too wide and the game says
+       * so. If they implicate one, that is a case that has already collapsed in
+       * on itself and there is nothing left to weigh. */
+      if (found_.people.length > 2) {
+        box.appendChild(el('p', 'dt-answer-text',
+          found_.people.length + ' accounts still clash. Find the contradictions ' +
+          'that survive the second interviews before you narrow this.'));
+      } else if (found_.people.length === 2) {
+        box.appendChild(el('p', 'dt-answer-text',
+          'Two of them cannot both be telling the truth. Question them again, ' +
+          'then take what you have to the accusation and name one.'));
+
+        /* Round 2 for the two who contradicted themselves, and only them. Every
+         * person implicated by a confirmed contradiction is activated for a
+         * second interview; the rest of the household is not. */
+        var already = (s.suspectsActive || []).slice();
+        found_.people.forEach(function (id) {
+          if (already.indexOf(id) === -1) already.push(id);
+        });
+
+        var size = 2;
+        var picked = {};
+        var list = el('div', 'dt-cmp-list');
+        found_.people.forEach(function (id) {
+          var sus = shell.suspectById(id);
+          if (!sus) return;
+          var b = el('button', 'dt-chip dt-cmp-class', sus.name);
+          b.type = 'button';
+          b.setAttribute('data-narrow', id);
+          b.addEventListener('click', function () {
+            if (picked[id]) { delete picked[id]; b.classList.remove('is-picked'); }
+            else if (Object.keys(picked).length < size) { picked[id] = 1; b.classList.add('is-picked'); }
+            go.disabled = Object.keys(picked).length !== size;
+          });
+          list.appendChild(b);
+        });
+        box.appendChild(list);
+
+        var go = el('button', 'dt-btn dt-btn--small', 'These two, again');
+        go.type = 'button';
+        go.setAttribute('data-narrow-go', '1');
+        go.disabled = true;
+        go.addEventListener('click', function () {
+          s.shortlist = Object.keys(picked);
+          s.suspectsActive = already;
+          s.stage = 'second';
+          State.save();
+          shell.show('suspects');
+        });
+        box.appendChild(go);
+      } else {
+        box.appendChild(el('p', 'dt-answer-text',
+          'Only one account can still be wrong. Question them again.'));
+      }
+
+      /* THE DOOR TO THE ACCUSATION.
+       *
+       * The board has an "accuse" step, but a player who has just narrowed the
+       * field here should not have to go back to the board to find the ending.
+       * Once two people are left, this screen offers the last step directly -
+       * and it says who those two are, because that is the whole point of the
+       * narrowing.
+       *
+       * It is drawn here rather than inside the else-branches so it appears in
+       * exactly one place, gated on the same condition the board uses. */
+      var canAccuse = (s.labPassed && s.labPassed.r2) &&
+                      (s.shortlist || []).length === 2;
+      if (canAccuse) {
+        var door = el('div', 'dt-reveal-door');
+        var names = (s.shortlist || []).map(function (id) {
+          var sus = shell.suspectById(id);
+          return sus ? sus.name : id;
+        }).join(' or ');
+        door.appendChild(el('p', 'dt-answer-text',
+          'Two names are left: ' + names + '. One of them is lying about where he was.'));
+        var toAcc = el('button', 'dt-btn dt-btn--small', 'Name the person responsible');
+        toAcc.type = 'button';
+        toAcc.setAttribute('data-to-accuse', '1');
+        toAcc.addEventListener('click', function () { shell.show('accuse'); });
+        door.appendChild(toAcc);
+        box.appendChild(door);
+      }
+
       narrowSlot.appendChild(box);
     }
+
+    /* Called after every verdict, and on mount if contradictions already exist,
+     * so a player returning to this screen sees what they have proved rather
+     * than an empty page. */
+    function maybeNarrow() {
+      paintContradictions();
+    }
+
+    maybeNarrow();
 
     var row = el('div', 'dt-briefing-controls');
     var nb = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Open the notebook');

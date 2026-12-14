@@ -99,7 +99,14 @@ console.log('\n== the guard: every illegal jump is refused ==');
      !S.canEnter('lab', { round: 2 }));
 }
 
-/* ---- 6. Comparison requires the lab ------------------------------------- */
+/* ---- 6. Comparison requires the lab AND the trial ----------------------
+ *
+ * THE RULE CHANGED ON PURPOSE. This used to assert that the laboratory alone
+ * opened the comparison. The endgame now opens with a reading trial - ten
+ * synonym/antonym questions taken from the player's own statements, eight to
+ * pass - and the comparison is hidden behind it. So the lab is a necessary
+ * condition and no longer a sufficient one, and the test says exactly that.
+ */
 {
   const S = fresh();
   advanced(S);
@@ -107,7 +114,14 @@ console.log('\n== the guard: every illegal jump is refused ==');
   S.saveStatement({ id: 'butler-1a', witness: 'butler', question: 'q', answer: 'a', round: 1 });
   ok('compare refused before the lab passes', !S.canEnter('compare', { round: 1 }));
   S.state().labPassed.r1 = true;
-  ok('compare allowed after the lab passes', S.canEnter('compare', { round: 1 }));
+  ok('compare still refused after the lab, before the trial',
+     !S.canEnter('compare', { round: 1 }));
+  S.state().trial = { passed: false, score: 5, of: 10 };
+  ok('a failed trial does not open the comparison',
+     !S.canEnter('compare', { round: 1 }));
+  S.state().trial = { passed: true, score: 8, of: 10 };
+  ok('compare allowed after the lab and the trial pass',
+     S.canEnter('compare', { round: 1 }));
 }
 
 /* ---- 7. Second round and accusation need the full chain ----------------- */
