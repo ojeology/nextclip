@@ -236,8 +236,14 @@
           container.appendChild(src);
         }
 
-        var prompt = el('p', 'dt-gate-prompt', q.prompt);
-        container.appendChild(prompt);
+        /* The ask and the clue are two different kinds of sentence - an
+         * instruction and an explanation - so they are two elements rather
+         * than one paragraph with a line break in it. That lets the ask stay
+         * small and constant and the clue carry the weight in the evidence
+         * serif, which is where the player's eye should go. */
+        var parts = String(q.prompt || '').split('\n\n');
+        container.appendChild(el('p', 'dt-gate-ask', parts[0] || ''));
+        if (parts[1]) container.appendChild(el('p', 'dt-gate-prompt', parts[1]));
 
         var list = el('div', 'dt-gate-options');
         var buttons = [];

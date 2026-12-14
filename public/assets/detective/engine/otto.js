@@ -207,8 +207,13 @@
     function speakBeat() {
       var b = BEATS[Math.min(beat, BEATS.length - 1)];
       spoken.textContent = b.lines.join(' ');
+      /* AN ARRAY OF LINES, NOT A JOINED STRING - same bug as the household. A
+       * string hands the synthesiser one character at a time. Joining the beats
+       * also read them as one long unpunctuated run; the array lets the engine
+       * advance on each `onend`, which is what makes it sound like a person
+       * speaking rather than a machine spelling. */
       if (VO && VO.speak) {
-        try { VO.speak(b.lines.join(' '), OTTO_VOICE); } catch (e) {}
+        try { VO.speak(b.lines, OTTO_VOICE); } catch (e) {}
       }
       /* The stamp lands with the first beat only. */
       if (b.key === 'verdict') {

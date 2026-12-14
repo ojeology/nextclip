@@ -3318,3 +3318,94 @@ img.dt-cast-face {
 @media (max-width: 620px) {
   .dt-vc-source-q { font-size: 14.5px; }
 }
+
+/* The vocabulary question now has two parts: what the witness MEANT, then the
+ * ask. The meaning is the evidence and reads like testimony; the ask is the
+ * instruction and is deliberately smaller. Previously this was one run-on
+ * sentence that also contained the definition of the answer. */
+.dt-gate-prompt { white-space: pre-line; }
+.dt-overlay .dt-gate-prompt {
+  font: 400 18px/1.5 Fraunces, Georgia, serif;
+  color: #26352f;
+}
+/* The masked word inside a quoted statement: a gap, not a spoiler. */
+.dt-vc-source-q { white-space: pre-line; }
+
+/* THE ASK AND THE EVIDENCE ARE TWO LINES, AND THEY DO NOT LOOK ALIKE.
+ *
+ * "Which word did they use?" is an instruction: small, spaced, quiet. The clue
+ * below it is the testimony being described, so it is set in the reading serif
+ * and it is the largest thing in the panel after the quotation itself. One
+ * run-on sentence for both made the clue look like part of the question, and
+ * made a definition sitting under a question look like the answer to it. */
+.dt-gate-ask {
+  font: 400 12px/1.4 'Inter', -apple-system, system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #6b5f4e;
+  margin: 18px 0 8px;
+}
+.dt-overlay .dt-gate-ask { color: #7a6c58; }
+.dt-overlay .dt-gate-prompt { margin-top: 0; }
+
+/* The quiet typed fallback under the wheel: make it legible as a field with a
+ * real placeholder instead of an empty dashed strip. */
+.dt-overlay .dt-inputrow--quiet .dt-input::placeholder {
+  letter-spacing: .04em;
+  font-size: 13px;
+}
+
+/* ============================== THE VOLUME SLIDERS WERE INVISIBLE
+ *
+ * Reported from a phone screenshot: "Sound on" and "Music on" rendered as a
+ * brass pill followed by a stray knob floating on the night background. The
+ * slider was there and working - it just had no visible track, so it read as a
+ * detached dot and a gap.
+ *
+ * Cause: the slider track is painted with `var(--line)`, and on this page the
+ * theme resolves `--line` to rgba(37,43,41,.18) - a near-black hairline meant
+ * for paper surfaces. On the night background that is invisible, and the
+ * generic `input { background: ... }` rule in the global stylesheet does not
+ * reach a ::-webkit-slider-runnable-track.
+ *
+ * The fix sets the track explicitly in brass/cream rather than inherited
+ * tokens, at a specificity that beats the global input rule, and makes the
+ * thumb larger than the track so it reads as a control rather than a dot.
+ * These are the only two controls on the page the player MUST be able to see to
+ * mute the game, so they are not left to a token that changes with theme. */
+.dt-shell .pl-snd-vol,
+.pl-snd-vol {
+  background: transparent;
+}
+.dt-shell .pl-snd-vol::-webkit-slider-runnable-track,
+.pl-snd-vol::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(233, 224, 205, .52);
+  border: 1px solid rgba(233, 224, 205, .30);
+}
+.dt-shell .pl-snd-vol::-moz-range-track,
+.pl-snd-vol::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(233, 224, 205, .52);
+  border: 1px solid rgba(233, 224, 205, .30);
+}
+.dt-shell .pl-snd-vol::-webkit-slider-thumb,
+.pl-snd-vol::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: #d9b26a;
+  border: 2px solid #141b26;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .45);
+}
+.dt-shell .pl-snd-vol::-moz-range-thumb,
+.pl-snd-vol::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #d9b26a;
+  border: 2px solid #141b26;
+}

@@ -66,24 +66,105 @@
     return pool.map(function (item, i) {
       var wrong = [];
       var candidates = vocabulary.concat(pool.map(function (x) { return x.word; }));
+      /* A DISTRACTOR MAY NOT BE PRINTED IN THE QUOTATION ABOVE THE OPTIONS.
+       *
+       * Once the answer is masked out of the statement, any other word from
+       * that same statement can be dropped straight back into the gap and read
+       * perfectly: "I thought it ____ then. Now I find it disturbing." offers
+       * "Disturbing" as a wrong option, but it is sitting in the evidence, so
+       * it looks like the missing word. The gap must accept exactly one word,
+       * and it must be the one the witness chose - so the distractor pool
+       * excludes anything the quoted sentence already says. */
+      var lineText = String(item.fromLine || '').toLowerCase();
+      /* ...and it may not be printed in the QUESTION either. A distractor that
+       * appears verbatim in the sentence above the options is not a wrong
+       * answer, it is a second copy of the question's own words - the player
+       * reported that as "the answers are in the question", so the rule is
+       * enforced here at generation time and not merely wherever the data
+       * happens to be tidy. */
+      var askText = String(item.clue || '').toLowerCase();
       for (var k = 0; k < candidates.length && wrong.length < 3; k++) {
         var cand = candidates[(k + i * 3) % candidates.length];
         var low = String(cand).toLowerCase();
         if (low === item.word.toLowerCase()) continue;
         if (wrong.some(function (w) { return w.toLowerCase() === low; })) continue;
+        var wordRe = new RegExp('\\b' + low.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b');
+        if (wordRe.test(lineText) || askText.indexOf(low) !== -1) continue;
         wrong.push(capitalise(cand));
       }
+      /* If that filter leaves the fixture short of three, borrow from the whole
+       * suspect's vocabulary rather than ship a two-option question. */
+      for (var j = 0; j < vocabulary.length && wrong.length < 3; j++) {
+        var alt = String(vocabulary[j]).toLowerCase();
+        if (alt === item.word.toLowerCase()) continue;
+        if (wrong.some(function (w) { return w.toLowerCase() === alt; })) continue;
+        if (new RegExp('\\b' + alt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(lineText)) continue;
+        if (askText.indexOf(alt) !== -1) continue;
+        wrong.push(capitalise(vocabulary[j]));
+      }
+      /* THE ANSWER MUST NOT BE IN THE QUESTION.
+       *
+       * The first version asked "What does 'assumption' mean here? Something
+       * taken for granted, never checked." - which printed the definition next
+       * to the word and then offered the word as one of four options. Every
+       * answer could be reached without reading a single statement, and the
+       * gate became a matching exercise: find the word that also appears in the
+       * sentence above it.
+       *
+       * So the definition is GONE from the prompt. What is shown is the
+       * MEANING - the paraphrase a careful reader would supply - and the
+       * question asks which word the witness used to say it. That inverts the
+       * exercise correctly: you read what they meant, then you name the word
+       * they chose. The clue survives as the ANSWER EXPLANATION (`why`), which
+       * is where a definition is useful and where it cannot give anything away
+       * before the player commits.
+       *
+       * The word itself is not named in the prompt at all, and the quoted
+       * statement has the target word blanked out, because a passage containing
+       * the answer is the same giveaway in a longer form. */
       return {
         id: 'clue-' + (item.statementId || i) + '-' + item.word,
         word: item.word,
-        prompt: 'What does \u201c' + item.word + '\u201d mean here? ' + item.clue,
+        /* The ASK first, because it is the only line that is always the same
+         * and the player needs to learn it in one glance; then the clue as the
+         * evidence they are being asked to name. No prefix like "They meant"
+         * is prepended: the clues are written in half a dozen shapes ("Another
+         * word for left.", "What a man like him calls his job.", "Exactly, to
+         * the minute.") and every single prefix reads as broken grammar on
+         * some of them. The clue is quoted verbatim and left to speak. */
+        prompt: 'Which word did they use?\n\n' + capitalise(stripFullStop(item.clue)) + '.',
         options: [capitalise(item.word)].concat(wrong),
         correct: 0,           /* the mechanic shuffles and carries it */
-        why: item.clue,
-        fromLine: item.fromLine,
+        why: '\u201c' + capitalise(item.word) + '\u201d \u2014 ' +
+             lowerFirst(stripFullStop(item.clue)) + '.',
+        fromLine: maskWord(item.fromLine, item.word),
         fromWho: item.fromWho
       };
     });
+  }
+
+  /* "Another word for left." -> "another word for left" */
+  function lowerFirst(s) {
+    var v = String(s || '').trim();
+    if (!v) return v;
+    /* Keep proper nouns and acronyms alone; only soften an ordinary capital. */
+    if (v.length > 1 && v[1] === v[1].toUpperCase() && v[1] !== v[1].toLowerCase()) return v;
+    return v.charAt(0).toLowerCase() + v.slice(1);
+  }
+  function stripFullStop(s) {
+    return String(s || '').trim().replace(/[.!]+$/, '');
+  }
+
+  /* BLANK THE ANSWER OUT OF THE QUOTATION.
+   *
+   * The statement is what makes the gate feel like the case instead of a quiz -
+   * but quoting the sentence WITH the target word in it hands over the answer,
+   * just in a longer sentence. The word is replaced by a gap of the same shape,
+   * so the player reads the testimony and still has to supply the word. */
+  function maskWord(line, word) {
+    if (!line || !word) return line || '';
+    var re = new RegExp('\\b' + String(word).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
+    return String(line).replace(re, '\u2581\u2581\u2581');
   }
 
   /* The clause that contains the word, so a quotation on screen stays short
@@ -223,7 +304,7 @@
     });
   }
 
-  var api = { mount: mountGate, MECHANICS: MECHANICS };
+  var api = { mount: mountGate, MECHANICS: MECHANICS, buildCaseBank: buildCaseBank };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BRYMEGate = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

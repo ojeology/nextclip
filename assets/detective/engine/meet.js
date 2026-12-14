@@ -181,6 +181,11 @@
       stopVoice();
       met[p.id] = 1;
       if (VO && VO.available()) {
+        /* SPEAK() TAKES AN ARRAY OF LINES, ALWAYS - and this line is the one
+         * that already got it right. speak() does lines.slice() then reads
+         * lines[idx], so a bare STRING yields one CHARACTER per utterance
+         * ("n", "h", "l", " "). otto.js was doing exactly that; this is the
+         * correct form, kept as the reference for it. */
         handle = VO.speakOnce ? VO.speakOnce(line, voice) : VO.speak([line], voice);
       }
 

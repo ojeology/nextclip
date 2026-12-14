@@ -246,12 +246,45 @@
       function clearTrail() { trail = []; redraw(); }
 
       function slotAtPoint(x, y) {
+        /* GUARD THE COORDINATES, NOT JUST THE RESULT.
+         *
+         * On a touch device pointerdown can carry clientX/clientY of NaN - the
+         * coordinates are not finalised until the browser has resolved the
+         * gesture. elementFromPoint(NaN, NaN) THROWS, and because it threw
+         * inside beginDrag the first letter was never pushed and the whole drag
+         * died on the first frame. On a phone the wheel simply did not work,
+         * which is exactly what "not allowing me to connect words" was.
+         *
+         * isFinite() is the correct test here: NaN and Infinity are both
+         * non-finite and both make elementFromPoint throw. A missing point is
+         * "no letter", returned as -1, and the caller ignores it. */
+        if (typeof x !== 'number' || typeof y !== 'number' ||
+            !isFinite(x) || !isFinite(y)) return -1;
         var under = document.elementFromPoint(x, y);
         if (!under) return -1;
         var host = under.closest ? under.closest('.dt-node') : null;
         if (!host) return -1;
         var s = parseInt(host.getAttribute('data-slot'), 10);
         return isNaN(s) ? -1 : s;
+      }
+
+      /* A pointer event's coordinates, or the first touch's, or null. Pointer
+       * events are the normal path, but a browser that reports the touch with a
+       * NaN client position still carries a usable touches[0]. */
+      function pointOf(ev) {
+        if (ev && typeof ev.clientX === 'number' && isFinite(ev.clientX) &&
+            typeof ev.clientY === 'number' && isFinite(ev.clientY)) {
+          return { x: ev.clientX, y: ev.clientY };
+        }
+        var t = ev && ev.touches && ev.touches[0];
+        if (t && isFinite(t.clientX) && isFinite(t.clientY)) {
+          return { x: t.clientX, y: t.clientY };
+        }
+        var c = ev && ev.changedTouches && ev.changedTouches[0];
+        if (c && isFinite(c.clientX) && isFinite(c.clientY)) {
+          return { x: c.clientX, y: c.clientY };
+        }
+        return null;
       }
 
       function currentWord() {
@@ -265,23 +298,50 @@
        * under a drag - without it the swipe scrolls the page on every phone. */
       var dragging = false;
 
+      /* THE DRAG STARTS FROM THE LETTER THE THUMB IS ON.
+       *
+       * The pointerdown target IS the letter - that is what the browser hit -
+       * so the first slot is read from the event target rather than from
+       * coordinates. That makes the opening of the gesture immune to the NaN
+       * position a touch pointer can carry, and it is also more forgiving: a
+       * thumb that lands just off the centre of a 54px button still starts the
+       * word instead of silently doing nothing. */
+      function slotOfTarget(ev) {
+        var n = ev && ev.target;
+        while (n && n !== wheel) {
+          if (n.getAttribute && n.hasAttribute('data-slot')) {
+            var s = parseInt(n.getAttribute('data-slot'), 10);
+            return isNaN(s) ? -1 : s;
+          }
+          n = n.parentNode;
+        }
+        return -1;
+      }
+
       function beginDrag(ev) {
         if (resolved) return;
         dragging = true;
         trail = [];
         try { wheel.setPointerCapture && wheel.setPointerCapture(ev.pointerId); } catch (e) {}
-        var s = slotAtPoint(ev.clientX, ev.clientY);
+        var s = slotOfTarget(ev);
+        if (s < 0) {
+          var pt = pointOf(ev);
+          if (pt) s = slotAtPoint(pt.x, pt.y);
+        }
         if (s >= 0) push(s);
         ev.preventDefault();
       }
 
       function moveDrag(ev) {
         if (!dragging || resolved) return;
-        /* Sample several points along the segment since the last event. A fast
-         * thumb generates one event per ~16ms and can skip clean over a letter
-         * between samples, which reads to the player as the game ignoring them. */
-        var s = slotAtPoint(ev.clientX, ev.clientY);
-        if (s >= 0) push(s);
+        /* Sample the point the event reports. A fast thumb generates one event
+         * per ~16ms and can skip clean over a letter between samples, which
+         * reads to the player as the game ignoring them. */
+        var pt = pointOf(ev);
+        if (pt) {
+          var s = slotAtPoint(pt.x, pt.y);
+          if (s >= 0) push(s);
+        }
         ev.preventDefault();
       }
 
@@ -289,6 +349,13 @@
         if (!dragging) return;
         dragging = false;
         try { wheel.releasePointerCapture && wheel.releasePointerCapture(ev.pointerId); } catch (e) {}
+        /* The finger does not always lift exactly on a letter; resolve the last
+         * point so a word finished at the edge of a button still counts. */
+        var pt = pointOf(ev);
+        if (pt) {
+          var s = slotAtPoint(pt.x, pt.y);
+          if (s >= 0) push(s);
+        }
         submitCurrent();
       }
 
@@ -349,6 +416,11 @@
       input.setAttribute('spellcheck', 'false');
       input.setAttribute('enterkeyhint', 'go');
       input.setAttribute('aria-label', 'Or type a word from these letters');
+      /* A dashed rule with nothing in it reads as a broken chip: on a phone the
+       * fallback looked like two grey pills. It also needs to say what it is,
+       * because "a word from these letters" is the only description of the
+       * interaction a screen reader gets from it. */
+      input.setAttribute('placeholder', 'or type a word');
       input.maxLength = level.letters.length;
       inputRow.appendChild(input);
       root.appendChild(inputRow);

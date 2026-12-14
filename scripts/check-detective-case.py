@@ -25,6 +25,7 @@ Exit code 1 on any failure, so `npm run build` stops.
 from __future__ import annotations
 
 import json
+import re
 import pathlib
 import sys
 
@@ -136,6 +137,27 @@ def check_case(path: pathlib.Path, errors: list[str]) -> dict:
                                          "which is not one of its lab words")
                         if not (entry.get("clue") or "").strip():
                             fail(errors, f"{tag}: '{qid}' has a blank clue for '{w}'")
+
+                    # THE WORD MUST BE IN THE STATEMENT IT IS ATTRIBUTED TO.
+                    #
+                    # The reading gate quotes the answer and asks which word
+                    # the witness used for a given meaning. That whole design
+                    # collapses if the word is not in the quotation: there is
+                    # nothing to find in the evidence, so the question becomes
+                    # a free-standing vocabulary item with a definition
+                    # attached - which is exactly the defect a player reported
+                    # as "the vocabulary clash answers are in the question".
+                    #
+                    # Fifty-eight of the original seventy-five clues failed
+                    # this and nothing caught it, because this check only
+                    # verified that a clue existed, not that it referred to
+                    # anything the witness actually said.
+                    answer_text = str(q.get("a") or "").lower()
+                    for entry in lab:
+                        w = str(entry.get("word", "")).lower()
+                        if w and not re.search(r"\b" + re.escape(w) + r"\b", answer_text):
+                            fail(errors, f"{tag}: '{qid}' has a clue for '{w}' but the "
+                                         "statement never says it")
                 if not (q.get("q") or "").strip():
                     fail(errors, f"{tag}: '{qid}' has no question text")
                 if not (q.get("a") or "").strip():

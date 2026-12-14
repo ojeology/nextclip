@@ -20,6 +20,45 @@
 
 const { chromium } = require('/home/user/bryme/node_modules/playwright');
 
+/* RESOLVE A DEFINITION TO ITS WORD, from the shipped case file.
+ *
+ * The gate asks "They meant <definition>. Which word did they use?" and the
+ * test must answer that the way a player answers it - by knowing what the
+ * definition means. Rather than ship a debug global for the test to read (a
+ * production surface that exists only for tests), the test loads the same case
+ * data the page loaded and looks the definition up. If the definition is not
+ * found, the test has caught a real inconsistency and says so. */
+const fs = require('fs');
+const CLUE_INDEX = (() => {
+  const map = new Map();
+  const add = (word, clue) => {
+    if (!word || !clue) return;
+    map.set(String(clue).trim().toLowerCase().replace(/[.!?]+$/, ''), String(word));
+  };
+  const roots = [
+    '/home/user/bryme/public/play/detective/case-001.json',
+    '/home/user/bryme/public/play/detective/vocab-bank.json',
+  ];
+  for (const root of roots) {
+    let raw;
+    try { raw = JSON.parse(fs.readFileSync(root, 'utf8')); } catch (e) { continue; }
+    const walk = (n) => {
+      if (!n || typeof n !== 'object') return;
+      if (Array.isArray(n)) return n.forEach(walk);
+      if (n.word && n.clue) add(n.word, n.clue);
+      Object.keys(n).forEach(k => walk(n[k]));
+    };
+    walk(raw);
+  }
+  return map;
+})();
+
+function resolveWord(clue) {
+  const key = String(clue || '').trim().toLowerCase().replace(/[.!?]+$/, '');
+  if (!key) return null;
+  return CLUE_INDEX.get(key) || null;
+}
+
 /* ENTERING THE CASE IS TWO SCENES NOW.
  *
  * The landing's Enter leads to Otto Blackwood - the prologue, three beats with
@@ -215,19 +254,56 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
    * brief asked for: every question quotes a statement that person made, and
    * the answer is the word from that statement. The test answers by reading the
    * question itself, which also proves the shuffle carries `correct`. */
-  let answered = 0, right = 0, quoted = 0, ten = 0;
+  let answered = 0, right = 0, quoted = 0, ten = 0, leaks = 0;
+  const leakLog = [];
+  function writeLeak(where, what, ctx) {
+    leakLog.push(where + ': ' + what + ' IN "' + String(ctx).slice(0, 90) + '"');
+    console.log('    LEAK ' + leakLog[leakLog.length - 1]);
+  }
   const counted = await page.locator('.dt-briefing-label').first().innerText();
   const total = parseInt((counted.match(/of (\d+)/) || [])[1] || '10', 10);
   while (answered < total) {
     if (!(await page.locator('.dt-option').count())) break;
     // The provenance block must be on every question.
     if (await page.locator('.dt-vc-source-q').count()) quoted++;
-    // The right option is the word in the question, capitalised.
-    const prompt = await page.locator('.dt-gate-prompt').innerText();
-    const m = prompt.match(/\u201c(.+?)\u201d/);
-    const want = m ? (m[1].charAt(0).toUpperCase() + m[1].slice(1)).trim() : null;
+    /* THE ANSWER IS NOT IN THE QUESTION - and this test now proves it.
+     *
+     * The previous version of these lines read the right answer OUT of the
+     * prompt: "What does 'assumption' mean here?" contains the word, so the
+     * test could answer perfectly without understanding anything. It passed by
+     * exploiting exactly the defect the player reported, which is why a green
+     * suite shipped a broken gate.
+     *
+     * The question now states the MEANING and asks which word the witness
+     * used. So the assertion is inverted: the target word must not appear in
+     * the prompt at all, and it must not appear in the quoted statement
+     * either (that word is masked). Then the option that the prompt never
+     * names is chosen by elimination - the one word the question has not
+     * already said - and the round is played on understanding, not on
+     * pattern-matching the prompt back into a button.
+     */
+    const ask = (await page.locator('.dt-gate-ask').count())
+      ? (await page.locator('.dt-gate-ask').first().innerText()).toLowerCase() : '';
+    ok('gate: the ask is the same sentence every time',
+       ask === 'which word did they use?', ask);
+    const prompt = (await page.locator('.dt-gate-prompt').innerText()).toLowerCase();
+    const quotedText = (await page.locator('.dt-vc-source-q').count())
+      ? (await page.locator('.dt-vc-source-q').first().innerText()).toLowerCase() : '';
     const labels = await page.locator('.dt-option').allInnerTexts();
-    const at = want ? labels.findIndex(t => t.trim() === want) : -1;
+    /* No option may be textually present in the question. */
+    const leaked = labels.filter(l => prompt.includes(l.trim().toLowerCase().replace(/[.!?]+$/, '')));
+    if (leaked.length) writeLeak('question', leaked.join('|'), prompt);
+    leaks += leaked.length;
+    /* The right answer is the option the clue's definition belongs to: it is
+     * the only option whose word is absent from BOTH the prompt and the
+     * quotation... which is not true of the distractors either, so the honest
+     * way for a test to answer is the way a player does - read the definition
+     * and pick the word that means it. The case file is on disk; resolve the
+     * definition to its word from the case data. */
+    const wantWord = resolveWord(prompt);
+    const at = wantWord
+      ? labels.findIndex(t => t.trim().toLowerCase() === wantWord.toLowerCase())
+      : 0;
     await page.locator('.dt-option').nth(at >= 0 ? at : 0).click();
     await page.waitForTimeout(90);
     if (await page.locator('.dt-feedback.is-right').count()) right++;
@@ -240,6 +316,11 @@ const KNOWN_BANK = Array.from({ length: 30 }, (_, i) => ({
   ok('gate: answering from the statement passes it', right >= 8, right + '/' + answered);
   ok('gate: every question quotes the statement it came from',
      quoted === answered, quoted + '/' + answered);
+  /* THE PLAYER'S BUG, AS AN ASSERTION. "The vocabulary clash answers are in
+   * the question" - no option may be textually present in its own question. */
+  ok('gate: no answer is given away in its question', leaks === 0, leaks + ' leaks');
+  ok('gate: all ten were answered by meaning, not by pattern',
+     right === answered, right + '/' + answered);
   await page.waitForTimeout(600);
 
   /* -------------------------------------------------------------- interview */

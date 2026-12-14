@@ -42,7 +42,7 @@
           {
             "id": "wife-1a",
             "q": "Where were you on the evening of 14 November?",
-            "a": "In the sitting room. I saw my husband leave the house at about 7:15 PM.",
+            "a": "In the sitting room. I observed my husband as he departed the house, at approximately 7:15 PM.",
             "facts": [
               {
                 "kind": "time",
@@ -78,7 +78,7 @@
           {
             "id": "wife-1b",
             "q": "When did you last see Otto?",
-            "a": "At the front door, in his dark coat. He didn't say where he was going.",
+            "a": "At the front door, in his dark coat. He departed in silence — no word about where he was going — and hurried to the car.",
             "facts": [
               {
                 "kind": "time",
@@ -114,7 +114,7 @@
           {
             "id": "wife-1c",
             "q": "Did anything about that evening strike you as wrong?",
-            "a": "Only the tray. Two glasses went up to the study at a quarter to nine, and I heard one come down.",
+            "a": "Only the tray. Two glasses went up to the study at a quarter to nine, and I heard one come down. I thought it curious then. Now I find it disturbing.",
             "facts": [
               {
                 "kind": "time",
@@ -160,7 +160,7 @@
               "conflict:otto_left"
             ],
             "q": "Sarah served Otto dinner at 7:45. You say you watched him leave at 7:15. Explain that.",
-            "a": "Then she served it to someone else, or she is wrong about the hour. I know what I saw at my own front door. I am not in the habit of inventing departures.",
+            "a": "Then she served it to someone else, or she is wrong about the hour. What I saw at my own front door was unmistakable, and I have insisted on it from the first day. I speak with certainty: he left before a quarter past seven.",
             "facts": [
               {
                 "kind": "time",
@@ -194,7 +194,7 @@
               "conflict:tray"
             ],
             "q": "Two glasses went up. Only one came down. Who was the second for?",
-            "a": "I assumed I had miscounted. But nobody sets two glasses for one man. That is what has stayed with me for six years.",
+            "a": "My first assumption was that I had miscounted. But nobody sets two glasses for one man, and that question has lingered for six years. One glass is still unaccounted for.",
             "facts": [
               {
                 "kind": "object",
@@ -239,7 +239,7 @@
           {
             "id": "butler-1a",
             "q": "Where were you on the evening of 14 November?",
-            "a": "At the main gate. I opened it for Mr. Blackwood at approximately 7:20 PM.",
+            "a": "At the main gate. It is my duty to open it. I opened it for Mr. Blackwood at approximately 7:20 PM — not precisely 7:20, but close.",
             "facts": [
               {
                 "kind": "time",
@@ -275,7 +275,7 @@
           {
             "id": "butler-1b",
             "q": "Did anybody visit the house?",
-            "a": "Nobody I saw. But Mr. Blackwood's car was waiting with the engine running.",
+            "a": "Nobody I saw. But Mr. Blackwood's car was waiting with the engine running — idling, unattended, for some while.",
             "facts": [
               {
                 "kind": "object",
@@ -311,7 +311,7 @@
           {
             "id": "butler-1c",
             "q": "What did you do between eight and nine?",
-            "a": "I laid the dinner service, then I was in the pantry until the shouting. Nobody was with me. The pantry has no clock and neither, apparently, do I.",
+            "a": "I laid the dinner service, then I was in the pantry until the shouting. It is a small chamber off the passage, and my time there was solitary — that is my routine. The pantry has no clock and neither, apparently, do I.",
             "facts": [
               {
                 "kind": "place",
@@ -347,7 +347,7 @@
           {
             "id": "butler-1d",
             "q": "Who had access to the study?",
-            "a": "Myself, Mrs. Blackwood, and Mr. Marcus. The register requires a signature for the key and it has three names on it that week.",
+            "a": "Myself, Mrs. Blackwood, and Mr. Marcus — we are the only three with access to the study. The register requires a signature for the key, and it has three names on it that week.",
             "facts": [
               {
                 "kind": "person",
@@ -383,7 +383,7 @@
               "conflict:tray"
             ],
             "q": "Two glasses went up. One came down. Who washed the second?",
-            "a": "I wash everything at eleven. If a glass came down unwashed it would be in my sink, and my sink was empty. That is all I can tell you.",
+            "a": "I wash everything at eleven, and I keep my kitchen immaculate. If a glass came down unwashed it would be in my sink, and my sink was empty. You may draw your own inference. I have omitted nothing. That is all I can tell you.",
             "facts": [
               {
                 "kind": "object",
@@ -417,7 +417,7 @@
               "conflict:pantry"
             ],
             "q": "Sarah says you told her to set two glasses. Did you?",
-            "a": "I laid the service. If there were two glasses it is because two were required. I do not invent settings and I do not explain my employer's guests.",
+            "a": "I laid the service. If there were two glasses it is because two were required. I do not invent settings and I do not explain my employer's guests — and you will notice that I have evaded your question.",
             "facts": [
               {
                 "kind": "person",
@@ -462,7 +462,7 @@
           {
             "id": "sarah-1a",
             "q": "Where were you on the evening of 14 November?",
-            "a": "In the kitchen. I served Mr. Blackwood dinner at about 7:45 PM.",
+            "a": "In the kitchen. I served Mr. Blackwood his meal at roughly 7:45 PM.",
             "facts": [
               {
                 "kind": "time",
@@ -498,7 +498,7 @@
           {
             "id": "sarah-1b",
             "q": "When did you last see Otto?",
-            "a": "At the dining table. He barely touched his food, then hurried upstairs.",
+            "a": "At the dining table. The food went back untouched. He hurried off, and I heard him as he ascended the stairs two at a time.",
             "facts": [
               {
                 "kind": "time",
@@ -534,7 +534,7 @@
           {
             "id": "sarah-1c",
             "q": "You carried two glasses to a man alone?",
-            "a": "That is what I have wondered about for six years. I was told to set two. I did not ask who the second was for.",
+            "a": "I was instructed to set two, and I have wondered about it for six years. I assumed there was a guest. I did not ask who the second was for.",
             "facts": [
               {
                 "kind": "object",
@@ -570,7 +570,7 @@
           {
             "id": "sarah-1d",
             "q": "Did you see Mr. Blackwood's face?",
-            "a": "I saw a man at a desk. I could not swear to which man, if I am honest, and the court did not like that answer.",
+            "a": "I saw a man at a desk. I could not swear to which man — I am being honest — and the court did not like that answer. I am uncertain, and I have always said so.",
             "facts": [
               {
                 "kind": "person",
@@ -606,7 +606,7 @@
               "conflict:dinner"
             ],
             "q": "You say Otto was at the dining table at 7:45. Two other accounts put him outside the house before 7:20. Which is it?",
-            "a": "I served a man at a table. I did not look at his face, and I have said so from the first day. I put the tray down and I left the room.",
+            "a": "I delivered a tray to a man at a table. I did not look at his face, and I have said so from the first day. I put it down and departed — reluctant to stay, if I am honest about it.",
             "facts": [
               {
                 "kind": "person",
@@ -640,7 +640,7 @@
               "conflict:two_glasses_ordered"
             ],
             "q": "Who told you to set two glasses?",
-            "a": "Mr. Adeyemi was in the pantry. He was in the pantry a great deal that week. I remember because he told me to set for two and then he left.",
+            "a": "Mr. Adeyemi was in the pantry. He was there frequently that week — I say so from recollection, and I recall him telling me to set for two.",
             "facts": [
               {
                 "kind": "person",
@@ -685,7 +685,7 @@
           {
             "id": "son-1a",
             "q": "Where were you on the evening of 14 November?",
-            "a": "Out. I got back at about 7:50 PM.",
+            "a": "Out, for the evening. I returned at about 7:50 PM — arrived at the gate around then, anyway.",
             "facts": [
               {
                 "kind": "time",
@@ -716,7 +716,7 @@
           {
             "id": "son-1b",
             "q": "When did you last see Otto?",
-            "a": "I didn't. He wasn't home when I returned, though his study light was still on.",
+            "a": "I didn't see him. He was absent from the house when I returned, though his study light was still burning in an empty room.",
             "facts": [
               {
                 "kind": "time",
@@ -752,7 +752,7 @@
           {
             "id": "son-1c",
             "q": "Did you see anyone near the study that evening?",
-            "a": "Only Mr. Adeyemi, going along the corridor with the dinner service. He did not look up.",
+            "a": "Only Mr. Adeyemi. He carried the dinner service along the corridor and did not look up — silent, the whole way.",
             "facts": [
               {
                 "kind": "person",
@@ -788,7 +788,7 @@
               "conflict:pantry"
             ],
             "q": "You saw the butler carrying the service at twenty to nine. He told us he was in the pantry, alone, with no clock.",
-            "a": "Then one of us is describing a different man. I know what I saw. He was carrying it up, and he was not hurrying.",
+            "a": "Then one of us is giving a false description. I know what I saw. He was carrying it up, and he was unhurried. I am certain of it.",
             "facts": [
               {
                 "kind": "time",
@@ -833,7 +833,7 @@
           {
             "id": "daughter-1a",
             "q": "Where were you on the evening of 14 November?",
-            "a": "Upstairs, studying with headphones on.",
+            "a": "Upstairs, studying with headphones on. I was isolated up there — absorbed in my revision, not listening to the house.",
             "facts": [
               {
                 "kind": "place",
@@ -864,7 +864,7 @@
           {
             "id": "daughter-1b",
             "q": "When did you last see Otto?",
-            "a": "I heard a car start outside at around 8:10 PM. That's all I know.",
+            "a": "I heard a car start outside at around 8:10 PM — a departure, though whose I couldn't say. It sounded distant. That's all I know.",
             "facts": [
               {
                 "kind": "time",
@@ -895,7 +895,7 @@
           {
             "id": "daughter-1c",
             "q": "Did you hear anything from the study?",
-            "a": "A door, and then voices. Two of them. I turned my music up because I thought it was an argument about money again.",
+            "a": "A door, and then voices — muffled, two of them. I thought it was an argument about money again, so I turned my music up. I dismissed it. I wish I hadn't.",
             "facts": [
               {
                 "kind": "person",
@@ -924,7 +924,7 @@
               },
               {
                 "word": "dismissed",
-                "clue": "What she did with it, and regretted."
+                "clue": "Treated it as nothing worth acting on."
               }
             ]
           }
@@ -936,7 +936,7 @@
               "conflict:voices"
             ],
             "q": "You heard two voices in the study at half past eight. Otto's car had already gone. Who was the second voice?",
-            "a": "I don't know. I assumed it was my mother and my uncle. I did not open the door, and I have thought about that every day since.",
+            "a": "I don't know. I assumed it was my mother and my uncle. The door stayed unopened, and that is my regret — I have thought about it every day since.",
             "facts": [
               {
                 "kind": "person",

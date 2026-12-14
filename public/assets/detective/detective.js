@@ -570,9 +570,22 @@
       toast('The gate engine is still loading.');
       return;
     }
+    /* Set by whichever happens first: the player closing the gate, or the gate
+     * being passed. The other path stands down, so a Close during the last
+     * question can never open an interview the player walked out of. */
+    var gateResolved = false;
+    /* Closing the gate is leaving the attempt: the inline panel is cleared, the
+     * board is restored, and the unlock the player came in with is NOT spent -
+     * they walked away rather than failed, and the gate is still theirs to try
+     * again. */
     var overlay = buildOverlay(
       'Earning an interview',
-      sus.name + ' will talk once you prove you are paying attention.'
+      sus.name + ' will talk once you prove you are paying attention.',
+      function () {
+        if (gateResolved) return;
+        gateResolved = true;
+        show('suspects');
+      }
     );
     var body = $('.dt-gate-body', overlay);
     Gate.mount({
@@ -584,7 +597,9 @@
       config: CASE.config || {},
       onExit: function () { closeOverlay(overlay); show('suspects'); }
     }).then(function (res) {
+      if (gateResolved) return;                    /* Close beat us to it */
       if (!res || !res.passed) return;             /* the gate draws its own retry UI */
+      gateResolved = true;
       /* The gate opening is the one moment in the game allowed to sound pleased
        * with the player. It had no sound at all. */
       if (root.BRYMECaseSound) root.BRYMECaseSound.gateOpened();
@@ -594,7 +609,21 @@
     });
   }
 
-  function buildOverlay(title, sub) {
+  /* buildOverlay(title, sub, onClose)
+   *
+   * THE CLOSE BUTTON HAS TO END THE THING IT CLOSES.
+   *
+   * It used to remove the overlay from the DOM and nothing else. The gate's own
+   * exit path - which resolves its promise, clears the inline panel and returns
+   * the player to the board - was a separate function that Close never called.
+   * So pressing Close on a gate made the panel disappear and left the screen
+   * exactly as it was, with the interview still unlocked and nothing to show
+   * for it: from the player's side the button did not work.
+   *
+   * onClose is that exit path. When it is supplied, Close runs it FIRST and the
+   * overlay is removed here as a backstop, so a close can never leave a live
+   * panel behind even if the caller's handler throws. */
+  function buildOverlay(title, sub, onClose) {
     var o = node('div', 'dt-overlay');
     o.setAttribute('role', 'dialog');
     o.setAttribute('aria-modal', 'true');
@@ -606,7 +635,13 @@
     head.appendChild(left);
     var close = node('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Close');
     close.type = 'button';
-    close.addEventListener('click', function () { closeOverlay(o); });
+    close.setAttribute('data-dt', 'gate-close');
+    /* A dialog with no label of its own needs a name for the button. */
+    close.setAttribute('aria-label', 'Close and go back to the suspects');
+    close.addEventListener('click', function () {
+      try { if (onClose) onClose(); } catch (e) {}
+      closeOverlay(o);
+    });
     head.appendChild(close);
     inner.appendChild(head);
     inner.appendChild(node('div', 'dt-gate-body'));
