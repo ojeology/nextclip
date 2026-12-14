@@ -169,7 +169,7 @@ def main() -> int:
         phantom = sorted(u for u in urls if u not in want)
         if phantom:
             problems.append(f"{name} advertises {len(phantom)} page(s) that do not exist: {phantom[:3]}")
-        if name == "llms-full.txt" and urls:
+        if name == "llms-full.txt":
             absent = sorted(want - urls)
             if absent:
                 problems.append(f"llms-full.txt omits {len(absent)} indexable page(s): {absent[:3]}")

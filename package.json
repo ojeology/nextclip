@@ -22,7 +22,7 @@
     "test:ads": "node scripts/test-ad-consent.js",
     "check:brand": "python3 scripts/audit-brand-consistency.py",
     "check:adsense": "python3 scripts/audit-adsense-readiness.py && python3 scripts/check-adsense-verification.py",
-    "check:ai": "python3 scripts/check-ai-discovery.py",
+    "check:ai": "python3 scripts/check-ai-discovery.py && python3 -m unittest discover -s scripts/tests -p test_sitemap_lastmod.py",
     "check:play": "python3 scripts/check-play.py && python3 scripts/check-cases.py && python3 scripts/check-investigation.py && python3 scripts/check-detective-case.py",
     "test:play": "bash scripts/play-tests/run.sh",
     "verify:methods": "python3 scripts/verify-article-methods.py"

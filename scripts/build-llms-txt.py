@@ -14,7 +14,9 @@ import datetime as _dt
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
@@ -190,12 +192,12 @@ def main():
         return
     full = ["# THE BRYME - full corpus", ""]
     full.append("> Every indexable page on thebryme.com with its title, one-line "
-                "description and last-modified date. " + str(n) + " pages. The "
+                "description. " + str(n) + " pages. The "
                 "curated map is /llms.txt; this file is the complete list.")
     full.append("")
-    full.append("Each entry is: URL, title, description, date last modified. "
-                "Dates matter here - prices, rates and submission windows are "
-                "time-sensitive, and an older date means historical, not current.")
+    full.append("Each entry is: URL, title and description; a modification date "
+                "is included only when reliably known. Check the page and its "
+                "sources for current prices, rates and submission windows.")
     full.append("")
     section = None
     for url, title, desc, lastmod in rows:
@@ -217,7 +219,7 @@ def main():
             full.append("")
             full.append("## " + head)
             full.append("")
-        full.append("- [" + title + "](" + url + ") - " + lastmod + ((" - " + desc) if desc else ""))
+        full.append("- [" + title + "](" + url + ")" + ((" - " + lastmod) if lastmod else "") + ((" - " + desc) if desc else ""))
     full.append("")
     full.append("_Generated " + TODAY + " by the BRYME build from the published "
                 "sitemap; every route verified to exist before it was written._")
@@ -256,9 +258,18 @@ def full_corpus():
     sm = PUB / "writers" / "sitemap.xml"
     if not sm.is_file():
         return None, 0
-    entries = re.findall(
-        r"<url><loc>https://thebryme\.com(/[^<]*)</loc><lastmod>([^<]*)</lastmod></url>",
-        sm.read_text(encoding="utf-8"))
+    # lastmod is optional in the sitemap standard. Parse XML rather than
+    # silently treating every URL without one as if it did not exist.
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    entries = []
+    for node in ET.parse(sm).findall("sm:url", ns):
+        loc = node.findtext("sm:loc", default="", namespaces=ns)
+        parts = urlsplit(loc)
+        if parts.scheme != "https" or parts.netloc != "thebryme.com" or not parts.path:
+            sys.exit("llms-full.txt: invalid sitemap location " + loc)
+        entries.append((parts.path, node.findtext("sm:lastmod", default="", namespaces=ns)))
+    if not entries:
+        sys.exit("llms-full.txt: sitemap has no entries")
     rows, seen = [], set()
     for route, lastmod in entries:
         if route in seen:
