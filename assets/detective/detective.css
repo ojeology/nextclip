@@ -3860,3 +3860,28 @@ img.dt-cast-face {
   padding-top: 16px;
   border-top: 1px solid rgba(38, 53, 47, .18);
 }
+
+/* THE RELEASE PHOTOGRAPH ARRIVES WITH ITS LINE.
+ *
+ * While it is pending it is laid out (so the page does not jump when it appears)
+ * but held at zero opacity and slightly lowered; when the narration reaches "he
+ * walked out" it lifts into place. The transition is long enough to read as a
+ * reveal and short enough not to feel like a loading state. */
+.dt-end-release.is-due-off {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  /* Kept in flow: a 0-height placeholder would make the ending jump by the
+   * height of a photograph halfway down, which is worse than the empty space. */
+  filter: blur(2px);
+}
+.dt-end-release {
+  transition: opacity .7s ease, transform .7s ease, filter .7s ease;
+  opacity: 1;
+  transform: none;
+}
+.dt-end-release.is-due { opacity: 1; transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dt-end-release.is-due-off { opacity: 1; transform: none; filter: none; }
+  .dt-end-release { transition: none; }
+}

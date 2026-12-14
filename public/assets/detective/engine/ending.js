@@ -164,7 +164,21 @@
      * daylight, the stamp is gone, and the caption says what he is doing. If the
      * art is missing the panel still renders with his name, because an ending
      * that breaks on a 404 is worse than one without a picture. */
-    var release = el('div', 'dt-end-release');
+    /* THE ENDING IS A SEQUENCE, NOT A PAGE.
+     *
+     * A screenshot of the live ending during narration showed the verdict and
+     * the portrait at the top, one line of narration under them, and then a
+     * very long empty stretch to the "skip" button - a wall of night with a
+     * paragraph stuck to the top of it. Everything was working and it looked
+     * broken, because the screen had nothing to show between lines.
+     *
+     * So the release photograph and the house scene arrive as the narration
+     * reaches them: the verdict first, then Otto at the gate when the script
+     * says he walked out, then the closing lines. `is-due` is the reveal, and
+     * it fires on a specific line index rather than on a timer, so it cannot
+     * drift out of step with the voice. */
+    var release = el('div', 'dt-end-release is-due-off');
+    var RELEASE_AT = 4;   /* the line where he walks out */
     var frame = el('div', 'dt-end-frame');
     /* OTTO. Specifically Otto - not the culprit, not the currently-named
      * suspect. The first version of this screen rendered `culprit.name` next to
@@ -253,12 +267,21 @@
 
     function reveal(i) {
       if (items[i]) items[i].classList.add('is-spoken');
+      /* The photograph appears with the line that describes it. If a script is
+       * ever written shorter than RELEASE_AT, the last line takes it - a reveal
+       * that never fires would leave the picture out of the ending entirely. */
+      if (i >= Math.min(RELEASE_AT, items.length - 1) && release.classList.contains('is-due-off')) {
+        release.classList.remove('is-due-off');
+        release.classList.add('is-due');
+      }
     }
 
     function finish() {
       if (finished) return;
       finished = true;
       for (var i = 0; i < items.length; i++) reveal(i);
+      release.classList.remove('is-due-off');
+      release.classList.add('is-due');
       skip.remove();
       next.hidden = false;
       try { next.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
