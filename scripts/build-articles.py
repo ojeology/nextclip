@@ -339,7 +339,7 @@ def lead_block(article: dict) -> str:
       <img src="{esc(article["cover"])}" alt="{esc(article["cover_alt"])}" width="{article["cover_width"]}" height="{article["cover_height"]}" loading="eager" fetchpriority="high" decoding="async">
     </a>
     <div class="ba-lead-body">
-      <p class="ba-lead-cat"><a href="{esc(ac.CATEGORY_ROUTE.format(slug=article["category"]["slug"]))}">{esc(article["category"]["name"])}</a></p>
+      <p class="ba-lead-cat"><a href="{esc(ac.CATEGORY_ROUTE.format(slug=article["category"]["slug"]))}">{esc(article["category"]["name"])}</a>{card_method(article)}</p>
       <h2 class="ba-lead-title" id="ba-lead-title"><a href="{esc(article["route"])}">{esc(article["title"])}</a></h2>
       <p class="ba-lead-dek">{esc(article["description"])}</p>
       {meta_line(article)}

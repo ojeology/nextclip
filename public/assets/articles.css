@@ -644,3 +644,12 @@ html.ba-arrived .ba-lead {
   font: 400 13.5px/1.6 var(--sans, system-ui);
   color: #4a544e;
 }
+
+/* On the lead story the chip sits beside a category label set larger than the
+ * card's, so it grows with it - otherwise the front page's most important story
+ * is the only one whose tag looks like a footnote. */
+.ba-lead-cat .ba-card-method {
+  font-size: 11px;
+  padding: 3px 9px;
+  margin-left: 10px;
+}
