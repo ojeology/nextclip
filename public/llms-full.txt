@@ -15,9 +15,9 @@ Each entry is: URL, title and description; a modification date is included only 
 
 ## play
 
-- [BRYME DETECTIVE GAMES](https://thebryme.com/play/) - Five suspects. Hidden evidence. One culprit. Play Word Detective free: a word puzzle wrapped around a murder investigation. Plus Word Connect, Vocabulary Clash and a daily challenge.
-- [Today's case .](https://thebryme.com/play/daily-challenge/) - Three word challenges every day: a Word Connect set, a Word Detective puzzle and a Vocabulary Clash round. Free, no account, resets daily.
-- [BRYME Detective Games](https://thebryme.com/play/detective/) - A detective word game: interrogate five suspects, collect every statement, and prove who is lying in the Blackwood case.
+- [BRYME DETECTIVE GAMES](https://thebryme.com/play/) - Five suspects, word challenges and a fictional investigation. Play the Blackwood Case in your browser without an account.
+- [The Blackwood case guide .](https://thebryme.com/play/daily-challenge/) - Learn how to question suspects, compare evidence and play the Blackwood Case. Free to play in your browser.
+- [BRYME Detective Games](https://thebryme.com/play/detective/) - A detective word game: interrogate five suspects, collect statements, compare accounts and investigate the Blackwood case.
 
 ## privacy
 

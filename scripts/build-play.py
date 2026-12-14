@@ -200,47 +200,10 @@ LANES = """
 
 # ---------------------------------------------------------------- landing ---
 def landing() -> str:
-    """The games hub, rebuilt around Word Detective as the flagship.
-
-    HIERARCHY IS THE WHOLE POINT OF THIS PAGE.
-    A visitor arriving from a short video has one question - "what is this?" -
-    and about three seconds to answer it. So the page opens with the case
-    experience at full size, with the positioning line the brief asks for and a
-    single primary action that goes straight into the investigation. There is
-    no carousel, no grid of equal tiles and no second competing call to action
-    above the fold.
-
-    Everything else the hub used to offer is still here, further down and at a
-    smaller size: the daily challenge, the other three games, progress and the
-    BRYME lanes. Nothing was removed. The other games are "supporting" in
-    visual weight, not in availability - each tile is still a full-size tap
-    target that goes to the same page it always did.
-    """
-    levels = json.loads((ROOT / "content" / "play" / "levels.json").read_text())
-    total_levels = len(levels)
-    det_levels = json.loads((ROOT / "content" / "play" / "detective-levels.json").read_text())
-    clash_levels = json.loads((ROOT / "content" / "play" / "clash-levels.json").read_text())
-    total_det = len(det_levels)
-    total_clash = len(clash_levels)
-    total_all = total_levels + total_det + total_clash
-    # The count of games is derived, not written down: the footer used to say
-    # "four games" while only three had levels, which is exactly the kind of
-    # number that rots silently. Every game in the list is a real route.
-    total_games = 3
-
-    # Cases are read from the same file the game plays from, so the count on
-    # the hub cannot drift from the number of cases that actually exist.
-    cases = json.loads((ROOT / "content" / "play" / "cases.json").read_text())["cases"]
-    n_cases = len(cases)
-    n_suspects = len(cases[0]["suspects"]) if cases else 5
-    # The positioning line is owner-specified copy and spells the number as a
-    # word ("Five suspects."). It must not silently become a digit if the
-    # suspect count is ever derived differently, so the word form is what is
-    # rendered and the digits are only a fallback for counts we have no word
-    # for.
-    _WORDS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six",
-              7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}
-    n_suspects_word = _WORDS.get(n_suspects, str(n_suspects))
+    """The games hub, focused on the one currently playable case."""
+    # Count only the five suspects in the case actually shipped to players.
+    case_doc = json.loads((ROOT / "assets/detective/data/cases/case-001.json").read_text())
+    n_suspects = len(case_doc.get("suspects", []))
 
     body = f"""
 <section class="pl-flagship" aria-labelledby="flagship-h">
@@ -253,7 +216,7 @@ def landing() -> str:
     <span>Enter the agency</span>
     <span class="pl-flag-arrow" aria-hidden="true">\u2192</span>
   </a>
-  <p class="pl-flag-sub">Free. No account. About fifteen minutes a case.</p>
+  <p class="pl-flag-sub">Free to play. No account required.</p>
 
   <dl class="pl-flag-facts">
     <div><dt>Suspects</dt><dd>{n_suspects}</dd></div>
@@ -301,45 +264,31 @@ def landing() -> str:
   </div>
 </section>
 
-<section class="pl-daily" id="pl-daily" aria-labelledby="daily-h">
-  <div class="pl-daily-head">
-    <h2 id="daily-h">Today's Word Challenge</h2>
-    <time id="daily-date"></time>
-  </div>
-  <a class="pl-daily-row" href="/play/daily-challenge/" id="daily-connect">
-    <span class="pl-daily-tick" aria-hidden="true">\u2713</span>
-    <b>Today's puzzles</b><small>all three, one page</small>
+<section class="pl-daily" aria-labelledby="case-links-h">
+  <div class="pl-daily-head"><h2 id="case-links-h">Explore the case</h2></div>
+  <a class="pl-daily-row" href="/play/detective/">
+    <span><b>Play the Blackwood Case</b><small>Open the investigation</small></span>
   </a>
-  <a class="pl-daily-row" href="/play/detective/" id="daily-detective">
-    <span class="pl-daily-tick" aria-hidden="true">\u2713</span>
-    <b>The Blackwood Case</b><small>the full investigation</small>
+  <a class="pl-daily-row" href="/play/daily-challenge/">
+    <span><b>Read the case guide</b><small>What to expect before you play</small></span>
   </a>
-  <a class="pl-daily-row" href="/play/profile/" id="daily-clash">
-    <span class="pl-daily-tick" aria-hidden="true">\u2713</span>
-    <b>Your record</b><small>XP and words learned</small>
-  </a>
-  <p class="pl-note" id="daily-summary"></p>
 </section>
-
 <div id="pl-promo-slot"></div>
-
-<h2 class="pl-section-h">Your progress</h2>
-<div id="pl-profile"></div>
 {LANES}
-<p class="pl-hub-foot"><b>{total_all}</b> levels across {total_games} games, all free.</p>
-"""
+<p class="pl-hub-foot">One playable case, with word challenges inside the investigation.</p>
+""" + (ROOT / "content/play/guide-hub.html").read_text(encoding="utf-8")
     schema = {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "BRYME Word Games",
         "url": ORIGIN + "/play/",
-        "description": "Word Detective is BRYME's investigation game: five suspects, hidden evidence and one culprit. Plus Word Connect, Vocabulary Clash and a daily challenge.",
+        "description": "Play the Blackwood investigation: five suspects, evidence and word challenges in one fictional case.",
         "publisher": {"@type": "Organization", "name": "THE BRYME", "url": ORIGIN + "/"},
         "inLanguage": "en",
     }
     return page(
         title="Word Detective | BRYME Games - Solve the Case",
-        description="Five suspects. Hidden evidence. One culprit. Play Word Detective free: a word puzzle wrapped around a murder investigation. Plus Word Connect, Vocabulary Clash and a daily challenge.",
+        description="Five suspects, word challenges and a fictional investigation. Play the Blackwood Case in your browser without an account.",
         route="/play/",
         body=body,
         # bryme-promo.js MUST come first: play-landing.js mounts a promotion
@@ -639,17 +588,6 @@ def detective_games() -> str:
 </div>
 <div class="dt-toast" id="dt-toast" role="status" aria-live="polite"></div>
 """
-    intro = (
-        "<p>BRYME Detective Games is a word puzzle and detective story in one. "
-        "Otto Blackwood has been convicted of attempted murder and says he was "
-        "at home between seven and eight on the evening of 14 November. "
-        "Interrogate five suspects - his wife, his butler, a household employee "
-        "named Sarah, his son and his daughter - by passing vocabulary and "
-        "word-connect challenges, record every statement in your notebook, "
-        "analyze the evidence in the laboratory, and weigh each account against "
-        "the others before you name the person responsible.</p>"
-    )
-
     schema = {
         "@context": "https://schema.org",
         "@type": "VideoGame",
@@ -666,11 +604,11 @@ def detective_games() -> str:
     return page(
         title="Word Detective. Think beyond the obvious. | BRYME Detective Games",
         description="A detective word game: interrogate five suspects, collect "
-                    "every statement, and prove who is lying in the Blackwood case.",
+                    "statements, compare accounts and investigate the Blackwood case.",
         route="/play/detective/",
         # The game shares as a case, not as a writing site.
         og_image="/assets/og/detective.png",
-        body=body + '<div class="dt-noscript-intro">' + intro + "</div>",
+        body=body + (ROOT / "content/play/guide-case.html").read_text(encoding="utf-8"),
         scripts=[
             "/assets/detective/engine/data-loader.js",
             "/assets/detective/engine/state.js",
@@ -769,47 +707,26 @@ def vocabulary_clash() -> str:
 
 # ------------------------------------------------------- daily challenge ---
 def daily_challenge() -> str:
+    # Preserve this established URL, but do not promise a rotating daily case.
     body = """
 <section class="pl-hero">
-  <span class="pl-kicker">Today's Word Challenge</span>
-  <h1>Today's <em>case</em>.</h1>
-  <p>The Blackwood case is open. Vocabulary Clash, Word Connect and evidence
-     analysis are all inside it - they open where the investigation is, never
-     as a separate game.</p>
+  <span class="pl-kicker">BRYME Detective Games</span>
+  <h1>The Blackwood <em>case guide</em>.</h1>
+  <p>Explore the current investigation and the word challenges inside it.</p>
+  <a class="pl-btn primary" href="/play/detective/">Open the Blackwood Case</a>
 </section>
-<section class="pl-daily" id="pl-daily">
-  <div class="pl-daily-head">
-    <h2>Today</h2>
-    <time id="daily-date"></time>
-  </div>
-  <a class="pl-daily-row" href="/play/detective/" id="daily-detective">
-    <span class="pl-daily-tick" aria-hidden="true">✓</span><b>The Blackwood Case</b><small>the full investigation</small>
-  </a>
-  <a class="pl-daily-row" href="/play/detective/" id="daily-connect">
-    <span class="pl-daily-tick" aria-hidden="true">✓</span><b>Today's challenges</b><small>inside the case</small>
-  </a>
-  <a class="pl-daily-row" href="/play/profile/" id="daily-clash">
-    <span class="pl-daily-tick" aria-hidden="true">✓</span><b>Your record</b><small>XP and words learned</small>
-  </a>
-  <p class="pl-note" id="daily-summary"></p>
-</section>
-<div id="pl-profile"></div>
-""" + LANES
+""" + (ROOT / "content/play/guide-case-hub.html").read_text(encoding="utf-8") + LANES
     schema = {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "Today's Word Challenge",
-        "url": ORIGIN + "/play/daily-challenge/",
-        "description": "The daily BRYME word challenge: Word Connect, Word Detective and Vocabulary Clash, refreshed every day.",
+        "@context": "https://schema.org", "@type": "WebPage",
+        "name": "The Blackwood Case guide", "url": ORIGIN + "/play/daily-challenge/",
+        "description": "A guide to BRYME's current detective case and its word challenges.",
         "isPartOf": {"@type": "WebSite", "name": "BRYME Word Games", "url": ORIGIN + "/play/"},
     }
     return page(
-        title="Today's Word Challenge | BRYME Word Games",
-        description="Three word challenges every day: a Word Connect set, a Word Detective puzzle and a Vocabulary Clash round. Free, no account, resets daily.",
-        route="/play/daily-challenge/",
-        body=body,
-        scripts=["/assets/play-landing.js"],
-        schema=schema,
+        title="The Blackwood Case Guide | BRYME Games",
+        description="Learn how to question suspects, compare evidence and play the Blackwood Case. Free to play in your browser.",
+        route="/play/daily-challenge/", body=body,
+        scripts=["/assets/play-landing.js"], schema=schema,
     )
 
 

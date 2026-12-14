@@ -2732,3 +2732,21 @@ html[data-card="open"] .pl-nib {
   .pl-flagship { padding: 40px 0 30px; }
   .pl-flag-facts { gap: 44px; }
 }
+
+/* Visible, useful playing instructions on the hub and case pages. */
+.pl-explainer {
+  margin: 36px auto 24px;
+  padding: 24px;
+  max-width: 720px;
+  border: 1px solid #d8cbb8;
+  border-radius: 16px;
+  background: #f6f1e6;
+  color: #20252b;
+  font: 400 16px/1.7 var(--sans, system-ui, sans-serif);
+}
+.pl-explainer h2, .pl-explainer h3 { color: #20252b; line-height: 1.25; }
+.pl-explainer h2 { font-size: 1.6rem; margin: 0 0 16px; }
+.pl-explainer h3 { font-size: 1.15rem; margin: 24px 0 8px; }
+.pl-explainer p { margin: 0 0 14px; }
+.pl-explainer p:last-child { margin-bottom: 0; }
+.pl-explainer a { color: #62400f; text-decoration: underline; }
