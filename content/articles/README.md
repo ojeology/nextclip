@@ -97,7 +97,7 @@ is a claim about the work, so the build refuses a story that does not make one.
 | **Desk research** | `method: D` | Written from published sources, all linked in `sources:`. | Nothing extra — but every figure needs a link, and no scene is invented. |
 | **Data-led** | `method: V` | Built on datasets or official statistics. | `checked: YYYY-MM-DD` — the day the figures were last verified. |
 | **Reported** | `method: R` | The writer spoke to the people in the story. | `interviews: true`. Set only after the interviews happened and quotes were confirmed with the people who gave them. |
-| **Desk + reported** | `method: D+R` | Research first, reporting layered on. | Both of the above: `interviews: true` and `checked:`. |
+| **Desk research, reporting planned** | `method: D+R` | The roadmap's "D (R later)": researched from documents now, interviews planned. Renders as two chips, *Desk research* and *Reporting planned*. | `checked: YYYY-MM-DD`. **Not** `interviews: true` — a planned interview is not a completed one, and this label never reads "Reported". |
 
 `checked:` renders as "Figures checked 25 November 2026" under the sources. It is
 mandatory for `V` and `D+R`, must not be in the future, and must not predate
@@ -109,11 +109,18 @@ when the story is honest about being less than the full job — for example an
 illustration of a pattern that has reporting queued. Write it in your own words;
 it is never generated.
 
+`advice:` is a sentence in your own words that prints above the byline in a
+tinted note. It is required by the roadmap for money and health-adjacent stories
+— say what the piece is *not* telling the reader, and point at who to ask.
+It says "informational, not advice"; it never tells anyone what to do with their
+money or health.
+
 `npm run verify:methods` (part of `npm test`) checks all of this against the
 built pages. It also fails if the retracted sentence *"Every story is reported
 from conversations with the people in it"* reappears anywhere in the section.
 That claim was never true of the four launch stories and is not true now: three
-are desk research and one is an essay marked `D+R` with its reporting pending.
+are desk research, and the fourth — the gambling piece — was rewritten from
+invented scenes into cited desk research before it could carry any tag at all.
 
 ## The category system
 
