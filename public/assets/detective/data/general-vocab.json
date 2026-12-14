@@ -446,5 +446,5087 @@
     ],
     "correct": 0,
     "why": "The opening case briefing says: Listen to and compare their statements."
+  },
+  {
+    "id": "general-synonym-brave",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “brave”?",
+    "options": [
+      "courageous",
+      "cowardly",
+      "tidy",
+      "silent"
+    ],
+    "correct": 0,
+    "why": "“brave” means courageous."
+  },
+  {
+    "id": "general-antonym-brave",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “brave”?",
+    "options": [
+      "cowardly",
+      "courageous",
+      "tidy",
+      "silent"
+    ],
+    "correct": 0,
+    "why": "“brave” means courageous; its opposite is cowardly."
+  },
+  {
+    "id": "general-synonym-rapid",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “rapid”?",
+    "options": [
+      "swift",
+      "slow",
+      "fragile",
+      "damp"
+    ],
+    "correct": 0,
+    "why": "“rapid” means swift."
+  },
+  {
+    "id": "general-antonym-rapid",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “rapid”?",
+    "options": [
+      "slow",
+      "swift",
+      "fragile",
+      "damp"
+    ],
+    "correct": 0,
+    "why": "“rapid” means swift; its opposite is slow."
+  },
+  {
+    "id": "general-synonym-generous",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “generous”?",
+    "options": [
+      "giving",
+      "stingy",
+      "narrow",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“generous” means giving."
+  },
+  {
+    "id": "general-antonym-generous",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “generous”?",
+    "options": [
+      "stingy",
+      "giving",
+      "narrow",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“generous” means giving; its opposite is stingy."
+  },
+  {
+    "id": "general-synonym-ancient",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “ancient”?",
+    "options": [
+      "very old",
+      "modern",
+      "noisy",
+      "smooth"
+    ],
+    "correct": 0,
+    "why": "“ancient” means very old."
+  },
+  {
+    "id": "general-antonym-ancient",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “ancient”?",
+    "options": [
+      "modern",
+      "very old",
+      "noisy",
+      "smooth"
+    ],
+    "correct": 0,
+    "why": "“ancient” means very old; its opposite is modern."
+  },
+  {
+    "id": "general-synonym-scarce",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “scarce”?",
+    "options": [
+      "rare",
+      "plentiful",
+      "polite",
+      "round"
+    ],
+    "correct": 0,
+    "why": "“scarce” means rare."
+  },
+  {
+    "id": "general-antonym-scarce",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “scarce”?",
+    "options": [
+      "plentiful",
+      "rare",
+      "polite",
+      "round"
+    ],
+    "correct": 0,
+    "why": "“scarce” means rare; its opposite is plentiful."
+  },
+  {
+    "id": "general-synonym-expand",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “expand”?",
+    "options": [
+      "enlarge",
+      "shrink",
+      "whisper",
+      "polish"
+    ],
+    "correct": 0,
+    "why": "“expand” means enlarge."
+  },
+  {
+    "id": "general-antonym-expand",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “expand”?",
+    "options": [
+      "shrink",
+      "enlarge",
+      "whisper",
+      "polish"
+    ],
+    "correct": 0,
+    "why": "“expand” means enlarge; its opposite is shrink."
+  },
+  {
+    "id": "general-synonym-accept",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “accept”?",
+    "options": [
+      "agree to receive",
+      "refuse",
+      "decorate",
+      "measure"
+    ],
+    "correct": 0,
+    "why": "“accept” means agree to receive."
+  },
+  {
+    "id": "general-antonym-accept",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “accept”?",
+    "options": [
+      "refuse",
+      "agree to receive",
+      "decorate",
+      "measure"
+    ],
+    "correct": 0,
+    "why": "“accept” means agree to receive; its opposite is refuse."
+  },
+  {
+    "id": "general-synonym-arrive",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “arrive”?",
+    "options": [
+      "reach a place",
+      "depart",
+      "repair",
+      "examine"
+    ],
+    "correct": 0,
+    "why": "“arrive” means reach a place."
+  },
+  {
+    "id": "general-antonym-arrive",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “arrive”?",
+    "options": [
+      "depart",
+      "reach a place",
+      "repair",
+      "examine"
+    ],
+    "correct": 0,
+    "why": "“arrive” means reach a place; its opposite is depart."
+  },
+  {
+    "id": "general-synonym-allow",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “allow”?",
+    "options": [
+      "permit",
+      "forbid",
+      "collect",
+      "describe"
+    ],
+    "correct": 0,
+    "why": "“allow” means permit."
+  },
+  {
+    "id": "general-antonym-allow",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “allow”?",
+    "options": [
+      "forbid",
+      "permit",
+      "collect",
+      "describe"
+    ],
+    "correct": 0,
+    "why": "“allow” means permit; its opposite is forbid."
+  },
+  {
+    "id": "general-synonym-conceal",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “conceal”?",
+    "options": [
+      "hide",
+      "reveal",
+      "borrow",
+      "divide"
+    ],
+    "correct": 0,
+    "why": "“conceal” means hide."
+  },
+  {
+    "id": "general-antonym-conceal",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “conceal”?",
+    "options": [
+      "reveal",
+      "hide",
+      "borrow",
+      "divide"
+    ],
+    "correct": 0,
+    "why": "“conceal” means hide; its opposite is reveal."
+  },
+  {
+    "id": "general-synonym-create",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “create”?",
+    "options": [
+      "make",
+      "destroy",
+      "wait",
+      "listen"
+    ],
+    "correct": 0,
+    "why": "“create” means make."
+  },
+  {
+    "id": "general-antonym-create",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “create”?",
+    "options": [
+      "destroy",
+      "make",
+      "wait",
+      "listen"
+    ],
+    "correct": 0,
+    "why": "“create” means make; its opposite is destroy."
+  },
+  {
+    "id": "general-synonym-increase",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “increase”?",
+    "options": [
+      "rise",
+      "decrease",
+      "kneel",
+      "laugh"
+    ],
+    "correct": 0,
+    "why": "“increase” means rise."
+  },
+  {
+    "id": "general-antonym-increase",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “increase”?",
+    "options": [
+      "decrease",
+      "rise",
+      "kneel",
+      "laugh"
+    ],
+    "correct": 0,
+    "why": "“increase” means rise; its opposite is decrease."
+  },
+  {
+    "id": "general-synonym-include",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “include”?",
+    "options": [
+      "contain",
+      "exclude",
+      "observe",
+      "count"
+    ],
+    "correct": 0,
+    "why": "“include” means contain."
+  },
+  {
+    "id": "general-antonym-include",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “include”?",
+    "options": [
+      "exclude",
+      "contain",
+      "observe",
+      "count"
+    ],
+    "correct": 0,
+    "why": "“include” means contain; its opposite is exclude."
+  },
+  {
+    "id": "general-synonym-remember",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “remember”?",
+    "options": [
+      "recall",
+      "forget",
+      "paint",
+      "travel"
+    ],
+    "correct": 0,
+    "why": "“remember” means recall."
+  },
+  {
+    "id": "general-antonym-remember",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “remember”?",
+    "options": [
+      "forget",
+      "recall",
+      "paint",
+      "travel"
+    ],
+    "correct": 0,
+    "why": "“remember” means recall; its opposite is forget."
+  },
+  {
+    "id": "general-synonym-succeed",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “succeed”?",
+    "options": [
+      "achieve a goal",
+      "fail",
+      "wander",
+      "question"
+    ],
+    "correct": 0,
+    "why": "“succeed” means achieve a goal."
+  },
+  {
+    "id": "general-antonym-succeed",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “succeed”?",
+    "options": [
+      "fail",
+      "achieve a goal",
+      "wander",
+      "question"
+    ],
+    "correct": 0,
+    "why": "“succeed” means achieve a goal; its opposite is fail."
+  },
+  {
+    "id": "general-synonym-trust",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “trust”?",
+    "options": [
+      "believe in",
+      "distrust",
+      "carry",
+      "announce"
+    ],
+    "correct": 0,
+    "why": "“trust” means believe in."
+  },
+  {
+    "id": "general-antonym-trust",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “trust”?",
+    "options": [
+      "distrust",
+      "believe in",
+      "carry",
+      "announce"
+    ],
+    "correct": 0,
+    "why": "“trust” means believe in; its opposite is distrust."
+  },
+  {
+    "id": "general-synonym-victory",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “victory”?",
+    "options": [
+      "win",
+      "defeat",
+      "meeting",
+      "journey"
+    ],
+    "correct": 0,
+    "why": "“victory” means win."
+  },
+  {
+    "id": "general-antonym-victory",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “victory”?",
+    "options": [
+      "defeat",
+      "win",
+      "meeting",
+      "journey"
+    ],
+    "correct": 0,
+    "why": "“victory” means win; its opposite is defeat."
+  },
+  {
+    "id": "general-synonym-visible",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “visible”?",
+    "options": [
+      "able to be seen",
+      "invisible",
+      "edible",
+      "flexible"
+    ],
+    "correct": 0,
+    "why": "“visible” means able to be seen."
+  },
+  {
+    "id": "general-antonym-visible",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “visible”?",
+    "options": [
+      "invisible",
+      "able to be seen",
+      "edible",
+      "flexible"
+    ],
+    "correct": 0,
+    "why": "“visible” means able to be seen; its opposite is invisible."
+  },
+  {
+    "id": "general-synonym-vacant",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “vacant”?",
+    "options": [
+      "empty",
+      "occupied",
+      "loud",
+      "fragile"
+    ],
+    "correct": 0,
+    "why": "“vacant” means empty."
+  },
+  {
+    "id": "general-antonym-vacant",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “vacant”?",
+    "options": [
+      "occupied",
+      "empty",
+      "loud",
+      "fragile"
+    ],
+    "correct": 0,
+    "why": "“vacant” means empty; its opposite is occupied."
+  },
+  {
+    "id": "general-synonym-permanent",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “permanent”?",
+    "options": [
+      "lasting",
+      "temporary",
+      "distant",
+      "rough"
+    ],
+    "correct": 0,
+    "why": "“permanent” means lasting."
+  },
+  {
+    "id": "general-antonym-permanent",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “permanent”?",
+    "options": [
+      "temporary",
+      "lasting",
+      "distant",
+      "rough"
+    ],
+    "correct": 0,
+    "why": "“permanent” means lasting; its opposite is temporary."
+  },
+  {
+    "id": "general-synonym-polite",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “polite”?",
+    "options": [
+      "courteous",
+      "rude",
+      "narrow",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“polite” means courteous."
+  },
+  {
+    "id": "general-antonym-polite",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “polite”?",
+    "options": [
+      "rude",
+      "courteous",
+      "narrow",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“polite” means courteous; its opposite is rude."
+  },
+  {
+    "id": "general-synonym-complex",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “complex”?",
+    "options": [
+      "complicated",
+      "simple",
+      "soggy",
+      "silent"
+    ],
+    "correct": 0,
+    "why": "“complex” means complicated."
+  },
+  {
+    "id": "general-antonym-complex",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “complex”?",
+    "options": [
+      "simple",
+      "complicated",
+      "soggy",
+      "silent"
+    ],
+    "correct": 0,
+    "why": "“complex” means complicated; its opposite is simple."
+  },
+  {
+    "id": "general-synonym-flexible",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “flexible”?",
+    "options": [
+      "bendable",
+      "rigid",
+      "fragrant",
+      "cheerful"
+    ],
+    "correct": 0,
+    "why": "“flexible” means bendable."
+  },
+  {
+    "id": "general-antonym-flexible",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “flexible”?",
+    "options": [
+      "rigid",
+      "bendable",
+      "fragrant",
+      "cheerful"
+    ],
+    "correct": 0,
+    "why": "“flexible” means bendable; its opposite is rigid."
+  },
+  {
+    "id": "general-synonym-genuine",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “genuine”?",
+    "options": [
+      "real",
+      "fake",
+      "distant",
+      "cheerful"
+    ],
+    "correct": 0,
+    "why": "“genuine” means real."
+  },
+  {
+    "id": "general-antonym-genuine",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “genuine”?",
+    "options": [
+      "fake",
+      "real",
+      "distant",
+      "cheerful"
+    ],
+    "correct": 0,
+    "why": "“genuine” means real; its opposite is fake."
+  },
+  {
+    "id": "general-synonym-optimistic",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “optimistic”?",
+    "options": [
+      "hopeful",
+      "pessimistic",
+      "formal",
+      "heavy"
+    ],
+    "correct": 0,
+    "why": "“optimistic” means hopeful."
+  },
+  {
+    "id": "general-antonym-optimistic",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “optimistic”?",
+    "options": [
+      "pessimistic",
+      "hopeful",
+      "formal",
+      "heavy"
+    ],
+    "correct": 0,
+    "why": "“optimistic” means hopeful; its opposite is pessimistic."
+  },
+  {
+    "id": "general-synonym-humble",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “humble”?",
+    "options": [
+      "modest",
+      "arrogant",
+      "careful",
+      "swift"
+    ],
+    "correct": 0,
+    "why": "“humble” means modest."
+  },
+  {
+    "id": "general-antonym-humble",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “humble”?",
+    "options": [
+      "arrogant",
+      "modest",
+      "careful",
+      "swift"
+    ],
+    "correct": 0,
+    "why": "“humble” means modest; its opposite is arrogant."
+  },
+  {
+    "id": "general-synonym-hostile",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “hostile”?",
+    "options": [
+      "unfriendly",
+      "friendly",
+      "distant",
+      "ancient"
+    ],
+    "correct": 0,
+    "why": "“hostile” means unfriendly."
+  },
+  {
+    "id": "general-antonym-hostile",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “hostile”?",
+    "options": [
+      "friendly",
+      "unfriendly",
+      "distant",
+      "ancient"
+    ],
+    "correct": 0,
+    "why": "“hostile” means unfriendly; its opposite is friendly."
+  },
+  {
+    "id": "general-synonym-noisy",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “noisy”?",
+    "options": [
+      "loud",
+      "quiet",
+      "narrow",
+      "hungry"
+    ],
+    "correct": 0,
+    "why": "“noisy” means loud."
+  },
+  {
+    "id": "general-antonym-noisy",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “noisy”?",
+    "options": [
+      "quiet",
+      "loud",
+      "narrow",
+      "hungry"
+    ],
+    "correct": 0,
+    "why": "“noisy” means loud; its opposite is quiet."
+  },
+  {
+    "id": "general-synonym-shallow",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “shallow”?",
+    "options": [
+      "not deep",
+      "deep",
+      "expensive",
+      "empty"
+    ],
+    "correct": 0,
+    "why": "“shallow” means not deep."
+  },
+  {
+    "id": "general-antonym-shallow",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “shallow”?",
+    "options": [
+      "deep",
+      "not deep",
+      "expensive",
+      "empty"
+    ],
+    "correct": 0,
+    "why": "“shallow” means not deep; its opposite is deep."
+  },
+  {
+    "id": "general-synonym-tender",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “tender”?",
+    "options": [
+      "gentle",
+      "rough",
+      "distant",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“tender” means gentle."
+  },
+  {
+    "id": "general-antonym-tender",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “tender”?",
+    "options": [
+      "rough",
+      "gentle",
+      "distant",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“tender” means gentle; its opposite is rough."
+  },
+  {
+    "id": "general-synonym-unite",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “unite”?",
+    "options": [
+      "join together",
+      "separate",
+      "listen",
+      "observe"
+    ],
+    "correct": 0,
+    "why": "“unite” means join together."
+  },
+  {
+    "id": "general-antonym-unite",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “unite”?",
+    "options": [
+      "separate",
+      "join together",
+      "listen",
+      "observe"
+    ],
+    "correct": 0,
+    "why": "“unite” means join together; its opposite is separate."
+  },
+  {
+    "id": "general-synonym-victorious",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “victorious”?",
+    "options": [
+      "successful in a contest",
+      "defeated",
+      "hungry",
+      "distant"
+    ],
+    "correct": 0,
+    "why": "“victorious” means successful in a contest."
+  },
+  {
+    "id": "general-antonym-victorious",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “victorious”?",
+    "options": [
+      "defeated",
+      "successful in a contest",
+      "hungry",
+      "distant"
+    ],
+    "correct": 0,
+    "why": "“victorious” means successful in a contest; its opposite is defeated."
+  },
+  {
+    "id": "general-synonym-borrow",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “borrow”?",
+    "options": [
+      "take on loan",
+      "lend",
+      "examine",
+      "whisper"
+    ],
+    "correct": 0,
+    "why": "“borrow” means take on loan."
+  },
+  {
+    "id": "general-antonym-borrow",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “borrow”?",
+    "options": [
+      "lend",
+      "take on loan",
+      "examine",
+      "whisper"
+    ],
+    "correct": 0,
+    "why": "“borrow” means take on loan; its opposite is lend."
+  },
+  {
+    "id": "general-synonym-advance",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “advance”?",
+    "options": [
+      "move forward",
+      "retreat",
+      "polish",
+      "notice"
+    ],
+    "correct": 0,
+    "why": "“advance” means move forward."
+  },
+  {
+    "id": "general-antonym-advance",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “advance”?",
+    "options": [
+      "retreat",
+      "move forward",
+      "polish",
+      "notice"
+    ],
+    "correct": 0,
+    "why": "“advance” means move forward; its opposite is retreat."
+  },
+  {
+    "id": "general-synonym-approve",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “approve”?",
+    "options": [
+      "agree with",
+      "disapprove",
+      "repair",
+      "calculate"
+    ],
+    "correct": 0,
+    "why": "“approve” means agree with."
+  },
+  {
+    "id": "general-antonym-approve",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “approve”?",
+    "options": [
+      "disapprove",
+      "agree with",
+      "repair",
+      "calculate"
+    ],
+    "correct": 0,
+    "why": "“approve” means agree with; its opposite is disapprove."
+  },
+  {
+    "id": "general-synonym-attack",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “attack”?",
+    "options": [
+      "assault",
+      "defend",
+      "decorate",
+      "measure"
+    ],
+    "correct": 0,
+    "why": "“attack” means assault."
+  },
+  {
+    "id": "general-antonym-attack",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “attack”?",
+    "options": [
+      "defend",
+      "assault",
+      "decorate",
+      "measure"
+    ],
+    "correct": 0,
+    "why": "“attack” means assault; its opposite is defend."
+  },
+  {
+    "id": "general-synonym-broad",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “broad”?",
+    "options": [
+      "wide",
+      "narrow",
+      "fragile",
+      "cheerful"
+    ],
+    "correct": 0,
+    "why": "“broad” means wide."
+  },
+  {
+    "id": "general-antonym-broad",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “broad”?",
+    "options": [
+      "narrow",
+      "wide",
+      "fragile",
+      "cheerful"
+    ],
+    "correct": 0,
+    "why": "“broad” means wide; its opposite is narrow."
+  },
+  {
+    "id": "general-synonym-bright",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “bright”?",
+    "options": [
+      "well lit",
+      "dim",
+      "tasty",
+      "silent"
+    ],
+    "correct": 0,
+    "why": "“bright” means well lit."
+  },
+  {
+    "id": "general-antonym-bright",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “bright”?",
+    "options": [
+      "dim",
+      "well lit",
+      "tasty",
+      "silent"
+    ],
+    "correct": 0,
+    "why": "“bright” means well lit; its opposite is dim."
+  },
+  {
+    "id": "general-synonym-cautious",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “cautious”?",
+    "options": [
+      "careful",
+      "reckless",
+      "massive",
+      "wooden"
+    ],
+    "correct": 0,
+    "why": "“cautious” means careful."
+  },
+  {
+    "id": "general-antonym-cautious",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “cautious”?",
+    "options": [
+      "reckless",
+      "careful",
+      "massive",
+      "wooden"
+    ],
+    "correct": 0,
+    "why": "“cautious” means careful; its opposite is reckless."
+  },
+  {
+    "id": "general-synonym-common",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “common”?",
+    "options": [
+      "frequent",
+      "uncommon",
+      "sleepy",
+      "smooth"
+    ],
+    "correct": 0,
+    "why": "“common” means frequent."
+  },
+  {
+    "id": "general-antonym-common",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “common”?",
+    "options": [
+      "uncommon",
+      "frequent",
+      "sleepy",
+      "smooth"
+    ],
+    "correct": 0,
+    "why": "“common” means frequent; its opposite is uncommon."
+  },
+  {
+    "id": "general-synonym-consume",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “consume”?",
+    "options": [
+      "use up",
+      "conserve",
+      "examine",
+      "describe"
+    ],
+    "correct": 0,
+    "why": "“consume” means use up."
+  },
+  {
+    "id": "general-antonym-consume",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “consume”?",
+    "options": [
+      "conserve",
+      "use up",
+      "examine",
+      "describe"
+    ],
+    "correct": 0,
+    "why": "“consume” means use up; its opposite is conserve."
+  },
+  {
+    "id": "general-synonym-construct",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “construct”?",
+    "options": [
+      "build",
+      "demolish",
+      "borrow",
+      "whisper"
+    ],
+    "correct": 0,
+    "why": "“construct” means build."
+  },
+  {
+    "id": "general-antonym-construct",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “construct”?",
+    "options": [
+      "demolish",
+      "build",
+      "borrow",
+      "whisper"
+    ],
+    "correct": 0,
+    "why": "“construct” means build; its opposite is demolish."
+  },
+  {
+    "id": "general-synonym-cruel",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “cruel”?",
+    "options": [
+      "unkind",
+      "kind",
+      "damp",
+      "narrow"
+    ],
+    "correct": 0,
+    "why": "“cruel” means unkind."
+  },
+  {
+    "id": "general-antonym-cruel",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “cruel”?",
+    "options": [
+      "kind",
+      "unkind",
+      "damp",
+      "narrow"
+    ],
+    "correct": 0,
+    "why": "“cruel” means unkind; its opposite is kind."
+  },
+  {
+    "id": "general-synonym-daring",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “daring”?",
+    "options": [
+      "bold",
+      "timid",
+      "sleepy",
+      "round"
+    ],
+    "correct": 0,
+    "why": "“daring” means bold."
+  },
+  {
+    "id": "general-antonym-daring",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “daring”?",
+    "options": [
+      "timid",
+      "bold",
+      "sleepy",
+      "round"
+    ],
+    "correct": 0,
+    "why": "“daring” means bold; its opposite is timid."
+  },
+  {
+    "id": "general-synonym-frequent",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “frequent”?",
+    "options": [
+      "often occurring",
+      "infrequent",
+      "fragrant",
+      "heavy"
+    ],
+    "correct": 0,
+    "why": "“frequent” means often occurring."
+  },
+  {
+    "id": "general-antonym-frequent",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “frequent”?",
+    "options": [
+      "infrequent",
+      "often occurring",
+      "fragrant",
+      "heavy"
+    ],
+    "correct": 0,
+    "why": "“frequent” means often occurring; its opposite is infrequent."
+  },
+  {
+    "id": "general-synonym-honest",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “honest”?",
+    "options": [
+      "truthful",
+      "dishonest",
+      "fragile",
+      "distant"
+    ],
+    "correct": 0,
+    "why": "“honest” means truthful."
+  },
+  {
+    "id": "general-antonym-honest",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “honest”?",
+    "options": [
+      "dishonest",
+      "truthful",
+      "fragile",
+      "distant"
+    ],
+    "correct": 0,
+    "why": "“honest” means truthful; its opposite is dishonest."
+  },
+  {
+    "id": "general-synonym-humane",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “humane”?",
+    "options": [
+      "compassionate",
+      "cruel",
+      "narrow",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“humane” means compassionate."
+  },
+  {
+    "id": "general-antonym-humane",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “humane”?",
+    "options": [
+      "cruel",
+      "compassionate",
+      "narrow",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“humane” means compassionate; its opposite is cruel."
+  },
+  {
+    "id": "general-synonym-ignore",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “ignore”?",
+    "options": [
+      "pay no attention to",
+      "notice",
+      "repair",
+      "polish"
+    ],
+    "correct": 0,
+    "why": "“ignore” means pay no attention to."
+  },
+  {
+    "id": "general-antonym-ignore",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “ignore”?",
+    "options": [
+      "notice",
+      "pay no attention to",
+      "repair",
+      "polish"
+    ],
+    "correct": 0,
+    "why": "“ignore” means pay no attention to; its opposite is notice."
+  },
+  {
+    "id": "general-synonym-loyal",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “loyal”?",
+    "options": [
+      "faithful",
+      "disloyal",
+      "round",
+      "fragrant"
+    ],
+    "correct": 0,
+    "why": "“loyal” means faithful."
+  },
+  {
+    "id": "general-antonym-loyal",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “loyal”?",
+    "options": [
+      "disloyal",
+      "faithful",
+      "round",
+      "fragrant"
+    ],
+    "correct": 0,
+    "why": "“loyal” means faithful; its opposite is disloyal."
+  },
+  {
+    "id": "general-synonym-mature",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “mature”?",
+    "options": [
+      "fully grown",
+      "immature",
+      "sleepy",
+      "narrow"
+    ],
+    "correct": 0,
+    "why": "“mature” means fully grown."
+  },
+  {
+    "id": "general-antonym-mature",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “mature”?",
+    "options": [
+      "immature",
+      "fully grown",
+      "sleepy",
+      "narrow"
+    ],
+    "correct": 0,
+    "why": "“mature” means fully grown; its opposite is immature."
+  },
+  {
+    "id": "general-synonym-maximum",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “maximum”?",
+    "options": [
+      "greatest possible",
+      "minimum",
+      "damp",
+      "fragrant"
+    ],
+    "correct": 0,
+    "why": "“maximum” means greatest possible."
+  },
+  {
+    "id": "general-antonym-maximum",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “maximum”?",
+    "options": [
+      "minimum",
+      "greatest possible",
+      "damp",
+      "fragrant"
+    ],
+    "correct": 0,
+    "why": "“maximum” means greatest possible; its opposite is minimum."
+  },
+  {
+    "id": "general-synonym-nearby",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “nearby”?",
+    "options": [
+      "close at hand",
+      "far away",
+      "quickly",
+      "carefully"
+    ],
+    "correct": 0,
+    "why": "“nearby” means close at hand."
+  },
+  {
+    "id": "general-antonym-nearby",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “nearby”?",
+    "options": [
+      "far away",
+      "close at hand",
+      "quickly",
+      "carefully"
+    ],
+    "correct": 0,
+    "why": "“nearby” means close at hand; its opposite is far away."
+  },
+  {
+    "id": "general-synonym-obedient",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “obedient”?",
+    "options": [
+      "compliant",
+      "defiant",
+      "fragrant",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“obedient” means compliant."
+  },
+  {
+    "id": "general-antonym-obedient",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “obedient”?",
+    "options": [
+      "defiant",
+      "compliant",
+      "fragrant",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“obedient” means compliant; its opposite is defiant."
+  },
+  {
+    "id": "general-synonym-omit",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “omit”?",
+    "options": [
+      "leave out",
+      "include",
+      "whisper",
+      "polish"
+    ],
+    "correct": 0,
+    "why": "“omit” means leave out."
+  },
+  {
+    "id": "general-antonym-omit",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “omit”?",
+    "options": [
+      "include",
+      "leave out",
+      "whisper",
+      "polish"
+    ],
+    "correct": 0,
+    "why": "“omit” means leave out; its opposite is include."
+  },
+  {
+    "id": "general-synonym-patient",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “patient”?",
+    "options": [
+      "able to wait calmly",
+      "impatient",
+      "wooden",
+      "tasty"
+    ],
+    "correct": 0,
+    "why": "“patient” means able to wait calmly."
+  },
+  {
+    "id": "general-antonym-patient",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “patient”?",
+    "options": [
+      "impatient",
+      "able to wait calmly",
+      "wooden",
+      "tasty"
+    ],
+    "correct": 0,
+    "why": "“patient” means able to wait calmly; its opposite is impatient."
+  },
+  {
+    "id": "general-synonym-permit",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “permit”?",
+    "options": [
+      "allow",
+      "prohibit",
+      "wander",
+      "discover"
+    ],
+    "correct": 0,
+    "why": "“permit” means allow."
+  },
+  {
+    "id": "general-antonym-permit",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “permit”?",
+    "options": [
+      "prohibit",
+      "allow",
+      "wander",
+      "discover"
+    ],
+    "correct": 0,
+    "why": "“permit” means allow; its opposite is prohibit."
+  },
+  {
+    "id": "general-synonym-plentiful",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “plentiful”?",
+    "options": [
+      "abundant",
+      "scarce",
+      "sleepy",
+      "metallic"
+    ],
+    "correct": 0,
+    "why": "“plentiful” means abundant."
+  },
+  {
+    "id": "general-antonym-plentiful",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “plentiful”?",
+    "options": [
+      "scarce",
+      "abundant",
+      "sleepy",
+      "metallic"
+    ],
+    "correct": 0,
+    "why": "“plentiful” means abundant; its opposite is scarce."
+  },
+  {
+    "id": "general-synonym-protect",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “protect”?",
+    "options": [
+      "safeguard",
+      "endanger",
+      "whisper",
+      "decorate"
+    ],
+    "correct": 0,
+    "why": "“protect” means safeguard."
+  },
+  {
+    "id": "general-antonym-protect",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “protect”?",
+    "options": [
+      "endanger",
+      "safeguard",
+      "whisper",
+      "decorate"
+    ],
+    "correct": 0,
+    "why": "“protect” means safeguard; its opposite is endanger."
+  },
+  {
+    "id": "general-synonym-reject",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “reject”?",
+    "options": [
+      "turn down",
+      "accept",
+      "measure",
+      "paint"
+    ],
+    "correct": 0,
+    "why": "“reject” means turn down."
+  },
+  {
+    "id": "general-antonym-reject",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “reject”?",
+    "options": [
+      "accept",
+      "turn down",
+      "measure",
+      "paint"
+    ],
+    "correct": 0,
+    "why": "“reject” means turn down; its opposite is accept."
+  },
+  {
+    "id": "general-synonym-reliable",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “reliable”?",
+    "options": [
+      "dependable",
+      "unreliable",
+      "fragile",
+      "distant"
+    ],
+    "correct": 0,
+    "why": "“reliable” means dependable."
+  },
+  {
+    "id": "general-antonym-reliable",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “reliable”?",
+    "options": [
+      "unreliable",
+      "dependable",
+      "fragile",
+      "distant"
+    ],
+    "correct": 0,
+    "why": "“reliable” means dependable; its opposite is unreliable."
+  },
+  {
+    "id": "general-synonym-repair",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “repair”?",
+    "options": [
+      "mend",
+      "damage",
+      "observe",
+      "whisper"
+    ],
+    "correct": 0,
+    "why": "“repair” means mend."
+  },
+  {
+    "id": "general-antonym-repair",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “repair”?",
+    "options": [
+      "damage",
+      "mend",
+      "observe",
+      "whisper"
+    ],
+    "correct": 0,
+    "why": "“repair” means mend; its opposite is damage."
+  },
+  {
+    "id": "general-synonym-retreat",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “retreat”?",
+    "options": [
+      "withdraw",
+      "advance",
+      "decorate",
+      "polish"
+    ],
+    "correct": 0,
+    "why": "“retreat” means withdraw."
+  },
+  {
+    "id": "general-antonym-retreat",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “retreat”?",
+    "options": [
+      "advance",
+      "withdraw",
+      "decorate",
+      "polish"
+    ],
+    "correct": 0,
+    "why": "“retreat” means withdraw; its opposite is advance."
+  },
+  {
+    "id": "general-synonym-rough",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “rough”?",
+    "options": [
+      "uneven",
+      "smooth",
+      "fragrant",
+      "hungry"
+    ],
+    "correct": 0,
+    "why": "“rough” means uneven."
+  },
+  {
+    "id": "general-antonym-rough",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “rough”?",
+    "options": [
+      "smooth",
+      "uneven",
+      "fragrant",
+      "hungry"
+    ],
+    "correct": 0,
+    "why": "“rough” means uneven; its opposite is smooth."
+  },
+  {
+    "id": "general-synonym-seldom",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “seldom”?",
+    "options": [
+      "rarely",
+      "often",
+      "upstairs",
+      "tomorrow"
+    ],
+    "correct": 0,
+    "why": "“seldom” means rarely."
+  },
+  {
+    "id": "general-antonym-seldom",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “seldom”?",
+    "options": [
+      "often",
+      "rarely",
+      "upstairs",
+      "tomorrow"
+    ],
+    "correct": 0,
+    "why": "“seldom” means rarely; its opposite is often."
+  },
+  {
+    "id": "general-synonym-silent",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “silent”?",
+    "options": [
+      "quiet",
+      "noisy",
+      "delicious",
+      "wooden"
+    ],
+    "correct": 0,
+    "why": "“silent” means quiet."
+  },
+  {
+    "id": "general-antonym-silent",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “silent”?",
+    "options": [
+      "noisy",
+      "quiet",
+      "delicious",
+      "wooden"
+    ],
+    "correct": 0,
+    "why": "“silent” means quiet; its opposite is noisy."
+  },
+  {
+    "id": "general-synonym-strengthen",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “strengthen”?",
+    "options": [
+      "make stronger",
+      "weaken",
+      "listen",
+      "wander"
+    ],
+    "correct": 0,
+    "why": "“strengthen” means make stronger."
+  },
+  {
+    "id": "general-antonym-strengthen",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “strengthen”?",
+    "options": [
+      "weaken",
+      "make stronger",
+      "listen",
+      "wander"
+    ],
+    "correct": 0,
+    "why": "“strengthen” means make stronger; its opposite is weaken."
+  },
+  {
+    "id": "general-synonym-transparent",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “transparent”?",
+    "options": [
+      "see-through",
+      "opaque",
+      "fragrant",
+      "tasty"
+    ],
+    "correct": 0,
+    "why": "“transparent” means see-through."
+  },
+  {
+    "id": "general-antonym-transparent",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “transparent”?",
+    "options": [
+      "opaque",
+      "see-through",
+      "fragrant",
+      "tasty"
+    ],
+    "correct": 0,
+    "why": "“transparent” means see-through; its opposite is opaque."
+  },
+  {
+    "id": "general-synonym-triumph",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “triumph”?",
+    "options": [
+      "victory",
+      "defeat",
+      "journey",
+      "promise"
+    ],
+    "correct": 0,
+    "why": "“triumph” means victory."
+  },
+  {
+    "id": "general-antonym-triumph",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “triumph”?",
+    "options": [
+      "defeat",
+      "victory",
+      "journey",
+      "promise"
+    ],
+    "correct": 0,
+    "why": "“triumph” means victory; its opposite is defeat."
+  },
+  {
+    "id": "general-synonym-unique",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “unique”?",
+    "options": [
+      "one of a kind",
+      "commonplace",
+      "damp",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“unique” means one of a kind."
+  },
+  {
+    "id": "general-antonym-unique",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “unique”?",
+    "options": [
+      "commonplace",
+      "one of a kind",
+      "damp",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“unique” means one of a kind; its opposite is commonplace."
+  },
+  {
+    "id": "general-synonym-vanish",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “vanish”?",
+    "options": [
+      "disappear",
+      "appear",
+      "polish",
+      "whisper"
+    ],
+    "correct": 0,
+    "why": "“vanish” means disappear."
+  },
+  {
+    "id": "general-antonym-vanish",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “vanish”?",
+    "options": [
+      "appear",
+      "disappear",
+      "polish",
+      "whisper"
+    ],
+    "correct": 0,
+    "why": "“vanish” means disappear; its opposite is appear."
+  },
+  {
+    "id": "general-synonym-wealthy",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “wealthy”?",
+    "options": [
+      "rich",
+      "poor",
+      "sleepy",
+      "fragrant"
+    ],
+    "correct": 0,
+    "why": "“wealthy” means rich."
+  },
+  {
+    "id": "general-antonym-wealthy",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “wealthy”?",
+    "options": [
+      "poor",
+      "rich",
+      "sleepy",
+      "fragrant"
+    ],
+    "correct": 0,
+    "why": "“wealthy” means rich; its opposite is poor."
+  },
+  {
+    "id": "general-synonym-widen",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “widen”?",
+    "options": [
+      "make wider",
+      "narrow",
+      "whisper",
+      "observe"
+    ],
+    "correct": 0,
+    "why": "“widen” means make wider."
+  },
+  {
+    "id": "general-antonym-widen",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “widen”?",
+    "options": [
+      "narrow",
+      "make wider",
+      "whisper",
+      "observe"
+    ],
+    "correct": 0,
+    "why": "“widen” means make wider; its opposite is narrow."
+  },
+  {
+    "id": "general-synonym-willing",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “willing”?",
+    "options": [
+      "ready to do something",
+      "unwilling",
+      "wooden",
+      "distant"
+    ],
+    "correct": 0,
+    "why": "“willing” means ready to do something."
+  },
+  {
+    "id": "general-antonym-willing",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “willing”?",
+    "options": [
+      "unwilling",
+      "ready to do something",
+      "wooden",
+      "distant"
+    ],
+    "correct": 0,
+    "why": "“willing” means ready to do something; its opposite is unwilling."
+  },
+  {
+    "id": "general-synonym-wise",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “wise”?",
+    "options": [
+      "sensible",
+      "foolish",
+      "fragrant",
+      "damp"
+    ],
+    "correct": 0,
+    "why": "“wise” means sensible."
+  },
+  {
+    "id": "general-antonym-wise",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “wise”?",
+    "options": [
+      "foolish",
+      "sensible",
+      "fragrant",
+      "damp"
+    ],
+    "correct": 0,
+    "why": "“wise” means sensible; its opposite is foolish."
+  },
+  {
+    "id": "general-synonym-agile",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “agile”?",
+    "options": [
+      "nimble",
+      "clumsy",
+      "fragrant",
+      "heavy"
+    ],
+    "correct": 0,
+    "why": "“agile” means nimble."
+  },
+  {
+    "id": "general-antonym-agile",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “agile”?",
+    "options": [
+      "clumsy",
+      "nimble",
+      "fragrant",
+      "heavy"
+    ],
+    "correct": 0,
+    "why": "“agile” means nimble; its opposite is clumsy."
+  },
+  {
+    "id": "general-synonym-artificial",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “artificial”?",
+    "options": [
+      "synthetic",
+      "natural",
+      "distant",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“artificial” means synthetic."
+  },
+  {
+    "id": "general-antonym-artificial",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “artificial”?",
+    "options": [
+      "natural",
+      "synthetic",
+      "distant",
+      "sleepy"
+    ],
+    "correct": 0,
+    "why": "“artificial” means synthetic; its opposite is natural."
+  },
+  {
+    "id": "general-synonym-brief",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “brief”?",
+    "options": [
+      "short",
+      "lengthy",
+      "metallic",
+      "hungry"
+    ],
+    "correct": 0,
+    "why": "“brief” means short."
+  },
+  {
+    "id": "general-antonym-brief",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “brief”?",
+    "options": [
+      "lengthy",
+      "short",
+      "metallic",
+      "hungry"
+    ],
+    "correct": 0,
+    "why": "“brief” means short; its opposite is lengthy."
+  },
+  {
+    "id": "general-synonym-calm",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “calm”?",
+    "options": [
+      "peaceful",
+      "agitated",
+      "wooden",
+      "fragile"
+    ],
+    "correct": 0,
+    "why": "“calm” means peaceful."
+  },
+  {
+    "id": "general-antonym-calm",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “calm”?",
+    "options": [
+      "agitated",
+      "peaceful",
+      "wooden",
+      "fragile"
+    ],
+    "correct": 0,
+    "why": "“calm” means peaceful; its opposite is agitated."
+  },
+  {
+    "id": "general-synonym-cheerful",
+    "kind": "synonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is closest in meaning to “cheerful”?",
+    "options": [
+      "happy",
+      "gloomy",
+      "fragrant",
+      "distant"
+    ],
+    "correct": 0,
+    "why": "“cheerful” means happy."
+  },
+  {
+    "id": "general-antonym-cheerful",
+    "kind": "antonym",
+    "difficulty": 1,
+    "prompt": "Which word or phrase is the opposite of “cheerful”?",
+    "options": [
+      "gloomy",
+      "happy",
+      "fragrant",
+      "distant"
+    ],
+    "correct": 0,
+    "why": "“cheerful” means happy; its opposite is gloomy."
+  },
+  {
+    "id": "general-meaning-new-21",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “abundant” mean?",
+    "options": [
+      "Present in large amounts",
+      "Missing altogether",
+      "Too old to use",
+      "Impossible to describe"
+    ],
+    "correct": 0,
+    "why": "“abundant” means: present in large amounts."
+  },
+  {
+    "id": "general-meaning-new-22",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “adapt” mean?",
+    "options": [
+      "Change to fit new conditions",
+      "Stay exactly the same forever",
+      "Refuse to learn",
+      "Remove all evidence"
+    ],
+    "correct": 0,
+    "why": "“adapt” means: change to fit new conditions."
+  },
+  {
+    "id": "general-meaning-new-23",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “ambiguous” mean?",
+    "options": [
+      "Having more than one possible meaning",
+      "Clear beyond doubt",
+      "Made of glass",
+      "Able to be eaten"
+    ],
+    "correct": 0,
+    "why": "“ambiguous” means: having more than one possible meaning."
+  },
+  {
+    "id": "general-meaning-new-24",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “anticipate” mean?",
+    "options": [
+      "Expect or prepare for something",
+      "Forget something completely",
+      "Leave without moving",
+      "Make a sound quieter"
+    ],
+    "correct": 0,
+    "why": "“anticipate” means: expect or prepare for something."
+  },
+  {
+    "id": "general-meaning-new-25",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “assure” mean?",
+    "options": [
+      "Tell someone confidently to ease concern",
+      "Hide an object from view",
+      "Divide an item into parts",
+      "Move in a circle"
+    ],
+    "correct": 0,
+    "why": "“assure” means: tell someone confidently to ease concern."
+  },
+  {
+    "id": "general-meaning-new-26",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “beneficial” mean?",
+    "options": [
+      "Helpful or producing good results",
+      "Causing only harm",
+      "Impossible to explain",
+      "Made from wood"
+    ],
+    "correct": 0,
+    "why": "“beneficial” means: helpful or producing good results."
+  },
+  {
+    "id": "general-meaning-new-27",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “coherent” mean?",
+    "options": [
+      "Logical and easy to follow",
+      "Completely unrelated",
+      "Always kept secret",
+      "Extremely loud"
+    ],
+    "correct": 0,
+    "why": "“coherent” means: logical and easy to follow."
+  },
+  {
+    "id": "general-meaning-new-28",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “compensate” mean?",
+    "options": [
+      "Provide something to make up for a loss",
+      "Hide a useful object",
+      "Put an event on a calendar",
+      "Refuse every offer"
+    ],
+    "correct": 0,
+    "why": "“compensate” means: provide something to make up for a loss."
+  },
+  {
+    "id": "general-meaning-new-29",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “conclude” mean?",
+    "options": [
+      "Bring something to an end",
+      "Begin for the first time",
+      "Misplace a possession",
+      "Move at great speed"
+    ],
+    "correct": 0,
+    "why": "“conclude” means: bring something to an end."
+  },
+  {
+    "id": "general-meaning-new-30",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “confident” mean?",
+    "options": [
+      "Sure of oneself or something",
+      "Unable to make a sound",
+      "Hidden from view",
+      "Made of metal"
+    ],
+    "correct": 0,
+    "why": "“confident” means: sure of oneself or something."
+  },
+  {
+    "id": "general-meaning-new-31",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “conserve” mean?",
+    "options": [
+      "Protect something from waste or loss",
+      "Use everything immediately",
+      "Make a loud noise",
+      "Speak without stopping"
+    ],
+    "correct": 0,
+    "why": "“conserve” means: protect something from waste or loss."
+  },
+  {
+    "id": "general-meaning-new-32",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “contrast” mean?",
+    "options": [
+      "A noticeable difference between things",
+      "An exact copy of something",
+      "A way to lock a door",
+      "A promise to return"
+    ],
+    "correct": 0,
+    "why": "“contrast” means: a noticeable difference between things."
+  },
+  {
+    "id": "general-meaning-new-33",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “convince” mean?",
+    "options": [
+      "Persuade someone to believe or do something",
+      "Prevent someone from seeing",
+      "Leave a room quietly",
+      "Place objects in a row"
+    ],
+    "correct": 0,
+    "why": "“convince” means: persuade someone to believe or do something."
+  },
+  {
+    "id": "general-meaning-new-34",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “curious” mean?",
+    "options": [
+      "Eager to know or learn",
+      "Unwilling to ask anything",
+      "Unable to see",
+      "Made in a factory"
+    ],
+    "correct": 0,
+    "why": "“curious” means: eager to know or learn."
+  },
+  {
+    "id": "general-meaning-new-35",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “deliberate” mean?",
+    "options": [
+      "Done on purpose",
+      "Done entirely by accident",
+      "Impossible to remember",
+      "Made from paper"
+    ],
+    "correct": 0,
+    "why": "“deliberate” means: done on purpose."
+  },
+  {
+    "id": "general-meaning-new-36",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “diminish” mean?",
+    "options": [
+      "Become smaller or less",
+      "Grow without limit",
+      "Speak more clearly",
+      "Join two objects together"
+    ],
+    "correct": 0,
+    "why": "“diminish” means: become smaller or less."
+  },
+  {
+    "id": "general-meaning-new-37",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “discover” mean?",
+    "options": [
+      "Find something previously unknown",
+      "Hide something deliberately",
+      "Repeat the same sentence",
+      "Leave a room empty"
+    ],
+    "correct": 0,
+    "why": "“discover” means: find something previously unknown."
+  },
+  {
+    "id": "general-meaning-new-38",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “distinct” mean?",
+    "options": [
+      "Clearly different",
+      "Exactly identical in every way",
+      "Impossible to hear",
+      "Made of liquid"
+    ],
+    "correct": 0,
+    "why": "“distinct” means: clearly different."
+  },
+  {
+    "id": "general-meaning-new-39",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “elaborate” mean?",
+    "options": [
+      "Give more detail",
+      "Say nothing at all",
+      "Forget a name",
+      "Lock a window"
+    ],
+    "correct": 0,
+    "why": "“elaborate” means: give more detail."
+  },
+  {
+    "id": "general-meaning-new-40",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “emerge” mean?",
+    "options": [
+      "Come into view",
+      "Remain completely hidden",
+      "Move backwards in time",
+      "Measure a distance"
+    ],
+    "correct": 0,
+    "why": "“emerge” means: come into view."
+  },
+  {
+    "id": "general-meaning-new-41",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “emphasise” mean?",
+    "options": [
+      "Give special importance to something",
+      "Ignore something completely",
+      "Make a copy by hand",
+      "Leave an item behind"
+    ],
+    "correct": 0,
+    "why": "“emphasise” means: give special importance to something."
+  },
+  {
+    "id": "general-meaning-new-42",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “encounter” mean?",
+    "options": [
+      "Meet or come across",
+      "Avoid seeing forever",
+      "Put something away",
+      "Count backwards"
+    ],
+    "correct": 0,
+    "why": "“encounter” means: meet or come across."
+  },
+  {
+    "id": "general-meaning-new-43",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “essential” mean?",
+    "options": [
+      "Absolutely necessary",
+      "Entirely unnecessary",
+      "Made by accident",
+      "Easy to misplace"
+    ],
+    "correct": 0,
+    "why": "“essential” means: absolutely necessary."
+  },
+  {
+    "id": "general-meaning-new-44",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “evaluate” mean?",
+    "options": [
+      "Judge or assess",
+      "Hide from view",
+      "Put off a meeting",
+      "Repeat without reading"
+    ],
+    "correct": 0,
+    "why": "“evaluate” means: judge or assess."
+  },
+  {
+    "id": "general-meaning-new-45",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “exaggerate” mean?",
+    "options": [
+      "Describe something as greater than it is",
+      "Describe something exactly as it is",
+      "Forget to mention a name",
+      "Speak in a whisper"
+    ],
+    "correct": 0,
+    "why": "“exaggerate” means: describe something as greater than it is."
+  },
+  {
+    "id": "general-meaning-new-46",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “fragile” mean?",
+    "options": [
+      "Easily broken",
+      "Impossible to damage",
+      "Made only of fabric",
+      "Always very heavy"
+    ],
+    "correct": 0,
+    "why": "“fragile” means: easily broken."
+  },
+  {
+    "id": "general-meaning-new-47",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “frequent” mean?",
+    "options": [
+      "Happening often",
+      "Happening only once",
+      "Unable to move",
+      "Far away from home"
+    ],
+    "correct": 0,
+    "why": "“frequent” means: happening often."
+  },
+  {
+    "id": "general-meaning-new-48",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “hesitate” mean?",
+    "options": [
+      "Pause because of uncertainty",
+      "Act without any pause",
+      "Walk backwards quickly",
+      "Sing in a group"
+    ],
+    "correct": 0,
+    "why": "“hesitate” means: pause because of uncertainty."
+  },
+  {
+    "id": "general-meaning-new-49",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “illustrate” mean?",
+    "options": [
+      "Explain by giving an example",
+      "Hide all the details",
+      "Refuse to answer",
+      "Measure the temperature"
+    ],
+    "correct": 0,
+    "why": "“illustrate” means: explain by giving an example."
+  },
+  {
+    "id": "general-meaning-new-50",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “imply” mean?",
+    "options": [
+      "Suggest without saying directly",
+      "State every detail plainly",
+      "Draw a straight line",
+      "Remove a written word"
+    ],
+    "correct": 0,
+    "why": "“imply” means: suggest without saying directly."
+  },
+  {
+    "id": "general-meaning-new-51",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “indicate” mean?",
+    "options": [
+      "Point out or show",
+      "Hide completely",
+      "Turn into liquid",
+      "Move away rapidly"
+    ],
+    "correct": 0,
+    "why": "“indicate” means: point out or show."
+  },
+  {
+    "id": "general-meaning-new-52",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “inevitable” mean?",
+    "options": [
+      "Certain to happen",
+      "Impossible to predict with any certainty",
+      "Easy to prevent",
+      "Already forgotten"
+    ],
+    "correct": 0,
+    "why": "“inevitable” means: certain to happen."
+  },
+  {
+    "id": "general-meaning-new-53",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “interpret” mean?",
+    "options": [
+      "Explain the meaning of something",
+      "Erase every record",
+      "Make a room smaller",
+      "Refuse to listen"
+    ],
+    "correct": 0,
+    "why": "“interpret” means: explain the meaning of something."
+  },
+  {
+    "id": "general-meaning-new-54",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “justify” mean?",
+    "options": [
+      "Give reasons to support something",
+      "Hide the reason deliberately",
+      "Leave before a meeting",
+      "Forget an appointment"
+    ],
+    "correct": 0,
+    "why": "“justify” means: give reasons to support something."
+  },
+  {
+    "id": "general-meaning-new-55",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “maintain” mean?",
+    "options": [
+      "Keep something in good condition or continue it",
+      "Abandon it immediately",
+      "Break it on purpose",
+      "Leave it unexplained"
+    ],
+    "correct": 0,
+    "why": "“maintain” means: keep something in good condition or continue it."
+  },
+  {
+    "id": "general-meaning-new-56",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “modify” mean?",
+    "options": [
+      "Change something",
+      "Keep it completely unchanged",
+      "Hide it forever",
+      "Throw away every copy"
+    ],
+    "correct": 0,
+    "why": "“modify” means: change something."
+  },
+  {
+    "id": "general-meaning-new-57",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “neutral” mean?",
+    "options": [
+      "Not taking either side",
+      "Favouring one side strongly",
+      "Very difficult to see",
+      "Always in a hurry"
+    ],
+    "correct": 0,
+    "why": "“neutral” means: not taking either side."
+  },
+  {
+    "id": "general-meaning-new-58",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “obstacle” mean?",
+    "options": [
+      "Something that blocks progress",
+      "A reward for finishing",
+      "A type of greeting",
+      "A written promise"
+    ],
+    "correct": 0,
+    "why": "“obstacle” means: something that blocks progress."
+  },
+  {
+    "id": "general-meaning-new-59",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “precise” mean?",
+    "options": [
+      "Exact and carefully expressed",
+      "Vague and uncertain",
+      "Extremely noisy",
+      "Hidden from sight"
+    ],
+    "correct": 0,
+    "why": "“precise” means: exact and carefully expressed."
+  },
+  {
+    "id": "general-meaning-new-60",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “preserve” mean?",
+    "options": [
+      "Protect from harm or loss",
+      "Destroy deliberately",
+      "Use up immediately",
+      "Make more confusing"
+    ],
+    "correct": 0,
+    "why": "“preserve” means: protect from harm or loss."
+  },
+  {
+    "id": "general-meaning-new-61",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “relevant” mean?",
+    "options": [
+      "Closely connected to the matter",
+      "Unrelated to the matter",
+      "Impossible to hear",
+      "Made a long time ago"
+    ],
+    "correct": 0,
+    "why": "“relevant” means: closely connected to the matter."
+  },
+  {
+    "id": "general-meaning-new-62",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “resilient” mean?",
+    "options": [
+      "Able to recover after difficulty",
+      "Unable to face any change",
+      "Always quiet",
+      "Easy to break at a touch"
+    ],
+    "correct": 0,
+    "why": "“resilient” means: able to recover after difficulty."
+  },
+  {
+    "id": "general-meaning-new-63",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “resolve” mean?",
+    "options": [
+      "Find a solution to a problem",
+      "Make a problem harder deliberately",
+      "Forget the problem exists",
+      "Describe something without thinking"
+    ],
+    "correct": 0,
+    "why": "“resolve” means: find a solution to a problem."
+  },
+  {
+    "id": "general-meaning-new-64",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “reveal” mean?",
+    "options": [
+      "Make something known",
+      "Keep something hidden",
+      "Make a copy",
+      "Move an item slowly"
+    ],
+    "correct": 0,
+    "why": "“reveal” means: make something known."
+  },
+  {
+    "id": "general-meaning-new-65",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “significant” mean?",
+    "options": [
+      "Important or meaningful",
+      "Entirely unimportant",
+      "Too small to see in every case",
+      "Made from stone"
+    ],
+    "correct": 0,
+    "why": "“significant” means: important or meaningful."
+  },
+  {
+    "id": "general-meaning-new-66",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “sufficient” mean?",
+    "options": [
+      "Enough for a purpose",
+      "Not nearly enough",
+      "Impossible to count",
+      "Extremely noisy"
+    ],
+    "correct": 0,
+    "why": "“sufficient” means: enough for a purpose."
+  },
+  {
+    "id": "general-meaning-new-67",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “summarise” mean?",
+    "options": [
+      "Give the main points briefly",
+      "Repeat every detail at full length",
+      "Change the subject without explanation",
+      "Hide the conclusion"
+    ],
+    "correct": 0,
+    "why": "“summarise” means: give the main points briefly."
+  },
+  {
+    "id": "general-meaning-new-68",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “temporary” mean?",
+    "options": [
+      "Lasting for a limited time",
+      "Continuing forever",
+      "Impossible to change",
+      "Made from plastic"
+    ],
+    "correct": 0,
+    "why": "“temporary” means: lasting for a limited time."
+  },
+  {
+    "id": "general-meaning-new-69",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “valid” mean?",
+    "options": [
+      "Sound or acceptable for its purpose",
+      "Entirely unsupported in every case",
+      "Only spoken aloud",
+      "Too old to examine"
+    ],
+    "correct": 0,
+    "why": "“valid” means: sound or acceptable for its purpose."
+  },
+  {
+    "id": "general-meaning-new-70",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “vivid” mean?",
+    "options": [
+      "Producing clear and strong images",
+      "Dull and difficult to imagine",
+      "Unable to be described",
+      "Unrelated to the senses"
+    ],
+    "correct": 0,
+    "why": "“vivid” means: producing clear and strong images."
+  },
+  {
+    "id": "teaser-sequence-2-1",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 1, 3, 5, 7, …?",
+    "options": [
+      "9",
+      "11",
+      "8",
+      "10"
+    ],
+    "correct": 0,
+    "why": "Add 2 each time, so 7 plus 2 is 9."
+  },
+  {
+    "id": "teaser-sequence-2-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 3, 5, 7, 9, …?",
+    "options": [
+      "11",
+      "13",
+      "10",
+      "12"
+    ],
+    "correct": 0,
+    "why": "Add 2 each time, so 9 plus 2 is 11."
+  },
+  {
+    "id": "teaser-sequence-2-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 5, 7, 9, 11, …?",
+    "options": [
+      "13",
+      "15",
+      "12",
+      "14"
+    ],
+    "correct": 0,
+    "why": "Add 2 each time, so 11 plus 2 is 13."
+  },
+  {
+    "id": "teaser-sequence-2-8",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 8, 10, 12, 14, …?",
+    "options": [
+      "16",
+      "18",
+      "15",
+      "17"
+    ],
+    "correct": 0,
+    "why": "Add 2 each time, so 14 plus 2 is 16."
+  },
+  {
+    "id": "teaser-sequence-3-1",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 1, 4, 7, 10, …?",
+    "options": [
+      "13",
+      "16",
+      "12",
+      "14"
+    ],
+    "correct": 0,
+    "why": "Add 3 each time, so 10 plus 3 is 13."
+  },
+  {
+    "id": "teaser-sequence-3-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 3, 6, 9, 12, …?",
+    "options": [
+      "15",
+      "18",
+      "14",
+      "16"
+    ],
+    "correct": 0,
+    "why": "Add 3 each time, so 12 plus 3 is 15."
+  },
+  {
+    "id": "teaser-sequence-3-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 5, 8, 11, 14, …?",
+    "options": [
+      "17",
+      "20",
+      "16",
+      "18"
+    ],
+    "correct": 0,
+    "why": "Add 3 each time, so 14 plus 3 is 17."
+  },
+  {
+    "id": "teaser-sequence-3-8",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 8, 11, 14, 17, …?",
+    "options": [
+      "20",
+      "23",
+      "19",
+      "21"
+    ],
+    "correct": 0,
+    "why": "Add 3 each time, so 17 plus 3 is 20."
+  },
+  {
+    "id": "teaser-sequence-4-1",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 1, 5, 9, 13, …?",
+    "options": [
+      "17",
+      "21",
+      "16",
+      "18"
+    ],
+    "correct": 0,
+    "why": "Add 4 each time, so 13 plus 4 is 17."
+  },
+  {
+    "id": "teaser-sequence-4-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 3, 7, 11, 15, …?",
+    "options": [
+      "19",
+      "23",
+      "18",
+      "20"
+    ],
+    "correct": 0,
+    "why": "Add 4 each time, so 15 plus 4 is 19."
+  },
+  {
+    "id": "teaser-sequence-4-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 5, 9, 13, 17, …?",
+    "options": [
+      "21",
+      "25",
+      "20",
+      "22"
+    ],
+    "correct": 0,
+    "why": "Add 4 each time, so 17 plus 4 is 21."
+  },
+  {
+    "id": "teaser-sequence-4-8",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 8, 12, 16, 20, …?",
+    "options": [
+      "24",
+      "28",
+      "23",
+      "25"
+    ],
+    "correct": 0,
+    "why": "Add 4 each time, so 20 plus 4 is 24."
+  },
+  {
+    "id": "teaser-sequence-5-1",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 1, 6, 11, 16, …?",
+    "options": [
+      "21",
+      "26",
+      "20",
+      "22"
+    ],
+    "correct": 0,
+    "why": "Add 5 each time, so 16 plus 5 is 21."
+  },
+  {
+    "id": "teaser-sequence-5-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 3, 8, 13, 18, …?",
+    "options": [
+      "23",
+      "28",
+      "22",
+      "24"
+    ],
+    "correct": 0,
+    "why": "Add 5 each time, so 18 plus 5 is 23."
+  },
+  {
+    "id": "teaser-sequence-5-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 5, 10, 15, 20, …?",
+    "options": [
+      "25",
+      "30",
+      "24",
+      "26"
+    ],
+    "correct": 0,
+    "why": "Add 5 each time, so 20 plus 5 is 25."
+  },
+  {
+    "id": "teaser-sequence-5-8",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 8, 13, 18, 23, …?",
+    "options": [
+      "28",
+      "33",
+      "27",
+      "29"
+    ],
+    "correct": 0,
+    "why": "Add 5 each time, so 23 plus 5 is 28."
+  },
+  {
+    "id": "teaser-sequence-6-1",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 1, 7, 13, 19, …?",
+    "options": [
+      "25",
+      "31",
+      "24",
+      "26"
+    ],
+    "correct": 0,
+    "why": "Add 6 each time, so 19 plus 6 is 25."
+  },
+  {
+    "id": "teaser-sequence-6-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 3, 9, 15, 21, …?",
+    "options": [
+      "27",
+      "33",
+      "26",
+      "28"
+    ],
+    "correct": 0,
+    "why": "Add 6 each time, so 21 plus 6 is 27."
+  },
+  {
+    "id": "teaser-sequence-6-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 5, 11, 17, 23, …?",
+    "options": [
+      "29",
+      "35",
+      "28",
+      "30"
+    ],
+    "correct": 0,
+    "why": "Add 6 each time, so 23 plus 6 is 29."
+  },
+  {
+    "id": "teaser-sequence-6-8",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 8, 14, 20, 26, …?",
+    "options": [
+      "32",
+      "38",
+      "31",
+      "33"
+    ],
+    "correct": 0,
+    "why": "Add 6 each time, so 26 plus 6 is 32."
+  },
+  {
+    "id": "teaser-sequence-7-1",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 1, 8, 15, 22, …?",
+    "options": [
+      "29",
+      "36",
+      "28",
+      "30"
+    ],
+    "correct": 0,
+    "why": "Add 7 each time, so 22 plus 7 is 29."
+  },
+  {
+    "id": "teaser-sequence-7-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 3, 10, 17, 24, …?",
+    "options": [
+      "31",
+      "38",
+      "30",
+      "32"
+    ],
+    "correct": 0,
+    "why": "Add 7 each time, so 24 plus 7 is 31."
+  },
+  {
+    "id": "teaser-sequence-7-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 5, 12, 19, 26, …?",
+    "options": [
+      "33",
+      "40",
+      "32",
+      "34"
+    ],
+    "correct": 0,
+    "why": "Add 7 each time, so 26 plus 7 is 33."
+  },
+  {
+    "id": "teaser-sequence-7-8",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 8, 15, 22, 29, …?",
+    "options": [
+      "36",
+      "43",
+      "35",
+      "37"
+    ],
+    "correct": 0,
+    "why": "Add 7 each time, so 29 plus 7 is 36."
+  },
+  {
+    "id": "teaser-remainder-12-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 12 clue cards and files 2. How many remain unfiled?",
+    "options": [
+      "10",
+      "11",
+      "9",
+      "12"
+    ],
+    "correct": 0,
+    "why": "12 minus 2 equals 10."
+  },
+  {
+    "id": "teaser-remainder-12-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 12 clue cards and files 5. How many remain unfiled?",
+    "options": [
+      "7",
+      "8",
+      "6",
+      "12"
+    ],
+    "correct": 0,
+    "why": "12 minus 5 equals 7."
+  },
+  {
+    "id": "teaser-remainder-12-7",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 12 clue cards and files 7. How many remain unfiled?",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "12"
+    ],
+    "correct": 0,
+    "why": "12 minus 7 equals 5."
+  },
+  {
+    "id": "teaser-remainder-15-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 15 clue cards and files 2. How many remain unfiled?",
+    "options": [
+      "13",
+      "14",
+      "12",
+      "15"
+    ],
+    "correct": 0,
+    "why": "15 minus 2 equals 13."
+  },
+  {
+    "id": "teaser-remainder-15-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 15 clue cards and files 5. How many remain unfiled?",
+    "options": [
+      "10",
+      "11",
+      "9",
+      "15"
+    ],
+    "correct": 0,
+    "why": "15 minus 5 equals 10."
+  },
+  {
+    "id": "teaser-remainder-15-7",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 15 clue cards and files 7. How many remain unfiled?",
+    "options": [
+      "8",
+      "9",
+      "7",
+      "15"
+    ],
+    "correct": 0,
+    "why": "15 minus 7 equals 8."
+  },
+  {
+    "id": "teaser-remainder-18-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 18 clue cards and files 2. How many remain unfiled?",
+    "options": [
+      "16",
+      "17",
+      "15",
+      "18"
+    ],
+    "correct": 0,
+    "why": "18 minus 2 equals 16."
+  },
+  {
+    "id": "teaser-remainder-18-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 18 clue cards and files 5. How many remain unfiled?",
+    "options": [
+      "13",
+      "14",
+      "12",
+      "18"
+    ],
+    "correct": 0,
+    "why": "18 minus 5 equals 13."
+  },
+  {
+    "id": "teaser-remainder-18-7",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 18 clue cards and files 7. How many remain unfiled?",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "18"
+    ],
+    "correct": 0,
+    "why": "18 minus 7 equals 11."
+  },
+  {
+    "id": "teaser-remainder-20-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 20 clue cards and files 2. How many remain unfiled?",
+    "options": [
+      "18",
+      "19",
+      "17",
+      "20"
+    ],
+    "correct": 0,
+    "why": "20 minus 2 equals 18."
+  },
+  {
+    "id": "teaser-remainder-20-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 20 clue cards and files 5. How many remain unfiled?",
+    "options": [
+      "15",
+      "16",
+      "14",
+      "20"
+    ],
+    "correct": 0,
+    "why": "20 minus 5 equals 15."
+  },
+  {
+    "id": "teaser-remainder-20-7",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 20 clue cards and files 7. How many remain unfiled?",
+    "options": [
+      "13",
+      "14",
+      "12",
+      "20"
+    ],
+    "correct": 0,
+    "why": "20 minus 7 equals 13."
+  },
+  {
+    "id": "teaser-remainder-24-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 24 clue cards and files 2. How many remain unfiled?",
+    "options": [
+      "22",
+      "23",
+      "21",
+      "24"
+    ],
+    "correct": 0,
+    "why": "24 minus 2 equals 22."
+  },
+  {
+    "id": "teaser-remainder-24-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 24 clue cards and files 5. How many remain unfiled?",
+    "options": [
+      "19",
+      "20",
+      "18",
+      "24"
+    ],
+    "correct": 0,
+    "why": "24 minus 5 equals 19."
+  },
+  {
+    "id": "teaser-remainder-24-7",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 24 clue cards and files 7. How many remain unfiled?",
+    "options": [
+      "17",
+      "18",
+      "16",
+      "24"
+    ],
+    "correct": 0,
+    "why": "24 minus 7 equals 17."
+  },
+  {
+    "id": "teaser-remainder-30-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 30 clue cards and files 2. How many remain unfiled?",
+    "options": [
+      "28",
+      "29",
+      "27",
+      "30"
+    ],
+    "correct": 0,
+    "why": "30 minus 2 equals 28."
+  },
+  {
+    "id": "teaser-remainder-30-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 30 clue cards and files 5. How many remain unfiled?",
+    "options": [
+      "25",
+      "26",
+      "24",
+      "30"
+    ],
+    "correct": 0,
+    "why": "30 minus 5 equals 25."
+  },
+  {
+    "id": "teaser-remainder-30-7",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 30 clue cards and files 7. How many remain unfiled?",
+    "options": [
+      "23",
+      "24",
+      "22",
+      "30"
+    ],
+    "correct": 0,
+    "why": "30 minus 7 equals 23."
+  },
+  {
+    "id": "teaser-remainder-36-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 36 clue cards and files 2. How many remain unfiled?",
+    "options": [
+      "34",
+      "35",
+      "33",
+      "36"
+    ],
+    "correct": 0,
+    "why": "36 minus 2 equals 34."
+  },
+  {
+    "id": "teaser-remainder-36-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 36 clue cards and files 5. How many remain unfiled?",
+    "options": [
+      "31",
+      "32",
+      "30",
+      "36"
+    ],
+    "correct": 0,
+    "why": "36 minus 5 equals 31."
+  },
+  {
+    "id": "teaser-remainder-36-7",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 36 clue cards and files 7. How many remain unfiled?",
+    "options": [
+      "29",
+      "30",
+      "28",
+      "36"
+    ],
+    "correct": 0,
+    "why": "36 minus 7 equals 29."
+  },
+  {
+    "id": "teaser-remainder-40-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 40 clue cards and files 2. How many remain unfiled?",
+    "options": [
+      "38",
+      "39",
+      "37",
+      "40"
+    ],
+    "correct": 0,
+    "why": "40 minus 2 equals 38."
+  },
+  {
+    "id": "teaser-remainder-40-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 40 clue cards and files 5. How many remain unfiled?",
+    "options": [
+      "35",
+      "36",
+      "34",
+      "40"
+    ],
+    "correct": 0,
+    "why": "40 minus 5 equals 35."
+  },
+  {
+    "id": "teaser-remainder-40-7",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A detective has 40 clue cards and files 7. How many remain unfiled?",
+    "options": [
+      "33",
+      "34",
+      "32",
+      "40"
+    ],
+    "correct": 0,
+    "why": "40 minus 7 equals 33."
+  },
+  {
+    "id": "teaser-groups-3-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 3 envelopes with 2 notes in each. How many notes are there altogether?",
+    "options": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ],
+    "correct": 0,
+    "why": "3 groups of 2 make 6."
+  },
+  {
+    "id": "teaser-groups-3-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 3 envelopes with 3 notes in each. How many notes are there altogether?",
+    "options": [
+      "9",
+      "10",
+      "8",
+      "12"
+    ],
+    "correct": 0,
+    "why": "3 groups of 3 make 9."
+  },
+  {
+    "id": "teaser-groups-3-4",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 3 envelopes with 4 notes in each. How many notes are there altogether?",
+    "options": [
+      "12",
+      "13",
+      "11",
+      "16"
+    ],
+    "correct": 0,
+    "why": "3 groups of 4 make 12."
+  },
+  {
+    "id": "teaser-groups-3-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 3 envelopes with 5 notes in each. How many notes are there altogether?",
+    "options": [
+      "15",
+      "16",
+      "14",
+      "20"
+    ],
+    "correct": 0,
+    "why": "3 groups of 5 make 15."
+  },
+  {
+    "id": "teaser-groups-4-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 4 envelopes with 2 notes in each. How many notes are there altogether?",
+    "options": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ],
+    "correct": 0,
+    "why": "4 groups of 2 make 8."
+  },
+  {
+    "id": "teaser-groups-4-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 4 envelopes with 3 notes in each. How many notes are there altogether?",
+    "options": [
+      "12",
+      "13",
+      "11",
+      "15"
+    ],
+    "correct": 0,
+    "why": "4 groups of 3 make 12."
+  },
+  {
+    "id": "teaser-groups-4-4",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 4 envelopes with 4 notes in each. How many notes are there altogether?",
+    "options": [
+      "16",
+      "17",
+      "15",
+      "20"
+    ],
+    "correct": 0,
+    "why": "4 groups of 4 make 16."
+  },
+  {
+    "id": "teaser-groups-4-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 4 envelopes with 5 notes in each. How many notes are there altogether?",
+    "options": [
+      "20",
+      "21",
+      "19",
+      "25"
+    ],
+    "correct": 0,
+    "why": "4 groups of 5 make 20."
+  },
+  {
+    "id": "teaser-groups-5-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 5 envelopes with 2 notes in each. How many notes are there altogether?",
+    "options": [
+      "10",
+      "11",
+      "9",
+      "12"
+    ],
+    "correct": 0,
+    "why": "5 groups of 2 make 10."
+  },
+  {
+    "id": "teaser-groups-5-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 5 envelopes with 3 notes in each. How many notes are there altogether?",
+    "options": [
+      "15",
+      "16",
+      "14",
+      "18"
+    ],
+    "correct": 0,
+    "why": "5 groups of 3 make 15."
+  },
+  {
+    "id": "teaser-groups-5-4",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 5 envelopes with 4 notes in each. How many notes are there altogether?",
+    "options": [
+      "20",
+      "21",
+      "19",
+      "24"
+    ],
+    "correct": 0,
+    "why": "5 groups of 4 make 20."
+  },
+  {
+    "id": "teaser-groups-5-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 5 envelopes with 5 notes in each. How many notes are there altogether?",
+    "options": [
+      "25",
+      "26",
+      "24",
+      "30"
+    ],
+    "correct": 0,
+    "why": "5 groups of 5 make 25."
+  },
+  {
+    "id": "teaser-groups-6-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 6 envelopes with 2 notes in each. How many notes are there altogether?",
+    "options": [
+      "12",
+      "13",
+      "11",
+      "14"
+    ],
+    "correct": 0,
+    "why": "6 groups of 2 make 12."
+  },
+  {
+    "id": "teaser-groups-6-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 6 envelopes with 3 notes in each. How many notes are there altogether?",
+    "options": [
+      "18",
+      "19",
+      "17",
+      "21"
+    ],
+    "correct": 0,
+    "why": "6 groups of 3 make 18."
+  },
+  {
+    "id": "teaser-groups-6-4",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 6 envelopes with 4 notes in each. How many notes are there altogether?",
+    "options": [
+      "24",
+      "25",
+      "23",
+      "28"
+    ],
+    "correct": 0,
+    "why": "6 groups of 4 make 24."
+  },
+  {
+    "id": "teaser-groups-6-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 6 envelopes with 5 notes in each. How many notes are there altogether?",
+    "options": [
+      "30",
+      "31",
+      "29",
+      "35"
+    ],
+    "correct": 0,
+    "why": "6 groups of 5 make 30."
+  },
+  {
+    "id": "teaser-groups-7-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 7 envelopes with 2 notes in each. How many notes are there altogether?",
+    "options": [
+      "14",
+      "15",
+      "13",
+      "16"
+    ],
+    "correct": 0,
+    "why": "7 groups of 2 make 14."
+  },
+  {
+    "id": "teaser-groups-7-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 7 envelopes with 3 notes in each. How many notes are there altogether?",
+    "options": [
+      "21",
+      "22",
+      "20",
+      "24"
+    ],
+    "correct": 0,
+    "why": "7 groups of 3 make 21."
+  },
+  {
+    "id": "teaser-groups-7-4",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 7 envelopes with 4 notes in each. How many notes are there altogether?",
+    "options": [
+      "28",
+      "29",
+      "27",
+      "32"
+    ],
+    "correct": 0,
+    "why": "7 groups of 4 make 28."
+  },
+  {
+    "id": "teaser-groups-7-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 7 envelopes with 5 notes in each. How many notes are there altogether?",
+    "options": [
+      "35",
+      "36",
+      "34",
+      "40"
+    ],
+    "correct": 0,
+    "why": "7 groups of 5 make 35."
+  },
+  {
+    "id": "teaser-groups-8-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 8 envelopes with 2 notes in each. How many notes are there altogether?",
+    "options": [
+      "16",
+      "17",
+      "15",
+      "18"
+    ],
+    "correct": 0,
+    "why": "8 groups of 2 make 16."
+  },
+  {
+    "id": "teaser-groups-8-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 8 envelopes with 3 notes in each. How many notes are there altogether?",
+    "options": [
+      "24",
+      "25",
+      "23",
+      "27"
+    ],
+    "correct": 0,
+    "why": "8 groups of 3 make 24."
+  },
+  {
+    "id": "teaser-groups-8-4",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 8 envelopes with 4 notes in each. How many notes are there altogether?",
+    "options": [
+      "32",
+      "33",
+      "31",
+      "36"
+    ],
+    "correct": 0,
+    "why": "8 groups of 4 make 32."
+  },
+  {
+    "id": "teaser-groups-8-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are 8 envelopes with 5 notes in each. How many notes are there altogether?",
+    "options": [
+      "40",
+      "41",
+      "39",
+      "45"
+    ],
+    "correct": 0,
+    "why": "8 groups of 5 make 40."
+  },
+  {
+    "id": "teaser-clock-1-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 1:00 and lasts 15 minutes. What time does it end?",
+    "options": [
+      "1:15",
+      "1:30",
+      "2:15",
+      "12:15"
+    ],
+    "correct": 0,
+    "why": "Adding 15 minutes to 1:00 gives 1:15."
+  },
+  {
+    "id": "teaser-clock-1-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 1:00 and lasts 30 minutes. What time does it end?",
+    "options": [
+      "1:30",
+      "1:45",
+      "2:30",
+      "12:30"
+    ],
+    "correct": 0,
+    "why": "Adding 30 minutes to 1:00 gives 1:30."
+  },
+  {
+    "id": "teaser-clock-2-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 2:00 and lasts 15 minutes. What time does it end?",
+    "options": [
+      "2:15",
+      "2:30",
+      "3:15",
+      "1:15"
+    ],
+    "correct": 0,
+    "why": "Adding 15 minutes to 2:00 gives 2:15."
+  },
+  {
+    "id": "teaser-clock-2-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 2:00 and lasts 30 minutes. What time does it end?",
+    "options": [
+      "2:30",
+      "2:45",
+      "3:30",
+      "1:30"
+    ],
+    "correct": 0,
+    "why": "Adding 30 minutes to 2:00 gives 2:30."
+  },
+  {
+    "id": "teaser-clock-3-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 3:00 and lasts 15 minutes. What time does it end?",
+    "options": [
+      "3:15",
+      "3:30",
+      "4:15",
+      "2:15"
+    ],
+    "correct": 0,
+    "why": "Adding 15 minutes to 3:00 gives 3:15."
+  },
+  {
+    "id": "teaser-clock-3-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 3:00 and lasts 30 minutes. What time does it end?",
+    "options": [
+      "3:30",
+      "3:45",
+      "4:30",
+      "2:30"
+    ],
+    "correct": 0,
+    "why": "Adding 30 minutes to 3:00 gives 3:30."
+  },
+  {
+    "id": "teaser-clock-4-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 4:00 and lasts 15 minutes. What time does it end?",
+    "options": [
+      "4:15",
+      "4:30",
+      "5:15",
+      "3:15"
+    ],
+    "correct": 0,
+    "why": "Adding 15 minutes to 4:00 gives 4:15."
+  },
+  {
+    "id": "teaser-clock-4-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 4:00 and lasts 30 minutes. What time does it end?",
+    "options": [
+      "4:30",
+      "4:45",
+      "5:30",
+      "3:30"
+    ],
+    "correct": 0,
+    "why": "Adding 30 minutes to 4:00 gives 4:30."
+  },
+  {
+    "id": "teaser-clock-5-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 5:00 and lasts 15 minutes. What time does it end?",
+    "options": [
+      "5:15",
+      "5:30",
+      "6:15",
+      "4:15"
+    ],
+    "correct": 0,
+    "why": "Adding 15 minutes to 5:00 gives 5:15."
+  },
+  {
+    "id": "teaser-clock-5-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 5:00 and lasts 30 minutes. What time does it end?",
+    "options": [
+      "5:30",
+      "5:45",
+      "6:30",
+      "4:30"
+    ],
+    "correct": 0,
+    "why": "Adding 30 minutes to 5:00 gives 5:30."
+  },
+  {
+    "id": "teaser-clock-6-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 6:00 and lasts 15 minutes. What time does it end?",
+    "options": [
+      "6:15",
+      "6:30",
+      "7:15",
+      "5:15"
+    ],
+    "correct": 0,
+    "why": "Adding 15 minutes to 6:00 gives 6:15."
+  },
+  {
+    "id": "teaser-clock-6-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 6:00 and lasts 30 minutes. What time does it end?",
+    "options": [
+      "6:30",
+      "6:45",
+      "7:30",
+      "5:30"
+    ],
+    "correct": 0,
+    "why": "Adding 30 minutes to 6:00 gives 6:30."
+  },
+  {
+    "id": "teaser-clock-7-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 7:00 and lasts 15 minutes. What time does it end?",
+    "options": [
+      "7:15",
+      "7:30",
+      "8:15",
+      "6:15"
+    ],
+    "correct": 0,
+    "why": "Adding 15 minutes to 7:00 gives 7:15."
+  },
+  {
+    "id": "teaser-clock-7-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 7:00 and lasts 30 minutes. What time does it end?",
+    "options": [
+      "7:30",
+      "7:45",
+      "8:30",
+      "6:30"
+    ],
+    "correct": 0,
+    "why": "Adding 30 minutes to 7:00 gives 7:30."
+  },
+  {
+    "id": "teaser-clock-8-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 8:00 and lasts 15 minutes. What time does it end?",
+    "options": [
+      "8:15",
+      "8:30",
+      "9:15",
+      "7:15"
+    ],
+    "correct": 0,
+    "why": "Adding 15 minutes to 8:00 gives 8:15."
+  },
+  {
+    "id": "teaser-clock-8-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 8:00 and lasts 30 minutes. What time does it end?",
+    "options": [
+      "8:30",
+      "8:45",
+      "9:30",
+      "7:30"
+    ],
+    "correct": 0,
+    "why": "Adding 30 minutes to 8:00 gives 8:30."
+  },
+  {
+    "id": "teaser-clock-9-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 9:00 and lasts 15 minutes. What time does it end?",
+    "options": [
+      "9:15",
+      "9:30",
+      "10:15",
+      "8:15"
+    ],
+    "correct": 0,
+    "why": "Adding 15 minutes to 9:00 gives 9:15."
+  },
+  {
+    "id": "teaser-clock-9-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 9:00 and lasts 30 minutes. What time does it end?",
+    "options": [
+      "9:30",
+      "9:45",
+      "10:30",
+      "8:30"
+    ],
+    "correct": 0,
+    "why": "Adding 30 minutes to 9:00 gives 9:30."
+  },
+  {
+    "id": "teaser-clock-10-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 10:00 and lasts 15 minutes. What time does it end?",
+    "options": [
+      "10:15",
+      "10:30",
+      "11:15",
+      "9:15"
+    ],
+    "correct": 0,
+    "why": "Adding 15 minutes to 10:00 gives 10:15."
+  },
+  {
+    "id": "teaser-clock-10-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 10:00 and lasts 30 minutes. What time does it end?",
+    "options": [
+      "10:30",
+      "10:45",
+      "11:30",
+      "9:30"
+    ],
+    "correct": 0,
+    "why": "Adding 30 minutes to 10:00 gives 10:30."
+  },
+  {
+    "id": "teaser-clock-11-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 11:00 and lasts 15 minutes. What time does it end?",
+    "options": [
+      "11:15",
+      "11:30",
+      "12:15",
+      "10:15"
+    ],
+    "correct": 0,
+    "why": "Adding 15 minutes to 11:00 gives 11:15."
+  },
+  {
+    "id": "teaser-clock-11-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 11:00 and lasts 30 minutes. What time does it end?",
+    "options": [
+      "11:30",
+      "11:45",
+      "12:30",
+      "10:30"
+    ],
+    "correct": 0,
+    "why": "Adding 30 minutes to 11:00 gives 11:30."
+  },
+  {
+    "id": "teaser-clock-12-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 12:00 and lasts 15 minutes. What time does it end?",
+    "options": [
+      "12:15",
+      "12:30",
+      "1:15",
+      "11:15"
+    ],
+    "correct": 0,
+    "why": "Adding 15 minutes to 12:00 gives 12:15."
+  },
+  {
+    "id": "teaser-clock-12-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 12:00 and lasts 30 minutes. What time does it end?",
+    "options": [
+      "12:30",
+      "12:45",
+      "1:30",
+      "11:30"
+    ],
+    "correct": 0,
+    "why": "Adding 30 minutes to 12:00 gives 12:30."
+  },
+  {
+    "id": "case-brief-5",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "What has Otto been convicted of?",
+    "options": [
+      "Attempted murder",
+      "A bank robbery",
+      "Stealing a painting",
+      "Breaking a window"
+    ],
+    "correct": 0,
+    "why": "The case briefing tells you: Attempted murder."
+  },
+  {
+    "id": "case-brief-6",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "What is the detective trying to check?",
+    "options": [
+      "Whether Otto’s account is true",
+      "The age of the house",
+      "The price of a car",
+      "Who painted the study"
+    ],
+    "correct": 0,
+    "why": "The case briefing tells you: Whether Otto’s account is true."
+  },
+  {
+    "id": "case-brief-7",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "Where is Otto at the beginning of the investigation?",
+    "options": [
+      "In prison",
+      "On holiday",
+      "At school",
+      "In a hospital waiting room"
+    ],
+    "correct": 0,
+    "why": "The case briefing tells you: In prison."
+  },
+  {
+    "id": "case-brief-8",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "How many household members are introduced for questioning?",
+    "options": [
+      "Five",
+      "Two",
+      "Three",
+      "Ten"
+    ],
+    "correct": 0,
+    "why": "The case briefing tells you: Five."
+  },
+  {
+    "id": "case-brief-9",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "Which person is introduced as a household employee?",
+    "options": [
+      "Sarah",
+      "The prison guard",
+      "The judge",
+      "The driver"
+    ],
+    "correct": 0,
+    "why": "The case briefing tells you: Sarah."
+  },
+  {
+    "id": "case-brief-10",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "Which of these family members is among those to be questioned?",
+    "options": [
+      "Otto’s daughter",
+      "The newspaper editor",
+      "The train conductor",
+      "The shopkeeper"
+    ],
+    "correct": 0,
+    "why": "The case briefing tells you: Otto’s daughter."
+  },
+  {
+    "id": "case-brief-11",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "Which staff member is among those to be questioned?",
+    "options": [
+      "The butler",
+      "The airline pilot",
+      "The football coach",
+      "The shopkeeper"
+    ],
+    "correct": 0,
+    "why": "The case briefing tells you: The butler."
+  },
+  {
+    "id": "case-brief-12",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "Which of these relatives is among those to be questioned?",
+    "options": [
+      "Otto’s son",
+      "The lighthouse keeper",
+      "The court reporter",
+      "The shopkeeper"
+    ],
+    "correct": 0,
+    "why": "The case briefing tells you: Otto’s son."
+  },
+  {
+    "id": "case-brief-13",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "According to Otto’s claim, where was he between seven and eight?",
+    "options": [
+      "At home",
+      "At an airport",
+      "On a train",
+      "At a cinema"
+    ],
+    "correct": 0,
+    "why": "The case briefing tells you: At home."
+  },
+  {
+    "id": "case-brief-14",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "What should the detective do with testimony?",
+    "options": [
+      "Collect and compare it",
+      "Throw it away",
+      "Change it to fit a guess",
+      "Ignore every witness"
+    ],
+    "correct": 0,
+    "why": "The case briefing tells you: Collect and compare it."
+  },
+  {
+    "id": "case-brief-15",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "Where do the collected statements go?",
+    "options": [
+      "The notebook",
+      "The kitchen bin",
+      "A music player",
+      "The car boot"
+    ],
+    "correct": 0,
+    "why": "The case briefing tells you: The notebook."
+  },
+  {
+    "id": "case-brief-16",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "What must the detective earn before questioning a suspect?",
+    "options": [
+      "Their attention",
+      "A driving licence",
+      "A new address",
+      "A railway ticket"
+    ],
+    "correct": 0,
+    "why": "The case briefing tells you: Their attention."
+  },
+  {
+    "id": "teaser-variety-1",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which word is an anagram of RACE?",
+    "options": [
+      "CARE",
+      "RICE",
+      "CARD",
+      "CRATE"
+    ],
+    "correct": 0,
+    "why": "CARE uses the same four letters as RACE."
+  },
+  {
+    "id": "teaser-variety-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which word is an anagram of NOTE?",
+    "options": [
+      "TONE",
+      "TENT",
+      "STONE",
+      "NOSE"
+    ],
+    "correct": 0,
+    "why": "TONE uses the same four letters as NOTE."
+  },
+  {
+    "id": "teaser-variety-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which word is an anagram of STOP?",
+    "options": [
+      "POTS",
+      "POSTS",
+      "SOAP",
+      "SPOTTY"
+    ],
+    "correct": 0,
+    "why": "POTS uses the same four letters as STOP."
+  },
+  {
+    "id": "teaser-variety-4",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which of these words is a palindrome?",
+    "options": [
+      "RADAR",
+      "RADIO",
+      "RIVER",
+      "RIDER"
+    ],
+    "correct": 0,
+    "why": "RADAR reads RADAR in either direction."
+  },
+  {
+    "id": "teaser-variety-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which of these five-letter words is a palindrome?",
+    "options": [
+      "CIVIC",
+      "CIVIL",
+      "CYCLE",
+      "CIDER"
+    ],
+    "correct": 0,
+    "why": "CIVIC reads CIVIC in either direction."
+  },
+  {
+    "id": "teaser-variety-6",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Using A, E, I, O and U as vowels, which word has exactly two vowels?",
+    "options": [
+      "PLANE",
+      "CAT",
+      "BIRD",
+      "HOUSE"
+    ],
+    "correct": 0,
+    "why": "PLANE contains the vowels A and E."
+  },
+  {
+    "id": "teaser-variety-8",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which word comes first in alphabetical order?",
+    "options": [
+      "APPLE",
+      "BRICK",
+      "CLOUD",
+      "DRUM"
+    ],
+    "correct": 0,
+    "why": "A comes before B, C and D."
+  },
+  {
+    "id": "teaser-variety-9",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which word comes last in alphabetical order?",
+    "options": [
+      "ZEBRA",
+      "YACHT",
+      "WHALE",
+      "VIOLIN"
+    ],
+    "correct": 0,
+    "why": "Z comes after V, W and Y."
+  },
+  {
+    "id": "teaser-variety-10",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which letter comes next: B, D, F, H, …?",
+    "options": [
+      "J",
+      "I",
+      "K",
+      "L"
+    ],
+    "correct": 0,
+    "why": "The sequence skips one letter each time."
+  },
+  {
+    "id": "teaser-variety-11",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which letter comes next: A, C, E, G, …?",
+    "options": [
+      "I",
+      "H",
+      "J",
+      "K"
+    ],
+    "correct": 0,
+    "why": "The sequence skips one letter each time."
+  },
+  {
+    "id": "teaser-variety-12",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which letter comes next: C, F, I, L, …?",
+    "options": [
+      "O",
+      "M",
+      "N",
+      "P"
+    ],
+    "correct": 0,
+    "why": "The sequence moves three letters forward each time."
+  },
+  {
+    "id": "teaser-variety-13",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "If today is Monday, what day is two days later?",
+    "options": [
+      "Wednesday",
+      "Tuesday",
+      "Thursday",
+      "Sunday"
+    ],
+    "correct": 0,
+    "why": "Two days after Monday is Wednesday."
+  },
+  {
+    "id": "teaser-variety-14",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "If today is Friday, what day is three days later?",
+    "options": [
+      "Monday",
+      "Sunday",
+      "Tuesday",
+      "Saturday"
+    ],
+    "correct": 0,
+    "why": "Saturday, Sunday and Monday are the next three days."
+  },
+  {
+    "id": "teaser-variety-15",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "If yesterday was Tuesday, what day is today?",
+    "options": [
+      "Wednesday",
+      "Monday",
+      "Thursday",
+      "Tuesday"
+    ],
+    "correct": 0,
+    "why": "Wednesday follows Tuesday."
+  },
+  {
+    "id": "teaser-variety-16",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which month comes immediately before June?",
+    "options": [
+      "May",
+      "April",
+      "July",
+      "August"
+    ],
+    "correct": 0,
+    "why": "May is the month before June."
+  },
+  {
+    "id": "teaser-variety-17",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which month comes immediately after September?",
+    "options": [
+      "October",
+      "August",
+      "November",
+      "December"
+    ],
+    "correct": 0,
+    "why": "October is the month after September."
+  },
+  {
+    "id": "teaser-variety-18",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A red box is left of a blue box, and the blue box is left of a green box. Which is in the middle?",
+    "options": [
+      "Blue",
+      "Red",
+      "Green",
+      "There is not enough information"
+    ],
+    "correct": 0,
+    "why": "The order is red, blue, green."
+  },
+  {
+    "id": "teaser-variety-19",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Ada is older than Ben, and Ben is older than Chidi. Who is youngest?",
+    "options": [
+      "Chidi",
+      "Ada",
+      "Ben",
+      "There is not enough information"
+    ],
+    "correct": 0,
+    "why": "Chidi is younger than Ben, who is younger than Ada."
+  },
+  {
+    "id": "teaser-variety-20",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Amina is taller than Bola, and Bola is taller than Chi. Who is tallest?",
+    "options": [
+      "Amina",
+      "Bola",
+      "Chi",
+      "There is not enough information"
+    ],
+    "correct": 0,
+    "why": "Amina is taller than both Bola and Chi."
+  },
+  {
+    "id": "teaser-variety-21",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Every rose in a garden is red. This flower is a rose from that garden. What must be true?",
+    "options": [
+      "It is red",
+      "It has no thorns",
+      "It is the oldest flower",
+      "It was planted today"
+    ],
+    "correct": 0,
+    "why": "Every rose in the specified garden is red."
+  },
+  {
+    "id": "teaser-variety-22",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "All numbered cards are square. Card A is numbered. What must be true?",
+    "options": [
+      "Card A is square",
+      "Card A is red",
+      "Every square card is numbered",
+      "Card A is the biggest"
+    ],
+    "correct": 0,
+    "why": "Numbered cards are square, and Card A is numbered."
+  },
+  {
+    "id": "teaser-variety-23",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "All notebooks on a shelf are blue. This notebook is on that shelf. What must be true?",
+    "options": [
+      "It is blue",
+      "It is new",
+      "It is empty",
+      "It is the heaviest"
+    ],
+    "correct": 0,
+    "why": "Every notebook on that shelf is blue."
+  },
+  {
+    "id": "teaser-variety-24",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Some clues are notes, and all notes are numbered. What must be true?",
+    "options": [
+      "Some clues are numbered",
+      "All clues are notes",
+      "No clues are numbered",
+      "All numbered things are clues"
+    ],
+    "correct": 0,
+    "why": "The clues that are notes must be numbered."
+  },
+  {
+    "id": "teaser-variety-25",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A key is in one of three boxes. It is not in box A or box B. Where is it?",
+    "options": [
+      "Box C",
+      "Box A",
+      "Box B",
+      "Outside all three boxes"
+    ],
+    "correct": 0,
+    "why": "The key is in one of the three boxes, so it must be in C."
+  },
+  {
+    "id": "teaser-variety-26",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "There are three doors. One is open and the other two are shut. How many are shut?",
+    "options": [
+      "Two",
+      "One",
+      "Three",
+      "None"
+    ],
+    "correct": 0,
+    "why": "If one of the three is open, the other two are shut."
+  },
+  {
+    "id": "teaser-variety-27",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "You have four books in a row. Which position is immediately before fourth?",
+    "options": [
+      "Third",
+      "First",
+      "Second",
+      "Fifth"
+    ],
+    "correct": 0,
+    "why": "The order is first, second, third, fourth."
+  },
+  {
+    "id": "teaser-variety-28",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A queue has four people. Tola is first and Simi is immediately behind Tola. What is Simi’s position?",
+    "options": [
+      "Second",
+      "First",
+      "Third",
+      "Fourth"
+    ],
+    "correct": 0,
+    "why": "Immediately after the first person is the second position."
+  },
+  {
+    "id": "teaser-variety-29",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which number is odd?",
+    "options": [
+      "21",
+      "18",
+      "22",
+      "24"
+    ],
+    "correct": 0,
+    "why": "Twenty-one is not divisible by two."
+  },
+  {
+    "id": "teaser-variety-30",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which number is even?",
+    "options": [
+      "26",
+      "11",
+      "17",
+      "23"
+    ],
+    "correct": 0,
+    "why": "Twenty-six is divisible by two."
+  },
+  {
+    "id": "teaser-variety-31",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which number is divisible by three without a remainder?",
+    "options": [
+      "27",
+      "22",
+      "25",
+      "29"
+    ],
+    "correct": 0,
+    "why": "Twenty-seven divided by three equals nine."
+  },
+  {
+    "id": "teaser-variety-32",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which fraction is equal to one half?",
+    "options": [
+      "2/4",
+      "1/3",
+      "2/5",
+      "3/4"
+    ],
+    "correct": 0,
+    "why": "Two out of four equal parts is one half."
+  },
+  {
+    "id": "teaser-variety-33",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which is heavier: one kilogram of feathers or one kilogram of books?",
+    "options": [
+      "They weigh the same",
+      "The feathers",
+      "The books",
+      "There is not enough information"
+    ],
+    "correct": 0,
+    "why": "Both have a mass of one kilogram."
+  },
+  {
+    "id": "teaser-variety-34",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A clock reads 2:00. What time is a quarter of an hour later?",
+    "options": [
+      "2:15",
+      "2:05",
+      "2:30",
+      "3:00"
+    ],
+    "correct": 0,
+    "why": "A quarter of an hour is fifteen minutes."
+  },
+  {
+    "id": "teaser-variety-35",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A clock reads 9:00. What time is half an hour later?",
+    "options": [
+      "9:30",
+      "9:15",
+      "10:00",
+      "8:30"
+    ],
+    "correct": 0,
+    "why": "Half an hour is thirty minutes."
+  },
+  {
+    "id": "teaser-variety-36",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which pair of words are opposites?",
+    "options": [
+      "Open and closed",
+      "Open and unlocked",
+      "Quiet and silent",
+      "Rapid and swift"
+    ],
+    "correct": 0,
+    "why": "Open and closed describe opposite states."
+  },
+  {
+    "id": "teaser-variety-37",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which pair of words have similar meanings?",
+    "options": [
+      "Rapid and swift",
+      "Rapid and slow",
+      "Open and shut",
+      "Early and late"
+    ],
+    "correct": 0,
+    "why": "Rapid and swift both mean fast."
+  },
+  {
+    "id": "teaser-variety-38",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A paper is folded in half once. How many layers are there?",
+    "options": [
+      "Two",
+      "One",
+      "Three",
+      "Four"
+    ],
+    "correct": 0,
+    "why": "One fold puts one half on top of the other, making two layers."
+  },
+  {
+    "id": "teaser-variety-39",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "If a meeting ends at 4:30 after lasting 30 minutes, when did it start?",
+    "options": [
+      "4:00",
+      "4:15",
+      "5:00",
+      "3:30"
+    ],
+    "correct": 0,
+    "why": "Thirty minutes before 4:30 is 4:00."
+  },
+  {
+    "id": "teaser-variety-40",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A lift starts on floor 2 and goes up three floors. Which floor does it reach?",
+    "options": [
+      "Floor 5",
+      "Floor 4",
+      "Floor 3",
+      "Floor 6"
+    ],
+    "correct": 0,
+    "why": "Counting three floors up from two reaches five."
+  },
+  {
+    "id": "teaser-variety-41",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A lift starts on floor 7 and goes down two floors. Which floor does it reach?",
+    "options": [
+      "Floor 5",
+      "Floor 4",
+      "Floor 6",
+      "Floor 9"
+    ],
+    "correct": 0,
+    "why": "Counting two floors down from seven reaches five."
+  },
+  {
+    "id": "teaser-variety-42",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "In a race, Nneka passes the runner in second place. What place is Nneka now in?",
+    "options": [
+      "Second",
+      "First",
+      "Third",
+      "Fourth"
+    ],
+    "correct": 0,
+    "why": "Nneka takes the place of the runner she passed: second."
+  },
+  {
+    "id": "teaser-variety-43",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which word has the fewest letters?",
+    "options": [
+      "INK",
+      "BOOK",
+      "PENCIL",
+      "PAPER"
+    ],
+    "correct": 0,
+    "why": "INK has three letters; each other word has at least four."
+  },
+  {
+    "id": "teaser-variety-44",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which word has the most letters?",
+    "options": [
+      "NOTEBOOK",
+      "PEN",
+      "PAGE",
+      "PAPER"
+    ],
+    "correct": 0,
+    "why": "NOTEBOOK has eight letters, more than any other option."
+  },
+  {
+    "id": "teaser-variety-45",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "If each of two drawers has one key, how many keys are there in total?",
+    "options": [
+      "Two",
+      "One",
+      "Three",
+      "Four"
+    ],
+    "correct": 0,
+    "why": "One key in each of two drawers makes two keys."
+  },
+  {
+    "id": "teaser-variety-46",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A square has four sides. How many sides do two separate squares have altogether?",
+    "options": [
+      "Eight",
+      "Four",
+      "Six",
+      "Ten"
+    ],
+    "correct": 0,
+    "why": "Four sides plus four sides makes eight."
+  },
+  {
+    "id": "teaser-variety-47",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which shape has exactly three sides?",
+    "options": [
+      "Triangle",
+      "Square",
+      "Rectangle",
+      "Pentagon"
+    ],
+    "correct": 0,
+    "why": "A triangle has three sides."
+  },
+  {
+    "id": "teaser-variety-48",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which shape has exactly five sides?",
+    "options": [
+      "Pentagon",
+      "Triangle",
+      "Square",
+      "Rectangle"
+    ],
+    "correct": 0,
+    "why": "A pentagon has five sides."
   }
 ]

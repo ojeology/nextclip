@@ -199,7 +199,7 @@
        * carefully - so the screen is framed as that reading, and the words asked
        * are the ones the suspect actually said. */
       label: 'Vocabulary Clash',
-      blurb: 'Word meanings, short brain teasers and clues from statements already collected.',
+      blurb: 'Word meanings, synonyms, opposites, brain teasers and case clues.',
       mount: function (container, opts) {
         var C = root.BRYMEClash;
         if (!C) return Promise.reject(new Error('Vocabulary Clash did not load'));
@@ -209,7 +209,7 @@
         var clues = buildCaseBank(opts.suspect, opts.round).filter(function (q) {
           return !!held[q.statementId];
         });
-        return fetch('/assets/detective/data/general-vocab.json?v=1', { credentials: 'same-origin' })
+        return fetch('/assets/detective/data/general-vocab.json?v=2', { credentials: 'same-origin' })
           .then(function (r) { if (!r.ok) throw new Error('question bank unavailable'); return r.json(); })
           .then(function (general) {
             return C.mount(container, {

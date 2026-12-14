@@ -5,9 +5,9 @@
  *   10 questions, 4 options, pass at 8 (ceil(10 * 0.8), same PASS_FRACTION)
  *   no duplicate question inside one attempt
  *   answer positions shuffled on every draw
- *   a failed attempt draws a FRESH set, never the same ten again
- *   recently-served questions are avoided while the pool allows it
- *   questions ordered easy to hard
+ *   retries avoid recently served questions while the pool allows it
+ *   recent questions are remembered across gates on this browser
+ *   each round mixes case clues, meanings, synonyms, antonyms and teasers
  *
  * What is different is the ENTRY POINT. The old file was a page-level IIFE
  * that hunted for #pl-clash at load and owned the whole document. This one is
@@ -24,6 +24,8 @@
   var QUESTIONS_PER_ROUND = 10;
   var OPTIONS_PER_QUESTION = 4;
   var PASS_FRACTION = 0.8;
+  var RECENT_KEY = 'bryme-detective-clash-recent-v1';
+  var RECENT_LIMIT = 200;
 
   function passMark(total) { return Math.ceil(total * PASS_FRACTION); }
 
@@ -84,8 +86,8 @@
 
   /* drawRound(bank, n, recentIds)
    *
-   * Never repeats inside one attempt; avoids anything in recentIds while the
-   * pool is big enough to do so; orders easy to hard. */
+   * Never repeats inside one attempt; avoids recentIds within each category
+   * while that category has fresh questions. Order is shuffled. */
   function drawRound(bank, n, recentIds) {
     var recent = {};
     (recentIds || []).forEach(function (id) { recent[id] = 1; });
@@ -104,13 +106,33 @@
       var repeats = shuffled(pool.filter(function (q) { return !!recent[q.id]; }));
       fresh.concat(repeats).slice(0, amount).forEach(function (q) { chosen.push(q); });
     }
-    // Reserve places for all three kinds even on a retry. The case pool
-    // includes facts from the opening briefing before statements exist.
-    take('logic', 2); take('meaning', 4); take('case', 4);
+    // Every ten-question paper contains all five types, including case
+    // facts known from the briefing before the first statement is collected.
+    take('logic', 2); take('meaning', 2); take('synonym', 2);
+    take('antonym', 2); take('case', 2);
     shuffled(usable.filter(function (q) { return chosen.indexOf(q) === -1; }))
       .slice(0, Math.max(0, n - chosen.length)).forEach(function (q) { chosen.push(q); });
     var drawn = shuffled(chosen).slice(0, n);
     return drawn;
+  }
+
+  // A separate, bounded history key never modifies or clears case progress.
+  // Private browsing or disabled storage still leaves the current attempt and
+  // in-panel retry working; only cross-gate memory becomes unavailable.
+  function recentHistory() {
+    try {
+      var value = JSON.parse(root.localStorage.getItem(RECENT_KEY) || '[]');
+      return Array.isArray(value) ? value.filter(function (id) { return typeof id === 'string'; }).slice(-RECENT_LIMIT) : [];
+    } catch (e) { return []; }
+  }
+  function remember(ids) {
+    var history = recentHistory();
+    ids.forEach(function (id) {
+      var at = history.indexOf(id);
+      if (at !== -1) history.splice(at, 1);
+      history.push(id);
+    });
+    try { root.localStorage.setItem(RECENT_KEY, JSON.stringify(history.slice(-RECENT_LIMIT))); } catch (e) {}
   }
 
   /* --------------------------------------------------------------- render */
@@ -135,8 +157,9 @@
     return new Promise(function (resolve) {
       var bank = opts.bank || [];
       var attempt = opts.attempt || 1;
-      var recent = opts.recentIds || [];
+      var recent = recentHistory().concat(opts.recentIds || []);
       var questions = drawRound(bank, QUESTIONS_PER_ROUND, recent);
+      if (questions.length === QUESTIONS_PER_ROUND) remember(questions.map(function (q) { return q.id; }));
       var idx = 0;
       var score = 0;
       var mark = passMark(questions.length);
@@ -294,7 +317,7 @@
         /* On a miss the heading says what the word actually means in this case,
          * so the loss is information rather than a scolding. */
         fb.appendChild(el('p', 'dt-feedback-h',
-          right ? 'You read it correctly' : 'Read it again: “' + (q.word || '') + '”'));
+          right ? 'Correct' : (q.word ? 'The word was “' + q.word + '”' : 'Not quite')));
         if (q.why) fb.appendChild(el('p', 'dt-feedback-why', q.why));
         var next = el('button', 'dt-btn dt-btn--small',
           idx + 1 >= questions.length ? 'See result' : 'Next question');
@@ -317,6 +340,7 @@
   var api = {
     mount: mount,
     drawRound: drawRound,
+    recentHistory: recentHistory,
     passMark: passMark,
     QUESTIONS_PER_ROUND: QUESTIONS_PER_ROUND,
     PASS_FRACTION: PASS_FRACTION
