@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import base64
 import html
+import hashlib
 import json
 import pathlib
 import shutil
@@ -63,7 +64,17 @@ def page(*, title: str, description: str, route: str, body: str,
                "/assets/play-nib.js",
                "/assets/play-soundui.js",
                "/assets/play-definitions.js", "/assets/play-defpanel.js"] + list(scripts)
-    js = "".join(f'<script src="{s}" defer></script>' for s in scripts)
+    # A returning player may have an older game engine cached for an hour.
+    # Version each Detective script by its content so a new page loads the
+    # matching code without asking anyone to erase their saved progress.
+    def script_url(path: str) -> str:
+        if not path.startswith('/assets/detective/'):
+            return path
+        source = ROOT / path.lstrip('/')
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()[:12]
+        return path + '?v=' + digest
+
+    js = "".join(f'<script src="{script_url(s)}" defer></script>' for s in scripts)
 
     # THE CHARACTER IS A SHARED ASSET, NOT A DATA URI.
     #

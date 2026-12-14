@@ -157,7 +157,10 @@
         var row = el('div', 'dt-briefing-controls');
         var back = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Back to suspects');
         back.type = 'button';
-        back.addEventListener('click', function () { if (opts.onExit) opts.onExit(); });
+        back.addEventListener('click', function () {
+          resolve({ passed: false, score: score, details: details });
+          if (opts.onExit) opts.onExit();
+        });
         row.appendChild(back);
         if (!passed) {
           var retry = el('button', 'dt-btn dt-btn--small', 'Try a new set');
@@ -176,7 +179,10 @@
         }
         done.appendChild(row);
         container.appendChild(done);
-        resolve({ passed: passed, score: score, details: details });
+        /* Keep the original gate promise pending after a miss. Resolving it
+         * here would detach the shell from the retry, so even a later pass
+         * could never open the interview. The retry settles this same promise. */
+        if (passed) resolve({ passed: true, score: score, details: details });
       }
 
       /* ============================================ READING THE STATEMENT
