@@ -440,7 +440,7 @@
     {"url": "/writing/cincinnati-review/", "destination": "/writers/writing/cincinnati-review/", "status": 301, "producer": "purge-stale-publish.py"},
     {"url": "/writing/clarkesworld-fiction/", "destination": "/writers/writing/clarkesworld-fiction/", "status": 301, "producer": "purge-stale-publish.py"},
     {"url": "/writing/clarkesworld-nonfiction/", "destination": "/writers/writing/clarkesworld-nonfiction/", "status": 301, "producer": "purge-stale-publish.py"},
-    {"url": "/writing/claudine-a-literary-magazine/", "destination": "/writers/writing/claudine-a-literary-magazine/", "status": 301, "producer": "purge-stale-publish.py"},
+    {"url": "/writing/claudine-a-literary-magazine/", "destination": "/writers/writing/claudine/", "status": 301, "producer": "purge-stale-publish.py"},
     {"url": "/writing/claudine/", "destination": "/writers/writing/claudine/", "status": 301, "producer": "purge-stale-publish.py"},
     {"url": "/writing/climate-home-news/", "destination": "/writers/writing/climate-home-news/", "status": 301, "producer": "purge-stale-publish.py"},
     {"url": "/writing/collider/", "destination": "/writers/writing/collider/", "status": 301, "producer": "purge-stale-publish.py"},

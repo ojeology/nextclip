@@ -70,6 +70,11 @@ services:
     #     was checked against content/index-allowlist.routed.json, so no rule can
     #     301 to a 404. /about/ is deliberately absent - it is a live page.
     routes:
+      # Duplicate market listing retired; all old spellings go straight to one record.
+      - { type: redirect, source: /writing/claudine-a-literary-magazine/, destination: /writers/writing/claudine/ }
+      - { type: redirect, source: /writing/claudine-a-literary-magazine, destination: /writers/writing/claudine/ }
+      - { type: redirect, source: /writers/writing/claudine-a-literary-magazine/, destination: /writers/writing/claudine/ }
+      - { type: redirect, source: /writers/writing/claudine-a-literary-magazine, destination: /writers/writing/claudine/ }
       # TRAILING SLASH (2026-11-19). Every wildcard below forwards the captured
       # path, and the writers tree serves each page as a DIRECTORY
       # (/writers/writing/<slug>/index.html), so its canonical URL ends in a
@@ -505,7 +510,6 @@ services:
       - { type: redirect, source: /writing/cincinnati-review/, destination: /writers/writing/cincinnati-review/ }
       - { type: redirect, source: /writing/clarkesworld-fiction/, destination: /writers/writing/clarkesworld-fiction/ }
       - { type: redirect, source: /writing/clarkesworld-nonfiction/, destination: /writers/writing/clarkesworld-nonfiction/ }
-      - { type: redirect, source: /writing/claudine-a-literary-magazine/, destination: /writers/writing/claudine-a-literary-magazine/ }
       - { type: redirect, source: /writing/claudine/, destination: /writers/writing/claudine/ }
       - { type: redirect, source: /writing/climate-home-news/, destination: /writers/writing/climate-home-news/ }
       - { type: redirect, source: /writing/collider/, destination: /writers/writing/collider/ }
