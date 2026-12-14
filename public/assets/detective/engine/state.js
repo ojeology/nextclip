@@ -192,6 +192,18 @@
   var caseData = null;
   function setCase(c) { caseData = c || null; }
 
+  /* A confirmed contradiction can involve two OR more witnesses. Derive the
+   * eligible people from the saved evidence, so old saves work without reset. */
+  function canReinterview(suspectId) {
+    if (!state || !caseData || !state.comparisons.length) return false;
+    return (caseData.conflictRules || []).some(function (rule) {
+      if ((state.contradictions || []).indexOf(rule.id) === -1) return false;
+      return (rule.compare || []).some(function (id) {
+        return state.statements[id] && state.statements[id].witness === suspectId;
+      });
+    });
+  }
+
   /* ------------------------------------------------------------------- gates */
 
   function grantUnlock(suspectId, round) {
@@ -253,6 +265,8 @@
          * with no target is a gate that could open anyone's interview. */
         if (!opt.suspectId) return false;
         if (opt.suspectId === 'any') return true;
+        /* Older saves may have a trimmed roster; evidence still opens follow-ups. */
+        if (canReinterview(opt.suspectId)) return true;
         if (s.suspectsActive.length === 0) return false;
         if (s.suspectsActive.indexOf(opt.suspectId) === -1) return false;
         return true;
@@ -330,15 +344,10 @@
 
       case 'compare': {
         var r = opt.round === 2 ? 2 : 1;
-        /* THE TRIAL STANDS BETWEEN THE EVIDENCE AND THE COMPARISON.
-         *
-         * Round 1 comparison is now unreachable until the player has read their
-         * own statements correctly - that is the "well done, detective" moment
-         * the brief asks for, and it is the only thing standing between the
-         * interviews and the contradiction. Lab completion is kept as well, so a
-         * save from before this change still has to have done its analysis. */
+        /* The trial unlocks the first comparison. The laboratory is a separate
+         * activity, not an undisclosed extra gate after a successful trial. */
         if (!s.trial || !s.trial.passed) return false;
-        if (!s.labPassed['r' + r]) return false;
+        if (r === 2 && !s.labPassed.r2) return false;
         return allStatements().length >= 2;
       }
 
@@ -425,6 +434,7 @@
     leaveInterview: leaveInterview,
     canEnter: canEnter,
     allRoundsComplete: allRoundsComplete,
+    canReinterview: canReinterview,
     setCase: setCase,
     blank: blank
   };

@@ -24,10 +24,9 @@
  * untouched: this was a rebuild of presentation, and the mechanic underneath it
  * was already correct.
  *
- * ROUND 2 IS STILL FILTERED BY WHAT THE PLAYER FOUND. A second-round question
- * only appears once the conflict it depends on has been confirmed - which is
- * what makes the second interview a consequence of the first rather than a
- * rerun with harder words.
+ * A confirmed contradiction unlocks the follow-up interview. Questions within
+ * the room are not individually gated by contradictions that may themselves
+ * require the answer to that question.
  */
 (function (root) {
   'use strict';
@@ -96,18 +95,9 @@
     State.save();
 
     var questions = (sus.interviews && sus.interviews[round === 2 ? 'second' : 'first']) || [];
-    if (round === 2) {
-      var found = {};
-      (s.contradictions || []).forEach(function (id) { found[id] = 1; });
-      questions = questions.filter(function (q) {
-        var need = q.unlockedBy || [];
-        if (!need.length) return true;
-        return need.some(function (u) {
-          if (u.indexOf('conflict:') === 0) return found[u.split(':')[1]] === 1;
-          return true;      /* a statement-id trigger is always satisfiable */
-        });
-      });
-    }
+    /* The comparison unlocks this person's follow-up interview as a whole.
+     * Per-question conflict prerequisites were circular in this case: some
+     * required a contradiction containing the very answer they locked. */
 
     var mount = document.getElementById('dt-root');
     clear(mount);

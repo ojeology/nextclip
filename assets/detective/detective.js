@@ -349,27 +349,18 @@
 
   /* --------------------------------------------------------------- suspects -- */
 
-  /* WHICH ROUND A SUSPECT IS AT.
-   *
-   * This used to be hardcoded to 1 on every card, so after the player narrowed
-   * the field and earned a second interview, tapping a shortlisted suspect
-   * started their FIRST interview again - spending a gate to be told what they
-   * already knew. The round is now derived from the case state: once the
-   * player has narrowed the field, a shortlisted suspect gets their second
-   * interview, and one whose second round is already complete gets none.
-   */
+  /* Completed first interviews stay closed until evidence implicates the
+   * person. Follow-ups remain open until every question has been answered. */
   function roundFor(sus) {
-    var s = State.state();
-    var inShortlist = (s.shortlist || []).indexOf(sus.id) !== -1;
-    if (!inShortlist) return 1;
-    var firstDone = State.statementsFor(sus.id, 1).length > 0;
-    var secondDone = State.statementsFor(sus.id, 2).length > 0;
-    if (firstDone && !secondDone) return 2;
-    /* A second interview with every reachable question already answered is
-     * done; the card shows as complete rather than opening an empty room. */
+    var firstQs = (sus.interviews && sus.interviews.first) || [];
     var secondQs = (sus.interviews && sus.interviews.second) || [];
-    if (secondDone && secondQs.length && secondDone >= secondQs.length) return 0;
-    return secondDone ? 2 : 1;
+    var first = State.statementsFor(sus.id, 1);
+    if (first.length < firstQs.length) return 1;
+    if (State.canReinterview(sus.id) && secondQs.length) {
+      var saved = State.state().statements || {};
+      return secondQs.some(function (q) { return !saved[q.id]; }) ? 2 : 0;
+    }
+    return 0;
   }
 
   /* A FACE, OR AN HONEST STAND-IN.
@@ -449,9 +440,9 @@
       var meta = node('span', 'dt-suspect-meta');
       var label;
       if (round === 2) {
-        label = 'Shortlisted · second interview' + (second.length ? ' (' + second.length + ' taken)' : '');
+        label = 'Ready to question again' + (second.length ? ' (' + second.length + ' taken)' : '');
       } else if (done) {
-        label = 'All statements taken';
+        label = State.canReinterview(sus.id) ? 'Follow-up complete' : 'First interview complete';
       } else {
         label = first.length + ' of ' + total + ' statements';
       }
@@ -534,7 +525,7 @@
     board.appendChild(step('lab', 'The laboratory',
       collected + ' statement' + (collected === 1 ? '' : 's') + ' to analyse.',
       canLab, 'Question someone first - analysis needs words they actually said.',
-      function () { show('lab', { round: State.state().labPassed && State.state().labPassed.r1 ? 2 : 1 }); }));
+      function () { show('lab', { round: State.state().labPassed && State.state().labPassed.r1 && State.statementsFor(null, 2).length ? 2 : 1 }); }));
 
     /* THE TRIAL IS THE DOOR THE PLAYER ASKED FOR.
      *

@@ -444,31 +444,20 @@
       whoBox.appendChild(faces);
       box.appendChild(whoBox);
 
-      /* TWO LEFT, AND YOU CHOOSE.
-       *
-       * The brief is explicit: keep reinvestigating the contradicted people
-       * until two remain, then name one and live with it. If the contradictions
-       * implicate more than two, the field is still too wide and the game says
-       * so. If they implicate one, that is a case that has already collapsed in
-       * on itself and there is nothing left to weigh. */
-      if (found_.people.length > 2) {
-        box.appendChild(el('p', 'dt-answer-text',
-          found_.people.length + ' accounts still clash. Find the contradictions ' +
-          'that survive the second interviews before you narrow this.'));
-      } else if (found_.people.length === 2) {
-        box.appendChild(el('p', 'dt-answer-text',
-          'Two of them cannot both be telling the truth. Question them again, ' +
-          'then take what you have to the accusation and name one.'));
+      box.appendChild(el('p', 'dt-answer-text',
+        'Return to the case to question the people named above again. ' +
+        'Each follow-up is unlocked by the contradiction you found.'));
+      var again = el('button', 'dt-btn dt-btn--small', 'Return to question again');
+      again.type = 'button';
+      again.setAttribute('data-question-again', '1');
+      again.addEventListener('click', function () { shell.show('suspects'); });
+      box.appendChild(again);
 
-        /* Round 2 for the two who contradicted themselves, and only them. Every
-         * person implicated by a confirmed contradiction is activated for a
-         * second interview; the rest of the household is not. */
-        var already = (s.suspectsActive || []).slice();
-        found_.people.forEach(function (id) {
-          if (already.indexOf(id) === -1) already.push(id);
-        });
-
-        var size = 2;
+      /* Selecting the final two is separate from unlocking the follow-ups.
+       * A three-person contradiction must never block the second interviews. */
+      if (found_.people.length >= 2) {
+        box.appendChild(el('p', 'dt-answer-text',
+          'When you are ready to narrow the case, choose two people below.'));
         var picked = {};
         var list = el('div', 'dt-cmp-list');
         found_.people.forEach(function (id) {
@@ -479,28 +468,23 @@
           b.setAttribute('data-narrow', id);
           b.addEventListener('click', function () {
             if (picked[id]) { delete picked[id]; b.classList.remove('is-picked'); }
-            else if (Object.keys(picked).length < size) { picked[id] = 1; b.classList.add('is-picked'); }
-            go.disabled = Object.keys(picked).length !== size;
+            else if (Object.keys(picked).length < 2) { picked[id] = 1; b.classList.add('is-picked'); }
+            go.disabled = Object.keys(picked).length !== 2;
           });
           list.appendChild(b);
         });
         box.appendChild(list);
-
-        var go = el('button', 'dt-btn dt-btn--small', 'These two, again');
+        var go = el('button', 'dt-btn dt-btn--small', 'Choose these final two');
         go.type = 'button';
         go.setAttribute('data-narrow-go', '1');
         go.disabled = true;
         go.addEventListener('click', function () {
           s.shortlist = Object.keys(picked);
-          s.suspectsActive = already;
           s.stage = 'second';
           State.save();
           shell.show('suspects');
         });
         box.appendChild(go);
-      } else {
-        box.appendChild(el('p', 'dt-answer-text',
-          'Only one account can still be wrong. Question them again.'));
       }
 
       /* THE DOOR TO THE ACCUSATION.
