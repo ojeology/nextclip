@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import collections
 import datetime as dt
+import html as html_lib
 import json
 import pathlib
 import re
@@ -64,6 +65,23 @@ def live(url: str) -> tuple[int, str]:
         return e.code, ""
     except Exception:  # noqa: BLE001
         return 0, ""
+
+
+def main_word_count(source: str) -> int:
+    """Approximate main-content words, not navigation, code or CSS.
+
+    A static HTML count cannot tell whether external CSS or JavaScript hides
+    an element; it is an editorial triage metric, not a quality or policy test.
+    """
+    match = re.search(r"(?is)<main\b[^>]*>(.*?)</main\s*>", source)
+    if not match:
+        return 0
+    content = re.sub(r"(?is)<!--.*?-->", " ", match.group(1))
+    content = re.sub(r"(?is)<(script|style|template|noscript)\b[^>]*>.*?</\1\s*>", " ", content)
+    # Discard injected ad containers rather than counting their labels.
+    content = re.sub(r'(?is)<aside\b(?=[^>]*\bdata-adband=)[^>]*>.*?</aside\s*>', " ", content)
+    text = html_lib.unescape(re.sub(r"(?s)<[^>]+>", " ", content))
+    return len(re.findall(r"[A-Za-z0-9']+", text))
 
 
 def main() -> int:
@@ -169,14 +187,18 @@ def main() -> int:
     disclosures = {k: all(per_page[r][k] for r in per_page) for k in CHECKERS}
 
     # --- what the brief calls "value without advertisements" ------------------
-    words = [len(re.findall(r"[A-Za-z0-9']+", re.sub(r"<[^>]+>", " ", h))) for _, h in indexable]
+    page_words = [(route, main_word_count(source)) for route, source in indexable]
+    words = [count for _, count in page_words]
     substantial = sum(1 for w in words if w >= 400)
+    short_pages = sorted(({"route": route, "mainWords": count}
+                          for route, count in page_words if count < 300),
+                         key=lambda row: (row["mainWords"], row["route"]))
     writers_pages = sum(1 for r, _ in indexable if r.startswith("/writers/"))
 
     out = {
         "generated": TODAY,
         "advertising": {
-            "pagesWithAnAdSlot": sum(n for n, c in per_page_counts.items() for _ in range(c) if n),
+            "pagesWithAnAdSlot": sum(c for n, c in per_page_counts.items() if n),
             "slotsPerPage": dict(per_page_counts.most_common()),
             "adsInsideMain": ads_in_main,
             "adsInNavOrFooter": ads_in_nav_or_footer,
@@ -237,9 +259,12 @@ def main() -> int:
             "shareWith400WordsOrMore": round(100 * substantial / max(1, len(indexable)), 1),
             "medianMainTextWords": sorted(words)[len(words) // 2],
             "writersSectionPages": writers_pages,
-            "note": "the brief's test is whether the site is worth reading without ads. Depth is "
-                    "measured here; Phase 10 and 11 measured whether the depth is original, and "
-                    "Phase 12 measured the film catalogue.",
+            "pagesUnder300Words": len(short_pages),
+            "pagesUnder300WordsDetail": short_pages,
+            "note": "Approximate words inside main; scripts, styles, templates, noscript and "
+                    "ad containers excluded. Static HTML can include CSS-hidden text. Word "
+                    "counts do not establish usefulness or AdSense eligibility; 300 and 400 "
+                    "are internal triage thresholds, not Google requirements.",
         },
         "evidenceFromEarlierPhases": {
             "technicalSeo": "reports/technical-seo-2026-09-30.json - zero findings across 2,590 "
@@ -281,8 +306,9 @@ def main() -> int:
     print(f"  privacy pages missing a disclosure: {len(out['privacyPagesIncomplete'])}"
           + (" -> " + ", ".join(f"{x['route']} {x['missing']}" for x in out["privacyPagesIncomplete"])
              if out["privacyPagesIncomplete"] else ""))
-    print(f"  value without ads      : {out['value']['shareWith400WordsOrMore']}% of "
-          f"{out['value']['indexablePages']} indexable pages carry 400+ words")
+    print(f"  main-text triage       : {out['value']['shareWith400WordsOrMore']}% of "
+          f"{out['value']['indexablePages']} indexable pages have 400+ approximate main words; "
+          f"{out['value']['pagesUnder300Words']} below 300 (not Google policy thresholds)")
     print(f"\nwrote {path.relative_to(ROOT)}")
     return 0
 
