@@ -14,4 +14,3 @@ Disallow: /ecosystem/
 
 Sitemap: https://thebryme.com/sitemap.xml
 Sitemap: https://thebryme.com/writers/sitemap.xml
-Sitemap: https://thebryme.com/site/sitemap.xml

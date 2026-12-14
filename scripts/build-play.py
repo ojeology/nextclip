@@ -19,6 +19,7 @@ server/server.js forbids inline script.
 from __future__ import annotations
 
 import base64
+import html
 import json
 import pathlib
 import shutil
@@ -118,6 +119,15 @@ def page(*, title: str, description: str, route: str, body: str,
         schema_tag = ('<script type="application/ld+json">'
                       + json.dumps(schema, ensure_ascii=False, separators=(",", ":"))
                       .replace("</", "<\\/") + "</script>")
+    # Match the existing site-wide AdSense verification, without inventing an
+    # ad unit. Restrict this to the three public indexable play routes: the
+    # profile and retired engine harnesses are noindex and carry no ads.
+    publisher = str(cfg().get("adsense", {}).get("caId") or "").strip()
+    verification = ""
+    if publisher and not noindex and route in {"/play/", "/play/detective/", "/play/daily-challenge/"}:
+        client = html.escape(publisher, quote=True)
+        verification = (f'<meta name="google-adsense-account" content="{client}">\n'
+                        f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={client}" crossorigin="anonymous"></script>\n')
     robots = "noindex,follow" if noindex else "index,follow"
     _extra_css = "".join(
         f'<link rel="stylesheet" href="{c}">\n' for c in (styles or []))
@@ -145,7 +155,7 @@ def page(*, title: str, description: str, route: str, body: str,
 <link rel="stylesheet" href="/assets/play.css">
 {_extra_css}{BIRO_PRELOAD}
 {schema_tag}
-</head>
+{verification}</head>
 <body class="pl-body{(' ' + body_class) if body_class else ''}">
 <a class="skip-link" href="#main">Skip to content</a>
 {nib_template}
