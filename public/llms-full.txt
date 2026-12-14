@@ -396,7 +396,7 @@ Each entry is: URL, title and description; a modification date is included only 
 
 ## writers / state-of-paid-writing-2026
 
-- [The State of Paid Writing, 2026 edition.](https://thebryme.com/writers/state-of-paid-writing-2026/) - A data report computed from 304 human-verified publication records: pay ranges by currency, AI-policy counts, rights and response-time transparency, and what markets actually request. Every figure…
+- [The State of Paid Writing, 2026 edition.](https://thebryme.com/writers/state-of-paid-writing-2026/) - A data report computed from 304 source-checked publication records: pay ranges by currency, AI-policy counts, rights and response-time transparency, and what markets actually request. Every figure…
 
 ## writers / studio
 
@@ -404,7 +404,7 @@ Each entry is: URL, title and description; a modification date is included only 
 
 ## writers / submit-today
 
-- [The Lemonwood Quarterly](https://thebryme.com/writers/submit-today/) - The Lemonwood Quarterly is open now. What it pays, what it wants, how to send it, and a forty-minute plan for sending it today. Verified 2026-10-02.
+- [Smashing Magazine](https://thebryme.com/writers/submit-today/) - Smashing Magazine is open now. What it pays, what it wants, how to send it, and a forty-minute plan for sending it today. Verified 2026-09-26.
 
 ## writers / templates
 
@@ -489,7 +489,7 @@ Each entry is: URL, title and description; a modification date is included only 
 
 ## writers / writing-calendar
 
-- [Submission windows, in date order.](https://thebryme.com/writers/writing-calendar/) - Dated submission windows from 304 human-verified publication records, sorted by close/open date and recomputed on every build. Open-and-closing, opening-soon and recurring markets, each linked to its…
+- [Submission windows, in date order.](https://thebryme.com/writers/writing-calendar/) - Dated submission windows from 304 source-checked publication records, sorted by close/open date and recomputed on every build. Open-and-closing, opening-soon and recurring markets, each linked to its…
 
 ## writers / writing-opportunities
 
@@ -499,7 +499,7 @@ Each entry is: URL, title and description; a modification date is included only 
 - [Writing opportunities in Australia](https://thebryme.com/writers/writing-opportunities/australia/) - 11 publications based in Australia that pay writers, plus 100 open to writers from Australia — with stated pay, eligibility and house-style conventions.
 - [Writing opportunities in Canada](https://thebryme.com/writers/writing-opportunities/canada/) - 18 publications based in Canada that pay writers, plus 105 open to writers from Canada — with stated pay, eligibility and house-style conventions.
 - [Publications that pay for creative nonfiction](https://thebryme.com/writers/writing-opportunities/creative-nonfiction/) - 118 researched publications — Markets currently recorded as publishing creative nonfiction, with the pay and word count each one states.
-- [Publications that pay for essays](https://thebryme.com/writers/writing-opportunities/essays/) - 115 researched publications — Markets currently recorded as publishing essays, with the pay and word count each one states.
+- [Publications that pay for essays](https://thebryme.com/writers/writing-opportunities/essays/) - 116 researched publications — Markets currently recorded as publishing essays, with the pay and word count each one states.
 - [Publications that pay for fiction](https://thebryme.com/writers/writing-opportunities/fiction/) - 195 researched publications — Markets currently recorded as publishing fiction, with the pay and word count each one states.
 - [Publications that welcome writers with no publication history](https://thebryme.com/writers/writing-opportunities/first-publication/) - 13 researched publications — From having written something to having published something, via markets that say unpublished writers are welcome.
 - [Writing opportunities in Germany](https://thebryme.com/writers/writing-opportunities/germany/) - 1 publications based in Germany that pay writers, plus 94 open to writers from Germany — with stated pay, eligibility and house-style conventions.
@@ -563,7 +563,7 @@ Each entry is: URL, title and description; a modification date is included only 
 - [Blue Marble Review](https://thebryme.com/writers/writing/blue-marble-review/) - Blue Marble Review pays $30 for each piece published online and $75 for cover art, and is open to students aged 13 to 22 - an age limit, not a country one.
 - [Blue Mesa Review](https://thebryme.com/writers/writing/blue-mesa-review/) - Blue Mesa Review pays $25 per poem, essay, short story or artwork published during its general reading period.
 - [The Bombay Literary Magazine](https://thebryme.com/writers/writing/bombay-literary-magazine/) - The Bombay Literary Magazine pays ₹10,000 (about $104) per published contribution - doubled from the ₹5,000 the desk previously recorded - and takes…
-- [Booth](https://thebryme.com/writers/writing/booth/) - Booth pays $50 for every piece it publishes, whatever the length, sent by PayPal after online publication.
+- [Booth](https://thebryme.com/writers/writing/booth/) - Pays $50 per published piece. Its submission manager reports no open calls and says it reopens 1 January 2027.
 - [Boston Review](https://thebryme.com/writers/writing/boston-review/) - Boston Review publishes long-form essays on politics and ideas, book review essays, interviews, in-depth analysis of current affairs and occasional reporting.
 - [Boulevard](https://thebryme.com/writers/writing/boulevard/) - Boulevard accepts poetry, fiction and nonfiction of up to 8,000 words through Submittable for a $3 fee.
 - [Bracken](https://thebryme.com/writers/writing/bracken/) - Bracken pays $30 for each previously unpublished piece of writing and $30 per art feature, with a negotiated rate for cover art.
@@ -579,13 +579,13 @@ Each entry is: URL, title and description; a modification date is included only 
 - [Cast of Wonders](https://thebryme.com/writers/writing/cast-of-wonders/) - Cast of Wonders is a young adult speculative short fiction market publishing stories up to 6,000 words as audio.
 - [Chestnut Review](https://thebryme.com/writers/writing/chestnut-review/) - Chestnut Review accepts poetry, flash and short fiction, creative nonfiction, essays and visual media, paying $120 for accepted pieces.
 - [Chicago Review of Books](https://thebryme.com/writers/writing/chicago-review-of-books/) - The Chicago Review of Books pays $25 for reviews and interviews and $75 for features, taking pitches by email two to three months ahead of a book's…
-- [Chicken Soup for the Soul](https://thebryme.com/writers/writing/chicken-soup/) - Chicken Soup for the Soul pays $250 plus 10 free copies if they publish your true first-person story in a book — not for submitting.
+- [Chicken Soup for the Soul](https://thebryme.com/writers/writing/chicken-soup/) - Pays $250 plus ten copies if a true first-person story or story-poem is published. Topics have separate deadlines; check the current official list.
 - [Cholla Needles](https://thebryme.com/writers/writing/cholla-needles/) - Cholla Needles pays two copies of the printed magazine to US authors. Poets send six to twelve original poems by email, in the body or as an attachment.
 - [The Cincinnati Review](https://thebryme.com/writers/writing/cincinnati-review/) - The Cincinnati Review pays $25 per page for prose, $30 per page for poetry, and $25 for miCRo posts. Opens the first of the month and closes on cap.
 - [Clarkesworld Magazine](https://thebryme.com/writers/writing/clarkesworld-fiction/) - Clarkesworld is open for original science fiction and fantasy of 1,000–22,000 words. Official rate is 14 US cents a word via PayPal, cheque or wire.
 - [Clarkesworld Magazine](https://thebryme.com/writers/writing/clarkesworld-nonfiction/) - Clarkesworld pays 10 US cents a word, up to 2,500 words, for original articles of interest to science-fiction and fantasy readers.
-- [Claudine: A Literary Magazine](https://thebryme.com/writers/writing/claudine-a-literary-magazine/) - Claudine pays $25 on publication for microfiction and micro creative nonfiction of up to 400 words, a firm limit, and never charges a submission fee.
-- [Claudine](https://thebryme.com/writers/writing/claudine/) - Claudine pays $25 on publication for microfiction and micro creative nonfiction of up to 400 words, and submissions are always free.
+- [Claudine: A Literary Magazine](https://thebryme.com/writers/writing/claudine-a-literary-magazine/) - Pays $25 on publication for microfiction, micro creative nonfiction and New Writer micros, each up to 400 words.
+- [Claudine](https://thebryme.com/writers/writing/claudine/) - Pays $25 on publication for microfiction, micro creative nonfiction and New Writer micros, each up to 400 words.
 - [Climate Home News](https://thebryme.com/writers/writing/climate-home-news/) - Climate Home News commissions freelance reporting from around the world. Official: rates start at £0.35 a word (GBP).
 - [Collider](https://thebryme.com/writers/writing/collider/) - Collider, the Valnet-owned entertainment site, recruits experienced freelance contributors for news and features on film, television, video games, comics.
 - [Colorado Review](https://thebryme.com/writers/writing/colorado-review/) - Colorado Review pays $300 for short stories and nonfiction, a flat $100 to each poet featured, and $100 for cover photography.
@@ -616,13 +616,13 @@ Each entry is: URL, title and description; a modification date is included only 
 - [Fairy Tale Review](https://thebryme.com/writers/writing/fairy-tale-review/) - Fairy Tale Review pays a $50 honorarium and sends two copies of the issue to each contributor.
 - [Fantastic Other](https://thebryme.com/writers/writing/fantastic-other/) - Fantastic Other offers a token payment of $5 USD for each accepted piece, paid through PayPal, and says it hopes to improve that in future.
 - [Farmer-ish](https://thebryme.com/writers/writing/farmer-ish/) - Farmer-ish offers a $25 honorarium or a copy of the book for its print annuals. General and how-to essays run to approximately 800 to 1,200 words.
-- [The First Line](https://thebryme.com/writers/writing/first-line/) - The First Line pays $10 for a poem, $25 for a nonfiction essay and $25 to $50 for a story, plus a copy of the issue.
+- [The First Line](https://thebryme.com/writers/writing/first-line/) - Pays $10 for poetry, $25 for nonfiction and $25–$50 for fiction, plus a contributor copy; international postage can reduce payment if a print copy is chosen.
 - [Five on the Fifth](https://thebryme.com/writers/writing/five-on-the-fifth/) - Five on the Fifth asks for First North American Rights to publish.
 - [Foglifter](https://thebryme.com/writers/writing/foglifter/) - Foglifter pays a $100 honorarium by PayPal plus two copies of the issue, and where a translation is published both author and translator receive an…
 - [Foreign Affairs](https://thebryme.com/writers/writing/foreign-affairs/) - Foreign Affairs welcomes pitches and unsolicited manuscripts and considers them on a rolling basis rather than to a fixed editorial calendar.
 - [Four Way Review](https://thebryme.com/writers/writing/four-way-review/) - Four Way Review charges a $3 submission fee for part of the year specifically so it can offer its writers a small honorarium, though it publishes no figure.
 - [fourteen poems](https://thebryme.com/writers/writing/fourteen-poems/) - fourteen poems publishes an anthology of LGBTQ+ poetry around three times a year and pays £30 for each poem published. Submissions are open for Issue 21.
-- [Free the Verse](https://thebryme.com/writers/writing/free-the-verse/) - Free the Verse pays $10 for a poem in its themed quarterly issue and $20 for a Marginalia piece that annotates a poem's first and final drafts.
+- [Free the Verse](https://thebryme.com/writers/writing/free-the-verse/) - Free submissions: $10 per issue poem, $20 per Marginalia piece and $100 per published essay.
 - [FreeFall Magazine](https://thebryme.com/writers/writing/freefall-magazine/) - FreeFall Magazine, based in Calgary, pays $10 per published page for prose to a maximum of $100, $25 per poem, and $50 for interviews and book reviews.
 - [F(r)iction](https://thebryme.com/writers/writing/friction/) - F(r)iction pays $25 per final printed page and sends two free contributor copies, with a $2.50 charge per submission that the magazine says goes toward…
 - [Frontier Poetry](https://thebryme.com/writers/writing/frontier-poetry/) - Frontier Poetry pays $50 for every poem selected on its New Voices route, which is always open and always free to enter.
@@ -682,7 +682,7 @@ Each entry is: URL, title and description; a modification date is included only 
 - [Longreads](https://thebryme.com/writers/writing/longreads-reported-feature/) - Longreads accepts pitches for reported features. Official rate starts at 50 cents per word and depends on reporting. Worldwide. Generative AI is not accepted.
 - [Longreads](https://thebryme.com/writers/writing/longreads/) - Longreads pays $500 for an accepted personal essay and commissions reported essays and reading lists. Personal essays are full drafts, not pitches.
 - [Lowestoft Chronicle](https://thebryme.com/writers/writing/lowestoft-chronicle/) - Lowestoft Chronicle states plainly that it cannot pay contributors at present.
-- [The Maine Review](https://thebryme.com/writers/writing/maine-review/) - The Maine Review pays a $25 honorarium per published flash piece and per poem, and $50 for prose of 1,001 words or more; artwork is paid $50 on publication.
+- [The Maine Review](https://thebryme.com/writers/writing/maine-review/) - The manager reports no open calls. The review pays $25 for a published flash piece or poem and $50 for prose of 1,001 words or more.
 - [The Markaz Review](https://thebryme.com/writers/writing/markaz-review/) - The Markaz Review wants essays, features, fiction, memoir, poetry and reviews that amplify the Middle East, North Africa and Southwest Asia.
 - [McSweeney’s Internet Tendency](https://thebryme.com/writers/writing/mcsweeneys/) - McSweeney’s Internet Tendency accepts finished humour pieces, not pitches.
 - [Men Matters Online Journal](https://thebryme.com/writers/writing/men-matters-online-journal/) - Men Matters Online Journal takes a single work of fiction or creative nonfiction to a maximum of 5,000 words.
@@ -708,7 +708,7 @@ Each entry is: URL, title and description; a modification date is included only 
 - [New Lines Magazine](https://thebryme.com/writers/writing/new-lines-magazine/) - New Lines pays $800 for most regular essays and $600 for spotlight pieces.
 - [New Lines Magazine](https://thebryme.com/writers/writing/new-lines/) - New Lines considers essays and reportage from anywhere in the world. Official pitch page: email submissions@newlinesmag.com. A dollar fee is not on that page.
 - [New World Writing Quarterly](https://thebryme.com/writers/writing/new-world-writing-quarterly/) - New World Writing Quarterly prefers work of 500 to 2,500 words for online reading.
-- [Nimrod International Journal](https://thebryme.com/writers/writing/nimrod-international-journal/) - Nimrod pays $20 per poem and per page of prose, with a $300 maximum, and its general submission window is open this October, 1-31, free online or by post.
+- [Nimrod International Journal](https://thebryme.com/writers/writing/nimrod-international-journal/) - The journal states it pays $20 per poem or prose page, up to $300.
 - [Ninth Letter](https://thebryme.com/writers/writing/ninth-letter/) - Ninth Letter pays $25 per poem and $100 for prose in its print issues, plus two complimentary copies.
 - [Noema Magazine](https://thebryme.com/writers/writing/noema/) - How to pitch Noema: a full draft or 500-word minimum pitch, required AI disclosure, word-count guidance and what its official pages say about pay.
 - [NonBinary Review](https://thebryme.com/writers/writing/nonbinary-review/) - NonBinary Review, published by Zoetic Press, pays $15 per accepted piece for both prose and poetry, and charges no reading fee.
@@ -723,7 +723,7 @@ Each entry is: URL, title and description; a modification date is included only 
 - [Oyster River Pages](https://thebryme.com/writers/writing/oyster-river-pages/) - Oyster River Pages takes one story of up to 7,500 words and one creative nonfiction essay of no more than 6,000 words.
 - [Pacifica Literary Review](https://thebryme.com/writers/writing/pacifica-literary-review/) - Pacifica Literary Review pays $25 per piece published and reads poetry, fiction, creative nonfiction, flash and folios year-round.
 - [Palette Poetry](https://thebryme.com/writers/writing/palette-poetry/) - Palette Poetry pays $50 per poem, up to $150, for Featured Poetry, which is free to submit and open year-round to poets at any stage.
-- [Pangyrus](https://thebryme.com/writers/writing/pangyrus/) - Pangyrus pays all its authors, at a current rate of $30 per accepted piece, by PayPal, and is reading now through 15 November as part of its 15 September to…
+- [Pangyrus](https://thebryme.com/writers/writing/pangyrus/) - Pays $30 per accepted piece by PayPal. General reading periods are 15 February–15 April and 15 September–15 November.
 - [Peach](https://thebryme.com/writers/writing/peach-gcsu/) - Peach, the literary journal of Georgia College, pays $10 per printed page for prose capped at $150 and $50 per poem for up to four poems.
 - [Pellicle](https://thebryme.com/writers/writing/pellicle/) - Pellicle is a UK drinks magazine paying fixed commission fees — £375 for a 1,500–2,000 word feature, £525 for a long read, £675 for a photo essay.
 - [Pennsylvania Literary Journal](https://thebryme.com/writers/writing/pennsylvania-literary-journal/) - Pennsylvania Literary Journal states there is no payment for publication, but equally that there are no reading fees or publication fees for contributors.
@@ -796,7 +796,7 @@ Each entry is: URL, title and description; a modification date is included only 
 - [The Rumpus](https://thebryme.com/writers/writing/the-rumpus-essays/) - The Rumpus pays $500 for prose and comics and $200 for poetry for work accepted on or after 1 April 2026.
 - [The Stinging Fly](https://thebryme.com/writers/writing/the-stinging-fly/) - The Stinging Fly pays €45 per magazine page (min €300, max €1,200) for fiction and nonfiction, €150 for flash/shorter essays, and €40 per page for poetry.
 - [The Sun Magazine](https://thebryme.com/writers/writing/the-sun-magazine/) - The Sun pays $200 and up (based on page length) for emotionally honest personal essays, fiction and poetry. Submissions open year-round.
-- [The /tEmz/ Review](https://thebryme.com/writers/writing/the-temz-review/) - The /tEmz/ Review pays $20 per prose piece and $20 per batch of poems.
+- [The /tEmz/ Review](https://thebryme.com/writers/writing/the-temz-review/) - Pays $20 per prose piece and $20 per published batch of poems.
 - [The Threepenny Review](https://thebryme.com/writers/writing/the-threepenny-review/) - The Threepenny Review pays contributors for accepted poetry and essays, with a short early-year submission window.
 - [The Twin Bill](https://thebryme.com/writers/writing/the-twin-bill/) - The Twin Bill is a baseball literary magazine that pays a $25 honorarium per accepted story, $15 per accepted piece and $10 per accepted poem.
 - [The Tyee](https://thebryme.com/writers/writing/the-tyee/) - The Tyee pays freelancers a day rate of $300 and usually assigns one- to three-day stories. Official focus is British Columbia, Cascadia and beyond.

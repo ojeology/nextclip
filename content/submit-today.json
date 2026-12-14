@@ -2,21 +2,22 @@
  "date": "2026-12-14",
  "dateHuman": "14 December",
  "route": "/submit-today/",
- "publication": "The Lemonwood Quarterly",
- "call": "Fiction and plays: $200 paid per published piece, $4 to enter",
- "pay": "$200 payment per story or play selected for publication",
- "verified": "2026-10-02",
+ "publication": "Smashing Magazine",
+ "call": "Web design and development articles",
+ "pay": "~$200–$250",
+ "verified": "2026-09-26",
  "why": "Open right now. Picked on rotation, so every open market in the record gets its day and no market repeats inside a week.",
- "genre": "Fiction and plays: $200 paid per published piece, $4 to enter",
- "who": "Official page: \"We welcome and encourage submissions from writers of every gender, age, race, ethnicity, sexuality, and nationalit…",
- "method": "Online form through Submittable; Word or PDF only.",
+ "genre": "Web design and development articles",
+ "who": "No stated country restriction; strong technical knowledge and writing ability are expected.",
+ "method": "Website form",
  "needs": [
-  "Their online form",
-  "Online form through Submittable; Word or PDF only",
-  "No AI anywhere in it"
+  "State the target audience and their experience level",
+  "Say what readers take away from the piece",
+  "Work with an assigned editor on an agreed timeline",
+  "Their online form"
  ],
  "deadline": "",
  "free": true,
  "nextDate": "2026-12-15",
- "nextPublication": "The Rumpus"
+ "nextPublication": "The Lemonwood Quarterly"
 }

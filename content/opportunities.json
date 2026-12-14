@@ -1822,7 +1822,7 @@
       "publication": "Chicken Soup for the Soul",
       "title": "True first-person stories and story-poems",
       "seoTitle": "Chicken Soup for the Soul: $250 if published, AI banned",
-      "excerpt": "Chicken Soup for the Soul pays $250 plus 10 free copies if they publish your true first-person story in a book — not for submitting. Official: writers from anywhere, English. AI and AI-assisted work (including Grammarly) are banned. Current official book topics have deadlines in September–November 2026.",
+      "excerpt": "Pays $250 plus ten copies if a true first-person story or story-poem is published. Topics have separate deadlines; check the current official list. AI-generated and AI-assisted submissions are prohibited.",
       "officialUrl": "https://www.chickensoup.com/story-submissions/story-guidelines",
       "applyUrl": "https://www.chickensoup.com/story-submissions/submit-your-story",
       "applyEmail": null,
@@ -1841,7 +1841,7 @@
           "url": "https://www.chickensoup.com/story-submissions/possible-book-topics"
         }
       ],
-      "lastVerified": "2026-10-01",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-08-19",
       "eligibility": {
         "summary": "Official FAQ: they publish English-language stories from people around the world. You do not have to live in the United States.",
@@ -1873,9 +1873,9 @@
       },
       "submissionStatus": "deadline",
       "deadline": {
-        "date": "2026-11-30",
-        "display": "Re-checked on the official Possible Book Topics page 1 October 2026: Random acts of kindness closed 30 September 2026. Nearest open deadline is Humorous stories, extended to 15 October 2026. Then Married/couples, extended to 30 November 2026; Pets 31 January 2027; Positive thinking 28 February 2027; Dogs 31 March 2027; Cats and Holiday stories 30 May 2027. Each book topic carries its own deadline, and a story that fits two topics may be sent to both. The publisher extends deadlines often - the topic page is the authority.",
-        "windowEnd": "2026-11-30",
+        "date": "2027-01-31",
+        "windowEnd": "2027-01-31",
+        "display": "The official list includes pets (31 January 2027), positive thinking (28 February), dogs (31 March), cats and holiday stories (30 May), and miracles (30 June). Topics may change; check the publisher before submitting.",
         "recurring": false
       },
       "aiPolicy": "prohibited",
@@ -11761,7 +11761,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-09-06",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-09-06",
       "experience": "not-stated",
       "editorExperience": {
@@ -11771,10 +11771,10 @@
       "slug": "the-temz-review",
       "publication": "The /tEmz/ Review",
       "title": "Fiction, creative non-fiction and poetry",
-      "seoTitle": "The /tEmz/ Review: $20 per piece, open 1 September–31 October",
-      "excerpt": "The /tEmz/ Review pays $20 per prose piece and $20 per batch of poems. It is open for journal submissions from 1 September to 31 October 2026 and takes prose up to 10,000 words. AI use is allowed only where fully disclosed.",
+      "seoTitle": "The /tEmz/ Review: $20 per piece, check the reading window",
+      "excerpt": "Pays $20 per prose piece and $20 per published batch of poems. The official page lists Issue 38 dates of 1 December 2026–31 January 2027; check the manager for current availability. AI use must be disclosed.",
       "officialUrl": "https://thetemzreview.com/submissions",
-      "applyUrl": "https://thetemzreview.moksha.io/publication/the-temz-review",
+      "applyUrl": "https://thetemzreview.moksha.io/publication/the-tmz-review",
       "applyEmail": null,
       "applyMethod": "Moksha submissions manager",
       "sources": [
@@ -11812,13 +11812,10 @@
         "band": "not-stated",
         "official": false
       },
-      "submissionStatus": "deadline",
+      "submissionStatus": "unknown",
       "deadline": {
-        "date": "2026-10-31",
-        "display": "Open for journal submissions 1 September – 31 October 2026",
-        "windowStart": "2026-09-01",
-        "windowEnd": "2026-10-31",
-        "recurring": true
+        "display": "The official page lists Issue 38 dates of 1 December 2026–31 January 2027 and labels the window open. Because its status wording and dates need reconciling, check the manager before sending.",
+        "recurring": false
       },
       "aiPolicy": "disclosure-required",
       "whatTheyWant": [
@@ -11842,7 +11839,7 @@
       "howToSubmit": [
         "Read https://thetemzreview.com/submissions and the policies in full.",
         "If you used AI in any way, state the extent and the reasons in your cover message.",
-        "Submit through Moksha before 31 October 2026."
+        "Use the linked Moksha manager during the listed Issue 38 window and confirm the category is open."
       ],
       "keywords": [
         "temz review",
@@ -24374,7 +24371,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-10-01",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-10-01",
       "experience": "not-stated",
       "editorExperience": {
@@ -24384,8 +24381,8 @@
       "slug": "booth",
       "publication": "Booth",
       "title": "Fiction, poetry and nonfiction: $50 flat, regardless of length",
-      "seoTitle": "Booth: $50 for every published piece, open 1 September",
-      "excerpt": "Booth pays $50 for every piece it publishes, whatever the length, sent by PayPal after online publication. It reads 1 September to 30 November and 1 January to 31 March, taking up to three poems or micro essays, two flashes, or one prose piece of up to 7,500 words, and charges $3 to submit. Simultaneous work is fine if you withdraw it, and AI-assisted writing is refused.",
+      "seoTitle": "Booth: $50 per published piece; next opening 1 January",
+      "excerpt": "Pays $50 per published piece. Its submission manager reports no open calls and says it reopens 1 January 2027. The general schedule is September–November and January–March; confirm current fees and conditions in the relevant form.",
       "officialUrl": "https://booth.submittable.com/submit",
       "applyUrl": "https://booth.submittable.com/submit",
       "applyEmail": null,
@@ -24414,7 +24411,7 @@
         "amountMin": 50,
         "amountMax": 50,
         "display": "$50 per published piece, regardless of length",
-        "conditions": "Official page: \"We pay $50, regardless of length. This will be issued via PayPal after the online publication of your work.\" The Submittable form carries a $3.00 charge per submission, which is the writer's cost and is not part of the rate.",
+        "conditions": "The official manager states $50 regardless of length, paid via PayPal after online publication. The manager has no open calls, so check the active submission form for any fee before sending.",
         "timing": "After online publication, by PayPal"
       },
       "wordCount": {
@@ -24427,11 +24424,12 @@
         "band": "3-plus-months",
         "official": true
       },
-      "submissionStatus": "open",
+      "submissionStatus": "upcoming",
       "deadline": {
-        "display": "Reads 1 September to 30 November, then 1 January to 31 March; responses usually go out by the end of May",
-        "openingDate": "2026-09-01",
-        "windowEnd": "2026-11-30",
+        "openingDate": "2027-01-01",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2027-03-31",
+        "display": "The official manager says it reopens 1 January 2027; its general winter reading window runs through 31 March. Check the active form.",
         "recurring": true
       },
       "aiPolicy": "prohibited",
@@ -24448,7 +24446,7 @@
       ],
       "requirements": [
         "Read https://booth.submittable.com/submit before sending.",
-        "Submit through Submittable, where each submission carries a $3.00 charge.",
+        "Use the official submission manager when open and check the category form for any fee.",
         "Poetry or micro essays: up to 3 pieces, micro being 300 words or fewer.",
         "Flash: up to 2 pieces of 500 words or fewer.",
         "Fiction or creative nonfiction: one piece, up to 7,500 words, in a single document.",
@@ -24457,7 +24455,7 @@
       "rights": "Not stated on the guidelines page.",
       "howToSubmit": [
         "Read https://booth.submittable.com/submit before sending.",
-        "Submit through the Submittable form; the form asks you to confirm the work was not made with AI.",
+        "Use the official submission manager when open and check its current fee and AI policy.",
         "Send no more than the category allows - one prose piece, two flashes, or three poems or micro essays.",
         "If a simultaneous submission is taken elsewhere, withdraw it through the submission manager."
       ],
@@ -24791,7 +24789,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-10-01",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-10-01",
       "experience": "not-stated",
       "editorExperience": {
@@ -24802,7 +24800,7 @@
       "publication": "The First Line",
       "title": "Fiction $25-$50, nonfiction $25 and poetry $10 - and no fee, ever",
       "seoTitle": "The First Line: $25-$50 fiction, $10-$25 other, no submission fee",
-      "excerpt": "The First Line pays $10 for a poem, $25 for a nonfiction essay and $25 to $50 for a story, plus a copy of the issue, and states flatly that it will never charge a submission fee. Every piece must begin with the first line the magazine supplies, stories run 300 to 5,000 words, and it does not accept simultaneous submissions - one of the few markets on this desk that says so outright.",
+      "excerpt": "Pays $10 for poetry, $25 for nonfiction and $25–$50 for fiction, plus a contributor copy; international postage can reduce payment if a print copy is chosen. Fiction and poems use the issue’s supplied first line; nonfiction essays discuss a favourite first line. No submission fee or simultaneous submissions.",
       "officialUrl": "https://thefirstline.com/submission.htm",
       "applyUrl": "https://thefirstline.com/submission.htm",
       "applyEmail": null,
@@ -24832,7 +24830,7 @@
         "amountMin": 10,
         "amountMax": 50,
         "display": "$10 per poem, $25 per nonfiction essay, $25-$50 per story, plus a copy of the issue",
-        "conditions": "Official page: \"We pay on publication: $25.00 - $50.00 for fiction, $10.00 for poetry, and $25.00 for nonfiction (all U.S. dollars). We also send you a copy of the issue in which your piece appears.\" And on fees: \"We do not - nor will we ever - charge a submission fee.\"",
+        "conditions": "Official rates on publication: $25–$50 for fiction, $10 for poetry and $25 for nonfiction. International writers choosing a print contributor copy have its overseas postage deducted from payment; choosing the PDF leaves payment unchanged. No submission fee.",
         "timing": "On publication, with the contributor copy"
       },
       "wordCount": {
@@ -24845,26 +24843,26 @@
         "band": "1-3-months",
         "official": true
       },
-      "submissionStatus": "open",
+      "submissionStatus": "deadline",
       "deadline": {
-        "display": "Quarterly deadlines on 1 February, 1 May, 1 August and 1 November; the next is 1 November 2026",
-        "openingDate": "2026-08-01",
-        "windowEnd": "2026-11-01",
+        "date": "2027-02-01",
+        "windowEnd": "2027-02-01",
+        "display": "Spring 2027 submissions are due 1 February 2027. The publisher also lists 1 May, 1 August and 1 November for the later 2027 issues; use the first line for the correct issue.",
         "recurring": true
       },
       "aiPolicy": "prohibited",
       "whatTheyWant": [
         "Stories written to the first line supplied for the coming issue, in any genre.",
         "Critical essays of 500-800 words on a favourite first line from a literary work.",
-        "Poetry, rarely, with no restriction on form or line count.",
-        "Work that cannot be taken out of context and dropped into another magazine."
+        "Poetry, rarely, with no restriction on form or line count; begin with the supplied first line.",
+        "Work that cannot be taken out of context and dropped into another magazine.",
+        "Multiple submissions for one issue are permitted; the editors say they are unlikely to use more than one story or poem."
       ],
       "whatTheyDontWant": [
         "Simultaneous submissions: \"just to be clear, we do not accept simultaneous submissions.\"",
         "Previously published work, including a story that already ran with a new first line added.",
         "Work generated or co-written by AI: submissions found to be AI-generated are disqualified.",
-        "Altering the supplied first line in any way.",
-        "More than one story or poem in the same issue."
+        "Altering the supplied first line in any way."
       ],
       "requirements": [
         "Read https://thefirstline.com/submission.htm before sending.",
@@ -24872,11 +24870,11 @@
         "Fiction runs 300-5,000 words; nonfiction essays run 500-800 words.",
         "Include a two- to three-sentence biography.",
         "Send by email or post as an MS Word or WordPerfect document; there is no submission fee.",
-        "Submit once per issue against the 1 February, 1 May, 1 August or 1 November deadline."
+        "The journal permits multiple submissions for the same issue; check the issue deadline."
       ],
       "rights": "Not stated on the guidelines page.",
       "howToSubmit": [
-        "Read https://thefirstline.com/submission.htm for the current issue's first line - every piece must start with it.",
+        "Read the official page for the issue’s first line; fiction and poetry must use it unchanged. Nonfiction is a critical essay about a favourite first line.",
         "Send the piece by the quarterly deadline: 1 February, 1 May, 1 August or 1 November.",
         "Use the first line unchanged, and do not send simultaneous submissions.",
         "Include a two- to three-sentence biography.",
@@ -24898,7 +24896,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-10-01",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-10-01",
       "experience": "not-stated",
       "editorExperience": {
@@ -24907,9 +24905,9 @@
       "id": "free-the-verse",
       "slug": "free-the-verse",
       "publication": "Free the Verse",
-      "title": "Poetry: $10 for issue poems, $20 for annotated Marginalia drafts",
+      "title": "Poems, Marginalia and essays: $10–$100 per published piece",
       "seoTitle": "Free the Verse: $10 a poem, $20 for Marginalia, free to submit",
-      "excerpt": "Free the Verse pays $10 for a poem in its themed quarterly issue and $20 for a Marginalia piece that annotates a poem's first and final drafts. Both routes are free to submit, and the issue deadline is 25 November 2026 while Marginalia is always open. The page states no policy on rights, AI or eligibility.",
+      "excerpt": "Free submissions: $10 per issue poem, $20 per Marginalia piece and $100 per published essay. The publisher lists Marginalia and essays as always open; issue themes and deadlines change.",
       "officialUrl": "https://free-the-verse.com/poetry-submissions",
       "applyUrl": "https://free-the-verse.com/poetry-submissions",
       "applyEmail": null,
@@ -24921,62 +24919,58 @@
         }
       ],
       "eligibility": {
-        "summary": "No stated country restriction on the guidelines page.",
+        "summary": "The publisher welcomes poets aged 18 or older from anywhere in the world. Check the essay form for any route-specific geographic requirements.",
         "mode": "not-stated",
-        "includesRegions": [],
-        "allowsDiaspora": true,
         "notStated": true
       },
       "writingTypes": [
-        "poetry"
+        "poetry",
+        "essays"
       ],
-      "writingTypeLabel": "Poetry, including annotated draft essays",
+      "writingTypeLabel": "Poetry, annotated drafts and essays",
       "pay": {
         "currency": "USD",
         "amountMin": 10,
-        "amountMax": 20,
-        "display": "$10 per poem for the themed quarterly issue; $20 for a Marginalia piece",
-        "conditions": "Official page, by route: issue submissions - \"What we pay / USD $10 / Free submissions / Yes / Deadline / 25 November 2026\"; Marginalia - \"What we pay / USD $20 / Free submissions / Yes / Deadline / Always open\".",
-        "timing": "Not publicly stated"
+        "amountMax": 100,
+        "display": "$10 per issue poem; $20 per Marginalia piece; $100 per essay",
+        "conditions": "The publisher lists these as separate routes, with no submission fee. Marginalia and essays are listed as always open.",
+        "timing": "Poetry and Marginalia: via PayPal after accepting the publication offer; essay timing not specified on the overview."
       },
       "wordCount": {
         "min": null,
         "max": null,
-        "display": "No word or line limit stated. Each issue publishes 10-12 poems around a theme; Marginalia takes a first and final draft with annotations."
+        "display": "Essay submissions: 1,000–2,000 words. Check the separate issue and Marginalia forms for their requirements."
       },
       "response": {
         "label": "Not publicly stated",
         "band": "not-stated",
         "official": false
       },
-      "submissionStatus": "open",
+      "submissionStatus": "rolling",
       "deadline": {
-        "display": "Issue submissions close 25 November 2026 for the next themed quarterly issue; Marginalia is always open",
-        "windowEnd": "2026-11-25",
+        "display": "Marginalia and essays are listed as always open. The issue page lists the High and Dry theme with a 25 February 2027 deadline; check the current form.",
         "recurring": true
       },
       "aiPolicy": "not-stated",
       "whatTheyWant": [
-        "Poems on the theme announced for the coming quarterly issue - 10 to 12 poems are published each quarter.",
-        "Marginalia pieces: a first and final draft of one poem with annotations explaining the edits.",
-        "Poems that work with the annotation format, which the magazine shapes into an article."
+        "Poems for the themed quarterly issue.",
+        "Marginalia: first and final drafts of a poem, with annotations explaining edits.",
+        "Personal essays or pitches about poetry in music, film, TV and internet culture; the overview lists 1,000–2,000 words."
       ],
       "whatTheyDontWant": [
         "Work outside the announced theme for an issue submission.",
         "An unannotated draft for Marginalia, which exists to show the editing."
       ],
       "requirements": [
-        "Read https://free-the-verse.com/poetry-submissions before sending.",
-        "Choose the route: a themed issue poem by 25 November 2026, or a Marginalia piece at any time.",
-        "For Marginalia, send the first and final drafts with annotations on the edits.",
-        "No submission fee applies on either route."
+        "Choose the issue, Marginalia or essay route and read its own guidelines.",
+        "Issue themes and dates change; Marginalia asks for annotated first and final drafts.",
+        "Submissions are free."
       ],
       "rights": "Not stated on the guidelines page.",
       "howToSubmit": [
-        "Read https://free-the-verse.com/poetry-submissions before sending.",
-        "Submit through the form linked on the page - there is no charge.",
-        "Send a poem to the next quarterly issue before 25 November 2026, or a Marginalia draft pair at any time.",
-        "Check the theme for the issue you are entering."
+        "Read https://free-the-verse.com/poetry-submissions and choose the relevant form.",
+        "Check the current issue theme and date, or use the Marginalia or essay route.",
+        "Follow the route-specific requirements; submissions are free."
       ],
       "keywords": [
         "free the verse",
@@ -25693,7 +25687,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-10-01",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-10-01",
       "experience": "not-stated",
       "editorExperience": {
@@ -25704,7 +25698,7 @@
       "publication": "The Maine Review",
       "title": "Prose: $25 per flash, $50 over 1,000 words; poetry $25 a poem",
       "seoTitle": "The Maine Review: $25-$50 per piece, $3 to submit, free windows",
-      "excerpt": "The Maine Review pays a $25 honorarium per published flash piece and per poem, and $50 for prose of 1,001 words or more; artwork is paid $50 on publication. It reads 1 September to 30 November, alongside two other windows, and asks $3 per submission - the fee is the writer's cost. One prose piece of up to 3,000 words or three flashes, up to three poems, simultaneous work accepted with immediate withdrawal, and AI-generated writing refused.",
+      "excerpt": "The manager reports no open calls. The review pays $25 for a published flash piece or poem and $50 for prose of 1,001 words or more. A $3 fee is usually requested; writers for whom it is a barrier can ask for a fee-waived link.",
       "officialUrl": "https://mainereview.submittable.com/submit",
       "applyUrl": "https://mainereview.submittable.com/submit",
       "applyEmail": null,
@@ -25734,7 +25728,7 @@
         "amountMin": 25,
         "amountMax": 50,
         "display": "$25 per published flash piece or poem, $50 for prose of 1,001 words or more",
-        "conditions": "Official page, Writer Payment: \"Fiction and Nonfiction writers receive a $25 honorarium per published flash (1,000 words or fewer) and a $50 honorarium for work 1,001 words or more. Poets receive a $25 honorarium per published poem.\" On the artwork call: \"Contributors are paid $50 upon publication.\" The page also asks a $3 fee per submission - \"of which we receive $1.86\" - which is the writer's cost and is not part of the rate.",
+        "conditions": "The official page lists $25 per published flash or poem and $50 for published prose of 1,001 words or more. The standard submission fee is $3; writers for whom the fee is a barrier may request a fee-waived link.",
         "timing": "On publication"
       },
       "wordCount": {
@@ -25747,18 +25741,15 @@
         "band": "3-plus-months",
         "official": true
       },
-      "submissionStatus": "open",
+      "submissionStatus": "unknown",
       "deadline": {
-        "display": "Open 1 September to 30 November, one of three annual windows (1 January-31 March, 1 May-30 June, 1 September-30 November); free submissions also run 28 September to 5 October for Hispanic Heritage Month",
-        "openingDate": "2026-09-01",
-        "windowEnd": "2026-11-30",
+        "display": "The manager says there are no open calls. The published schedule lists 1 January–31 March, 1 May–30 June and 1 September–30 November; check the live manager for changes and fee-waived windows.",
         "recurring": true
       },
       "aiPolicy": "prohibited",
       "whatTheyWant": [
         "Contemporary fiction, nonfiction and poetry, including work in translation and hybrid forms.",
         "New, emerging and established writers; the page states a commitment to representation, innovation and literary artistry.",
-        "Artwork - photography, illustration and other forms - for the cover and section openings.",
         "The free submission windows the review runs to keep the magazine accessible."
       ],
       "whatTheyDontWant": [
@@ -25770,7 +25761,7 @@
       "requirements": [
         "Read the general guidelines before submitting.",
         "Submit through Submittable, one submission at a time.",
-        "Pay the $3 per-submission fee, or use a free window - 28 September to 5 October ran free for Hispanic Heritage Month.",
+        "The usual submission fee is $3; the publisher says writers for whom the fee is a barrier may request a fee-waived link, with no explanation needed.",
         "Prose: one piece up to 3,000 words or three flash pieces of no more than 1,000 words each; poetry: up to three poems and five pages.",
         "Format prose in 12-point Times New Roman, double-spaced, numbered pages, and include the word count in the cover letter.",
         "Address the cover letter to the genre editor, and allow six months before querying."
@@ -25778,8 +25769,8 @@
       "rights": "Not stated on the guidelines page.",
       "howToSubmit": [
         "Read the general guidelines before sending.",
-        "Submit through the Submittable form during a reading window - 1 September to 30 November is open.",
-        "Check whether a free submission window is running before paying the $3 fee.",
+        "Use Submittable when the relevant reading period is open; the manager currently reports no open calls.",
+        "Check for a free window or request a fee-waived link if the fee is a barrier.",
         "Send one submission at a time, with the word count in the cover letter.",
         "Withdraw immediately if a simultaneous piece is accepted elsewhere, and wait a year after publication before sending again."
       ],
@@ -26012,7 +26003,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-10-01",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-10-01",
       "experience": "not-stated",
       "editorExperience": {
@@ -26058,18 +26049,16 @@
       "wordCount": {
         "min": null,
         "max": null,
-        "display": "No designated page limit, though most stories published run under 25 double-spaced pages; the page asks for one submission per reading period"
+        "display": "No designated fiction page limit; most published stories are under 25 double-spaced pages. Up to five poems."
       },
       "response": {
         "label": "Six months or less",
         "band": "3-plus-months",
         "official": true
       },
-      "submissionStatus": "open",
+      "submissionStatus": "closed",
       "deadline": {
-        "display": "Reading period 8 September to 15 November; the journal may close early on volume or reopen in winter or spring",
-        "openingDate": "2026-09-08",
-        "windowEnd": "2026-11-15",
+        "display": "The submission manager reports no open calls. The guideline describes a September–November reading period and possible winter or spring openings; check before submitting.",
         "recurring": true
       },
       "aiPolicy": "not-stated",
@@ -26080,21 +26069,21 @@
         "Work sent during the 8 September to 15 November reading period."
       ],
       "whatTheyDontWant": [
-        "More than one submission per reading period, unless the editors ask for more.",
+        "More than one submission in a category without an invitation; check the current form rules.",
         "Mailed submissions, except from incarcerated writers or writers with accessibility needs that require post.",
         "Simultaneous work that is accepted elsewhere without immediate withdrawal."
       ],
       "requirements": [
         "Read https://idahoreview.org/submit before sending.",
         "Submit through Submittable during the reading period that runs 8 September to 15 November; the journal may close early on volume.",
-        "Indicate the genre in the cover letter, and send one submission per reading period.",
+        "Indicate the genre in the cover letter. The FAQ allows one submission per category unless invited to send more; confirm the live form rules.",
         "Withdraw immediately if a simultaneous piece is accepted elsewhere.",
         "There is no entry fee."
       ],
       "rights": "First worldwide serial rights are bought on acceptance; the page states no other rights position.",
       "howToSubmit": [
         "Read https://idahoreview.org/submit before sending.",
-        "Submit once during the 8 September to 15 November window, through Submittable.",
+        "Check whether the relevant Submittable category has reopened before sending.",
         "Say which genre the piece is in, in the cover letter.",
         "Note the pay: $300 a story and $75 a poem, with two copies and no fee."
       ],
@@ -26411,7 +26400,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-10-01",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-10-01",
       "experience": "not-stated",
       "editorExperience": {
@@ -26422,15 +26411,15 @@
       "publication": "Claudine",
       "title": "Microfiction and micro nonfiction: $25 on publication, free to submit",
       "seoTitle": "Claudine: $25 per micro, 400 words max, free and no AI",
-      "excerpt": "Claudine pays $25 on publication for microfiction and micro creative nonfiction of up to 400 words, and submissions are always free. It reads January through November, welcomes simultaneous submissions with prompt withdrawal, acquires first serial rights worldwide in English and non-exclusive anthology rights, and refuses AI-generated or AI-assisted work, which it runs through a third-party checker.",
-      "officialUrl": "https://claudineliterary.net/general-5",
-      "applyUrl": "https://claudineliterary.net/general-5",
+      "excerpt": "Pays $25 on publication for microfiction, micro creative nonfiction and New Writer micros, each up to 400 words. The publisher lists a December closure and a 1 January 2027 reopening; confirm current availability. Free to submit; no AI-generated or AI-assisted work.",
+      "officialUrl": "https://www.claudineliterary.com/submissions",
+      "applyUrl": "https://www.claudineliterary.com/submissions",
       "applyEmail": null,
-      "applyMethod": "Email; the cover letter and bio go in the body and the piece is attached as a Word document.",
+      "applyMethod": "Email submissions when open; check the official page for the current address and instructions.",
       "sources": [
         {
-          "name": "Claudine - General submissions (official)",
-          "url": "https://claudineliterary.net/general-5"
+          "name": "Claudine — Submissions (official)",
+          "url": "https://www.claudineliterary.com/submissions"
         }
       ],
       "eligibility": {
@@ -26463,10 +26452,9 @@
         "band": "not-stated",
         "official": false
       },
-      "submissionStatus": "open",
+      "submissionStatus": "unknown",
       "deadline": {
-        "display": "Submissions are open January through November; the magazine does not read in December",
-        "windowEnd": "2026-11-30",
+        "display": "The publisher says it does not read in December and lists reopening on 1 January 2027. Its usual reading months are January–November; confirm the live status directly.",
         "recurring": true
       },
       "aiPolicy": "prohibited",
@@ -26482,19 +26470,16 @@
         "Submissions during December, when the magazine does not read."
       ],
       "requirements": [
-        "Read https://claudineliterary.net/general-5 before sending.",
-        "Email the piece as a Word document, with the cover letter and bio typed in the body.",
-        "Keep the piece to 400 words or fewer - the count is firm.",
-        "Name the piece, the word count and the category in the cover letter.",
-        "Withdraw promptly if a simultaneous piece is accepted elsewhere.",
-        "There is no submission fee."
+        "Read https://www.claudineliterary.com/submissions before sending.",
+        "Send one submission with up to two micros per calendar month, each no longer than 400 words.",
+        "Include the title, word count, category and a 50-word bio; attach work as a Word document.",
+        "Submissions are free; withdraw simultaneous work promptly if accepted elsewhere."
       ],
       "rights": "Claudine acquires first serial rights worldwide in English and non-exclusive anthology rights, and asks for the right to display the work.",
       "howToSubmit": [
-        "Read https://claudineliterary.net/general-5 before sending.",
-        "Email the submission with the cover letter and bio in the body of the message.",
-        "Send one piece per category of up to 400 words - microfiction, micro creative nonfiction, or a New Writer Micro if you have three or fewer published pieces.",
-        "Send between January and November; December is closed."
+        "Read the official submissions page for the current email address and open status.",
+        "When open, send one submission containing up to two micros; include the genre and title in the subject line.",
+        "Include a cover letter and bio in the email and attach the work as a Word document."
       ],
       "keywords": [
         "claudine",
@@ -27223,7 +27208,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-10-02",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-10-02",
       "experience": "not-stated",
       "editorExperience": {
@@ -27234,15 +27219,15 @@
       "publication": "Claudine: A Literary Magazine",
       "title": "Micros: $25 on publication for up to 400 words",
       "seoTitle": "Claudine: $25 per micro on publication, 400 words, free to submit",
-      "excerpt": "Claudine pays $25 on publication for microfiction and micro creative nonfiction of up to 400 words, a firm limit, and never charges a submission fee. It reads January through November, one submission with up to two micros per calendar month, accepts simultaneous submissions with prompt withdrawal, and answers most submissions within ten days. Rights are first serial rights worldwide in English plus non-exclusive anthology rights, with copyright kept by the writer, and AI-generated or AI-assisted work is refused.",
-      "officialUrl": "https://claudineliterary.net/general-5",
-      "applyUrl": "https://claudineliterary.net/general-5",
-      "applyEmail": "submissions@claudineliterary.com",
-      "applyMethod": "Email the submission to submissions@claudineliterary.com with the genre and title in the subject line, a brief cover letter and a 50-word bio.",
+      "excerpt": "Pays $25 on publication for microfiction, micro creative nonfiction and New Writer micros, each up to 400 words. The publisher lists a December closure and a 1 January 2027 reopening; confirm current availability. Free to submit; no AI-generated or AI-assisted work.",
+      "officialUrl": "https://www.claudineliterary.com/submissions",
+      "applyUrl": "https://www.claudineliterary.com/submissions",
+      "applyEmail": null,
+      "applyMethod": "Email submissions when open; check the official page for the current address and instructions.",
       "sources": [
         {
-          "name": "Claudine: A Literary Magazine - Submissions (official)",
-          "url": "https://claudineliterary.net/general-5"
+          "name": "Claudine — Submissions (official)",
+          "url": "https://www.claudineliterary.com/submissions"
         }
       ],
       "eligibility": {
@@ -27275,11 +27260,9 @@
         "band": "10-days",
         "official": true
       },
-      "submissionStatus": "open",
+      "submissionStatus": "unknown",
       "deadline": {
-        "display": "Open January through November; the journal does not read submissions in December",
-        "windowStart": "2026-01-01",
-        "windowEnd": "2026-11-30",
+        "display": "The publisher says it does not read in December and lists reopening on 1 January 2027. Its usual reading months are January–November; confirm the live status directly.",
         "recurring": true
       },
       "aiPolicy": "prohibited",
@@ -27295,19 +27278,16 @@
         "AI-generated or AI-assisted work - the journal runs submissions through a third-party authenticator."
       ],
       "requirements": [
-        "Read the guidelines at https://claudineliterary.net/general-5 before sending.",
-        "Email submissions@claudineliterary.com with genre and title in the subject line.",
-        "Keep the piece to 400 words or fewer, and send one submission with up to two micros per calendar month.",
-        "Include a brief cover letter, the word count, and a 50-word bio.",
-        "There is no fee; expect a response in about ten days."
+        "Read https://www.claudineliterary.com/submissions before sending.",
+        "Send one submission with up to two micros per calendar month, each no longer than 400 words.",
+        "Include the title, word count, category and a 50-word bio; attach work as a Word document.",
+        "Submissions are free; withdraw simultaneous work promptly if accepted elsewhere."
       ],
       "rights": "First serial rights worldwide in English and non-exclusive anthology rights; the journal asks for the right to display the work for the duration of the journal, and copyright remains with the writer in all cases, with an acknowledgement asked for if the work is reprinted elsewhere.",
       "howToSubmit": [
-        "Read the guidelines page before sending.",
-        "Email the piece to submissions@claudineliterary.com with genre and title in the subject line.",
-        "Keep it to 400 words; one submission with up to two micros per calendar month.",
-        "Note simultaneous submissions and withdraw promptly on acceptance elsewhere.",
-        "Expect a response in about ten days, and note the journal is closed in December."
+        "Read the official submissions page for the current email address and open status.",
+        "When open, send one submission containing up to two micros; include the genre and title in the subject line.",
+        "Include a cover letter and bio in the email and attach the work as a Word document."
       ],
       "keywords": [
         "claudine",
@@ -27326,7 +27306,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-10-02",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-10-02",
       "experience": "not-stated",
       "editorExperience": {
@@ -27335,17 +27315,21 @@
       "id": "nimrod-international-journal",
       "slug": "nimrod-international-journal",
       "publication": "Nimrod International Journal",
-      "title": "October window: $20 a poem or prose page, $300 maximum",
-      "seoTitle": "Nimrod International Journal: $20 per poem or prose page, open 1-31 October",
-      "excerpt": "Nimrod pays $20 per poem and per page of prose, with a $300 maximum, and its general submission window is open this October, 1-31, free online or by post. It takes fiction up to 5,000 words and up to seven pages of poetry, all previously unpublished, and asks for first North American rights. Simultaneous submissions are accepted when noted, responses take one to five months, and the separate Literary Awards - a $2,000 first prize and $1,000 second in fiction and poetry - charge $25 an entry.",
-      "officialUrl": "https://nimrodjournal.utulsa.edu/submissions-guidelines/",
-      "applyUrl": "https://nimrodjournal.utulsa.edu/submissions-guidelines",
+      "title": "Fiction and poetry: $20 per poem or prose page, $300 maximum",
+      "seoTitle": "Nimrod International Journal: verify submission dates",
+      "excerpt": "The journal states it pays $20 per poem or prose page, up to $300. Official pages disagree about general submission windows, so verify the current manager before submitting; literary awards are a separate paid contest.",
+      "officialUrl": "https://nimrod.utulsa.edu/submissions-guidelines/",
+      "applyUrl": "https://nimrodjournal.submittable.com/submit",
       "applyEmail": null,
       "applyMethod": "Online submission manager or post; email only for writers overseas who cannot use the manager.",
       "sources": [
         {
-          "name": "Nimrod International Journal - Submissions Guidelines (official)",
-          "url": "https://nimrodjournal.utulsa.edu/submissions-guidelines/"
+          "name": "Nimrod — submissions guidelines (official)",
+          "url": "https://nimrod.utulsa.edu/submissions-guidelines/"
+        },
+        {
+          "name": "Nimrod — submission manager (official)",
+          "url": "https://nimrodjournal.submittable.com/submit"
         }
       ],
       "eligibility": {
@@ -27378,17 +27362,15 @@
         "band": "1-5-months",
         "official": true
       },
-      "submissionStatus": "open",
+      "submissionStatus": "unknown",
       "deadline": {
-        "display": "General submissions open 1-31 October each year; the Literary Awards take entries 1-31 January",
-        "openingDate": "2026-10-01",
-        "windowEnd": "2026-10-31",
-        "recurring": true
+        "display": "Official sources conflict: the journal guidelines list October and report an early closure, while an official 2026 poetry form lists April and November. Verify the current category with the journal before submitting.",
+        "recurring": false
       },
       "aiPolicy": "not-stated",
       "whatTheyWant": [
         "Previously unpublished fiction and poetry in any style or subject.",
-        "Work that would sit well beside a century-old international journal; reading a sample issue first is recommended.",
+        "Read a sample issue before submitting, as recommended by the journal.",
         "Writers anywhere: overseas writers who cannot use the submission manager may email their work."
       ],
       "whatTheyDontWant": [
@@ -27397,8 +27379,8 @@
         "Email submissions from writers who can use the online submission manager."
       ],
       "requirements": [
-        "Note the window: general submissions are open 1-31 October each year.",
-        "Submit free through the online submission manager, or post to Nimrod International Journal, University of Tulsa, 800 S. Tucker Dr., Tulsa, OK 74104.",
+        "The official sources show conflicting general submission windows; confirm the active category with the journal before sending.",
+        "The guideline lists free general submissions online or by post; confirm current availability and terms with the journal.",
         "Send fiction double-spaced and poetry no more than one poem a page; only previously unpublished work.",
         "Note simultaneous submissions and withdraw immediately if accepted elsewhere.",
         "Writers overseas who cannot use the manager may paste work into an email."
@@ -27406,7 +27388,7 @@
       "rights": "Nimrod takes first North American rights for work published in the journal.",
       "howToSubmit": [
         "Read the guidelines page before sending.",
-        "Submit in the October window, 1-31, free online or by post.",
+        "Check the official submission manager and contact the journal if the category dates conflict with its guidelines.",
         "Send previously unpublished fiction up to 5,000 words or up to seven pages of poetry.",
         "Mark simultaneous submissions and withdraw them promptly on acceptance elsewhere.",
         "Expect one to five months for a response."
@@ -27813,7 +27795,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-10-02",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-10-02",
       "experience": "not-stated",
       "editorExperience": {
@@ -27822,13 +27804,13 @@
       "id": "pangyrus",
       "slug": "pangyrus",
       "publication": "Pangyrus",
-      "title": "$30 for every accepted piece, in an open reading period now",
-      "seoTitle": "Pangyrus: $30 per accepted piece, reading 15 September to 15 November",
-      "excerpt": "Pangyrus pays all its authors, at a current rate of $30 per accepted piece, by PayPal, and is reading now through 15 November as part of its 15 September to 15 November period. It publishes fiction, poetry, nonfiction, memoir, comics and art online twice a week and in an annual print anthology, with essay pitches of 600-1,500 words, reported features up to 7,500 words, and a maximum of 5,000 words for a short story. Simultaneous submissions are accepted with immediate notice, a $3 charge applies per submission, and work created with AI software is refused.",
+      "title": "$30 per accepted piece; check category availability",
+      "seoTitle": "Pangyrus: $30 per accepted piece, check current categories",
+      "excerpt": "Pays $30 per accepted piece by PayPal. General reading periods are 15 February–15 April and 15 September–15 November, while special categories may open separately. Fees and limits vary by category; check the live form.",
       "officialUrl": "https://pangyrus.submittable.com/submit",
       "applyUrl": "https://pangyrus.submittable.com/submit",
       "applyEmail": null,
-      "applyMethod": "Submittable; note the $3.00 charge per submission category, which is the writer's cost.",
+      "applyMethod": "Submittable; fees, conditions and availability depend on the category.",
       "sources": [
         {
           "name": "Pangyrus - Submissions Guidelines (official)",
@@ -27854,24 +27836,22 @@
         "amountMin": 30,
         "amountMax": 30,
         "display": "$30 per accepted piece",
-        "conditions": "Official page: \"We pay all our authors, with a current rate of $30 per accepted piece. (We only use PayPal for payments.)\" Each submission category carries a $3.00 charge, which is the writer's cost, not part of the rate.",
+        "conditions": "The official manager says it pays $30 per accepted piece by PayPal. Fiction, poetry and nonfiction submissions require a fee; check the relevant form for the exact amount and any exceptions.",
         "timing": "Not publicly stated"
       },
       "wordCount": {
         "min": null,
-        "max": 7500,
-        "display": "Short stories up to 5,000 words or three micro/flash pieces; essays of 600-1,500 words or reported features up to 7,500 words; up to three poems in one document; pitches of 1,500 words or less."
+        "max": null,
+        "display": "Limits vary by category; the manager lists 5,000 words for fiction, 3,500 for nonfiction and up to three poems for its by-arrangement category. Check the specific form."
       },
       "response": {
         "label": "Not publicly stated",
         "band": "not-stated",
         "official": false
       },
-      "submissionStatus": "open",
+      "submissionStatus": "unknown",
       "deadline": {
-        "display": "Two reading periods a year: 15 February to 15 April, and 15 September to 15 November",
-        "openingDate": "2026-09-15",
-        "windowEnd": "2026-11-15",
+        "display": "General reading periods are 15 February–15 April and 15 September–15 November; special categories can have different availability. Check the active submission manager.",
         "recurring": true
       },
       "aiPolicy": "prohibited",
@@ -27886,19 +27866,16 @@
         "Sending revisions after the submission, or work to categories that are closed."
       ],
       "requirements": [
-        "Read the guidelines at https://pangyrus.submittable.com/submit before sending.",
-        "Submit through Submittable during the 15 February to 15 April or 15 September to 15 November reading periods.",
-        "Respect the limits: short story up to 5,000 words or flash pieces, essays 600-1,500 words, features up to 7,500 words, up to three poems.",
-        "Note the $3.00 charge per submission category, which is the writer's cost.",
-        "Simultaneous submissions are accepted; notify the magazine immediately on acceptance elsewhere."
+        "Read the official submission manager and check that the chosen category is open.",
+        "Check category-specific word limits and any submission fee before sending.",
+        "Simultaneous submissions are accepted with prompt notice if work is accepted elsewhere.",
+        "AI-created work is not accepted."
       ],
       "rights": "A contract is sent on acceptance; all accepted work appears online and selected work also appears in the print editions.",
       "howToSubmit": [
-        "Read the guidelines page before sending.",
-        "Submit via Submittable in one of the two reading periods.",
-        "Keep within the word limits for the category, and send no revisions after submitting.",
-        "Mark simultaneous submissions and tell the magazine immediately if a work is accepted elsewhere.",
-        "Note the $3.00 charge per category, paid to the submission platform."
+        "Use the official Submittable manager and select an active category.",
+        "Check that category’s instructions, word limit, restrictions and fee.",
+        "Do not submit to the prior-arrangement category without the required permission, except artwork as specified."
       ],
       "keywords": [
         "pangyrus",

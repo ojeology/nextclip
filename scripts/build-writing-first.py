@@ -278,11 +278,27 @@ def _deadline_past_raw(rec: dict) -> bool:
     return False
 
 
+def effective_submission_status(rec: dict) -> str:
+    """Never advertise an expired or unconfirmed future window as open."""
+    status = rec.get("submissionStatus") or "unknown"
+    if _deadline_past_raw(rec) and status in ("open", "deadline", "rolling", "upcoming"):
+        return "closed"
+    dl = rec.get("deadline") or {}
+    start = dl.get("openingDate") or dl.get("windowStart")
+    try:
+        opening = _dt.date.fromisoformat(str(start)[:10]) if start else None
+    except ValueError:
+        opening = None
+    if opening and status in ("open", "deadline") and opening > _build_today():
+        return "upcoming"
+    if opening and status == "upcoming" and opening <= _build_today():
+        # A date alone cannot prove that the publisher actually opened.
+        return "unknown"
+    return status
+
+
 def norm_status(rec: dict) -> str:
-    st = rec.get("submissionStatus")
-    if _deadline_past_raw(rec) and st in ("open", "deadline", "rolling"):
-        st = "closed"
-    return STATUS_MAP.get(st, "unknown")
+    return STATUS_MAP.get(effective_submission_status(rec), "unknown")
 
 
 def norm_ai(rec: dict) -> str:
@@ -469,7 +485,7 @@ def nav(current: str = "") -> str:
     <a href="https://thebryme.com" style="font-family:Georgia,serif;font-weight:700;font-size:clamp(15px,5vw,21px);letter-spacing:.14em;color:#5b6b7a;text-decoration:none">THE&nbsp;BRYME</a>
     <span aria-hidden="true" style="width:1px;height:20px;background:#ddd6c6;display:inline-block"></span>
     <a href="/"{' aria-current="page"' if current == "home" else ""} style="font-family:Georgia,serif;font-weight:700;font-size:clamp(20px,7vw,34px);letter-spacing:.14em;color:#a8752a;text-decoration:none">WRITERS</a></span>
-    <div class="mast-edition"><span class="mast-date">{edition} EDITION</span><span class="mast-tag">The business, craft &amp; economics of writing — free, independent, human-verified.</span></div>
+    <div class="mast-edition"><span class="mast-date">{edition} EDITION</span><span class="mast-tag">The business, craft &amp; economics of writing — free, independent, source-checked.</span></div>
     <div class="mast-tools">
       <form class="nav-search-form" action="/search/" method="get" role="search"><input type="search" name="q" placeholder="Search…" aria-label="Search BRYME" autocomplete="off"></form>
       <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg><span class="sr-only theme-toggle-text">Switch to dark theme</span></button>
@@ -1010,18 +1026,15 @@ def expiry_notice(rec: dict) -> str:
         pretty = _dt.date.fromisoformat(past).strftime("%-d %B %Y")
     except ValueError:
         pretty = past
-    return ('<p class="notice"><b>This window has closed.</b> The deadline BRYME recorded was '
-            + esc(pretty) + ', which has passed. BRYME has not yet re-checked whether a new '
-            'window has opened &mdash; read the publication&rsquo;s own guideline below before '
-            'you pitch.</p>')
+    return ('<p class="notice"><b>This recorded window has ended.</b> The deadline was '
+            + esc(pretty) + '. Check the publication&rsquo;s own guideline for current '
+            'windows before you pitch.</p>')
 
 def status_of(rec: dict) -> tuple[str, str, str]:
     by = {"open": "open", "rolling": "open", "upcoming": "unknown",
           "deadline": "unknown", "closed": "closed", "unknown": "unknown",
           None: "unknown"}
-    from_status = rec.get("submissionStatus")
-    if deadline_passed(rec) and from_status in ("open", "deadline", "rolling"):
-        from_status = "closed"   # the recorded window has lapsed
+    from_status = effective_submission_status(rec)
     label, cls, _ = STATUS_ROBOTS.get(from_status, STATUS_ROBOTS["unknown"])
     return label, cls, by.get(from_status, "unknown")
 
@@ -1564,7 +1577,7 @@ def today_feed() -> None:
 <section class="page-hero"><p class="kicker"><span class="kicker-dot"></span>Data report</p>
 <h1>The State of Paid Writing, 2026 edition.</h1>
 <p class="byline">By BRYME Editorial Desk · Updated {_win}</p>
-<p>What {len(WRITING)} real, currently-listed literary and journalism markets actually pay, what they accept, and what they do not tell you. Every figure on this page is computed from the BRYME opportunities database at build time — {len(WRITING)} publication records, each human-verified against its official guidelines page between {_win}. No figure is estimated, and "not stated" is reported as a finding.</p>
+<p>What {len(WRITING)} real, currently-listed literary and journalism markets actually pay, what they accept, and what they do not tell you. Every figure on this page is computed from the BRYME opportunities database at build time — {len(WRITING)} publication records with dated source references between {_win}. Not every guideline or field could be checked; gaps are marked on individual records.</p>
 <div class="source-line"><span><b>{len(WRITING)}</b> publication records</span><span>Verified <b>{_win}</b></span><span><a href="/writing/">Browse the records</a></span></div></section>
 
 <section class="section"><div class="prose">
@@ -1597,7 +1610,7 @@ def today_feed() -> None:
 </div></section></div>'''
     write("/state-of-paid-writing-2026/", page_wf(
         title=f"State of Paid Writing 2026: what {len(WRITING)} markets pay | BRYME",
-        description=f"A data report computed from {len(WRITING)} human-verified publication records: pay ranges by currency, AI-policy counts, rights and response-time transparency, and what markets actually request. Every figure sourced, nothing estimated.",
+        description=f"A data report computed from {len(WRITING)} source-checked publication records: pay ranges by currency, AI-policy counts, rights and response-time transparency, and what markets actually request. Every figure sourced, nothing estimated.",
         route="/state-of-paid-writing-2026/", current="writing", body=_rep_body,
         schema_data={"@context": "https://schema.org", "@type": "Article",
                      "headline": "The State of Paid Writing, 2026 edition",
@@ -1670,7 +1683,7 @@ def today_feed() -> None:
 </div></section></div>'''
     write("/writing-calendar/", page_wf(
         title=f"Paid writing submission calendar: {len(_cal_open)} windows closing | BRYME",
-        description=f"Dated submission windows from {len(WRITING)} human-verified publication records, sorted by close/open date and recomputed on every build. Open-and-closing, opening-soon and recurring markets, each linked to its verified record.",
+        description=f"Dated submission windows from {len(WRITING)} source-checked publication records, sorted by close/open date and recomputed on every build. Open-and-closing, opening-soon and recurring markets, each linked to its verified record.",
         route="/writing-calendar/", current="writing", body=_cal_body,
         schema_data={"@context": "https://schema.org", "@type": "CollectionPage",
                      "name": "Paid writing submission calendar", "url": BASE + "/writing-calendar/",
@@ -3501,9 +3514,19 @@ def docket(rec: dict) -> str:
             f'computed by BRYME from the {len(WRITING)}-publication desk. Where the publication '
             f'does not say, the docket says so instead of filling the gap in.</p>'
             f'<dl class="docket-grid">{"".join(rows)}</dl>{gap_block}'
-            f'<p class="docket-src">Record last human-checked {esc(rec.get("lastVerified") or TODAY)}. '
+            f'<p class="docket-src">Record last checked {esc(rec.get("lastVerified") or TODAY)}. '
             f'Sources listed at the foot of this page. '
             f'{_comparison_caveat(rec)}</p></div></section>')
+
+
+def _international_status(eligibility: dict) -> str:
+    """Absence of a restriction does not establish worldwide eligibility."""
+    mode = eligibility.get("mode") or "not-stated"
+    if mode in ("open", "worldwide") and not eligibility.get("notStated"):
+        return "Open internationally — check conditions"
+    if mode == "restricted":
+        return "Restrictions apply — see eligibility"
+    return "Not stated — check eligibility"
 
 
 def _facts(rec: dict) -> str:
@@ -3516,8 +3539,8 @@ def _facts(rec: dict) -> str:
         ("Payment", pay.get("display") or "See official guideline"),
         ("Word count", wc.get("display") or "See official guideline"),
         ("Submission", (rec.get("applyMethod") or "See official guideline")),
-        ("International writers", "Yes" if el.get("allowsDiaspora") or el.get("mode") != "restricted" else "No — see eligibility"),
-        ("Status", status_of(rec)[0]),
+        ("International writers", _international_status(el)),
+        ("Status", re.sub(r"<[^>]+>", "", status_of(rec)[0])),
         ("Last verified", (rec.get("lastVerified") or TODAY)[:7]),
     ]
     cells = "".join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in rows)
