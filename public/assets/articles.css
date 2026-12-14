@@ -543,3 +543,104 @@ html.ba-arrived .ba-lead {
   html.ba-arrived .ba-lead { animation: none; }
   .ba-enter-arrow, .ba-enter:hover .ba-enter-arrow { transition: none; transform: none; }
 }
+
+/* ============================== HOW THIS STORY WAS MADE
+ *
+ * The roadmap's first rule is that every article carries an honest method tag,
+ * and the section's old blanket claim about how every story was made had to go.
+ * A tag a reader cannot see is not a claim, so it is set at the top of the story
+ * - above the byline, where you look to decide whether to trust the piece - and
+ * again, smaller, on every card.
+ *
+ * Colour is doing real work here rather than decoration: desk research is quiet,
+ * data work is a cool blue, and reported is the only one that reads as warm,
+ * because it is the only one that cost somebody an interview.
+ */
+.ba-method {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.ba-method-label {
+  font: 600 10px/1 var(--sans, system-ui);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted, #6b726d);
+  margin-right: 2px;
+}
+.ba-method-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font: 600 11px/1 var(--sans, system-ui);
+  letter-spacing: .06em;
+  border: 1px solid currentColor;
+  color: #4a544e;
+  background: rgba(74, 84, 78, .07);
+}
+.ba-method-tag[data-method="V"] {
+  color: #2a5b7a;
+  background: rgba(42, 91, 122, .09);
+}
+/* Reported is the strongest claim on the page, so it is the only filled chip. */
+.ba-method-tag[data-method="R"] {
+  color: #fffdf8;
+  background: #7e5230;
+  border-color: #7e5230;
+}
+
+.ba-method-note {
+  margin: 0 0 16px;
+  max-width: 62ch;
+  font: 400 14px/1.6 var(--sans, system-ui);
+  color: var(--muted, #6b726d);
+}
+.ba-method-caveat {
+  display: block;
+  margin-top: 6px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(126, 82, 48, .35);
+  font-style: italic;
+  color: #7e5230;
+}
+
+/* The date the figures were checked. Sits under the sources, because that is
+ * where the reader is when the question "how old is this?" actually occurs. */
+.ba-checked {
+  margin: 14px 0 0;
+  font: 400 13px/1.5 var(--sans, system-ui);
+  color: var(--muted, #6b726d);
+}
+.ba-checked time { font-weight: 600; color: var(--ink, #252b29); }
+
+/* On a card the tag sits beside the category, small enough not to compete. */
+.ba-card-method {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 600 10px/1.5 var(--sans, system-ui);
+  letter-spacing: .05em;
+  color: #4a544e;
+  background: rgba(74, 84, 78, .09);
+  vertical-align: middle;
+}
+.ba-card-method[data-method="V"] { color: #2a5b7a; background: rgba(42, 91, 122, .1); }
+.ba-card-method[data-method="R"] { color: #fffdf8; background: #7e5230; }
+
+/* The "informational, not advice" note. Warm enough to be read, quiet enough
+ * not to look like a warning label on a story that is, mostly, not alarming. */
+.ba-advice {
+  margin: 0 0 18px;
+  max-width: 62ch;
+  padding: 12px 14px;
+  border-left: 3px solid rgba(126, 82, 48, .5);
+  background: rgba(126, 82, 48, .05);
+  border-radius: 0 4px 4px 0;
+  font: 400 13.5px/1.6 var(--sans, system-ui);
+  color: #4a544e;
+}

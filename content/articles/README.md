@@ -22,9 +22,11 @@ Nothing publishes by accident:
    the build rejects alt text shorter than a dozen characters.
 3. **Fill in the frontmatter.** Every field below is required unless marked optional;
    the build stops with a message naming the file and the field it is missing.
-4. **Build.** `npm run build` (then `python3 scripts/sync-writing-allowlist.py` if you
+4. **Say how it was made.** `method:` is not optional and the build fails without it.
+   See "Method tags" below — this is the one field you cannot fill in at the end.
+5. **Build.** `npm run build` (then `python3 scripts/sync-writing-allowlist.py` if you
    added the first story in a category — see "Routes" below).
-5. **Check it.** `npm test`. It runs the release gate: allowlist, sitemap, canonical,
+6. **Check it.** `npm test`. It runs the release gate: allowlist, sitemap, canonical,
    one-H1, alt text, schema, ads, links, contrast and the browser pass.
 
 ```markdown
@@ -47,6 +49,8 @@ related: [another-story-slug]
 sources:
   - Title of the source | https://example.com/the-source | Publisher
 draft: false
+method: D
+checked: 2026-11-25
 ---
 
 Opening paragraphs. No heading here — the headline is already the H1.
@@ -82,6 +86,34 @@ More copy.
 Images inside the body are lazy-loaded and **must** have alt text — a missing
 alt is a build error, not a warning. Everything is plain HTML after rendering: no
 scripts, no embeds, no third-party widgets.
+
+## Method tags
+
+Every story says how it was made, on the card and again above the byline. The tag
+is a claim about the work, so the build refuses a story that does not make one.
+
+| Tag | Frontmatter | Means | Costs you |
+| --- | --- | --- | --- |
+| **Desk research** | `method: D` | Written from published sources, all linked in `sources:`. | Nothing extra — but every figure needs a link, and no scene is invented. |
+| **Data-led** | `method: V` | Built on datasets or official statistics. | `checked: YYYY-MM-DD` — the day the figures were last verified. |
+| **Reported** | `method: R` | The writer spoke to the people in the story. | `interviews: true`. Set only after the interviews happened and quotes were confirmed with the people who gave them. |
+| **Desk + reported** | `method: D+R` | Research first, reporting layered on. | Both of the above: `interviews: true` and `checked:`. |
+
+`checked:` renders as "Figures checked 25 November 2026" under the sources. It is
+mandatory for `V` and `D+R`, must not be in the future, and must not predate
+publication. A story without figures that need checking does not get a date it
+cannot honour — leave `checked:` off `D` and `R`.
+
+`method_note:` is optional and prints as an italic caveat under the tags. Use it
+when the story is honest about being less than the full job — for example an
+illustration of a pattern that has reporting queued. Write it in your own words;
+it is never generated.
+
+`npm run verify:methods` (part of `npm test`) checks all of this against the
+built pages. It also fails if the retracted sentence *"Every story is reported
+from conversations with the people in it"* reappears anywhere in the section.
+That claim was never true of the four launch stories and is not true now: three
+are desk research and one is an essay marked `D+R` with its reporting pending.
 
 ## The category system
 

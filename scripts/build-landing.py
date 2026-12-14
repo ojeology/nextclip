@@ -394,9 +394,9 @@ def articles_entry() -> str:
                     + html.escape(feat["category"]["name"], quote=False)
                     + " &middot; " + str(feat["reading_minutes"]) + " min read")
         else:
-            line = "Reported stories about people, life, money and ambition &mdash; opening soon."
+            line = "Researched stories about people, life, money and ambition &mdash; opening soon."
     except Exception:
-        line = "Reported stories about people, life, money and ambition."
+        line = "Researched stories about people, life, money and ambition."
     return (
         '<a class="ba-enter" href="' + H("/writers/articles/") + '" data-articles-enter>'
         '<span class="ba-enter-in">'
@@ -457,8 +457,9 @@ def articles_shelf() -> str:
         '<div class="eyebrow" style="margin-top:22px"><b>READ</b><span class="dot"></span>'
         'BRYME ARTICLES<span class="dot"></span>FREE, NO WALL</div>'
         '<h2 class="shelf-h">Read a few lines. Carry on if it holds you.</h2>'
-        '<p class="shelf-p">Reported stories and long reads from the same desk &mdash; '
-        'no account, no wall, sources listed at the foot of every piece. Each one below '
+        '<p class="shelf-p">Researched stories and long reads from the same desk &mdash; '
+        'no account, no wall, sources listed at the foot of every piece, and a note on '
+        'each one saying how it was made. Each one below '
         'opens with its own first lines; the button takes you into the whole thing.</p>'
         '<div class="shelf-list">' + "".join(rows) + '</div>'
         '<p class="shelf-f"><a href="' + H("/writers/articles/") + '">Every BRYME Article &rarr;</a>'
@@ -746,7 +747,7 @@ html[data-theme=dark] .kicker{{background:#1a212c;color:#d0aa52;border-color:rgb
     <b>Stories About Life, People and Africa.</b>
     <small>Thoughtful, human writing on living in Africa: how people behave, what
       society and relationships actually look like, and the ambition and struggle
-      inside ordinary days. {N_ARTICLES} reported stories and {N_ESSAYS} essays.</small>
+      inside ordinary days. {N_ARTICLES} researched stories and {N_ESSAYS} essays.</small>
     <span class="dest-go">Explore BRYME Articles →</span>
   </a>
   <a class="dest-card dest-play" href="{H("/play/")}">

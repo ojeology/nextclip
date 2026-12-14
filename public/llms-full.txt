@@ -33,13 +33,13 @@ Each entry is: URL, title, description, date last modified. Dates matter here - 
 
 ## writers / articles
 
-- [BRYME Articles](https://thebryme.com/writers/articles/) - 2026-12-14 - BRYME Articles: reported stories about people, life, society, money and ambition — edited, dated and fact-checked by the BRYME Writers desk.
+- [BRYME Articles](https://thebryme.com/writers/articles/) - 2026-12-14 - BRYME Articles: researched stories about people, life, society, money and ambition — edited, dated and fact-checked by the BRYME Writers desk, with the method behind each story stated on the page.
 - [Ghana Must Go: The Real Story Behind the Bag](https://thebryme.com/writers/articles/ghana-must-go-real-story-behind-the-bag/) - 2026-11-19 - Named during a fortnight in 1983 when Nigeria ordered a million people out. Four decades later the same bag carries people out of South Africa.
 - [Human Behaviour](https://thebryme.com/writers/articles/human-behaviour/) - 2026-12-14 - Why we do the things we do: decisions, habits, risk, luck and the stories we tell ourselves to keep going. 1 story on BRYME Articles.
-- [Living in Africa](https://thebryme.com/writers/articles/living-in-africa/) - 2026-12-14 - Cities, money, family, work and the texture of ordinary days across the continent — reported from where people actually live. 3 stories on BRYME Articles.
+- [Living in Africa](https://thebryme.com/writers/articles/living-in-africa/) - 2026-12-14 - Cities, money, family, work and the texture of ordinary days across the continent — researched from where people actually live. 3 stories on BRYME Articles.
 - [Nigeria Celebrated Abacha's Death. Are We Better Off?](https://thebryme.com/writers/articles/nigeria-celebrated-abacha-death-30-years-later/) - 2026-11-19 - In June 1998 Nigerians poured into the streets when the dictator died. Almost three decades of democracy later, the questions those streets were asking have not been answered — and some of them have…
 - [The Buses That Run Africa](https://thebryme.com/writers/articles/the-buses-that-run-africa/) - 2026-11-19 - Lagos calls them danfo, Nairobi matatu, Accra trotro, Dakar car rapide. They carry most of the continent's commuters and get almost no subsidy.
-- [The Life of an Addicted Gambler: The Wins Everyone Sees, the Losses Nobody Counts](https://thebryme.com/writers/articles/the-life-of-an-addicted-gambler/) - 2026-11-20 - Behind every celebrated jackpot is a story that rarely makes it to the betting screen. There are the small deposits, the borrowed money, the sleepless nights, the broken promises and the relentless…
+- [The Arithmetic of an Addicted Gambler: The Wins Everyone Sees, the Losses Nobody Counts](https://thebryme.com/writers/articles/the-life-of-an-addicted-gambler/) - 2026-11-19 - Nigeria has one of the world's busiest betting markets. What the research actually finds is less about luck than about arithmetic, advertising and the way a win gets remembered and a loss gets…
 
 ## writers / author
 

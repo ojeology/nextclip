@@ -203,11 +203,26 @@ def card(article: dict, *, eager: bool = False) -> str:
   <a class="ba-card-media" href="{esc(article["route"])}" tabindex="-1">
     <img src="{esc(article["cover"])}" alt="{esc(article["cover_alt"])}" width="{article["cover_width"]}" height="{article["cover_height"]}" {load} decoding="async">
   </a>
-  <p class="ba-card-cat"><a href="{esc(ac.CATEGORY_ROUTE.format(slug=article["category"]["slug"]))}">{esc(article["category"]["name"])}</a></p>
+  <p class="ba-card-cat"><a href="{esc(ac.CATEGORY_ROUTE.format(slug=article["category"]["slug"]))}">{esc(article["category"]["name"])}</a>{card_method(article)}</p>
   <h3 class="ba-card-title"><a href="{esc(article["route"])}">{esc(article["title"])}</a></h3>
   <p class="ba-card-excerpt">{esc(article["description"])}</p>
   {meta_line(article)}
 </article>'''
+
+
+def card_method(article: dict) -> str:
+    """The compact method tag for a card: one chip, no explanation.
+
+    A card is a decision surface, not a masthead. The full explanation is on the
+    story itself; here the reader only needs to know whether they are opening
+    research or reporting.
+    """
+    tags = article.get("method_tags") or []
+    if not tags:
+        return ""
+    return "".join(
+        f'<span class="ba-card-method" data-method="{esc(t["code"])}">{esc(t["short"])}</span>'
+        for t in tags)
 
 
 def recommendation(article: dict, heading: str = "Also worth your time") -> str:
@@ -344,7 +359,7 @@ def empty_state(cfg: dict) -> str:
     return f'''<section class="section ba-empty" aria-labelledby="ba-empty-title">
   <div class="ba-empty-card">
     <p class="eyebrow">In preparation</p>
-    <h2 id="ba-empty-title">The first stories are being reported, not padded.</h2>
+    <h2 id="ba-empty-title">The first stories are being researched, not padded.</h2>
     <p>This section is built and waiting for its first story. When that story is published it
     takes the featured slot above — dated, edited and fact-checked like everything else on this
     desk — and this notice disappears. Until then this page carries no placeholder headlines, no
@@ -476,7 +491,7 @@ def standards_block() -> str:
   <div class="ba-band-label"><span>How this section works</span></div>
   <h2 class="ba-section-title" id="ba-standards-title">Editorial standards, in plain language.</h2>
   <div class="ba-standards-grid">
-    <div><h3>People are asked, not assumed</h3><p>Every story is reported from conversations with the people in it. Quotes are checked back with the person who said them before publication.</p></div>
+    <div><h3>How each story was made is on the story</h3><p>Every piece carries a method tag. <b>Desk research</b> means it was written from published sources, all linked. <b>Data-led</b> means it is built on statistics a reader can check. <b>Reported</b> appears only once the interviews have actually happened and quotes were confirmed with the people who gave them — this section does not claim reporting it has not done.</p></div>
     <div><h3>Dates mean something</h3><p>A story carries the date it was published and, where it was revised, the date it changed. Nothing is quietly rewritten and left looking new.</p></div>
     <div><h3>Corrections are public</h3><p>If something here turns out to be wrong, it is corrected on the page and recorded in the <a href="/corrections/">corrections log</a>.</p></div>
     <div><h3>No invented numbers</h3><p>Reading times are computed from the text. Nothing on this page ranks stories by popularity unless that ranking comes from measured reads.</p></div>
@@ -521,8 +536,8 @@ def landing(cfg: dict, articles: list[dict]) -> None:
         schema_data["mainEntity"] = {"@type": "ItemList", "itemListElement": schema_items}
     write(ac.LANDING_ROUTE, page_wf(
         title="BRYME Articles: stories about people and money",
-        description=("BRYME Articles: reported stories about people, life, society, money and "
-                     "ambition — edited, dated and fact-checked by the BRYME Writers desk."),
+        description=("BRYME Articles: researched stories about people, life, society, money and "
+                     "ambition — edited, dated and fact-checked by the BRYME Writers desk, with the method behind each story stated on the page."),
         route=ac.LANDING_ROUTE,
         current="articles",
         body="\n".join(parts),
@@ -609,10 +624,62 @@ def insert_ad_anchor(markup: str) -> str:
     return markup[:cut] + ad_slot() + markup[cut:]
 
 
+def method_badge(article: dict, full: bool = False) -> str:
+    """How this story was made, as a visible claim rather than a hidden field.
+
+    ``full`` renders the explanatory sentence under the tags - used at the top of
+    the story, where there is room to say what desk research actually means.
+    Cards get the tags alone, because a shelf is for deciding what to open.
+
+    The note is only rendered when the case file writes one: an article that
+    says "reporting to come" and never reports would be a different lie from the
+    one this whole field exists to stop, so the note is the editor's own words
+    and never a generated sentence.
+    """
+    tags = article.get("method_tags") or []
+    if not tags:
+        return ""
+    chips = "".join(
+        f'<span class="ba-method-tag" data-method="{esc(t["code"])}">{esc(t["short"])}</span>'
+        for t in tags)
+    out = f'<p class="ba-method"><span class="ba-method-label">How this was made</span>{chips}</p>'
+    if full:
+        why = ac.METHOD_COMBO_TEXT.get(article.get("method") or "") \
+            or " ".join(t["long"] for t in tags)
+        note = article.get("method_note") or ""
+        out += (f'<p class="ba-method-note">{esc(why)}'
+                + (f' <span class="ba-method-caveat">{esc(note)}</span>' if note else "")
+                + "</p>")
+    return out
+
+
 def article_page(cfg: dict, article: dict, articles: list[dict]) -> None:
     cat = article["category"]
     cat_route = ac.CATEGORY_ROUTE.format(slug=cat["slug"])
     where = f"content/articles/{article['slug']}.md"
+
+    # HOW THIS STORY WAS MADE, STATED BEFORE THE READER STARTS. Shown above the
+    # byline because a reader deciding whether to trust a figure should not have
+    # to reach the footer to find out where it came from.
+    method_html = method_badge(article, full=True)
+
+    # "INFORMATIONAL, NOT ADVICE." The roadmap requires this on money and
+    # health-adjacent stories, and requires it named in the story's own words
+    # rather than a stock sentence: what the piece is NOT telling you depends on
+    # what it is about. Rendered at the top, under the method note, because a
+    # disclaimer nobody scrolls to is a legal fiction.
+    advice_html = ""
+    if article.get("advice"):
+        advice_html = (f'<p class="ba-advice" role="note">{esc(article["advice"])}</p>')
+
+    # The date the figures were last checked - only where it means something.
+    checked_html = ""
+    if article.get("checked"):
+        checked_html = (
+            '<p class="ba-checked">Figures checked '
+            f'<time datetime="{article["checked"].isoformat()}">'
+            f'{esc(ac.human_date(article["checked"]))}</time>'
+            " against the sources listed above.</p>")
     body_html = render_markdown(article["body"], where)
     picks = ac.related_articles(article, articles, 3)
     mid = recommendation(picks[0], heading="While you're here") if picks and article["words"] > 900 else ""
@@ -650,6 +717,8 @@ def article_page(cfg: dict, article: dict, articles: list[dict]) -> None:
     <p class="ba-article-kicker"><a href="{esc(cat_route)}">{esc(cat["name"])}</a></p>
     <h1>{esc(article["title"])}</h1>
     <p class="ba-dek">{esc(article["description"])}</p>
+    {method_html}
+    {advice_html}
     <p class="ba-byline">By <a href="{ac.AUTHOR_ROUTE}">{esc(article["author"])}</a>
       <span aria-hidden="true">&middot;</span>
       <time datetime="{article["published"].isoformat()}">{esc(ac.human_date(article["published"]))}</time>
@@ -662,6 +731,7 @@ def article_page(cfg: dict, article: dict, articles: list[dict]) -> None:
   </figure>
   <div class="ba-body prose prose-essay">{body_html}</div>
   {sources}
+  {checked_html}
   <footer class="ba-article-foot">
     <p class="ba-filed">Filed under <a href="{esc(cat_route)}">{esc(cat["name"])}</a>.</p>
     {updated}
@@ -710,7 +780,7 @@ def desk_ribbon(cfg: dict, articles: list[dict]) -> str:
                 f'{feat["reading_minutes"]} min read.')
         cta = "Read BRYME Articles →"
     else:
-        line = ("Reported stories about people, money, ambition and the world around us. "
+        line = ("Researched stories about people, money, ambition and the world around us. "
                 "The section opens with its first story.")
         cta = "Look inside →"
     return (f'<a class="ba-ribbon" href="{ac.LANDING_ROUTE}">'

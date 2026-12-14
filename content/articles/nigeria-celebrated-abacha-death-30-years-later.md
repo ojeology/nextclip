@@ -14,6 +14,8 @@ teaser: A dictator died on a Monday morning in 1998 and Lagos danced. The harder
 keywords: Sani Abacha, June 12, MKO Abiola, Operation Sweep, democracy, corruption, Nigeria, accountability
 reading_minutes: 20
 draft: false
+method: D
+checked: 2026-11-19
 sources:
   - US Aides Say Nigeria Leader Might Have Been Poisoned | https://www.nytimes.com/1998/07/11/world/us-aides-say-nigeria-leader-might-have-been-poisoned.html | The New York Times
   - Diplomat claims that disaffected soldiers poisoned Sani Abacha | https://www.irishtimes.com/news/diplomat-claims-that-disaffected-soldiers-poisoned-sani-abacha-1.173403 | The Irish Times

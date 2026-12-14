@@ -14,6 +14,8 @@ teaser: "No city on the continent built this system. Every city on the continent
 keywords: "danfo, matatu, trotro, car rapide, paratransit, Lagos Bus Reform Initiative, LAMATA, minibus taxi, African urban transport"
 reading_minutes: 18
 draft: false
+method: V
+checked: 2026-11-19
 sources:
   - "Public and Private Transit: Evidence from Lagos | https://papers.geetika-nagpal.com/PublicPrivateTransitLagos_Aug2026.pdf | Björkegren, Duhaut, Nagpal and Tsivanidis"
   - "Who wins when public transit challenges private transit? Lessons from Lagos | https://blogs.worldbank.org/en/developmenttalk/who-wins-when-public-transit-challenges-private-transit--lessons | World Bank"

@@ -14,6 +14,8 @@ teaser: "The bag is not Ghanaian, not Nigerian, not even African. The name is wh
 keywords: "Ghana Must Go, Efiewura Suame, 1983 expulsion, Aliens Compliance Order, ECOWAS, Abahambe, Ghana Nigeria comparison"
 reading_minutes: 19
 draft: false
+method: D
+checked: 2026-11-19
 sources:
   - "Ghana Must Go: Nativism and the Politics of Expulsion in West Africa, 1969–1985 | https://academic.oup.com/past/article/259/1/229/6652271 | Past & Present"
   - "From Hong Kong to Africa: humble bag carries history of migration | https://www.france24.com/en/live-news/20261118-from-hong-kong-to-africa-humble-bag-carries-history-of-migration | AFP via France 24"

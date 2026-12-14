@@ -70,7 +70,7 @@ REGISTERS = [
      "Nigeria in 2026.",
      ("/essays/", "/intelligence/")),
     ("articles", "05", "Articles",
-     "BRYME Articles — reported pieces and long reads, published on their own schedule.",
+     "BRYME Articles — researched pieces and long reads, published on their own schedule.",
      ("/articles/",)),
 ]
 DESK = ("desk", "06", "The desk itself",

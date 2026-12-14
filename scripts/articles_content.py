@@ -103,6 +103,63 @@ KNOWN_KEYS = {
     "cover_alt", "cover_caption", "cover_width", "cover_height", "cover_credit",
     "teaser", "reading_minutes", "keywords", "related", "sources", "draft",
     "author", "pull_quote",
+    # HOW THE STORY WAS MADE. Mandatory on every article from this point on.
+    # `interviews` is the flag that ENABLES method R; it is not itself displayed.
+    "method", "checked", "advice", "interviews", "method_note",
+}
+
+# ---------------------------------------------------------------------------
+# Method tags
+# ---------------------------------------------------------------------------
+# A reader is entitled to know whether they are reading desk research, data work
+# or original reporting, BEFORE they start reading. These tags are shown on the
+# card and at the top of the story, and they are the reason the section can stop
+# claiming that everything on it came out of interviews.
+#
+# The rule that matters is the last one: an article may not carry the reported
+# marker until the interviews have actually happened. A tag is a claim, so the
+# build treats an unearned tag as a failure rather than a label.
+METHOD_TAGS = {
+    "D": {
+        "short": "Desk research",
+        "long": "Written from published sources. Every figure below is linked to "
+                "the document it came from, and nothing here is presented as an "
+                "interview.",
+    },
+    "V": {
+        "short": "Data-led",
+        "long": "Built on published datasets and official statistics, with the "
+                "source of each figure shown so a reader can check it.",
+    },
+    "R": {
+        "short": "Reported",
+        "long": "Written from first-hand interviews and visits. Quotes were "
+                "checked back with the people who gave them before publication.",
+    },
+    # Not a method on its own - the second half of D+R. Present tense is the
+    # risk here, so the label never reads as though the work is finished.
+    "PR": {
+        "short": "Reporting planned",
+        "long": "First-hand interviews are planned for this story. It will not "
+                "say Reported until they have happened and quotes were confirmed "
+                "with the people who gave them.",
+    },
+}
+# "D+R" is the roadmap's "D (R later)": researched from documents now, reporting
+# planned. It wears the desk-research chip TODAY. The second chip says "Reporting
+# planned", not "Reported" - a planned interview is not a completed one, and the
+# distinction is the whole point of the field.
+METHOD_COMBOS = {"D+R": ("D", "PR")}
+
+# A combo needs its own sentence. Rendering the two parts' explanations one after
+# the other produced "Written from published sources... Written from first-hand
+# interviews..." on a story that has done no interviews: two true statements
+# that read together as a lie. The combo says exactly what both halves are.
+METHOD_COMBO_TEXT = {
+    "D+R": "Written from published sources for this edition, with first-hand "
+           "reporting planned. The label changes to Reported only once those "
+           "interviews have happened and quotes were confirmed with the "
+           "people who gave them.",
 }
 
 
@@ -212,6 +269,17 @@ def _required(meta: dict, key: str, where: str) -> str:
     return value
 
 
+def method_parts(method: str) -> list[dict]:
+    """The tags a story actually wears, in display order.
+
+    "D+R" is two tags, not one: the piece IS desk research today, and reporting
+    is planned. Rendering it as a single third category would hide the half that
+    describes what the reader is holding.
+    """
+    keys = METHOD_COMBOS.get(method, (method,))
+    return [dict(code=k, **METHOD_TAGS[k]) for k in keys if k in METHOD_TAGS]
+
+
 def _truthy(value: object) -> bool:
     return str(value or "").strip().lower() in {"1", "true", "yes", "draft"}
 
@@ -267,6 +335,42 @@ def _load_one(path: Path, cfg: dict) -> dict:
     if isinstance(keywords, str):
         keywords = [keywords]
     pull_quote = str(meta.get("pull_quote") or "").strip()
+
+    # ---- method tag, and the claim it makes ------------------------------
+    method = str(meta.get("method") or "").strip().upper().replace(" ", "")
+    if not method:
+        raise ArticleError(
+            f"{where}: missing method. Every story says how it was made: "
+            f"D (desk research), V (data-led), R (reported), or D+R.")
+    if method not in METHOD_TAGS and method not in METHOD_COMBOS:
+        raise ArticleError(
+            f"{where}: method {method!r} is not one of "
+            f"{', '.join(sorted(list(METHOD_TAGS) + list(METHOD_COMBOS)))}")
+    # THE TAG IS A CLAIM ABOUT WORK THAT HAPPENED. `method: R` means interviews
+    # took place and quotes were checked back with the people who gave them. A
+    # story that has not done that may not say it has. The way to publish a
+    # researched piece that will be reported later is `D+R`, which states both
+    # halves honestly and renders as "Desk research, reporting to come".
+    if method == "R" and not _truthy(meta.get("interviews")):
+        raise ArticleError(
+            f"{where}: method R claims first-hand reporting. Set "
+            f"`interviews: true` only once the interviews have happened and "
+            f"quotes were confirmed with the speakers — otherwise use D+R.")
+    checked = str(meta.get("checked") or "").strip()
+    if checked:
+        checked = iso_date(checked, where)
+        if checked > dt.date.today():
+            raise ArticleError(f"{where}: checked {checked} is in the future")
+        if checked < published:
+            raise ArticleError(
+                f"{where}: checked {checked} is before the story was published "
+                f"({published}) — the check date is when the figures were last looked at")
+    elif method in {"V", "D+R"}:
+        # A data-led story whose figures were never re-checked is the exact
+        # thing the roadmap warns about. The date is cheap; require it.
+        raise ArticleError(
+            f"{where}: method {method} needs `checked: YYYY-MM-DD` — the date the "
+            f"figures were last verified against their sources")
     return {
         "slug": slug,
         "route": ARTICLE_ROUTE.format(slug=slug),
@@ -289,6 +393,11 @@ def _load_one(path: Path, cfg: dict) -> dict:
         "related": [str(r).strip() for r in (meta.get("related") or []) if str(r).strip()],
         "sources": _parse_sources(meta, where),
         "author": str(meta.get("author") or DEFAULT_AUTHOR).strip(),
+        "method": method,
+        "method_tags": method_parts(method),
+        "checked": checked if checked else None,
+        "method_note": str(meta.get("method_note") or "").strip(),
+        "advice": str(meta.get("advice") or "").strip(),
         "draft": _truthy(meta.get("draft")),
         "body": body.strip(),
     }
