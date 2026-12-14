@@ -1699,14 +1699,14 @@
             "butler-1c",
             "son-2a"
           ],
-          "question": "How does the son’s account relate to the butler’s pantry alibi?",
+          "question": "The butler says he went to the pantry after laying the service. What does the son remember?",
           "options": [
-            "It puts the butler in the pantry all evening.",
-            "It places the butler carrying a tray after the service was laid, when he says he was in the pantry.",
-            "It proves the son saw the attack."
+            "The butler stayed in the pantry all evening.",
+            "He saw the butler carrying the service up.",
+            "He saw the attack itself."
           ],
           "correct": 1,
-          "explain": "The butler says he went to the pantry after laying the service. The son says he saw him carrying the tray after the service had been laid."
+          "explain": "The son remembers seeing the butler carrying the service. His account helps test the pantry story; compare it with the other evidence too."
         },
         {
           "statements": [
