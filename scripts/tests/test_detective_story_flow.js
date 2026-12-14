@@ -20,7 +20,11 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  await page.locator('[data-trial-pass]').click();
  for(const id of ['wife','daughter']) {const card=page.locator(`[data-suspect="${id}"]`);assert(await card.isDisabled());assert(await card.locator('.dt-cleared-mark').isVisible());}
  for(const id of ['butler','sarah','son']) assert(await page.locator(`[data-suspect="${id}"]`).isEnabled());
- // Notes persist across reload without changing testimony.
+ // Notes persist across reload without changing testimony. The board's Back
+ // target stays correct even when an older save still says 'interview'.
+ await page.evaluate(()=>{const st=window.BRYMEDetectiveState;st.state().stage='interview';st.save();});
+ await page.locator('[data-step="notebook"]').click();
+ await page.getByRole('button',{name:'Back',exact:true}).click();
  await page.locator('[data-step="notebook"]').click();
  const note=page.locator('.dt-nb-note').first();await note.fill('Check the time of the tray.');await page.reload();
  await page.waitForSelector('[data-step="notebook"]');await page.locator('[data-step="notebook"]').click();
@@ -46,6 +50,11 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  await page.locator('[data-final-reveal]').click();assert((await page.locator('[data-final-result]').innerText()).includes('apprehended'));
  await page.locator('[data-final-ending]').click();await page.locator('[data-end-skip]').click();
  assert((await page.locator('.dt-end-next').innerText()).includes('coming soon'));
+ const narration=await page.evaluate(c=>window.BRYMEEnding.buildScript(c,window.BRYMEDetectiveState.state(),'The butler',1).join(' '),CASE);
+ for(const phrase of ['sent to prison','Thank you, Detective','coming soon']) assert(narration.includes(phrase));
+ await page.getByRole('button',{name:'Read the notebook'}).click();
+ await page.getByRole('button',{name:'Back',exact:true}).click();
+ await page.locator('[data-end-skip]').waitFor();
  assert(await page.evaluate(()=>window.BRYMEDetectiveState.state().accusation.correct));
  await page.reload();await page.waitForSelector('[data-end-skip]');assert.deepStrictEqual(errors,[]);
  console.log('PASS guided story: 8/10 → two cleared → three real follow-ups → final two → revealed culprit → ending + saved notes');

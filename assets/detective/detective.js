@@ -535,7 +535,7 @@
         true, function () { show('accuse'); }));
     }
     var nbBtn = step('notebook', 'The notebook', 'Read every statement and your notes.',
-      true, function () { show('notebook'); });
+      true, function () { show('notebook', { from: 'suspects' }); });
     nbBtn.setAttribute('data-dt', 'notebook');
     board.appendChild(nbBtn);
     board.appendChild(step('evidence', 'The evidence board', 'Review the evidence collected so far.',

@@ -250,7 +250,7 @@
     nextRow.appendChild(again);
     var nb = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Read the notebook');
     nb.type = 'button';
-    nb.addEventListener('click', function () { shell.show('notebook'); });
+    nb.addEventListener('click', function () { shell.show('notebook', { from: 'ending' }); });
     nextRow.appendChild(nb);
     var replayVoice = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Hear the narration again');
     replayVoice.type = 'button';
