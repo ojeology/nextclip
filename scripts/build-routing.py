@@ -31,8 +31,23 @@ SITEMAP_PROPS = []  # live, indexable properties only
 # /writers/, not inside it - it is its own property, generated straight into
 # public/play/ by build-play.py. It is kept at root so the partitioner does not
 # sweep it into writers/.
+# TOOLING DIRECTORIES STAY AT THE ROOT.
+#
+# This list is load-bearing: everything NOT named here is MOVED into the writers
+# tree by the loop below, because it assumes any unknown root directory is a
+# content property staged by an earlier builder. `tests` was missing, so
+# `npm run build` relocated the entire browser-test suite into
+# writers/tests/ - and because the next build then found no `tests/`, the second
+# run of the build quietly shipped without it. A clean Render checkout masked
+# this (the tests were still there at build time and nothing reads them during a
+# build), but it made the tree not rebuildable twice and it is the kind of
+# silent data loss that only shows up when someone needs the tests.
+#
+# Rule: if it is source code, a tool, or evidence - and not a page - it belongs
+# in this set.
 KEEP_AT_ROOT_DIRS = {".git", ".github", "assets", "scripts", "content", "docs", "server", "reports",
-                     "node_modules", "public", "ecosystem", "pinterest", ".git"} | set(PROPS) | {"writers", "play"}
+                     "tests", "audit", "node_modules", "public", "ecosystem", "pinterest",
+                     ".git"} | set(PROPS) | {"writers", "play"}
 KEEP_AT_ROOT_FILES = {"robots.txt", "_redirects", "favicon.ico", "package.json",
                       "package-lock.json", "render.yaml", "site.config.json",
                       "seo-pilot-matrix.csv"}

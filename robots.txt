@@ -11,11 +11,6 @@ Disallow: /content/
 Disallow: /docs/
 Disallow: /server/
 Disallow: /ecosystem/
-# The retired game pages still exist as an engine harness, because the mechanics
-# ported into /play/detective/ are ports of them and eight test suites drive the
-# real engines through them. Nothing links here and the pages carry noindex; this
-# is the belt to that pair of braces.
-Disallow: /play/_engine-harness/
 
 Sitemap: https://thebryme.com/sitemap.xml
 Sitemap: https://thebryme.com/writers/sitemap.xml

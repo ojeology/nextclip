@@ -6,9 +6,7 @@
     "/about/",
     "/play/",
     "/play/daily-challenge/",
-    "/play/vocabulary-clash/",
-    "/play/word-connect/",
-    "/play/word-detective/",
+    "/play/detective/",
     "/privacy/",
     "/writers/",
     "/writers/about/",
@@ -699,5 +697,5 @@
     "/writers/writing/yellow-arrow-journal/",
     "/writers/writing/zyzzyva/"
   ],
-  "reviewedAt": "2026-12-09"
+  "reviewedAt": "2026-12-13"
 }

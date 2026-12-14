@@ -1,23 +1,22 @@
 {
- "date": "2026-12-09",
- "dateHuman": "9 December",
+ "date": "2026-12-14",
+ "dateHuman": "14 December",
  "route": "/submit-today/",
- "publication": "Poetry Wales",
- "call": "Features, articles and interviews",
- "pay": "£150 per 3,000 words",
- "verified": "2026-09-06",
+ "publication": "The Lemonwood Quarterly",
+ "call": "Fiction and plays: $200 paid per published piece, $4 to enter",
+ "pay": "$200 payment per story or play selected for publication",
+ "verified": "2026-10-02",
  "why": "Open right now. Picked on rotation, so every open market in the record gets its day and no market repeats inside a week.",
- "genre": "Features, articles and interviews",
- "who": "No nationality restriction stated on the submissions page.",
- "method": "300-word pitch via Submittable",
+ "genre": "Fiction and plays: $200 paid per published piece, $4 to enter",
+ "who": "Official page: \"We welcome and encourage submissions from writers of every gender, age, race, ethnicity, sexuality, and nationalit…",
+ "method": "Online form through Submittable; Word or PDF only.",
  "needs": [
-  "Submittable",
-  "300-word pitch",
-  "PayPal required to be paid",
-  "Their online form"
+  "Their online form",
+  "Online form through Submittable; Word or PDF only",
+  "No AI anywhere in it"
  ],
  "deadline": "",
  "free": true,
- "nextDate": "2026-12-10",
- "nextPublication": "Wasafiri"
+ "nextDate": "2026-12-15",
+ "nextPublication": "The Rumpus"
 }
