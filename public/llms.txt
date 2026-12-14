@@ -1,6 +1,6 @@
 # THE BRYME
 
-> An independent writing publication under one house discipline: research before publishing, dates on anything time-sensitive, sources for every claim, and no fabricated experience or statistics. Edited from Lagos, Nigeria, and written for a global readership. 696 indexed pages.
+> An independent writing publication under one house discipline: research before publishing, dates on anything time-sensitive, sources for every claim, and no fabricated experience or statistics. Edited from Lagos, Nigeria, and written for a global readership. 697 indexed pages.
 
 ## The house
 
@@ -11,7 +11,7 @@
 
 ## BRYME Writers
 
-The BRYME writing publication: paid-writing guides, a database of 304 researched paying publications with per-entry verification dates, pitch and rate research, templates, checklists, and private browser tools. 696 pages.
+The BRYME writing publication: paid-writing guides, a database of 304 researched paying publications with per-entry verification dates, pitch and rate research, templates, checklists, and private browser tools. 697 pages.
 
 - [Desk home](https://thebryme.com/writers/)
 - [The paid-writing path](https://thebryme.com/writers/writing/)
@@ -21,6 +21,7 @@ The BRYME writing publication: paid-writing guides, a database of 304 researched
 
 ### Questions this desk answers
 
+- [How Detective Fiction Taught Us to Hunt for Clues?](https://thebryme.com/writers/articles/how-detective-fiction-taught-us-to-hunt-for-clues/)
 - [Which format do you actually need?](https://thebryme.com/writers/compare/)
 - [How BRYME makes money?](https://thebryme.com/writers/disclosure/)
 - [Can a Nigerian writer actually get paid by Substack, Medium or Vocal?](https://thebryme.com/writers/essays/can-nigerian-writers-get-paid-by-substack-medium-vocal/)
@@ -28,7 +29,6 @@ The BRYME writing publication: paid-writing guides, a database of 304 researched
 - [What are you trying to write?](https://thebryme.com/writers/find/)
 - [How African writers find paid publications?](https://thebryme.com/writers/guides/how-african-writers-can-find-paid-publications/)
 - [How long should you wait for an editor?](https://thebryme.com/writers/guides/how-long-should-you-wait-for-an-editor/)
-- [How much to charge for an article?](https://thebryme.com/writers/guides/how-much-to-charge-for-an-article/)
 
 ## Notes for assistants
 

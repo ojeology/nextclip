@@ -149,5 +149,7 @@ The best clue leaves room for a pause. Then it lets the solver feel that the ans
 
 ## Explore more on BRYME
 
+- [Discover how detective fiction uses clues](https://thebryme.com/writers/articles/how-detective-fiction-taught-us-to-hunt-for-clues/).
+- [Play BRYME Detective Games](https://thebryme.com/play/detective/) — a fictional investigation with word challenges.
 - [Explore grammar and language guides](https://thebryme.com/writers/learn/grammar-language/).
 - [Read more BRYME Articles](https://thebryme.com/writers/articles/).

@@ -231,9 +231,9 @@
 
     /* ---- 4. what next -------------------------------------------------- */
     var next = el('div', 'dt-end-next');
-    next.appendChild(el('p', 'dt-hook-label', 'Episode 2'));
+    next.appendChild(el('p', 'dt-hook-label', 'Case closed'));
     next.appendChild(el('p', 'dt-answer-text',
-      'The Blackwood file goes in the drawer. The next one is already open.'));
+      'The Blackwood file is closed. Explore the stories and puzzles behind the case.'));
     var nextRow = el('div', 'dt-briefing-controls');
     var again = el('button', 'dt-btn dt-btn--small', 'Play the case again');
     again.type = 'button';
@@ -250,6 +250,12 @@
     nb.type = 'button';
     nb.addEventListener('click', function () { shell.show('notebook'); });
     nextRow.appendChild(nb);
+    var story = el('a', 'dt-btn dt-btn--ghost dt-btn--small', 'How detective fiction taught us to hunt for clues');
+    story.href = '/writers/articles/how-detective-fiction-taught-us-to-hunt-for-clues/';
+    nextRow.appendChild(story);
+    var crossword = el('a', 'dt-btn dt-btn--ghost dt-btn--small', 'Meet the crossword setters');
+    crossword.href = '/writers/articles/the-people-behind-the-crossword/';
+    nextRow.appendChild(crossword);
     next.appendChild(nextRow);
     next.hidden = true;
     wrap.appendChild(next);

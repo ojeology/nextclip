@@ -58,8 +58,8 @@ VERIF = {p.name for p in ROOT.glob("google*.html")} | {p.name for p in ROOT.glob
 ORIGIN = cfg.site_url()  # batch 15: SITE_URL env > site.config.json (was hardcoded)
 PROP_PREFIXES = tuple(f"/{x}" for x in PROPS) + ("/writers", "/assets")
 
-ATTR_RE = re.compile(r'(\s(?:href|src|action|content)=\x22)(/(?!assets/|writers)([^\x22]*))(\x22)')
-ABS_RE = re.compile(re.escape(ORIGIN) + r'/(?!assets/|writers)([^"\'<\s)]*)')
+ATTR_RE = re.compile(r'(\s(?:href|src|action|content)=\x22)(/(?!assets/|writers|play(?:/|[?#\x22]|$))([^\x22]*))(\x22)')
+ABS_RE = re.compile(re.escape(ORIGIN) + r'/(?!assets/|writers|play(?:/|[?#"\'\s<]|$))([^"\'<\s)]*)')
 
 
 def rewrite_writer_paths(text: str) -> tuple[str, int]:
