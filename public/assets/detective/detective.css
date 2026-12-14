@@ -3409,3 +3409,36 @@ img.dt-cast-face {
   background: #d9b26a;
   border: 2px solid #141b26;
 }
+
+/* ============================== FOUND WORDS, AS LETTER SLOTS
+ *
+ * Word Cookies shows you the shape of what is still missing; this game showed
+ * three dots in a grey capsule, which looked like a disabled button. Each
+ * required word is now one row of letter boxes sized to the word, so a player
+ * can see at a glance that a three-letter word is still out there and that the
+ * five-letter one is done. */
+.dt-found {
+  gap: 10px 14px;
+  align-items: flex-end;
+}
+.dt-wslot {
+  display: inline-flex;
+  gap: 3px;
+}
+.dt-wslot-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 26px;
+  border-radius: 4px;
+  border: 1px dashed rgba(38, 53, 47, .28);
+  background: rgba(38, 53, 47, .04);
+  font: 600 12px/1 Inter, system-ui, sans-serif;
+  color: transparent;
+}
+.dt-wslot--done .dt-wslot-box {
+  border: 0;
+  background: rgba(126, 82, 48, .1);
+  color: #7e5230;
+}

@@ -452,9 +452,22 @@
         clear(foundWrap);
         required.forEach(function (w) {
           var got = found.indexOf(w) !== -1;
-          var chip = el('span', 'dt-chip' + (got ? ' dt-chip--done' : ''),
-            got ? w : '· · ·');
-          foundWrap.appendChild(chip);
+          /* A FOUND WORD IS A WORD YOU COLLECTED, NOT A PILL.
+           *
+           * These used to be three dots in a rounded grey capsule - the same
+           * chip component the rest of the app uses for "0 of 3 statements".
+           * On a word game that reads as a broken control, and it hides the one
+           * piece of information a solver wants from an unsolved word: its
+           * length. Each slot is now a row of letter-sized boxes, empty until
+           * the word is found and then filled with its letters, so "2 words to
+           * find" is legible as a crossword rather than a status bar. */
+          var slot = el('span', 'dt-wslot' + (got ? ' dt-wslot--done' : ''));
+          slot.setAttribute('aria-label', got ? w : w.length + ' letters, not found');
+          for (var bi = 0; bi < w.length; bi++) {
+            slot.appendChild(el('span', 'dt-wslot-box',
+              got ? w.charAt(bi).toUpperCase() : ''));
+          }
+          foundWrap.appendChild(slot);
         });
         statusEl.textContent = found.length + ' of ' + required.length + ' found' +
           (bonus.length ? ' · ' + bonus.length + ' bonus' : '');
