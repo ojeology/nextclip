@@ -209,7 +209,7 @@
         var clues = buildCaseBank(opts.suspect, opts.round).filter(function (q) {
           return !!held[q.statementId];
         });
-        return fetch('/assets/detective/data/general-vocab.json?v=2', { credentials: 'same-origin' })
+        return fetch('/assets/detective/data/general-vocab.json?v=91645d859d7f', { credentials: 'same-origin' })
           .then(function (r) { if (!r.ok) throw new Error('question bank unavailable'); return r.json(); })
           .then(function (general) {
             return C.mount(container, {
