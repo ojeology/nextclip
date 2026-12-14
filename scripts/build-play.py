@@ -141,7 +141,7 @@ def page(*, title: str, description: str, route: str, body: str,
                         f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={client}" crossorigin="anonymous"></script>\n')
     robots = "noindex,follow" if noindex else "index,follow"
     _extra_css = "".join(
-        f'<link rel="stylesheet" href="{c}">\n' for c in (styles or []))
+        f'<link rel="stylesheet" href="{script_url(c)}">\n' for c in (styles or []))
 
     return f"""<!doctype html>
 <html lang="en">

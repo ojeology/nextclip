@@ -674,9 +674,13 @@
     close.setAttribute('data-dt', 'gate-close');
     /* A dialog with no label of its own needs a name for the button. */
     close.setAttribute('aria-label', 'Close and go back to the suspects');
-    close.addEventListener('click', function () {
-      try { if (onClose) onClose(); } catch (e) {}
-      closeOverlay(o);
+    function exitGate() {
+      if (!o.parentNode) return;
+      try { if (onClose) onClose(); } finally { closeOverlay(o); }
+    }
+    close.addEventListener('click', exitGate);
+    o.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); exitGate(); }
     });
     head.appendChild(close);
     inner.appendChild(head);
