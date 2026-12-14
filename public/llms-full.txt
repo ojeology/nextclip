@@ -1,6 +1,6 @@
 # THE BRYME - full corpus
 
-> Every indexable page on thebryme.com with its title, one-line description. 694 pages. The curated map is /llms.txt; this file is the complete list.
+> Every indexable page on thebryme.com with its title, one-line description. 696 pages. The curated map is /llms.txt; this file is the complete list.
 
 Each entry is: URL, title and description; a modification date is included only when reliably known. Check the page and its sources for current prices, rates and submission windows.
 
@@ -40,6 +40,8 @@ Each entry is: URL, title and description; a modification date is included only 
 - [Nigeria Celebrated Abacha's Death. Are We Better Off?](https://thebryme.com/writers/articles/nigeria-celebrated-abacha-death-30-years-later/) - In June 1998 Nigerians poured into the streets when the dictator died. Almost three decades of democracy later, the questions those streets were asking have not been answered — and some of them have…
 - [The Buses That Run Africa](https://thebryme.com/writers/articles/the-buses-that-run-africa/) - Lagos calls them danfo, Nairobi matatu, Accra trotro, Dakar car rapide. They carry most of the continent's commuters and get almost no subsidy.
 - [The Arithmetic of an Addicted Gambler: The Wins Everyone Sees, the Losses Nobody Counts](https://thebryme.com/writers/articles/the-life-of-an-addicted-gambler/) - Nigeria has one of the world's busiest betting markets. What the research actually finds is less about luck than about arithmetic, advertising and the way a win gets remembered and a loss gets…
+- [The People Behind the Crossword: How Setters Turn Words Into Puzzles](https://thebryme.com/writers/articles/the-people-behind-the-crossword/) - Meet the people who build crosswords, from choosing a theme and filling the grid to writing clues and testing what makes a fair puzzle.
+- [Writing and Word Games](https://thebryme.com/writers/articles/writing-and-word-games/) - Stories about the people, language and craft behind writing, puzzles and word games. 1 story on BRYME Articles.
 
 ## writers / author
 
@@ -47,7 +49,7 @@ Each entry is: URL, title and description; a modification date is included only 
 
 ## writers / catalogue
 
-- [Everything on the desk, in one place.](https://thebryme.com/writers/catalogue/) - Every market, guide, tool, essay and article on the BRYME writers' desk, listed and filterable in one place — 687 pages, no account needed.
+- [Everything on the desk, in one place.](https://thebryme.com/writers/catalogue/) - Every market, guide, tool, essay and article on the BRYME writers' desk, listed and filterable in one place — 689 pages, no account needed.
 
 ## writers / checklists
 

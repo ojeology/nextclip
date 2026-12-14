@@ -4,8 +4,6 @@
   "routes": [
     "/",
     "/about/",
-    "/submit-today/",
-    "/catalogue/",
     "/articles/",
     "/articles/ghana-must-go-real-story-behind-the-bag/",
     "/articles/human-behaviour/",
@@ -13,7 +11,10 @@
     "/articles/nigeria-celebrated-abacha-death-30-years-later/",
     "/articles/the-buses-that-run-africa/",
     "/articles/the-life-of-an-addicted-gambler/",
+    "/articles/the-people-behind-the-crossword/",
+    "/articles/writing-and-word-games/",
     "/author/ibrahim-sodiq/",
+    "/catalogue/",
     "/checklists/",
     "/compare/",
     "/compare/chatgpt-alternatives-for-writers/",
@@ -291,6 +292,9 @@
     "/learn/writing-templates/",
     "/learn/writing-tools/",
     "/newsletter/",
+    "/play/",
+    "/play/daily-challenge/",
+    "/play/detective/",
     "/privacy/",
     "/problems/",
     "/read/",
@@ -298,6 +302,7 @@
     "/start/",
     "/state-of-paid-writing-2026/",
     "/studio/",
+    "/submit-today/",
     "/templates/",
     "/terms/",
     "/tested/",
@@ -689,10 +694,7 @@
     "/writing/wordswell-journal/",
     "/writing/writers-digest/",
     "/writing/yellow-arrow-journal/",
-    "/writing/zyzzyva/",
-    "/play/",
-    "/play/detective/",
-    "/play/daily-challenge/"
+    "/writing/zyzzyva/"
   ],
   "reviewedAt": "2026-12-14"
 }

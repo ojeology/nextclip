@@ -32,6 +32,12 @@
       "name": "Unusual Jobs and Hidden Worlds",
       "blurb": "Work most people never see, and the small closed worlds that quietly keep the rest of the world running.",
       "order": 5
+    },
+    {
+      "slug": "writing-and-word-games",
+      "name": "Writing and Word Games",
+      "blurb": "Stories about the people, language and craft behind writing, puzzles and word games.",
+      "order": 6
     }
   ],
   "featured": null,
