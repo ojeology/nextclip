@@ -299,6 +299,19 @@ def check_case(path: pathlib.Path, errors: list[str]) -> dict:
                 fail(errors, f"{tag}: follow-up suspect {sid!r} has no second interview")
         if not flow.get("afterLabReason") or not flow.get("finalTwoReason"):
             fail(errors, f"{tag}: guided progression needs an explanation for each narrowing")
+        games = flow.get("evidenceGames") or {}
+        for round_id in ("1", "2"):
+            questions = games.get(round_id) or []
+            if len(questions) < 2:
+                fail(errors, f"{tag}: evidence game {round_id} needs at least two questions")
+            for q in questions:
+                refs, options, correct = q.get("statements") or [], q.get("options") or [], q.get("correct")
+                if (len(refs) < 2 or any(ref not in stmt_ids for ref in refs) or
+                        len(options) < 2 or not isinstance(correct, int) or not 0 <= correct < len(options)
+                        or not q.get("question") or not q.get("explain")):
+                    fail(errors, f"{tag}: malformed evidence question in round {round_id}")
+        if not sol.get("confession"):
+            fail(errors, f"{tag}: guided ending needs the culprit's confession")
 
     # accusation
     acc = case["accusation"]

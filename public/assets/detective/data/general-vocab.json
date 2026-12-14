@@ -1,0 +1,450 @@
+[
+  {
+    "id": "general-meaning-1",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “reluctant” mean?",
+    "options": [
+      "Unwilling or hesitant",
+      "Very noisy",
+      "Completely certain",
+      "Quick to celebrate"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Unwilling or hesitant."
+  },
+  {
+    "id": "general-meaning-2",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “concise” mean?",
+    "options": [
+      "Brief and clear",
+      "Long and repetitive",
+      "Difficult to see",
+      "Without a purpose"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Brief and clear."
+  },
+  {
+    "id": "general-meaning-3",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “observe” mean?",
+    "options": [
+      "To notice or watch",
+      "To forget completely",
+      "To conceal",
+      "To interrupt"
+    ],
+    "correct": 0,
+    "why": "The correct answer is To notice or watch."
+  },
+  {
+    "id": "general-meaning-4",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “approximate” mean?",
+    "options": [
+      "Close to the exact amount",
+      "Exactly correct in every detail",
+      "Impossible to measure",
+      "Larger than expected"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Close to the exact amount."
+  },
+  {
+    "id": "general-meaning-5",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “depart” mean?",
+    "options": [
+      "To leave",
+      "To arrive",
+      "To wait",
+      "To agree"
+    ],
+    "correct": 0,
+    "why": "The correct answer is To leave."
+  },
+  {
+    "id": "general-meaning-6",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “verify” mean?",
+    "options": [
+      "To check whether something is true",
+      "To make something disappear",
+      "To speak quietly",
+      "To refuse a question"
+    ],
+    "correct": 0,
+    "why": "The correct answer is To check whether something is true."
+  },
+  {
+    "id": "general-meaning-7",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “credible” mean?",
+    "options": [
+      "Believable",
+      "Colourful",
+      "Secret",
+      "Temporary"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Believable."
+  },
+  {
+    "id": "general-meaning-8",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “contradict” mean?",
+    "options": [
+      "To say the opposite of a claim",
+      "To repeat a claim exactly",
+      "To make a promise",
+      "To change the subject"
+    ],
+    "correct": 0,
+    "why": "The correct answer is To say the opposite of a claim."
+  },
+  {
+    "id": "general-meaning-9",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “cautious” mean?",
+    "options": [
+      "Careful to avoid risk",
+      "Eager to take every risk",
+      "Unable to speak",
+      "Already finished"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Careful to avoid risk."
+  },
+  {
+    "id": "general-meaning-10",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “evidence” mean?",
+    "options": [
+      "Information used to support or test a claim",
+      "A guess accepted without checking",
+      "A private greeting",
+      "A promise to stay silent"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Information used to support or test a claim."
+  },
+  {
+    "id": "general-meaning-11",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “anonymous” mean?",
+    "options": [
+      "Without a known name",
+      "Easily recognised",
+      "Made of paper",
+      "Extremely ancient"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Without a known name."
+  },
+  {
+    "id": "general-meaning-12",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “accurate” mean?",
+    "options": [
+      "Correct and precise",
+      "Rough and unfinished",
+      "Loud and hurried",
+      "Difficult to hear"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Correct and precise."
+  },
+  {
+    "id": "general-meaning-13",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “witness” mean in an investigation?",
+    "options": [
+      "A person who saw or knows something relevant",
+      "A person who must be guilty",
+      "A place where records are stored",
+      "A type of clock"
+    ],
+    "correct": 0,
+    "why": "The correct answer is A person who saw or knows something relevant."
+  },
+  {
+    "id": "general-meaning-14",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “postpone” mean?",
+    "options": [
+      "To put off until later",
+      "To do earlier",
+      "To complete at once",
+      "To describe in detail"
+    ],
+    "correct": 0,
+    "why": "The correct answer is To put off until later."
+  },
+  {
+    "id": "general-meaning-15",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “infer” mean?",
+    "options": [
+      "To reach a conclusion from information",
+      "To erase a record",
+      "To state something without thought",
+      "To repeat a sentence aloud"
+    ],
+    "correct": 0,
+    "why": "The correct answer is To reach a conclusion from information."
+  },
+  {
+    "id": "general-meaning-16",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “solitary” mean?",
+    "options": [
+      "Alone",
+      "In a large crowd",
+      "Very colourful",
+      "Extremely loud"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Alone."
+  },
+  {
+    "id": "general-meaning-17",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “discreet” mean?",
+    "options": [
+      "Careful not to attract attention",
+      "Always talking loudly",
+      "Unable to move",
+      "Determined to argue"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Careful not to attract attention."
+  },
+  {
+    "id": "general-meaning-18",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “linger” mean?",
+    "options": [
+      "To remain longer than expected",
+      "To vanish immediately",
+      "To arrive before everyone",
+      "To write an account"
+    ],
+    "correct": 0,
+    "why": "The correct answer is To remain longer than expected."
+  },
+  {
+    "id": "general-meaning-19",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “testimony” mean?",
+    "options": [
+      "A statement given by a witness",
+      "A type of locked door",
+      "A secret route",
+      "A signed cheque"
+    ],
+    "correct": 0,
+    "why": "The correct answer is A statement given by a witness."
+  },
+  {
+    "id": "general-meaning-20",
+    "kind": "meaning",
+    "difficulty": 1,
+    "prompt": "What does “consistent” mean?",
+    "options": [
+      "Not changing or contradicting itself",
+      "Impossible to describe",
+      "Always kept secret",
+      "Spoken very quickly"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Not changing or contradicting itself."
+  },
+  {
+    "id": "general-logic-1",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "What number comes next: 2, 4, 8, 16?",
+    "options": [
+      "32",
+      "18",
+      "24",
+      "30"
+    ],
+    "correct": 0,
+    "why": "The correct answer is 32."
+  },
+  {
+    "id": "general-logic-2",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which word reads the same forwards and backwards?",
+    "options": [
+      "LEVEL",
+      "LEVER",
+      "LETTER",
+      "LATER"
+    ],
+    "correct": 0,
+    "why": "The correct answer is LEVEL."
+  },
+  {
+    "id": "general-logic-3",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "If every key is metal, what must be true about a key?",
+    "options": [
+      "It is metal",
+      "It opens every door",
+      "It is gold",
+      "It belongs to a detective"
+    ],
+    "correct": 0,
+    "why": "The correct answer is It is metal."
+  },
+  {
+    "id": "general-logic-4",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A meeting starts at 7:30 and lasts 30 minutes. When does it end?",
+    "options": [
+      "8:00",
+      "7:45",
+      "8:30",
+      "9:00"
+    ],
+    "correct": 0,
+    "why": "The correct answer is 8:00."
+  },
+  {
+    "id": "general-logic-5",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which word can be made by rearranging LISTEN?",
+    "options": [
+      "SILENT",
+      "LITTLE",
+      "SILVER",
+      "LESSON"
+    ],
+    "correct": 0,
+    "why": "The correct answer is SILENT."
+  },
+  {
+    "id": "general-logic-6",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A door is opened, closed, then opened again. What state is it in?",
+    "options": [
+      "Open",
+      "Closed",
+      "Locked",
+      "Impossible to tell"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Open."
+  },
+  {
+    "id": "general-logic-7",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "A notebook has 12 pages. You use 4. How many are unused?",
+    "options": [
+      "8",
+      "6",
+      "4",
+      "16"
+    ],
+    "correct": 0,
+    "why": "The correct answer is 8."
+  },
+  {
+    "id": "general-logic-8",
+    "kind": "logic",
+    "difficulty": 1,
+    "prompt": "Which word completes the sequence: Monday, Tuesday, Wednesday, …?",
+    "options": [
+      "Thursday",
+      "Friday",
+      "Sunday",
+      "Saturday"
+    ],
+    "correct": 0,
+    "why": "The correct answer is Thursday."
+  },
+  {
+    "id": "case-brief-1",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "On which date does Otto say he was at home?",
+    "options": [
+      "14 November",
+      "14 October",
+      "24 November",
+      "4 December"
+    ],
+    "correct": 0,
+    "why": "The opening case briefing says: 14 November."
+  },
+  {
+    "id": "case-brief-2",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "What does Otto say he planned to attend after leaving home?",
+    "options": [
+      "A private meeting",
+      "A public concert",
+      "A football match",
+      "A school lesson"
+    ],
+    "correct": 0,
+    "why": "The opening case briefing says: A private meeting."
+  },
+  {
+    "id": "case-brief-3",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "Who is investigating the Blackwood case?",
+    "options": [
+      "The detective",
+      "The prison guard",
+      "The court clerk",
+      "The visitor’s driver"
+    ],
+    "correct": 0,
+    "why": "The opening case briefing says: The detective."
+  },
+  {
+    "id": "case-brief-4",
+    "kind": "case",
+    "difficulty": 1,
+    "prompt": "What is the detective asked to do with the household accounts?",
+    "options": [
+      "Listen to and compare their statements",
+      "Discard every statement",
+      "Accept the first account without checking",
+      "Question only one person"
+    ],
+    "correct": 0,
+    "why": "The opening case briefing says: Listen to and compare their statements."
+  }
+]

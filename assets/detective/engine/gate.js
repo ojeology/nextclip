@@ -124,6 +124,8 @@
        * the answer is the same giveaway in a longer form. */
       return {
         id: 'clue-' + (item.statementId || i) + '-' + item.word,
+        statementId: item.statementId,
+        kind: 'case',
         word: item.word,
         /* The ASK first, because it is the only line that is always the same
          * and the player needs to learn it in one glance; then the clue as the
@@ -196,35 +198,28 @@
        * a witness will not talk to a detective who has not read their account
        * carefully - so the screen is framed as that reading, and the words asked
        * are the ones the suspect actually said. */
-      label: 'Reading the statement',
-      blurb: 'The words they used, and what they meant by them.',
-      /* Which bank to draw from. Set by the shell at boot so the gate does not
-       * need to know how the page stages its data. */
+      label: 'Vocabulary Clash',
+      blurb: 'Word meanings, short brain teasers and clues from statements already collected.',
       mount: function (container, opts) {
         var C = root.BRYMEClash;
-        var D = root.BRYMEData;
         if (!C) return Promise.reject(new Error('Vocabulary Clash did not load'));
-        /* THE CASE COMES FIRST. A general bank is only a fallback for a case
-         * that carries no clues of its own. */
-        var caseBank = buildCaseBank(opts.suspect, opts.round);
-        var ready = caseBank.length
-          ? Promise.resolve(caseBank)
-          : ((opts.bank && opts.bank.length)
-              ? Promise.resolve(opts.bank)
-              : (D ? D.bank() : Promise.resolve([])));
-        return ready.then(function (bank) {
-          if (!bank || !bank.length) {
-            container.textContent = 'The question bank could not be loaded. ' +
-              'Check your connection and try again.';
-            return { passed: false, score: 0, details: { reason: 'no-bank' } };
-          }
-          return C.mount(container, {
-            bank: bank,
-            attempt: opts.attempt || 1,
-            recentIds: opts.recentIds || [],
-            onExit: opts.onExit
-          });
+        var state = root.BRYMEDetectiveState && root.BRYMEDetectiveState.state();
+        var held = state && state.statements || {};
+        // Never reveal words from an interview the player has not heard yet.
+        var clues = buildCaseBank(opts.suspect, opts.round).filter(function (q) {
+          return !!held[q.statementId];
         });
+        return fetch('/assets/detective/data/general-vocab.json?v=1', { credentials: 'same-origin' })
+          .then(function (r) { if (!r.ok) throw new Error('question bank unavailable'); return r.json(); })
+          .then(function (general) {
+            return C.mount(container, {
+              bank: clues.concat(general), suspect: opts.suspect,
+              attempt: opts.attempt || 1, recentIds: opts.recentIds || [], onExit: opts.onExit
+            });
+          }).catch(function () {
+            container.textContent = 'The question bank could not be loaded. Check your connection and close this panel to try again.';
+            return { passed: false, score: 0, details: { reason: 'no-bank' } };
+          });
       }
     },
     connect: {

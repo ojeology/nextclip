@@ -178,11 +178,29 @@
       if (asked[q.id]) addLine(q.q, q.a, true);
     });
 
+    var speakerProfiles = {
+      wife: { pitch: 0.78, rate: 0.86 }, butler: { pitch: 0.66, rate: 0.82 },
+      sarah: { pitch: 0.92, rate: 0.90 }, son: { pitch: 0.72, rate: 1.04 },
+      daughter: { pitch: 1.16, rate: 0.94 }
+    };
+    function speakStatement(text, explicit) {
+      var voice = root.BRYMEVoiceover, sound = root.BRYMESound;
+      if (!voice || !voice.available()) { if (explicit) shell.toast('Speech is unavailable on this device; the statement is shown in text.'); return; }
+      if (sound && sound.prefs && !sound.prefs().sound) { if (explicit) shell.toast('Turn sound on to hear the statement.'); return; }
+      voice.speakOnce(text, speakerProfiles[sus.id] || {rate:0.9});
+    }
+    function voiceButton(turn, text) {
+      var play = el('button', 'dt-statement-voice', '▶ Hear statement');
+      play.type = 'button'; play.setAttribute('aria-label', 'Hear ' + sus.name + '’s statement');
+      play.addEventListener('click', function () { speakStatement(text, true); });
+      turn.appendChild(play);
+    }
     function addLine(question, answer, instant) {
       var turn = el('div', 'dt-turn');
       turn.appendChild(el('p', 'dt-turn-q', question));
       var a = el('p', 'dt-turn-a');
       turn.appendChild(a);
+      voiceButton(turn, answer);
       transcript.appendChild(turn);
       if (instant) { a.textContent = answer; return a; }
       typeOut(a, answer);
@@ -228,8 +246,11 @@
       turn.appendChild(el('p', 'dt-turn-q', q.q));
       var a = el('p', 'dt-turn-a');
       turn.appendChild(a);
+      voiceButton(turn, q.a);
       transcript.appendChild(turn);
       turn.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+      // The question tap is the user gesture required by mobile browsers.
+      speakStatement(q.a, false);
 
       typeOut(a, q.a, function () {
         /* The statement is saved when the answer has been READ, not when the
@@ -275,12 +296,13 @@
 
       var row = el('div', 'dt-briefing-controls');
       var firstComplete = round === 1 && State.allRoundsComplete('first');
+      var compareReady = round === 2 && State.storyPhase() === 2.5;
       var next = el('button', 'dt-btn dt-btn--small',
-        firstComplete ? 'Go to the laboratory' : 'Back to the case');
+        firstComplete ? 'Go to the laboratory' : compareReady ? 'Compare the evidence' : 'Back to the case');
       next.type = 'button';
       next.addEventListener('click', function () {
         State.leaveInterview();
-        shell.show(firstComplete ? 'trial' : 'suspects');
+        shell.show(firstComplete ? 'trial' : compareReady ? 'compare' : 'suspects');
       });
       row.appendChild(next);
 

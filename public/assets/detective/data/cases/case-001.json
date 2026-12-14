@@ -3,7 +3,7 @@
   "number": 1,
   "title": "The Blackwood Case",
   "episode": "Episode 1",
-  "logline": "Convicted of a killing he swears he did not commit, Otto Blackwood has one detective and a single hour to account for.",
+  "logline": "Convicted of attempted murder, Otto Blackwood has one detective and a single hour to account for.",
   "claim": {
     "who": "Otto Blackwood",
     "text": "On 14 November I was at home between 7:00 PM and 8:00 PM. I left afterwards to attend a private meeting.",
@@ -789,7 +789,7 @@
               "conflict:pantry"
             ],
             "q": "You saw the butler carrying the service at twenty to nine. He told us he was in the pantry, alone, with no clock.",
-            "a": "Then one of us is giving a false description. I know what I saw. He was carrying it up, and he was unhurried. I am certain of it.",
+            "a": "Then one of us is giving a false description. At twenty to nine, after the service had been laid, I saw Mr. Adeyemi carrying the tray up the corridor. He was unhurried. I am certain of it.",
             "facts": [
               {
                 "kind": "time",
@@ -1082,7 +1082,8 @@
       "daughter": "She heard two voices and did not open the door. That is a witness, not a culprit.",
       "otto": "Otto lied about being home for the whole hour, and that lie is why he was convicted. But a lie about where you were is not a hand on the glass.",
       "butler": "Correct - but only if you can say WHY. The pantry has no witness, the son saw him with the service, and Sarah was told by him to set two glasses. A name without that chain is a guess."
-    }
+    },
+    "confession": "I had been taking money from Otto’s accounts. That evening his visitor brought a ledger and threatened to expose me. I poisoned the visitor’s drink, then hid the second glass. The visitor survived. Otto had already gone out to a private meeting, but I let the police believe he was still in the study. He lied about when he left to protect that meeting, and I used his lie to make him look guilty. I stayed silent while he was convicted. I was afraid of losing everything, so I made an innocent man lose six years."
   },
   "accusation": {
     "intro": "Two accounts are still standing, and only one of them can be true. Name the person who could not keep his story straight — a name without evidence is a guess, and you did not spend this long on a guess.",
@@ -1660,6 +1661,68 @@
       "son"
     ],
     "afterLabReason": "The first accounts leave no evidence linking Mrs. Blackwood or her daughter to the attack. Their testimony remains in the file, but the inquiry moves on.",
-    "finalTwoReason": "Sarah confirms who ordered the glasses. Her account helps narrow the investigation to the butler and the son."
+    "finalTwoReason": "Sarah confirms who ordered the glasses. Her account helps narrow the investigation to the butler and the son.",
+    "evidenceGames": {
+      "1": [
+        {
+          "statements": [
+            "wife-1a",
+            "butler-1a"
+          ],
+          "question": "What do these two accounts have in common?",
+          "options": [
+            "Both describe Otto leaving around 7:15–7:20.",
+            "Both place Otto at dinner at 7:45.",
+            "Both say they saw the attack."
+          ],
+          "correct": 0,
+          "explain": "Both witnesses describe an earlier departure. Neither says they saw the attack."
+        },
+        {
+          "statements": [
+            "sarah-1a",
+            "sarah-1d"
+          ],
+          "question": "Does Sarah prove the man she served was Otto?",
+          "options": [
+            "Yes, she recognised his face.",
+            "No, she says she cannot identify the man by his face.",
+            "Yes, she followed him outside."
+          ],
+          "correct": 1,
+          "explain": "Sarah served a man, but explicitly says she could not swear whose face she saw."
+        }
+      ],
+      "2": [
+        {
+          "statements": [
+            "butler-1c",
+            "son-2a"
+          ],
+          "question": "How does the son’s account relate to the butler’s pantry alibi?",
+          "options": [
+            "It puts the butler in the pantry all evening.",
+            "It places the butler carrying a tray after the service was laid, when he says he was in the pantry.",
+            "It proves the son saw the attack."
+          ],
+          "correct": 1,
+          "explain": "The butler says he went to the pantry after laying the service. The son says he saw him carrying the tray after the service had been laid."
+        },
+        {
+          "statements": [
+            "sarah-2b",
+            "butler-2b"
+          ],
+          "question": "What does Sarah say about the two glasses?",
+          "options": [
+            "The son ordered them.",
+            "The butler told her to set two; his reply does not directly answer the question.",
+            "She never set any glasses."
+          ],
+          "correct": 1,
+          "explain": "Sarah names the butler as the person who gave the instruction. His reply does not answer directly."
+        }
+      ]
+    }
   }
 }

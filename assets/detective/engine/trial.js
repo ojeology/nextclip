@@ -317,8 +317,7 @@
         s.stage = 'suspects';
         State.save();
         box.appendChild(el('p', 'dt-answer-text',
-          'Analysis complete. Two people are cleared from the active inquiry. ' +
-          'Three remain to be questioned again.'));
+          'Word analysis complete. Now compare the statements before the investigation narrows.'));
       } else {
         box.appendChild(el('p', 'dt-answer-text',
           'You need ' + passMark + '. Read the explanations below and sit the ' +
@@ -348,10 +347,10 @@
 
       var row = el('div', 'dt-briefing-controls');
       if (passed) {
-        var go = el('button', 'dt-btn dt-btn--small', 'See the three remaining suspects');
+        var go = el('button', 'dt-btn dt-btn--small', 'Compare the evidence');
         go.type = 'button';
         go.setAttribute('data-trial-pass', '1');
-        go.addEventListener('click', function () { shell.show('suspects'); });
+        go.addEventListener('click', function () { shell.show('compare'); });
         row.appendChild(go);
       } else {
         var again = el('button', 'dt-btn dt-btn--small', 'Sit the paper again');

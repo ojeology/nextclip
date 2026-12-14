@@ -3,6 +3,7 @@
 const {chromium}=require('playwright');
 const assert=require('assert');
 const CASE=require('../../assets/detective/data/cases/case-001.json');
+const GENERAL=require('../../assets/detective/data/general-vocab.json');
 const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
 (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{
  const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}), page=await ctx.newPage();
@@ -18,6 +19,15 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  assert((await page.locator('.dt-trial-score').textContent()).includes('8 of 10'));
  assert(await page.evaluate(()=>window.BRYMEDetectiveState.state().trial.passed));
  await page.locator('[data-trial-pass]').click();
+ async function compare(round){
+   for(const [i,q] of CASE.storyFlow.evidenceGames[String(round)].entries()){
+     if(i===0){await page.locator(`[data-evidence-option="${(q.correct+1)%q.options.length}"]`).click();assert.equal(await page.locator('[data-evidence-next]').count(),0);}
+     await page.locator(`[data-evidence-option="${q.correct}"]`).click();await page.locator('[data-evidence-next]').click();
+   }
+   await page.locator('[data-evidence-finish]').click();
+ }
+ assert.equal(await page.evaluate(()=>window.BRYMEDetectiveState.storyPhase()),1.5);
+ await compare(1);
  for(const id of ['wife','daughter']) {const card=page.locator(`[data-suspect="${id}"]`);assert(await card.isDisabled());assert(await card.locator('.dt-cleared-mark').isVisible());}
  for(const id of ['butler','sarah','son']) assert(await page.locator(`[data-suspect="${id}"]`).isEnabled());
  // Notes persist across reload without changing testimony. The board's Back
@@ -31,9 +41,9 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  assert.equal(await page.locator('.dt-nb-note').first().inputValue(),'Check the time of the tray.');
  await page.getByRole('button',{name:'Back',exact:true}).click();
  async function vocab(id){
-   const sus=CASE.suspects.find(s=>s.id===id);const bank=await page.evaluate(s=>window.BRYMEGate.buildCaseBank(s,2),sus);
+   const sus=CASE.suspects.find(s=>s.id===id);const bank=await page.evaluate(s=>window.BRYMEGate.buildCaseBank(s,2),sus); bank.push(...GENERAL);
    const label=await page.locator('.dt-gate-inner .dt-briefing-label').first().textContent();const count=Number(label.match(/Question 1 of (\d+)/i)[1]);
-   for(let i=0;i<count;i++){const prompt=await page.locator('.dt-gate-inner .dt-gate-prompt').textContent();const q=bank.find(x=>x.prompt.split('\n\n')[1]===prompt);assert(q,prompt);const opts=page.locator('.dt-gate-inner .dt-option'),texts=await opts.allTextContents(),idx=texts.indexOf(q.options[q.correct]);assert(idx>=0);await opts.nth(idx).click();await page.locator('.dt-feedback button').click();}
+   for(let i=0;i<count;i++){const prompt=await (await page.locator('.dt-gate-inner .dt-gate-prompt').count()?page.locator('.dt-gate-inner .dt-gate-prompt'):page.locator('.dt-gate-inner .dt-gate-ask')).textContent();const q=bank.find(x=>(x.prompt.split('\n\n')[1]||x.prompt)===prompt);assert(q,prompt);const opts=page.locator('.dt-gate-inner .dt-option'),texts=await opts.allTextContents(),idx=texts.indexOf(q.options[q.correct]);assert(idx>=0);await opts.nth(idx).click();await page.locator('.dt-feedback button').click();}
  }
  for(const id of ['butler','sarah','son']){
    const person=CASE.suspects.find(x=>x.id===id);
@@ -41,8 +51,11 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
    await page.locator(`[data-suspect="${id}"]`).click();
    if(person.gate2==='vocab') await vocab(id); else {await page.locator('input[aria-label="Or type a word from these letters"]').waitFor();const answers=await page.evaluate(()=>window.__level.answers);for(const w of answers){const f=page.locator('input[aria-label="Or type a word from these letters"]');await f.fill(w);await f.press('Enter');}}
    await page.locator(`[data-room="${id}"]`).waitFor();
-   for(const q of person.interviews.second){await page.locator(`[data-q="${q.id}"]`).click();await page.waitForFunction(id=>!!window.BRYMEDetectiveState.state().statements[id],q.id);}
-   await page.getByRole('button',{name:'Back to the case',exact:true}).click();
+   // Observe the narration invocation; speech output itself is device-dependent.
+   await page.evaluate(()=>{window.__spoken=[];window.BRYMEVoiceover.available=()=>true;window.BRYMEVoiceover.speakOnce=(text)=>{window.__spoken.push(text);return {stop(){}};};});
+   for(const q of person.interviews.second){await page.locator(`[data-q="${q.id}"]`).click();await page.waitForFunction(id=>!!window.BRYMEDetectiveState.state().statements[id],q.id);assert((await page.evaluate(()=>window.__spoken)).includes(q.a));}
+   if(id==='son'){await page.getByRole('button',{name:'Compare the evidence',exact:true}).click();await compare(2);}
+   else await page.getByRole('button',{name:'Back to the case',exact:true}).click();
  }
  assert.equal(await page.locator('.dt-suspect.is-cleared').count(),3);
  for(const id of ['wife','daughter','sarah'])assert(await page.locator(`[data-suspect="${id}"]`).isDisabled());
@@ -50,6 +63,8 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  await page.locator('[data-final-reveal]').click();assert((await page.locator('[data-final-result]').innerText()).includes('apprehended'));
  await page.locator('[data-final-ending]').click();await page.locator('[data-end-skip]').click();
  assert((await page.locator('.dt-end-next').innerText()).includes('coming soon'));
+ assert((await page.locator('[data-end-confession]').innerText()).includes('accounts'));
+ for(const img of ['[data-end-confession] img','[data-end-family] img']) { await page.locator(img).scrollIntoViewIfNeeded(); await page.waitForFunction(sel=>{const x=document.querySelector(sel);return x&&x.complete&&x.naturalWidth>0;},img); }
  const narration=await page.evaluate(c=>window.BRYMEEnding.buildScript(c,window.BRYMEDetectiveState.state(),'The butler',1).join(' '),CASE);
  for(const phrase of ['sent to prison','Thank you, Detective','coming soon']) assert(narration.includes(phrase));
  await page.getByRole('button',{name:'Read the notebook'}).click();
@@ -57,6 +72,6 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  await page.locator('[data-end-skip]').waitFor();
  assert(await page.evaluate(()=>window.BRYMEDetectiveState.state().accusation.correct));
  await page.reload();await page.waitForSelector('[data-end-skip]');assert.deepStrictEqual(errors,[]);
- console.log('PASS guided story: 8/10 → two cleared → three real follow-ups → final two → revealed culprit → ending + saved notes');
+ console.log('PASS guided story: 8/10 → compare → two cleared → three real follow-ups → compare → final two → revealed culprit → ending + saved notes');
  await ctx.close();
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

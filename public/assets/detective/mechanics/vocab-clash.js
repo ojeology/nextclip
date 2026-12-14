@@ -97,10 +97,19 @@
     }
     if (usable.length < n) n = usable.length;
 
-    var fresh = usable.filter(function (q) { return !recent[q.id]; });
-    var pickFrom = fresh.length >= n ? fresh : usable;
-    var drawn = shuffled(pickFrom).slice(0, n);
-    drawn.sort(function (a, b) { return a.difficulty - b.difficulty; });
+    var chosen = [];
+    function take(kind, amount) {
+      var pool = usable.filter(function (q) { return q.kind === kind && chosen.indexOf(q) === -1; });
+      var fresh = shuffled(pool.filter(function (q) { return !recent[q.id]; }));
+      var repeats = shuffled(pool.filter(function (q) { return !!recent[q.id]; }));
+      fresh.concat(repeats).slice(0, amount).forEach(function (q) { chosen.push(q); });
+    }
+    // Reserve places for all three kinds even on a retry. The case pool
+    // includes facts from the opening briefing before statements exist.
+    take('logic', 2); take('meaning', 4); take('case', 4);
+    shuffled(usable.filter(function (q) { return chosen.indexOf(q) === -1; }))
+      .slice(0, Math.max(0, n - chosen.length)).forEach(function (q) { chosen.push(q); });
+    var drawn = shuffled(chosen).slice(0, n);
     return drawn;
   }
 
@@ -149,6 +158,13 @@
         var title = el('p', 'dt-overlay-title',
           passed ? 'You have their attention.' : 'Not this time.');
         done.appendChild(title);
+        if (!passed && opts.suspect) {
+          var refusal = el('div', 'dt-refusal');
+          if (opts.suspect.portrait) { var portrait = el('img', 'dt-refusal-face'); portrait.src = opts.suspect.portrait; portrait.alt = ''; refusal.appendChild(portrait); }
+          var spoken = el('div'); spoken.appendChild(el('b', 'dt-refusal-name', opts.suspect.name));
+          spoken.appendChild(el('p', 'dt-refusal-quote', '“I prefer not to speak.”'));
+          refusal.appendChild(spoken); done.appendChild(refusal);
+        }
         var sub = el('p', 'dt-overlay-sub',
           'You answered ' + score + ' of ' + questions.length + '. ' +
           (passed ? 'The interview is open.' : 'You need ' + mark + ' to pass.'));
@@ -170,6 +186,7 @@
              * just asked so the retry genuinely differs. */
             mount(container, {
               bank: bank,
+              suspect: opts.suspect,
               attempt: attempt + 1,
               recentIds: recent.concat(details.ids),
               onExit: opts.onExit
@@ -288,8 +305,8 @@
         next.focus();
       }
 
-      if (!questions.length) {
-        container.appendChild(el('p', 'dt-empty', 'The question bank did not load.'));
+      if (questions.length < QUESTIONS_PER_ROUND) {
+        container.appendChild(el('p', 'dt-empty', 'Not enough questions loaded. Close this panel and try again.'));
         resolve({ passed: false, score: 0, details: { total: 0, reason: 'no-questions' } });
         return;
       }

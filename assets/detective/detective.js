@@ -421,11 +421,13 @@
     var phase = State.storyPhase();
     lede.textContent = phase === 1
       ? 'Take every first statement, then bring the words to the laboratory.'
-      : phase === 2
-        ? 'Two people have been cleared. Question the three who remain.'
-        : 'Three people have been cleared. Two final accounts remain.';
+      : phase === 1.5 || phase === 2.5
+        ? 'The statements are in. Compare the evidence to see who remains.'
+        : phase === 2
+          ? 'Two people have been cleared. Question the three who remain.'
+          : 'Three people have been cleared. Two final accounts remain.';
     head.appendChild(lede);
-    if (phase > 1) {
+    if (phase === 2 || phase === 3) {
       var reason = phase === 2 ? CASE.storyFlow.afterLabReason : CASE.storyFlow.finalTwoReason;
       head.appendChild(node('p', 'dt-story-reason', reason));
     }
@@ -525,6 +527,10 @@
         evidenceIn ? 'Ten questions. Eight correct to continue.' :
           State.allStatements().length + ' of ' + totalFirstStatements() + ' first statements collected.',
         evidenceIn, function () { show('trial'); }));
+    } else if (phase === 1.5 || phase === 2.5) {
+      board.appendChild(step('compare', 'Compare the evidence',
+        'Read the accounts side by side and choose what the evidence supports.',
+        true, function () { show('compare'); }));
     } else if (phase === 2) {
       board.appendChild(step('round-two', 'The second investigation',
         'Question each of the three remaining people. Their statements stay in your notebook.',

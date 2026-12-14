@@ -51,6 +51,7 @@
        * player on the case-complete screen, and because a retry should be able to
        * say what the last attempt scored. */
       trial: null,
+      evidenceChecks: {},
       comparisons: [],
       contradictions: [],
       shortlist: [],
@@ -107,6 +108,17 @@
         }
       }
       state.caseId = saved.caseId || state.caseId;
+      // Older versions cleared people immediately. Preserve progress for a
+      // returning player rather than suddenly locking interviews already earned.
+      if (!Object.prototype.hasOwnProperty.call(saved, 'evidenceChecks') && saved.trial && saved.trial.passed) {
+        state.evidenceChecks = { first: true };
+        var group = caseData && caseData.storyFlow && caseData.storyFlow.secondRound || [];
+        var done = group.length && group.every(function (id) {
+          var person = (caseData.suspects || []).filter(function (x) { return x.id === id; })[0];
+          return person && person.interviews.second.every(function (q) { return !!state.statements[q.id]; });
+        });
+        if (done || (saved.accusation && saved.accusation.correct)) state.evidenceChecks.second = true;
+      }
     }
     if (!state.startedAt) state.startedAt = Date.now();
     return state;
@@ -198,6 +210,7 @@
   function storyPhase() {
     var f = (caseData && caseData.storyFlow) || {};
     if (!state || !state.trial || !state.trial.passed || !allRoundsComplete('first')) return 1;
+    if (!state.evidenceChecks || !state.evidenceChecks.first) return 1.5;
     var roundTwo = f.secondRound || [];
     if (!roundTwo.length) return 1;
     var finished = roundTwo.every(function (id) {
@@ -205,13 +218,14 @@
       var questions = person && person.interviews && person.interviews.second;
       return questions && questions.length && questions.every(function (q) { return !!state.statements[q.id]; });
     });
-    return finished ? 3 : 2;
+    if (!finished) return 2;
+    return state.evidenceChecks.second ? 3 : 2.5;
   }
 
   function isCleared(suspectId) {
     var f = (caseData && caseData.storyFlow) || {};
     var phase = storyPhase();
-    if (phase === 1) return false;
+    if (phase < 2) return false;
     if ((f.afterLabCleared || []).indexOf(suspectId) !== -1) return true;
     return phase === 3 && (f.finalTwo || []).indexOf(suspectId) === -1;
   }
@@ -282,7 +296,7 @@
          * with no target is a gate that could open anyone's interview. */
         if (!opt.suspectId) return false;
         if (opt.suspectId === 'any') return false;
-        if (isCleared(opt.suspectId) || storyPhase() === 3) return false;
+        if (isCleared(opt.suspectId) || (storyPhase() !== 1 && storyPhase() !== 2)) return false;
         if (canReinterview(opt.suspectId)) return true;
         if (s.suspectsActive.length === 0) return false;
         if (s.suspectsActive.indexOf(opt.suspectId) === -1) return false;
@@ -290,7 +304,7 @@
 
       case 'interview': {
         var want = opt.round === 2 ? 2 : 1;
-        if (!opt.suspectId || isCleared(opt.suspectId) || storyPhase() === 3) return false;
+        if (!opt.suspectId || isCleared(opt.suspectId) || (storyPhase() !== 1 && storyPhase() !== 2)) return false;
         if (want === 2 && !canReinterview(opt.suspectId)) return false;
         if (want === 1 && storyPhase() !== 1) return false;
         /* RESUME: an interview already entered may be re-entered. The unlock
@@ -352,9 +366,8 @@
       }
 
       case 'compare':
+        return storyPhase() === 1.5 || storyPhase() === 2.5;
       case 'second':
-        // The case now advances through the scripted investigation, not a
-        // separate comparison screen or a player-selected shortlist.
         return false;
 
       case 'accuse':

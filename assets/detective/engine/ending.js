@@ -71,6 +71,10 @@
     lines.push('The case against Otto Blackwood was built in an evening and it took six years to undo.');
 
     if (sol.summary) lines.push(sol.summary);
+    if (sol.confession) {
+      lines.push('In prison, David Adeyemi finally explained why he framed Otto.');
+      lines.push(sol.confession);
+    }
 
     /* "It was The butler who" - witness names are titles, so they arrive
      * capitalised mid-sentence. Lowercased here unless the name is a proper
@@ -160,6 +164,19 @@
       wrap.appendChild(verdict);
     }
 
+    // The fictional confession explains the motive in the culprit's words.
+    var confession = el('section', 'dt-end-scene dt-end-confession');
+    confession.setAttribute('data-end-confession', '1');
+    var prison = el('img', 'dt-end-scene-image');
+    prison.src = '/assets/detective/scenes/adeyemi-prison.webp';
+    prison.alt = 'David Adeyemi alone in a prison cell.'; prison.loading = 'lazy';
+    confession.appendChild(prison);
+    var confessionText = el('div', 'dt-end-scene-copy');
+    confessionText.appendChild(el('p', 'dt-hook-label', 'The butler’s confession'));
+    confessionText.appendChild(el('p', 'dt-answer-text', '“' + ((CASE.solution || {}).confession || '') + '”'));
+    confessionText.appendChild(el('p', 'dt-end-art-credit', 'Fictional scene · AI-generated illustration'));
+    confession.appendChild(confessionText); wrap.appendChild(confession);
+
     /* ---- 2. the release ------------------------------------------------ */
     /* THE IMAGE. The portrait is Otto as the prologue showed him - in the dark,
      * under the conviction stamp. Here he is treated as free: the frame is
@@ -180,7 +197,8 @@
      * it fires on a specific line index rather than on a timer, so it cannot
      * drift out of step with the voice. */
     var release = el('div', 'dt-end-release is-due-off');
-    var RELEASE_AT = 4;   /* the line where he walks out */
+    var RELEASE_AT = lines.findIndex(function (line) { return line.indexOf('Otto Blackwood walked out') === 0; });
+    if (RELEASE_AT < 0) RELEASE_AT = 0;
     var frame = el('div', 'dt-end-frame');
     /* OTTO. Specifically Otto - not the culprit, not the currently-named
      * suspect. The first version of this screen rendered `culprit.name` next to
@@ -214,6 +232,18 @@
     }
     release.appendChild(cap);
     wrap.appendChild(release);
+    var reunion = el('section', 'dt-end-scene dt-end-family');
+    reunion.setAttribute('data-end-family', '1');
+    var family = el('img', 'dt-end-scene-image');
+    family.src = '/assets/detective/scenes/blackwood-reunion.webp';
+    family.alt = 'Otto Blackwood is reunited with his wife and children.'; family.loading = 'lazy';
+    reunion.appendChild(family);
+    var familyText = el('div', 'dt-end-scene-copy');
+    familyText.appendChild(el('p', 'dt-hook-label', 'Home again'));
+    familyText.appendChild(el('p', 'dt-answer-text', 'Otto returns to his family after six years away.'));
+    familyText.appendChild(el('p', 'dt-end-art-credit', 'Fictional scene · AI-generated illustration'));
+    reunion.appendChild(familyText); wrap.appendChild(reunion);
+
 
     /* ---- 3. the narration ---------------------------------------------- */
     var narr = el('div', 'dt-end-narration');

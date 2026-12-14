@@ -4,6 +4,7 @@
 const { chromium } = require('playwright');
 const assert = require('assert');
 const CASE = require('../../assets/detective/data/cases/case-001.json');
+const GENERAL = require('../../assets/detective/data/general-vocab.json');
 const base = process.env.BRYME_TEST_URL || 'http://127.0.0.1:8801';
 (async () => {
   const browser = await chromium.launch({headless:true, args:['--no-sandbox']});
@@ -21,26 +22,27 @@ const base = process.env.BRYME_TEST_URL || 'http://127.0.0.1:8801';
     const card=page.locator('[data-suspect="butler"]');
     assert((await card.innerText()).includes('Ready to question again'));
     await card.click();
-    const bank = await page.evaluate(s => window.BRYMEGate.buildCaseBank(s,2), CASE.suspects.find(s=>s.id==='butler'));
-    async function playAttempt(correct) {
+    const bank = await page.evaluate(s => window.BRYMEGate.buildCaseBank(s,2), CASE.suspects.find(s=>s.id==='butler')); bank.push(...GENERAL);
+    async function playAttempt(correctCount) {
       const label = await page.locator('.dt-gate-inner .dt-briefing-label').first().textContent();
       const match=label.match(/Question\s+1\s+of\s+(\d+)/); assert(match, 'Unexpected quiz label: '+JSON.stringify(label)); const count=Number(match[1]);
       for(let i=0;i<count;i++) {
-        const prompt=await page.locator('.dt-gate-inner .dt-gate-prompt').textContent();
-        const q=bank.find(x=>x.prompt.split('\n\n')[1]===prompt);
+        const prompt=await (await page.locator('.dt-gate-inner .dt-gate-prompt').count()?page.locator('.dt-gate-inner .dt-gate-prompt'):page.locator('.dt-gate-inner .dt-gate-ask')).textContent();
+        const q=bank.find(x=>(x.prompt.split('\n\n')[1]||x.prompt)===prompt);
         assert(q,`Question not in case bank: ${prompt}`);
         const answer=q.options[q.correct];
         const options=page.locator('.dt-gate-inner .dt-option');
         const texts=await options.allTextContents();
-        const index=texts.findIndex(x=>correct ? x===answer : x!==answer);
-        assert(index>=0,`Could not find ${correct?'right':'wrong'} option`);
+        const index=texts.findIndex(x=>i<correctCount ? x===answer : x!==answer);
+        assert(index>=0,`Could not find ${i<correctCount?'right':'wrong'} option`);
         await options.nth(index).click();
         await page.locator('.dt-feedback button').click();
       }
     }
-    await playAttempt(false);
+    await playAttempt(0);
+    assert((await page.locator('.dt-refusal').innerText()).includes('I prefer not to speak'));
     await page.getByRole('button',{name:'Try a new set'}).click();
-    await playAttempt(true);
+    await playAttempt(8);
     await page.locator('[data-room="butler"]').waitFor({timeout:8000});
     await page.locator('[data-q="butler-2a"]').click();
     await page.waitForFunction(()=>!!window.BRYMEDetectiveState.state().statements['butler-2a'],null,{timeout:10000});
