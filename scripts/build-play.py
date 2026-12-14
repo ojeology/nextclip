@@ -599,6 +599,12 @@ def detective_games() -> str:
 </div>
 <div class="dt-toast" id="dt-toast" role="status" aria-live="polite"></div>
 """
+    # Bind the engine to the exact case revision, including returning browsers
+    # that have cached an older case file without the guided-story metadata.
+    case_version = hashlib.sha256(case_path.read_bytes()).hexdigest()[:12]
+    body = body.replace('id="dt-root"',
+                        'id="dt-root" data-case-url="/play/detective/case-001.json?v=' + case_version + '"')
+
     schema = {
         "@context": "https://schema.org",
         "@type": "VideoGame",

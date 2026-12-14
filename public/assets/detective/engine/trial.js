@@ -146,7 +146,7 @@
     var paper = buildPaper(CASE, s, (CASE.trial && CASE.trial.total) || 10)
       .map(function (it, i) { return present(it, 71 + i * 13); });
 
-    if (paper.length < 4) {
+    if (paper.length < 10) {
       /* A paper cannot be set from what the player holds. This is a real
        * possibility if a save predates the statements, so it says so plainly and
        * offers the only exit that helps. */
@@ -175,11 +175,11 @@
     var wrap = el('div', 'dt-shell dt-trial');
 
     var head = el('div', 'dt-screen-head');
-    head.appendChild(el('p', 'dt-kicker', 'The trial'));
+    head.appendChild(el('p', 'dt-kicker', 'The laboratory'));
     head.appendChild(el('h1', 'dt-screen-title', 'Well done, Detective.'));
     head.appendChild(el('hr', 'dt-rule'));
     head.appendChild(el('p', 'dt-screen-lede',
-      'Every statement is in. Now let us compare them. Ten words, taken from what ' +
+      'Every first statement is in. Analyse ten words from what ' +
       'they said to you. Say whether the offered word means the SAME as theirs, ' +
       'or the OPPOSITE.'));
     wrap.appendChild(head);
@@ -310,9 +310,15 @@
       box.appendChild(el('h2', 'dt-trial-score', right + ' of ' + paper.length));
 
       if (passed) {
+        // Commit the pass as soon as the result is known, not after an extra
+        // button: returning players must never lose a completed laboratory.
+        s.trial = { passed: true, score: right, of: paper.length, at: Date.now() };
+        s.labPassed.r1 = true;
+        s.stage = 'suspects';
+        State.save();
         box.appendChild(el('p', 'dt-answer-text',
-          'You read them correctly. Now the statements can be weighed against each ' +
-          'other - and this is where the case breaks open.'));
+          'Analysis complete. Two people are cleared from the active inquiry. ' +
+          'Three remain to be questioned again.'));
       } else {
         box.appendChild(el('p', 'dt-answer-text',
           'You need ' + passMark + '. Read the explanations below and sit the ' +
@@ -342,15 +348,10 @@
 
       var row = el('div', 'dt-briefing-controls');
       if (passed) {
-        var go = el('button', 'dt-btn dt-btn--small', 'Weigh the statements');
+        var go = el('button', 'dt-btn dt-btn--small', 'See the three remaining suspects');
         go.type = 'button';
         go.setAttribute('data-trial-pass', '1');
-        go.addEventListener('click', function () {
-          s.trial = { passed: true, score: right, of: paper.length, at: Date.now() };
-          s.stage = 'compare';
-          State.save();
-          shell.show('compare', { round: 1 });
-        });
+        go.addEventListener('click', function () { shell.show('suspects'); });
         row.appendChild(go);
       } else {
         var again = el('button', 'dt-btn dt-btn--small', 'Sit the paper again');

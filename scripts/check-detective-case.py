@@ -279,6 +279,27 @@ def check_case(path: pathlib.Path, errors: list[str]) -> dict:
         if sid not in hints:
             fail(errors, f"{tag}: no wrong-verdict hint for suspect '{sid}'")
 
+    # Guided progression must be internally consistent or a player can be
+    # left with a cleared culprit or an impossible second round.
+    flow = case.get("storyFlow")
+    if not isinstance(flow, dict):
+        fail(errors, f"{tag}: missing guided storyFlow")
+    else:
+        cleared = flow.get("afterLabCleared") or []
+        second = flow.get("secondRound") or []
+        final = flow.get("finalTwo") or []
+        if (len(cleared) != 2 or len(second) != 3 or len(final) != 2 or
+                len(set(cleared)) != 2 or len(set(second)) != 3 or len(set(final)) != 2 or
+                set(cleared) & set(second) or set(cleared) | set(second) != suspect_ids or
+                not set(final) <= set(second) or sol.get("culprit") not in final):
+            fail(errors, f"{tag}: invalid 5 → 3 → 2 guided suspect progression")
+        for sid in second:
+            sus = next((x for x in case["suspects"] if x.get("id") == sid), {})
+            if not sus.get("interviews", {}).get("second"):
+                fail(errors, f"{tag}: follow-up suspect {sid!r} has no second interview")
+        if not flow.get("afterLabReason") or not flow.get("finalTwoReason"):
+            fail(errors, f"{tag}: guided progression needs an explanation for each narrowing")
+
     # accusation
     acc = case["accusation"]
     aq = acc.get("questions") or []

@@ -274,10 +274,14 @@
         'That is everything they will say for now.'));
 
       var row = el('div', 'dt-briefing-controls');
+      var firstComplete = round === 1 && State.allRoundsComplete('first');
       var next = el('button', 'dt-btn dt-btn--small',
-        round === 2 ? 'Back to the case' : 'Back to the suspects');
+        firstComplete ? 'Go to the laboratory' : 'Back to the case');
       next.type = 'button';
-      next.addEventListener('click', function () { shell.show('suspects'); });
+      next.addEventListener('click', function () {
+        State.leaveInterview();
+        shell.show(firstComplete ? 'trial' : 'suspects');
+      });
       row.appendChild(next);
 
       var nb = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Open the notebook');

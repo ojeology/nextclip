@@ -98,6 +98,9 @@
      * wired up. An explicit `#/suspects`, `#/evidence` and so on still wins. */
     if (asked === 'landing') asked = null;
 
+    // A completed case resumes at the ending even when an old #/suspects hash
+    // remains in the address bar; otherwise refreshing loses the finale.
+    if (s.accusation && s.accusation.correct) return 'ending';
     if (asked && canShow(asked)) return asked;
     if (!s.introSeen) return 'landing';
     /* A CLOSED CASE REOPENS ON ITS ENDING.
@@ -352,13 +355,16 @@
   /* Completed first interviews stay closed until evidence implicates the
    * person. Follow-ups remain open until every question has been answered. */
   function roundFor(sus) {
-    var firstQs = (sus.interviews && sus.interviews.first) || [];
-    var secondQs = (sus.interviews && sus.interviews.second) || [];
-    var first = State.statementsFor(sus.id, 1);
-    if (first.length < firstQs.length) return 1;
-    if (State.canReinterview(sus.id) && secondQs.length) {
-      var saved = State.state().statements || {};
-      return secondQs.some(function (q) { return !saved[q.id]; }) ? 2 : 0;
+    if (State.isCleared(sus.id)) return 0;
+    var phase = State.storyPhase();
+    var saved = State.state().statements || {};
+    if (phase === 1) {
+      var first = (sus.interviews && sus.interviews.first) || [];
+      return first.some(function (q) { return !saved[q.id]; }) ? 1 : 0;
+    }
+    if (phase === 2 && State.canReinterview(sus.id)) {
+      var second = (sus.interviews && sus.interviews.second) || [];
+      return second.some(function (q) { return !saved[q.id]; }) ? 2 : 0;
     }
     return 0;
   }
@@ -412,7 +418,17 @@
     head.appendChild(node('h1', 'dt-screen-title', 'Who do you want to question?'));
     var lede = node('p', 'dt-screen-lede',
       'Each of them will test you before they talk. Pass, and the interview is yours.');
+    var phase = State.storyPhase();
+    lede.textContent = phase === 1
+      ? 'Take every first statement, then bring the words to the laboratory.'
+      : phase === 2
+        ? 'Two people have been cleared. Question the three who remain.'
+        : 'Three people have been cleared. Two final accounts remain.';
     head.appendChild(lede);
+    if (phase > 1) {
+      var reason = phase === 2 ? CASE.storyFlow.afterLabReason : CASE.storyFlow.finalTwoReason;
+      head.appendChild(node('p', 'dt-story-reason', reason));
+    }
     wrap.appendChild(head);
 
     var list = node('div', 'dt-suspects');
@@ -427,7 +443,15 @@
       card.type = 'button';
       card.setAttribute('data-suspect', sus.id);
 
-      card.appendChild(portrait(sus, 'dt-suspect-initial'));
+      var imageWrap = node('span', 'dt-board-portrait');
+      imageWrap.appendChild(portrait(sus, 'dt-suspect-initial'));
+      if (State.isCleared(sus.id)) {
+        card.classList.add('is-cleared');
+        var cross = node('span', 'dt-cleared-mark', '×');
+        cross.setAttribute('aria-hidden', 'true');
+        imageWrap.appendChild(cross);
+      }
+      card.appendChild(imageWrap);
       /* A DIV, NOT A BARE SPAN. The name and role inside it are block-level, and
        * a <span> parent makes them inline - so "The butler" and "MR. DAVID
        * ADEYEMI" ran together on one line, and on a narrow phone the role
@@ -439,10 +463,14 @@
 
       var meta = node('span', 'dt-suspect-meta');
       var label;
-      if (round === 2) {
+      if (State.isCleared(sus.id)) {
+        label = 'Cleared from the investigation';
+      } else if (phase === 3) {
+        label = 'Final suspect';
+      } else if (round === 2) {
         label = 'Ready to question again' + (second.length ? ' (' + second.length + ' taken)' : '');
       } else if (done) {
-        label = State.canReinterview(sus.id) ? 'Follow-up complete' : 'First interview complete';
+        label = phase === 2 ? 'Follow-up complete' : 'First interview complete';
       } else {
         label = first.length + ' of ' + total + ' statements';
       }
@@ -476,115 +504,42 @@
 
     wrap.appendChild(list);
 
-    /* ---------------------------------------------------------- the way on ---
-     *
-     * THIS WAS A DEAD END AND IT WAS THE WORST BUG IN THE PRODUCT.
-     *
-     * The board offered exactly one control - "Open the notebook" - and the
-     * laboratory could only be reached from INSIDE the notebook, behind a ghost
-     * button at the bottom. So a player finished the interviews, looked at five
-     * cards that all said "all statements taken", and had nothing to do. The
-     * second half of the game - analysis, comparison, the second interviews, the
-     * accusation - was reachable only by guessing that a notebook they had no
-     * reason to open was secretly the door.
-     *
-     * Every test passed through this, because every test knew where the door was.
-     *
-     * Now the board says what is available and what is not, and it says it in
-     * the order the case is played. A step that is not ready explains what would
-     * open it, rather than being absent - a player should be able to see the
-     * shape of the rest of the game.
-     */
+    // One clear next step for each chapter of the case.
     var board = node('div', 'dt-board');
-    board.appendChild(node('h2', 'dt-board-h', 'The case'));
-
-    var collected = State.allStatements().length;
-    var contradictions = (State.state().contradictions || []).length;
-    var canLab = collected > 0;
-    var canCompare = contradictions > 0 || collected >= 2;
-
-    function step(cls, title, blurb, ready, why, act) {
-      var b = node('button', 'dt-step ' + (ready ? 'is-ready' : 'is-locked'));
-      b.type = 'button';
-      b.setAttribute('data-step', cls);
-      var head = node('span', 'dt-step-head');
-      head.appendChild(node('span', 'dt-step-title', title));
-      if (!ready) head.appendChild(node('span', 'dt-step-lock', 'Not yet'));
-      b.appendChild(head);
-      b.appendChild(node('span', 'dt-step-blurb', ready ? blurb : why));
-      if (ready && act) b.addEventListener('click', act);
-      else b.disabled = true;
-      return b;
-    }
-
-    board.appendChild(step('evidence', 'The evidence board',
-      collected + ' findings gathered by event' + (contradictions ? ' · ' + contradictions + ' contradiction' + (contradictions === 1 ? '' : 's') + ' found' : '') + '.',
-      collected > 0, 'The board fills as you take statements.',
-      function () { show('evidence'); }));
-
-    board.appendChild(step('lab', 'The laboratory',
-      collected + ' statement' + (collected === 1 ? '' : 's') + ' to analyse.',
-      canLab, 'Question someone first - analysis needs words they actually said.',
-      function () { show('lab', { round: State.state().labPassed && State.state().labPassed.r1 && State.statementsFor(null, 2).length ? 2 : 1 }); }));
-
-    /* THE TRIAL IS THE DOOR THE PLAYER ASKED FOR.
-     *
-     * "Once all statements has been gotten the screen should say detective well
-     * done now let's compare statements" - so the reading trial is a step of its
-     * own, it opens the moment the evidence is complete, and it is the only way
-     * into the comparison. It sits between the interviews and the weighing
-     * because that is the order a detective actually works in: collect, read
-     * closely, then hold one account against another.
-     *
-     * Its title says what is about to happen rather than naming a mechanic. */
+    board.appendChild(node('h2', 'dt-board-h', 'The case file'));
     var evidenceIn = State.allRoundsComplete('first');
-    var trialPassed = !!(State.state().trial && State.state().trial.passed);
-    var trialScore = State.state().trial && State.state().trial.score;
-    board.appendChild(step('trial',
-      trialPassed ? 'The trial · passed' : 'The trial',
-      trialPassed
-        ? 'Read correctly' + (typeof trialScore === 'number' ? ' (' + trialScore + ' of 10)' : '') +
-          '. Now weigh one account against another.'
-        : 'Ten words from their statements. Say which mean the same and which mean the opposite.',
-      evidenceIn,
-      collected === 0
-        ? 'Question someone first - the trial reads your statements back to you.'
-        : 'Take the rest of the statements first. ' + collected + ' of ' +
-          totalFirstStatements() + ' are in.',
-      function () { show('trial'); }));
-
-    board.appendChild(step('compare', 'Compare the statements',
-      contradictions ? contradictions + ' contradiction' +
-        (contradictions === 1 ? '' : 's') + ' found.' : 'Weigh one account against another.',
-      canCompare && trialPassed,
-      !trialPassed ? 'Pass the trial first - it is how you earn the reading.'
-                   : 'Collect at least two statements to put side by side.',
-      function () { show('compare', { round: 1 }); }));
-
-    /* THE LAST STEP HAD NO DOOR EITHER.
-     *
-     * canEnter('accuse') has been satisfied by labPassed.r2 + a comparison since
-     * the accusation screen was written, and nothing in the game ever offered to
-     * open it. A player who reached the end of the second round - every
-     * statement, both laboratories, the shortlist - was left on a board with no
-     * way to name anyone. The case simply stopped one screen short of its ending.
-     *
-     * It is a step on the board now, locked until the case is actually ready, so
-     * a player can always see how far away the ending is. */
-    var ready2 = (State.state().labPassed && State.state().labPassed.r2) && contradictions > 0;
-    board.appendChild(step('accuse', 'Name the killer',
-      'Put the contradiction in front of the person it belongs to.',
-      ready2,
-      !State.state().labPassed || !State.state().labPassed.r1
-        ? 'Analyse the first statements before you can close this.'
-        : 'Finish the second interviews and weigh what they said.',
-      function () { show('accuse'); }));
-
-    var nbBtn = step('notebook', 'The notebook',
-      'Every statement, in the order you took them.',
-      true, '', function () { show('notebook'); });
+    function step(id, title, description, ready, action) {
+      var button = node('button', 'dt-step ' + (ready ? 'is-ready' : 'is-locked'));
+      button.type = 'button';
+      button.setAttribute('data-step', id);
+      var h = node('span', 'dt-step-head');
+      h.appendChild(node('span', 'dt-step-title', title));
+      button.appendChild(h);
+      button.appendChild(node('span', 'dt-step-blurb', description));
+      button.disabled = !ready;
+      if (ready) button.addEventListener('click', action);
+      return button;
+    }
+    if (phase === 1) {
+      board.appendChild(step('trial', 'The laboratory · synonyms and antonyms',
+        evidenceIn ? 'Ten questions. Eight correct to continue.' :
+          State.allStatements().length + ' of ' + totalFirstStatements() + ' first statements collected.',
+        evidenceIn, function () { show('trial'); }));
+    } else if (phase === 2) {
+      board.appendChild(step('round-two', 'The second investigation',
+        'Question each of the three remaining people. Their statements stay in your notebook.',
+        false, null));
+    } else {
+      board.appendChild(step('accuse', 'Hear the final two accounts',
+        'The final statements are in. Follow the evidence to the truth.',
+        true, function () { show('accuse'); }));
+    }
+    var nbBtn = step('notebook', 'The notebook', 'Read every statement and your notes.',
+      true, function () { show('notebook'); });
     nbBtn.setAttribute('data-dt', 'notebook');
     board.appendChild(nbBtn);
+    board.appendChild(step('evidence', 'The evidence board', 'Review the evidence collected so far.',
+      State.allStatements().length > 0, function () { show('evidence'); }));
 
     wrap.appendChild(board);
 
@@ -797,6 +752,11 @@
       }
     }
 
+    // Each scene is a new page within the shell. Without resetting scroll, a
+    // notebook opened from the bottom of the board starts halfway down its
+    // pages, hiding its cover and tabs on a phone.
+    try { root.scrollTo(0, 0); } catch (e) {}
+
     /* Recorded AFTER the guard, never before: a screen the player did not
      * reach is not a funnel step, and counting the attempt would describe a
      * path nobody walked. Keyed per screen so re-opening the notebook, or
@@ -905,12 +865,6 @@
     sus.type = 'button';
     sus.addEventListener('click', function () { show('suspects'); });
     row.appendChild(sus);
-    if (ev && ev.conflicts.length) {
-      var cmp = node('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Weigh them in the comparison');
-      cmp.type = 'button';
-      cmp.addEventListener('click', function () { show('compare', { round: 1 }); });
-      row.appendChild(cmp);
-    }
     wrap.appendChild(row);
     mount.appendChild(wrap);
   }
@@ -954,7 +908,7 @@
      * because the local test server sends no CSP. A same-origin fetch is the
      * correct way to get 24KB of JSON into a page that forbids inline script,
      * and it is cacheable, which the inline copy was not. */
-    var url = '/play/detective/case-001.json';
+    var url = mount.getAttribute('data-case-url') || '/play/detective/case-001.json';
     fetch(url, { credentials: 'same-origin' })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);

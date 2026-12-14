@@ -78,6 +78,7 @@
      * returning from the notebook to the suspect LIST would throw away the
      * interview they were in the middle of. */
     var cameFrom = opt.from || s.stage || 'suspects';
+    if (cameFrom === 'complete') cameFrom = 'ending';
     var fromOpts = opt.fromOpts || null;
 
     clear(mount);
@@ -91,10 +92,26 @@
                   : count + ' statement' + (count === 1 ? '' : 's') + ' on record.'));
     wrap.appendChild(head);
 
-    var nb = el('div', 'dt-notebook');
+    var nb = el('div', 'dt-notebook dt-field-notebook');
+    var cover = el('div', 'dt-nb-cover');
+    cover.appendChild(el('p', 'dt-nb-cover-kicker', 'BRYME DETECTIVE AGENCY'));
+    cover.appendChild(el('h2', 'dt-nb-cover-title', 'BLACKWOOD / CASE 01'));
+    cover.appendChild(el('p', 'dt-nb-cover-meta', 'Field notes · private to this browser'));
+    nb.appendChild(cover);
+    var tabs = el('nav', 'dt-nb-tabs');
+    tabs.setAttribute('aria-label', 'Notebook sections');
+    [['Claim','claim'], ['Statements','statements'], ['Timeline','timeline'], ['Findings','findings']].forEach(function (pair) {
+      var tab = el('button', 'dt-nb-tab', pair[0]); tab.type = 'button';
+      tab.addEventListener('click', function () {
+        var target = nb.querySelector('[data-nb-section="' + pair[1] + '"]');
+        if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      }); tabs.appendChild(tab);
+    });
+    nb.appendChild(tabs);
 
     /* ---- Otto's claim --------------------------------------------------- */
     var sec = el('section', 'dt-nb-section');
+    sec.setAttribute('data-nb-section', 'claim');
     sec.appendChild(el('h2', 'dt-nb-h', 'The claim'));
     var c = CASE.claim || {};
     var st = el('div', 'dt-stmt');
@@ -107,6 +124,7 @@
 
     /* ---- Statements ------------------------------------------------------ */
     var ssec = el('section', 'dt-nb-section');
+    ssec.setAttribute('data-nb-section', 'statements');
     ssec.appendChild(el('h2', 'dt-nb-h', 'Statements'));
     var any = false;
     (CASE.suspects || []).forEach(function (sus) {
@@ -122,6 +140,17 @@
           (rec.source === 'second' ? 'Second interview' : 'First interview') +
           (rec.time ? ' · ' + rec.time : '') + ' · ' + sus.name));
         blk.setAttribute('data-stmt', rec.id);
+        var label = el('label', 'dt-nb-note-label', 'Your note');
+        var note = el('textarea', 'dt-nb-note');
+        note.rows = 2; note.maxLength = 2000;
+        note.setAttribute('aria-label', 'Your note on ' + sus.name + ' statement ' + rec.id);
+        note.placeholder = 'Write a thought or question…';
+        note.value = (s.notes && s.notes[rec.id]) || '';
+        note.addEventListener('input', function () {
+          if (!s.notes || typeof s.notes !== 'object') s.notes = {};
+          s.notes[rec.id] = note.value; State.save();
+        });
+        label.appendChild(note); blk.appendChild(label);
         ssec.appendChild(blk);
       });
     });
@@ -130,6 +159,7 @@
 
     /* ---- Timeline -------------------------------------------------------- */
     var tsec = el('section', 'dt-nb-section');
+    tsec.setAttribute('data-nb-section', 'timeline');
     tsec.appendChild(el('h2', 'dt-nb-h', 'Timeline'));
     var rows = buildTimeline(CASE);
     if (!rows.length) {
@@ -149,7 +179,8 @@
 
     /* ---- Contradictions -------------------------------------------------- */
     var csec = el('section', 'dt-nb-section');
-    csec.appendChild(el('h2', 'dt-nb-h', 'Contradictions found'));
+    csec.setAttribute('data-nb-section', 'findings');
+    csec.appendChild(el('h2', 'dt-nb-h', 'Findings'));
     var found = s.contradictions || [];
     if (!found.length) {
       csec.appendChild(el('p', 'dt-empty', 'None confirmed yet.'));
@@ -185,8 +216,8 @@
       row.appendChild(evb);
       var lab = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Go to the laboratory');
       lab.type = 'button';
-      lab.addEventListener('click', function () { shell.show('lab', { round: s.labPassed.r1 ? 2 : 1 }); });
-      row.appendChild(lab);
+      lab.addEventListener('click', function () { shell.show('trial'); });
+      if (!s.trial || !s.trial.passed) row.appendChild(lab);
     }
     wrap.appendChild(row);
 

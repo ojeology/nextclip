@@ -80,6 +80,16 @@
       'them.'
   };
 
+  // Case-file context gives each introduction more than a portrait and one line.
+  // These details come from the fictional interviews; they do not reveal guilt.
+  var PROFILES = {
+    wife: 'Otto’s wife was in the sitting room. She remembers his coat, the front door and a tray carried to the study later that evening.',
+    butler: 'David Adeyemi looks after the gate, household service and study key. He says he spent part of the evening alone in the pantry.',
+    sarah: 'Sarah works in the household. She carried food and set glasses, but says she cannot identify the man she served by his face.',
+    son: 'Otto’s son returned during the evening. He remembers the empty chair, the study light and seeing the butler in the corridor.',
+    daughter: 'Otto’s daughter was upstairs studying. She heard a car and later heard voices, but did not go downstairs to see who was there.'
+  };
+
   /* A short line from the detective, before the cast starts. It sets the pose
    * the player is now in: you are not being introduced to these people, you are
    * assessing them. */
@@ -176,6 +186,11 @@
       scene.appendChild(plate);
 
       stage.appendChild(scene);
+      var profile = el('section', 'dt-meet-profile');
+      profile.appendChild(el('h2', 'dt-meet-profile-title', 'Case file · ' + p.name));
+      profile.appendChild(el('p', 'dt-meet-profile-text', PROFILES[p.id] || p.hook || ''));
+      profile.appendChild(el('p', 'dt-meet-profile-note', 'Listen carefully. An account is not the same as proof.'));
+      stage.appendChild(profile);
 
       /* Speak it. Inside a click handler, so the browser allows it. */
       stopVoice();

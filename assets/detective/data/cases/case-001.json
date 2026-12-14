@@ -1085,7 +1085,7 @@
     }
   },
   "accusation": {
-    "intro": "Two accounts are still standing, and only one of them can be true. Name the person who could not keep his story straight \u2014 a name without evidence is a guess, and you did not spend this long on a guess.",
+    "intro": "Two accounts are still standing, and only one of them can be true. Name the person who could not keep his story straight — a name without evidence is a guess, and you did not spend this long on a guess.",
     "questions": [
       {
         "id": "aq-1",
@@ -1644,5 +1644,22 @@
         "why": "To dismiss is to disregard; its opposite is to consider."
       }
     ]
+  },
+  "storyFlow": {
+    "afterLabCleared": [
+      "wife",
+      "daughter"
+    ],
+    "secondRound": [
+      "butler",
+      "sarah",
+      "son"
+    ],
+    "finalTwo": [
+      "butler",
+      "son"
+    ],
+    "afterLabReason": "The first accounts leave no evidence linking Mrs. Blackwood or her daughter to the attack. Their testimony remains in the file, but the inquiry moves on.",
+    "finalTwoReason": "Sarah confirms who ordered the glasses. Her account helps narrow the investigation to the butler and the son."
   }
 }

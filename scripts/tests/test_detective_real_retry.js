@@ -1,5 +1,5 @@
 /* Drive a real follow-up challenge, including a failed attempt and successful
- * retry. Nothing is stubbed: the comparison, quiz, router and saved room are
+ * retry. Nothing is stubbed: the quiz, router and saved room are
  * the production engines. Run against a built site on BRYME_TEST_URL. */
 const { chromium } = require('playwright');
 const assert = require('assert');
@@ -18,10 +18,6 @@ const base = process.env.BRYME_TEST_URL || 'http://127.0.0.1:8801';
     const seed={caseId:'case-001',introSeen:true,stage:'suspects',suspectsActive:CASE.suspects.map(s=>s.id),statements,comparisons:[],contradictions:[],shortlist:[],labPassed:{},trial:{passed:true,score:9}};
     await page.addInitScript(s=>{if(!localStorage.getItem('bryme-detective-case-001')) localStorage.setItem('bryme-detective-case-001',JSON.stringify(s));},seed);
     await page.goto(base+'/play/detective/#/suspects', {waitUntil:'domcontentloaded'});
-    await page.locator('[data-step="compare"]').click({timeout:20000});
-    for (const id of ['wife-1a','butler-1a','sarah-1a']) await page.locator(`[data-stmt="${id}"]`).click();
-    await page.locator('[data-class="contradiction"]').click();
-    await page.locator('[data-question-again]').click();
     const card=page.locator('[data-suspect="butler"]');
     assert((await card.innerText()).includes('Ready to question again'));
     await card.click();
@@ -61,12 +57,8 @@ const base = process.env.BRYME_TEST_URL || 'http://127.0.0.1:8801';
     const p2=await c2.newPage();
     await p2.addInitScript(s=>localStorage.setItem('bryme-detective-case-001',JSON.stringify(s)),seed);
     await p2.goto(base+'/play/detective/#/suspects',{waitUntil:'domcontentloaded'});
-    await p2.locator('[data-step="compare"]').click({timeout:20000});
-    for (const id of ['wife-1a','butler-1a','sarah-1a']) await p2.locator(`[data-stmt="${id}"]`).click();
-    await p2.locator('[data-class="contradiction"]').click();
-    await p2.locator('[data-question-again]').click();
     await p2.evaluate(()=>{const original=window.BRYMEData.pickConnectLevel;window.BRYMEData.pickConnectLevel=function(){return original.apply(this,arguments).then(x=>(window.__level=x,x));};});
-    await p2.locator('[data-suspect="wife"]').click();
+    await p2.locator('[data-suspect="sarah"]').click();
     await p2.locator('input[aria-label="Or type a word from these letters"]').waitFor();
     const answers=await p2.evaluate(()=>window.__level.answers);
     for(const word of answers) {
@@ -74,9 +66,9 @@ const base = process.env.BRYME_TEST_URL || 'http://127.0.0.1:8801';
       await field.fill(word);
       await field.press('Enter');
     }
-    await p2.locator('[data-room="wife"]').waitFor({timeout:10000});
-    await p2.locator('[data-q="wife-2a"]').click();
-    await p2.waitForFunction(()=>!!window.BRYMEDetectiveState.state().statements['wife-2a'],null,{timeout:10000});
+    await p2.locator('[data-room="sarah"]').waitFor({timeout:10000});
+    await p2.locator('[data-q="sarah-2a"]').click();
+    await p2.waitForFunction(()=>!!window.BRYMEDetectiveState.state().statements['sarah-2a'],null,{timeout:10000});
     console.log('PASS: real Word Connect follow-up → interview → saved statement');
     await c2.close();
   } finally { await browser.close(); }

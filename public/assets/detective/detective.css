@@ -3889,3 +3889,35 @@ img.dt-cast-face {
   .dt-end-release.is-due-off { opacity: 1; transform: none; filter: none; }
   .dt-end-release { transition: none; }
 }
+
+/* Case-board chapter states: the cross is on the photograph itself. */
+.dt-board-portrait { position: relative; display: block; width: 64px; height: 64px; flex: 0 0 64px; }
+.dt-cleared-mark { position:absolute; inset:-5px; display:grid; place-items:center; color:#ad302d; font:800 88px/.7 system-ui,sans-serif; text-shadow:0 1px 3px #fff; pointer-events:none; }
+.dt-suspect.is-cleared { opacity:.82 !important; }
+.dt-suspect.is-cleared .dt-suspect-initial { filter:grayscale(.85); }
+.dt-story-reason { font: 400 15px/1.6 system-ui,sans-serif; color:#37463e; margin:12px 0 0; }
+.dt-final-person { background:#f6f1e6; color:#182820; border-radius:14px; padding:20px; margin:18px 0; }
+.dt-final-person-head { display:flex; align-items:center; gap:15px; margin-bottom:15px; }
+.dt-final-face { width:64px; height:64px; border-radius:50%; object-fit:cover; }
+.dt-final-name { margin:0; font:700 23px/1.2 Georgia,serif; color:#182820; }
+.dt-final-quote { margin:14px 0; padding:4px 0 4px 14px; border-left:3px solid #a16a38; }
+.dt-final-result { margin:22px 0; }
+.dt-final > .dt-btn { margin: 10px 0; }
+
+/* A pocket casebook, with real, locally saved notes beside the testimony. */
+.dt-body .dt-field-notebook { position:relative; overflow:hidden; gap:0; border:1px solid #a59476; border-radius:12px; padding:0 20px 20px 34px; color:#26332a; background:repeating-linear-gradient(to bottom,#fcf7e9 0,#fcf7e9 31px,#d8dfd7 32px,#fcf7e9 33px); box-shadow:inset 12px 0 0 #cbb792,0 10px 30px #0005; }
+.dt-nb-cover { margin:0 -20px 0 -34px; padding:22px 20px 18px 34px; background:#263c35; color:#fff5e1; border-bottom:5px solid #b48b55; }
+.dt-nb-cover-kicker, .dt-nb-cover-meta { color:#f2d2a4; font:600 11px/1.4 system-ui,sans-serif; letter-spacing:.1em; margin:0 0 7px; }
+.dt-nb-cover-title { color:#fff5e1; font:700 22px/1.2 Georgia,serif; margin:0 0 8px; }
+.dt-nb-tabs { display:flex; flex-wrap:wrap; gap:7px; padding:16px 0; }
+.dt-nb-tab { border:1px solid #a18d6e; border-radius:5px; padding:8px 10px; color:#273b32; background:#f3e7ce; font:600 12px/1.2 system-ui,sans-serif; cursor:pointer; }
+.dt-field-notebook .dt-nb-section { padding:20px 0 8px; border-color:#b8b39f; scroll-margin-top:20px; }
+.dt-field-notebook .dt-nb-h { font-size:13px; color:#70461f; }
+.dt-field-notebook .dt-stmt-q, .dt-field-notebook .dt-stmt-meta { color:#455248; }
+.dt-field-notebook .dt-stmt-a { color:#1b3028; }
+.dt-nb-note-label { display:block; font:600 11px/1.4 system-ui,sans-serif; color:#705230; margin-top:10px; }
+.dt-nb-note { display:block; width:100%; box-sizing:border-box; margin-top:5px; padding:8px; resize:vertical; border:1px solid #bba987; border-radius:5px; background:#fffdf5; color:#203026; font:400 14px/1.5 system-ui,sans-serif; }
+.dt-meet-profile { background:#f6f1e6; color:#203026; border-radius:12px; padding:18px 20px; margin:14px 0; }
+.dt-meet-profile-title { margin:0 0 8px; color:#70461f; font:700 13px/1.4 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+.dt-meet-profile-text, .dt-meet-profile-note { color:#203026; font:400 15px/1.6 system-ui,sans-serif; margin:0 0 8px; }
+.dt-meet-profile-note { color:#5d655a; font-style:italic; margin-bottom:0; }

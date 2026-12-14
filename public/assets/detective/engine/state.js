@@ -192,16 +192,33 @@
   var caseData = null;
   function setCase(c) { caseData = c || null; }
 
-  /* A confirmed contradiction can involve two OR more witnesses. Derive the
-   * eligible people from the saved evidence, so old saves work without reset. */
-  function canReinterview(suspectId) {
-    if (!state || !caseData || !state.comparisons.length) return false;
-    return (caseData.conflictRules || []).some(function (rule) {
-      if ((state.contradictions || []).indexOf(rule.id) === -1) return false;
-      return (rule.compare || []).some(function (id) {
-        return state.statements[id] && state.statements[id].witness === suspectId;
-      });
+  /* The story's cast narrows from five to three after the reading laboratory,
+   * and from three to two after every second interview. Derive this from saved
+   * statements, so old saves migrate without deleting or rewriting evidence. */
+  function storyPhase() {
+    var f = (caseData && caseData.storyFlow) || {};
+    if (!state || !state.trial || !state.trial.passed || !allRoundsComplete('first')) return 1;
+    var roundTwo = f.secondRound || [];
+    if (!roundTwo.length) return 1;
+    var finished = roundTwo.every(function (id) {
+      var person = (caseData.suspects || []).filter(function (x) { return x.id === id; })[0];
+      var questions = person && person.interviews && person.interviews.second;
+      return questions && questions.length && questions.every(function (q) { return !!state.statements[q.id]; });
     });
+    return finished ? 3 : 2;
+  }
+
+  function isCleared(suspectId) {
+    var f = (caseData && caseData.storyFlow) || {};
+    var phase = storyPhase();
+    if (phase === 1) return false;
+    if ((f.afterLabCleared || []).indexOf(suspectId) !== -1) return true;
+    return phase === 3 && (f.finalTwo || []).indexOf(suspectId) === -1;
+  }
+
+  function canReinterview(suspectId) {
+    var f = (caseData && caseData.storyFlow) || {};
+    return storyPhase() === 2 && (f.secondRound || []).indexOf(suspectId) !== -1;
   }
 
   /* ------------------------------------------------------------------- gates */
@@ -264,8 +281,8 @@
          * actually at. Without opt.suspectId this refuses, because a gate
          * with no target is a gate that could open anyone's interview. */
         if (!opt.suspectId) return false;
-        if (opt.suspectId === 'any') return true;
-        /* Older saves may have a trimmed roster; evidence still opens follow-ups. */
+        if (opt.suspectId === 'any') return false;
+        if (isCleared(opt.suspectId) || storyPhase() === 3) return false;
         if (canReinterview(opt.suspectId)) return true;
         if (s.suspectsActive.length === 0) return false;
         if (s.suspectsActive.indexOf(opt.suspectId) === -1) return false;
@@ -273,7 +290,9 @@
 
       case 'interview': {
         var want = opt.round === 2 ? 2 : 1;
-        if (!opt.suspectId) return false;
+        if (!opt.suspectId || isCleared(opt.suspectId) || storyPhase() === 3) return false;
+        if (want === 2 && !canReinterview(opt.suspectId)) return false;
+        if (want === 1 && storyPhase() !== 1) return false;
         /* RESUME: an interview already entered may be re-entered. The unlock
          * was spent getting in; it is not spent again by reading the notebook
          * and coming back. Leaving the room (not the notebook) clears this. */
@@ -284,8 +303,6 @@
         if (!u) return false;
         if (u.suspectId !== opt.suspectId) return false;
         if (u.round !== want) return false;
-        /* Round 2 additionally requires the comparison that unlocked it. */
-        if (want === 2 && s.comparisons.length === 0) return false;
         return true;
       }
 
@@ -312,17 +329,9 @@
          * begun, because a board with nothing on it is an honest answer. */
         return s.introSeen === true;
 
-      case 'lab': {
-        var round = opt.round === 2 ? 2 : 1;
-        var need = round === 2 ? 'second' : 'first';
-        var count = statementsFor(null, round).length;
-        if (count === 0) return false;
-        /* One statement is enough to build a pool, but the round is only
-         * meaningful once enough have been collected to draw 3 words. */
-        if (count < 1) return false;
-        if (round === 2 && s.comparisons.length === 0) return false;
-        return need === 'first' || need === 'second';
-      }
+      case 'lab':
+        // The old analysis module is retired; the ten-word laboratory is trial.
+        return false;
 
       case 'trial': {
         /* THE TRIAL OPENS WHEN THE STATEMENTS ARE IN.
@@ -342,20 +351,14 @@
                allRoundsComplete('first');
       }
 
-      case 'compare': {
-        var r = opt.round === 2 ? 2 : 1;
-        /* The trial unlocks the first comparison. The laboratory is a separate
-         * activity, not an undisclosed extra gate after a successful trial. */
-        if (!s.trial || !s.trial.passed) return false;
-        if (r === 2 && !s.labPassed.r2) return false;
-        return allStatements().length >= 2;
-      }
-
+      case 'compare':
       case 'second':
-        return s.comparisons.length > 0 && s.shortlist.length > 0;
+        // The case now advances through the scripted investigation, not a
+        // separate comparison screen or a player-selected shortlist.
+        return false;
 
       case 'accuse':
-        return !!(s.labPassed.r2 && s.comparisons.length > 0);
+        return storyPhase() === 3;
 
       case 'ending':
         /* THE ENDING BELONGS TO A CLOSED CASE AND TO NOTHING ELSE.
@@ -435,6 +438,8 @@
     canEnter: canEnter,
     allRoundsComplete: allRoundsComplete,
     canReinterview: canReinterview,
+    storyPhase: storyPhase,
+    isCleared: isCleared,
     setCase: setCase,
     blank: blank
   };
