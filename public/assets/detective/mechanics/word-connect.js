@@ -120,7 +120,10 @@
       var head = el('div', 'dt-briefing-head');
       var statusEl = el('span', 'dt-briefing-label', '');
       head.appendChild(statusEl);
-      head.appendChild(el('span', 'dt-briefing-label', required.length + ' words to find'));
+      /* Pluralise. A one-word level read "1 words to find", which is the kind
+       * of small wrongness that makes a finished game feel unfinished. */
+      head.appendChild(el('span', 'dt-briefing-label',
+        required.length + (required.length === 1 ? ' word' : ' words') + ' to find'));
       root.appendChild(head);
 
       /* ============================================================ THE WHEEL
@@ -480,7 +483,8 @@
         var done = el('div', 'dt-gate-body');
         done.appendChild(el('p', 'dt-overlay-title', 'The words are yours.'));
         done.appendChild(el('p', 'dt-overlay-sub',
-          'You found all ' + required.length + ' words' +
+          'You found all ' + required.length +
+          (required.length === 1 ? ' word' : ' words') +
           (bonus.length ? ', plus ' + bonus.length + ' extra' : '') +
           (hintsUsed ? ' (with ' + hintsUsed + ' hint' + (hintsUsed > 1 ? 's' : '') + ')' : '') + '.'));
         var row = el('div', 'dt-briefing-controls');
