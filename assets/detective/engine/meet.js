@@ -61,33 +61,16 @@
     otto:     { pitch: 0.60, rate: 0.84 }
   };
 
-  /* What each person says when you meet them. This is not a promo line - it is
-   * their account of the evening, in the words they will use all case. */
-  var LINES = {
-    wife: 'Otto left this house at a quarter past seven. I watched him go from ' +
-      'the sitting room window. Whatever happened afterwards, he was not here ' +
-      'when it happened.',
-    butler: 'I opened the main gate for Mr. Blackwood at approximately twenty ' +
-      'past seven. After that I was in the pantry until the shouting. Nobody ' +
-      'was with me, and the pantry has no clock.',
-    sarah: 'I served him dinner at a quarter to eight and he barely touched it. ' +
-      'I was told to set two places that evening. I did not ask who the second ' +
-      'one was for.',
-    son: 'I got home at ten to eight and he was not here. His study light was ' +
-      'still burning. Nobody in this house ever tells me anything.',
-    daughter: 'I was upstairs with my headphones on. I heard a car start outside ' +
-      'at about ten past eight, and voices in the study at half past. Two of ' +
-      'them.'
-  };
-
-  // Case-file context gives each introduction more than a portrait and one line.
-  // These details come from the fictional interviews; they do not reveal guilt.
+  /* Fictional character background, separate from evidence given at interview.
+   * The marriage duration is measured at the time of the conviction, six years
+   * before this investigation. Neither a personal disagreement nor a role is
+   * presented as evidence of guilt. */
   var PROFILES = {
-    wife: 'Otto’s wife was in the sitting room. She remembers his coat, the front door and a tray carried to the study later that evening.',
-    butler: 'David Adeyemi looks after the gate, household service and study key. He says he spent part of the evening alone in the pantry.',
-    sarah: 'Sarah works in the household. She carried food and set glasses, but says she cannot identify the man she served by his face.',
-    son: 'Otto’s son returned during the evening. He remembers the empty chair, the study light and seeing the butler in the corridor.',
-    daughter: 'Otto’s daughter was upstairs studying. She heard a car and later heard voices, but did not go downstairs to see who was there.'
+    wife: 'Mrs. Blackwood is Otto’s wife and the mother of their two children. They had been married for nineteen years when he was convicted. Before the incident, their relationship had grown strained and they had argued about money. She knows the household intimately, but the detective must distinguish what she actually witnessed from what she believes.',
+    butler: 'Mr. David Adeyemi is the Blackwood family’s butler. He had worked for the household for twelve years before Otto’s conviction, opening the gate, arranging meals and attending to the family’s guests. He continued to manage the daily routines after the conviction. His position means he knows who comes and goes, but familiarity with the house is not proof of a crime.',
+    sarah: 'Sarah is a household employee who helps prepare and serve meals. She had worked at Blackwood House for three years before Otto’s conviction and was on duty on the evening in question. The police investigation left her caught between loyalty to the family and her responsibility to describe only what she truly remembers.',
+    son: 'Master Blackwood is Otto and Mrs. Blackwood’s son. As a young man he wanted more independence, and disagreements with his father had made the atmosphere at home tense before the incident. He was out that evening and returned later. The detective needs to hear what he personally saw rather than assume a family disagreement makes him guilty.',
+    daughter: 'Miss Blackwood is Otto and Mrs. Blackwood’s daughter. She was studying for her examinations around the time of the incident and had heard her family argue about money. The conviction changed her family’s life, and she is still troubled by what she might have missed that evening. Her memories are important, but what she heard is not necessarily what she saw.'
   };
 
   /* A short line from the detective, before the cast starts. It sets the pose
@@ -110,6 +93,9 @@
     var wrap = el('div', 'dt-shell dt-meet');
     var i = 0;
     var met = {};
+    var saved = State && State.state();
+    var review = !!opt.review || !!(saved && saved.introSeen);
+    var backScreen = opt.returnTo || (saved && saved.accusation && saved.accusation.correct ? 'ending' : 'suspects');
 
     /* --- the chapter heading ------------------------------------------------ */
     var head = el('div', 'dt-meet-head');
@@ -151,7 +137,9 @@
       clear(stage);
       var p = people[i];
       var voice = VOICES[p.id] || { pitch: 0.85, rate: 0.9 };
-      var line = LINES[p.id] || p.hook || '';
+      var profileText = PROFILES[p.id] || p.hook || '';
+      var first = p.interviews && p.interviews.first && p.interviews.first[0];
+      var line = first ? first.a : (p.hook || '');
 
       var scene = el('div', 'dt-meet-scene');
       scene.setAttribute('data-meet', p.id);
@@ -180,54 +168,65 @@
       plate.appendChild(el('p', 'dt-meet-name', p.name));
       plate.appendChild(el('p', 'dt-meet-role', p.role || ''));
 
+      plate.appendChild(el('p', 'dt-meet-quote-label', 'Their opening statement'));
       var said = el('blockquote', 'dt-meet-said');
       said.appendChild(el('p', 'dt-meet-words', '“' + line + '”'));
       plate.appendChild(said);
       scene.appendChild(plate);
 
-      stage.appendChild(scene);
+      /* Context comes first: the player learns who this person is before
+       * reading the statement. The exact statement comes from the case data. */
       var profile = el('section', 'dt-meet-profile');
-      profile.appendChild(el('h2', 'dt-meet-profile-title', 'Case file · ' + p.name));
-      profile.appendChild(el('p', 'dt-meet-profile-text', PROFILES[p.id] || p.hook || ''));
-      profile.appendChild(el('p', 'dt-meet-profile-note', 'Listen carefully. An account is not the same as proof.'));
+      profile.appendChild(el('h2', 'dt-meet-profile-title', 'Meet ' + p.name));
+      var description = el('p', 'dt-meet-profile-text', profileText);
+      description.setAttribute('data-meet-profile', p.id);
+      profile.appendChild(description);
+      profile.appendChild(el('p', 'dt-meet-profile-note', 'Background is not proof. Listen, then question the account.'));
       stage.appendChild(profile);
+      stage.appendChild(scene);
 
-      /* Speak it. Inside a click handler, so the browser allows it. */
+      function unavailable() {
+        if (!VO || !VO.available()) { root.alert('Speech is unavailable on this device. The words remain visible.'); return true; }
+        if (root.BRYMESound && root.BRYMESound.prefs && !root.BRYMESound.prefs().sound) { root.alert('Turn sound on to hear this introduction.'); return true; }
+        return false;
+      }
+      function speakText(text, opts) {
+        stopVoice();
+        handle = VO.speakOnce(text, opts);
+      }
+      /* Read the background first, then the person's statement in their own
+       * voice. Navigation stops both; captions never depend on audio. */
       stopVoice();
       met[p.id] = 1;
-      if (VO && VO.available()) {
-        /* SPEAK() TAKES AN ARRAY OF LINES, ALWAYS - and this line is the one
-         * that already got it right. speak() does lines.slice() then reads
-         * lines[idx], so a bare STRING yields one CHARACTER per utterance
-         * ("n", "h", "l", " "). otto.js was doing exactly that; this is the
-         * correct form, kept as the reference for it. */
-        handle = VO.speakOnce ? VO.speakOnce(line, voice) : VO.speak([line], voice);
+      var soundOn = !root.BRYMESound || !root.BRYMESound.prefs || root.BRYMESound.prefs().sound;
+      if (VO && VO.available() && soundOn) {
+        var personAtStart = p.id;
+        handle = VO.speakOnce(profileText, {pitch:0.9,rate:0.94,onDone:function(){
+          if (people[i] && people[i].id === personAtStart) handle = VO.speakOnce(line, voice);
+        }});
       }
 
-      /* The controls under the scene. A "hear it again" button matters because
-       * a spoken line is gone the moment it ends, and the whole point of this
-       * screen is that you HEARD something. */
       var row = el('div', 'dt-meet-controls');
-
-      var again = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Say it again');
+      var hearProfile = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Hear background');
+      hearProfile.type = 'button';
+      hearProfile.setAttribute('data-meet-profile-audio', '1');
+      hearProfile.addEventListener('click', function () { if (!unavailable()) speakText(profileText,{pitch:0.9,rate:0.94}); });
+      row.appendChild(hearProfile);
+      var again = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Hear statement');
       again.type = 'button';
       again.setAttribute('data-meet-again', '1');
-      again.addEventListener('click', function () {
-        if (!VO || !VO.available()) { root.alert('Speech is unavailable on this device. The words remain visible.'); return; }
-        if (root.BRYMESound && root.BRYMESound.prefs && !root.BRYMESound.prefs().sound) { root.alert('Turn sound on to hear this introduction.'); return; }
-        stopVoice();
-        handle = VO.speakOnce ? VO.speakOnce(line, voice) : VO.speak([line], voice);
-      });
+      again.addEventListener('click', function () { if (!unavailable()) speakText(line,voice); });
       row.appendChild(again);
 
       var next = el('button', 'dt-btn dt-btn--small', '');
       next.type = 'button';
       next.setAttribute('data-meet-next', '1');
       var last = i === people.length - 1;
-      next.textContent = last ? 'Open the case' : 'Next';
+      next.textContent = last ? (review ? 'Return to the case' : 'Open the case') : 'Next person';
       next.addEventListener('click', function () {
         stopVoice();
         if (last) {
+          if (review) { shell.show(backScreen); return; }
           /* THE CASE IS OPEN, AND THE CAST IS ON THE BOARD.
            *
            * The ids are passed explicitly because the store cannot know them -
@@ -244,14 +243,14 @@
         paint();
       });
       row.appendChild(next);
+      if (review) { var back = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Back to the case'); back.type = 'button'; back.setAttribute('data-meet-back','1'); back.addEventListener('click', function () { stopVoice(); shell.show(backScreen); }); row.appendChild(back); }
       stage.appendChild(row);
 
       paintDots();
     }
 
     wrap.appendChild(el('p', 'dt-meet-hint',
-      'Their words are spoken aloud. Turn sound on in the header if you cannot ' +
-      'hear them.'));
+      'Background and statements can be read on screen or heard aloud when your browser supports speech.'));
 
     mount.appendChild(wrap);
     paint();
@@ -262,7 +261,7 @@
     return { stop: stopVoice };
   }
 
-  var api = { show: show, VOICES: VOICES, LINES: LINES };
+  var api = { show: show, VOICES: VOICES, PROFILES: PROFILES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BRYMEMeet = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

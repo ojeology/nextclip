@@ -438,6 +438,10 @@
           ? 'Two people have been cleared. Question the three who remain.'
           : 'Three people have been cleared. Two final accounts remain.';
     head.appendChild(lede);
+    var meetAgain = node('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Meet the household again');
+    meetAgain.type = 'button'; meetAgain.setAttribute('data-review-household','1');
+    meetAgain.addEventListener('click', function () { show('meet', {review:true}); });
+    head.appendChild(meetAgain);
     if (phase === 2 || phase === 3) {
       var reason = phase === 2 ? CASE.storyFlow.afterLabReason : CASE.storyFlow.finalTwoReason;
       head.appendChild(node('p', 'dt-story-reason', reason));

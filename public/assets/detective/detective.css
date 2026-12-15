@@ -3953,3 +3953,9 @@ img.dt-cast-face {
 .dt-blackwood-board .dt-suspect-meta { gap:5px; }
 @media(max-width:480px){.dt-blackwood-board .dt-suspects{gap:8px}.dt-body .dt-blackwood-board .dt-suspect{padding:10px}.dt-blackwood-board .dt-board-portrait{height:125px}.dt-blackwood-board .dt-suspect-name{font-size:17px}}
 @media(max-width:340px){.dt-blackwood-board .dt-suspects{grid-template-columns:1fr}}
+
+/* Introductions put context before the quoted account. */
+.dt-meet-controls { flex-wrap:wrap; justify-content:flex-start; }
+.dt-meet-controls .dt-btn { min-width:0; }
+.dt-meet-quote-label { margin:14px 0 0; color:#ffda9c; font:700 10px/1.4 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.11em; }
+.dt-blackwood-board [data-review-household] { margin-top:14px; color:#214f3f; border-color:#977e5c; background:#faf3e5; }

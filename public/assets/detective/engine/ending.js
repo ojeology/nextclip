@@ -270,6 +270,10 @@
     var newCase = el('a', 'dt-btn dt-btn--small', 'Continue to the case map');
     newCase.href = '/play/detective/map/';
     nextRow.appendChild(newCase);
+    var meetAgain = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Meet the household again');
+    meetAgain.type = 'button'; meetAgain.setAttribute('data-end-review-household','1');
+    meetAgain.addEventListener('click', function () { shell.show('meet', {review:true, returnTo:'ending'}); });
+    nextRow.appendChild(meetAgain);
     var again = el('button', 'dt-btn dt-btn--small', 'Play the case again');
     again.type = 'button';
     again.setAttribute('data-end-again', '1');

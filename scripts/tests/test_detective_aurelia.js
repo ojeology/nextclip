@@ -12,6 +12,7 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  assert((await page.locator('.au-story').first().innerText()).includes('Lagos Star'));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));
  await page.locator('[data-start]').click();
+ for(let i=0;i<5;i++)await page.locator('[data-intro-next]').click();
  const bank=await page.evaluate(async()=>[...(await fetch('/assets/detective/data/general-vocab.json?v=3f4d3ac4ddf7').then(r=>r.json())).filter(q=>q.kind!=='case'),...BRYMEAurelia.caseQuestions]);
  async function paper(correctCount){
   for(let i=0;i<10;i++){
