@@ -62,7 +62,7 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  await page.locator('[data-step="accuse"]').click();assert.equal(await page.locator('[data-final-person]').count(),2);assert.equal(await page.locator('[data-accuse]').count(),0);
  await page.locator('[data-final-reveal]').click();assert((await page.locator('[data-final-result]').innerText()).includes('apprehended'));
  await page.locator('[data-final-ending]').click();await page.locator('[data-end-skip]').click();
- assert((await page.locator('.dt-end-next').innerText()).includes('Lagos Star'));assert.equal(await page.locator('.dt-end-next a[href="/play/detective/case-002/"]').count(),1);
+ assert((await page.locator('.dt-end-next').innerText()).includes('case map'));assert.equal(await page.locator('.dt-end-next a[href="/play/detective/map/"]').count(),1);assert.equal(await page.evaluate(()=>localStorage.getItem('bryme-detective-case-001-completed-v1')),'1');
  assert((await page.locator('[data-end-confession]').innerText()).includes('accounts'));
  for(const img of ['[data-end-confession] img','[data-end-family] img']) { await page.locator(img).scrollIntoViewIfNeeded(); await page.waitForFunction(sel=>{const x=document.querySelector(sel);return x&&x.complete&&x.naturalWidth>0;},img); }
  const narration=await page.evaluate(c=>window.BRYMEEnding.buildScript(c,window.BRYMEDetectiveState.state(),'The butler',1).join(' '),CASE);

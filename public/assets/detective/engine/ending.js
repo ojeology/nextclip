@@ -265,10 +265,10 @@
     var next = el('div', 'dt-end-next');
     next.appendChild(el('p', 'dt-hook-label', 'Case closed'));
     next.appendChild(el('p', 'dt-answer-text',
-      'The Blackwood file is closed. Your next investigation is ready: The Lagos Star.'));
+      'The Blackwood file is closed. Case 002 is unlocked on your case map.'));
     var nextRow = el('div', 'dt-briefing-controls');
-    var newCase = el('a', 'dt-btn dt-btn--small', 'Play Case 002: The Lagos Star');
-    newCase.href = '/play/detective/case-002/';
+    var newCase = el('a', 'dt-btn dt-btn--small', 'Continue to the case map');
+    newCase.href = '/play/detective/map/';
     nextRow.appendChild(newCase);
     var again = el('button', 'dt-btn dt-btn--small', 'Play the case again');
     again.type = 'button';
@@ -277,6 +277,8 @@
       /* A fresh case: the save is cleared, not the page. Resetting state and
        * routing to the landing is the only clean way to start over, and it is
        * what a player means by "again". */
+      if (!root.confirm('Play Blackwood again? Its saved statements and notes will be reset. Your other case and unlocked levels will stay safe.')) return;
+      if (root.BRYMEProgress && !root.BRYMEProgress.markFirst()) { root.alert('This browser could not preserve your completed case. Replay was cancelled.'); return; }
       State.reset(CASE.id);
       shell.show('landing');
     });

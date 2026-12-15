@@ -127,10 +127,13 @@
   function save() {
     if (!state) return false;
     state.updatedAt = Date.now();
-    return writeRaw(state);
+    var saved = writeRaw(state);
+    if (saved && state.accusation && state.accusation.correct && root.BRYMEProgress) root.BRYMEProgress.markFirst();
+    return saved;
   }
 
   function reset(caseId) {
+    if (state && state.accusation && state.accusation.correct && root.BRYMEProgress) root.BRYMEProgress.markFirst();
     state = blank(caseId);
     state.startedAt = Date.now();
     try { root.localStorage.removeItem(KEY); } catch (e) { storageOk = false; }

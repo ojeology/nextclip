@@ -98,7 +98,8 @@
     var timer = null;
     var idx = 0;
     var s = synth();
-    var usable = available();
+    var sound = root.BRYMESound;
+    var usable = available() && !(sound && sound.prefs && !sound.prefs().sound);
     var rate = typeof opts.rate === 'number' ? opts.rate : 0.92;
     var pitch = typeof opts.pitch === 'number' ? opts.pitch : 0.85;
 
@@ -126,6 +127,7 @@
 
     function sayNext() {
       if (stopped) return;
+      if (sound && sound.prefs && !sound.prefs().sound) return timedFallback();
       if (idx >= lines.length) { done(); return; }
       var text = lines[idx];
       if (opts.onLine) { try { opts.onLine(idx, text); } catch (e) {} }

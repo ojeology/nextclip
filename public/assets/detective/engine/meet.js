@@ -213,7 +213,8 @@
       again.type = 'button';
       again.setAttribute('data-meet-again', '1');
       again.addEventListener('click', function () {
-        if (!VO || !VO.available()) return;
+        if (!VO || !VO.available()) { root.alert('Speech is unavailable on this device. The words remain visible.'); return; }
+        if (root.BRYMESound && root.BRYMESound.prefs && !root.BRYMESound.prefs().sound) { root.alert('Turn sound on to hear this introduction.'); return; }
         stopVoice();
         handle = VO.speakOnce ? VO.speakOnce(line, voice) : VO.speak([line], voice);
       });

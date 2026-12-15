@@ -223,7 +223,7 @@ def landing() -> str:
   <p class="pl-flag-line">Think beyond the obvious. Every statement matters.
      Every clue tells a story.</p>
 
-  <a class="pl-flag-cta" href="/play/detective/" id="flagship-play">
+  <a class="pl-flag-cta" href="/play/detective/map/" id="flagship-play">
     <span>Enter the agency</span>
     <span class="pl-flag-arrow" aria-hidden="true">\u2192</span>
   </a>
@@ -628,6 +628,7 @@ def detective_games() -> str:
         body=body + (ROOT / "content/play/guide-case.html").read_text(encoding="utf-8"),
         scripts=[
             "/assets/detective/engine/data-loader.js",
+            "/assets/detective/engine/progress.js",
             "/assets/detective/engine/state.js",
             "/assets/detective/engine/voiceover.js",
             "/assets/detective/engine/gate.js",
@@ -670,9 +671,20 @@ def aurelia_case() -> str:
         body=('<div id="aurelia-root"><h1>The Lagos Star</h1><p>A diamond has vanished from a Lagos gallery. The case is loading.</p><noscript>Please enable JavaScript to play.</noscript></div>'
               + (ROOT / "content/play/guide-aurelia.html").read_text(encoding="utf-8")),
         schema={"@context":"https://schema.org", "@type":"VideoGame", "name":"The Lagos Star", "url":ORIGIN + "/play/detective/case-002/", "description":"A fictional detective word game set in a Lagos art gallery.", "genre":["Word game","Puzzle","Mystery"], "gamePlatform":"Web browser", "playMode":"SinglePlayer", "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
-        scripts=["/assets/detective/engine/voiceover.js", "/assets/detective/mechanics/vocab-clash.js", "/assets/detective/case-002.js"],
+        scripts=["/assets/detective/engine/progress.js", "/assets/detective/engine/data-loader.js", "/assets/detective/engine/voiceover.js", "/assets/detective/mechanics/vocab-clash.js", "/assets/detective/mechanics/word-connect.js", "/assets/detective/case-002.js"],
         styles=["/assets/detective/detective.css", "/assets/detective/case-002.css"],
         body_class="dt-body",
+    )
+
+
+def detective_map() -> str:
+    return page(
+        title="Case map | BRYME Detective Games",
+        description="Follow the BRYME detective cases in order, return to earlier mysteries, and see new levels coming soon.",
+        route="/play/detective/map/", noindex=True,
+        body='<div id="case-map"><h1>The case map</h1><p>Choose a detective case. Please enable JavaScript to see your progress.</p></div>',
+        scripts=["/assets/detective/engine/progress.js", "/assets/detective/case-map.js"],
+        styles=["/assets/detective/case-map.css"], body_class="dt-body",
     )
 
 
@@ -1025,6 +1037,7 @@ PAGES = [
     ("play/profile/index.html", profile_page),
     ("play/detective/index.html", detective_games),
     ("play/detective/case-002/index.html", aurelia_case),
+    ("play/detective/map/index.html", detective_map),
 ]
 
 # Pages built for their tests only. They must not be indexable, must not appear

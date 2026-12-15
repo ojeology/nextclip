@@ -132,6 +132,11 @@
     var h1 = node('h1', 'dt-title', 'BRYME Detective Games');
     hero.appendChild(h1);
     hero.appendChild(node('p', 'dt-subtitle', 'The Blackwood Case'));
+    var cover = node('img', 'dt-blackwood-cover');
+    cover.src = '/assets/detective/scenes/blackwood-house.webp';
+    cover.alt = 'The Blackwood house in the rain, with a detective at the gate.';
+    hero.appendChild(cover);
+    hero.appendChild(node('p', 'dt-blackwood-art-credit', 'Fictional scene · AI-generated illustration'));
     hero.appendChild(node('hr', 'dt-rule'));
 
     var pitch = node('p', 'dt-pitch');
@@ -165,8 +170,8 @@
       hero.appendChild(actsWrap);
     }
 
-    var nextCase = node('a', 'dt-btn dt-btn--ghost dt-btn--wide', 'Play Case 002: The Lagos Star');
-    nextCase.href = '/play/detective/case-002/';
+    var nextCase = node('a', 'dt-btn dt-btn--ghost dt-btn--wide', 'View the case map');
+    nextCase.href = '/play/detective/map/';
     hero.appendChild(nextCase);
     wrap.appendChild(hero);
 
@@ -415,7 +420,10 @@
 
   function renderSuspects() {
     var s = State.state();
-    var wrap = node('div', 'dt-shell');
+    var wrap = node('div', 'dt-shell dt-blackwood-board');
+    var caseMap = node('a', 'dt-map-link', '← Case map');
+    caseMap.href = '/play/detective/map/';
+    wrap.appendChild(caseMap);
 
     var head = node('div', 'dt-screen-head');
     head.appendChild(node('h1', 'dt-screen-title', 'Who do you want to question?'));

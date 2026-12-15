@@ -31,3 +31,9 @@
 .au-room-portrait { display:block; width:120px; height:120px; object-fit:cover; object-position:center 32%; border-radius:10px; margin:0 0 16px; }
 .au-art-credit { color:#675b49; font:500 11px/1.4 system-ui,sans-serif; margin-top:-14px; }
 @media(max-width:480px){.au-portrait{height:115px}}
+
+/* Word Connect uses the dark-scene ghost control on a light case file. */
+.au-quiz .dt-btn--ghost { color:#203f30; background:#faf3e5; border-color:#9b896d; opacity:1; }
+.au-quiz .dt-btn--ghost:hover { color:#fff; background:#214f3f; }
+.au-quiz .dt-gate-feedback { color:#30453b; }
+.au-map-link { display:inline-block; margin:0 0 18px; color:#225540; font:700 14px system-ui,sans-serif; text-decoration:underline; }

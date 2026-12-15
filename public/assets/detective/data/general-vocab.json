@@ -392,60 +392,60 @@
     "why": "The correct answer is Thursday."
   },
   {
-    "id": "case-brief-1",
+    "id": "case-reasoning-1",
     "kind": "case",
     "difficulty": 1,
-    "prompt": "On which date does Otto say he was at home?",
+    "prompt": "A clock reads 7:18 but is three minutes fast. What is the actual time?",
     "options": [
-      "14 November",
-      "14 October",
-      "24 November",
-      "4 December"
+      "7:15",
+      "7:21",
+      "7:16",
+      "7:12"
     ],
     "correct": 0,
-    "why": "The opening case briefing says: 14 November."
+    "why": "Best answer: 7:15."
   },
   {
-    "id": "case-brief-2",
+    "id": "case-reasoning-2",
     "kind": "case",
-    "difficulty": 1,
-    "prompt": "What does Otto say he planned to attend after leaving home?",
+    "difficulty": 2,
+    "prompt": "A witness is recorded entering at 7:10 and leaving at 7:25. Which time falls within that interval?",
     "options": [
-      "A private meeting",
-      "A public concert",
-      "A football match",
-      "A school lesson"
+      "7:20",
+      "7:08",
+      "7:27",
+      "7:30"
     ],
     "correct": 0,
-    "why": "The opening case briefing says: A private meeting."
+    "why": "Best answer: 7:20."
   },
   {
-    "id": "case-brief-3",
+    "id": "case-reasoning-3",
     "kind": "case",
-    "difficulty": 1,
-    "prompt": "Who is investigating the Blackwood case?",
+    "difficulty": 2,
+    "prompt": "One account says a person left at 7:15; another says 7:20. How far apart are the times?",
     "options": [
-      "The detective",
-      "The prison guard",
-      "The court clerk",
-      "The visitor’s driver"
+      "Five minutes",
+      "Three minutes",
+      "Ten minutes",
+      "Fifteen minutes"
     ],
     "correct": 0,
-    "why": "The opening case briefing says: The detective."
+    "why": "Best answer: Five minutes."
   },
   {
-    "id": "case-brief-4",
+    "id": "case-reasoning-4",
     "kind": "case",
     "difficulty": 1,
-    "prompt": "What is the detective asked to do with the household accounts?",
+    "prompt": "A key was used to open a door. What can that fact alone establish?",
     "options": [
-      "Listen to and compare their statements",
-      "Discard every statement",
-      "Accept the first account without checking",
-      "Question only one person"
+      "The key was used, not necessarily who held it",
+      "Its owner definitely opened the door",
+      "The key was never borrowed",
+      "Only one person had access"
     ],
     "correct": 0,
-    "why": "The opening case briefing says: Listen to and compare their statements."
+    "why": "Best answer: The key was used, not necessarily who held it."
   },
   {
     "id": "general-synonym-brave",
@@ -4704,172 +4704,172 @@
     "why": "Adding 30 minutes to 12:00 gives 12:30."
   },
   {
-    "id": "case-brief-5",
+    "id": "case-reasoning-5",
     "kind": "case",
-    "difficulty": 1,
-    "prompt": "What has Otto been convicted of?",
+    "difficulty": 2,
+    "prompt": "A witness says they heard two voices. What does that alone prove about the speakers?",
     "options": [
-      "Attempted murder",
-      "A bank robbery",
-      "Stealing a painting",
-      "Breaking a window"
+      "It does not identify who was speaking",
+      "The two voices belonged to the suspects",
+      "The witness saw both speakers",
+      "One speaker was definitely the owner"
     ],
     "correct": 0,
-    "why": "The case briefing tells you: Attempted murder."
+    "why": "Best answer: It does not identify who was speaking."
   },
   {
-    "id": "case-brief-6",
+    "id": "case-reasoning-6",
     "kind": "case",
-    "difficulty": 1,
-    "prompt": "What is the detective trying to check?",
+    "difficulty": 2,
+    "prompt": "A recording begins at 7:12 and runs for eight minutes. When does it end?",
     "options": [
-      "Whether Otto’s account is true",
-      "The age of the house",
-      "The price of a car",
-      "Who painted the study"
+      "7:20",
+      "7:18",
+      "7:21",
+      "7:22"
     ],
     "correct": 0,
-    "why": "The case briefing tells you: Whether Otto’s account is true."
+    "why": "Best answer: 7:20."
   },
   {
-    "id": "case-brief-7",
+    "id": "case-reasoning-7",
     "kind": "case",
     "difficulty": 1,
-    "prompt": "Where is Otto at the beginning of the investigation?",
+    "prompt": "A witness has access to a room. What follows from access alone?",
     "options": [
-      "In prison",
-      "On holiday",
-      "At school",
-      "In a hospital waiting room"
+      "They could enter, but access alone does not prove they did",
+      "They definitely entered at the critical time",
+      "They must have committed the crime",
+      "No one else could enter"
     ],
     "correct": 0,
-    "why": "The case briefing tells you: In prison."
+    "why": "Best answer: They could enter, but access alone does not prove they did."
   },
   {
-    "id": "case-brief-8",
+    "id": "case-reasoning-8",
     "kind": "case",
-    "difficulty": 1,
-    "prompt": "How many household members are introduced for questioning?",
+    "difficulty": 2,
+    "prompt": "A sealed envelope is photographed before it is opened. What does the photo best help check?",
     "options": [
-      "Five",
-      "Two",
-      "Three",
-      "Ten"
+      "The condition of the envelope before opening",
+      "Who wrote every page inside",
+      "Exactly when the letter was written",
+      "Whether all witnesses are truthful"
     ],
     "correct": 0,
-    "why": "The case briefing tells you: Five."
+    "why": "Best answer: The condition of the envelope before opening."
   },
   {
-    "id": "case-brief-9",
+    "id": "case-reasoning-9",
     "kind": "case",
-    "difficulty": 1,
-    "prompt": "Which person is introduced as a household employee?",
+    "difficulty": 2,
+    "prompt": "A clock is four minutes slow and reads 7:16. What is the actual time?",
     "options": [
-      "Sarah",
-      "The prison guard",
-      "The judge",
-      "The driver"
+      "7:20",
+      "7:12",
+      "7:18",
+      "7:14"
     ],
     "correct": 0,
-    "why": "The case briefing tells you: Sarah."
+    "why": "Best answer: 7:20."
   },
   {
-    "id": "case-brief-10",
+    "id": "case-reasoning-10",
     "kind": "case",
     "difficulty": 1,
-    "prompt": "Which of these family members is among those to be questioned?",
+    "prompt": "A witness says an event happened before 8:00. Which time fits that claim?",
     "options": [
-      "Otto’s daughter",
-      "The newspaper editor",
-      "The train conductor",
-      "The shopkeeper"
+      "7:55",
+      "8:00",
+      "8:05",
+      "8:15"
     ],
     "correct": 0,
-    "why": "The case briefing tells you: Otto’s daughter."
+    "why": "Best answer: 7:55."
   },
   {
-    "id": "case-brief-11",
+    "id": "case-reasoning-11",
     "kind": "case",
-    "difficulty": 1,
-    "prompt": "Which staff member is among those to be questioned?",
+    "difficulty": 2,
+    "prompt": "Two independent records agree on a time. What is the safest conclusion?",
     "options": [
-      "The butler",
-      "The airline pilot",
-      "The football coach",
-      "The shopkeeper"
+      "The time is better supported, though other evidence still matters",
+      "Every statement in the case is proved",
+      "One record must be false",
+      "The time can no longer be checked"
     ],
     "correct": 0,
-    "why": "The case briefing tells you: The butler."
+    "why": "Best answer: The time is better supported, though other evidence still matters."
   },
   {
-    "id": "case-brief-12",
+    "id": "case-reasoning-12",
     "kind": "case",
-    "difficulty": 1,
-    "prompt": "Which of these relatives is among those to be questioned?",
+    "difficulty": 2,
+    "prompt": "An event was discovered at 8:20. What does that alone say about when it occurred?",
     "options": [
-      "Otto’s son",
-      "The lighthouse keeper",
-      "The court reporter",
-      "The shopkeeper"
+      "It occurred no later than discovery",
+      "It occurred exactly at 8:20",
+      "It occurred exactly at 8:00",
+      "It occurred before 7:00"
     ],
     "correct": 0,
-    "why": "The case briefing tells you: Otto’s son."
+    "why": "Best answer: It occurred no later than discovery."
   },
   {
-    "id": "case-brief-13",
+    "id": "case-reasoning-13",
     "kind": "case",
     "difficulty": 1,
-    "prompt": "According to Otto’s claim, where was he between seven and eight?",
+    "prompt": "A diary places a meeting between 7:30 and 7:45. Which time is outside that window?",
     "options": [
-      "At home",
-      "At an airport",
-      "On a train",
-      "At a cinema"
+      "7:50",
+      "7:35",
+      "7:40",
+      "7:44"
     ],
     "correct": 0,
-    "why": "The case briefing tells you: At home."
+    "why": "Best answer: 7:50."
   },
   {
-    "id": "case-brief-14",
+    "id": "case-reasoning-14",
     "kind": "case",
-    "difficulty": 1,
-    "prompt": "What should the detective do with testimony?",
+    "difficulty": 2,
+    "prompt": "A witness says the light was off; a reliable photo of the same moment shows it on. What should be examined?",
     "options": [
-      "Collect and compare it",
-      "Throw it away",
-      "Change it to fit a guess",
-      "Ignore every witness"
+      "The contradiction between the statement and the photo",
+      "Only the witness’s job title",
+      "The size of the room",
+      "The witness’s favourite colour"
     ],
     "correct": 0,
-    "why": "The case briefing tells you: Collect and compare it."
+    "why": "Best answer: The contradiction between the statement and the photo."
   },
   {
-    "id": "case-brief-15",
+    "id": "case-reasoning-15",
     "kind": "case",
-    "difficulty": 1,
-    "prompt": "Where do the collected statements go?",
+    "difficulty": 2,
+    "prompt": "A badge log records the badge, but a badge can be lent. Which claim goes beyond the log alone?",
     "options": [
-      "The notebook",
-      "The kitchen bin",
-      "A music player",
-      "The car boot"
+      "The registered owner personally carried the badge",
+      "The badge was recorded by the reader",
+      "The reader recorded a badge event",
+      "A badge was used at the recorded time"
     ],
     "correct": 0,
-    "why": "The case briefing tells you: The notebook."
+    "why": "Best answer: The registered owner personally carried the badge."
   },
   {
-    "id": "case-brief-16",
+    "id": "case-reasoning-16",
     "kind": "case",
     "difficulty": 1,
-    "prompt": "What must the detective earn before questioning a suspect?",
+    "prompt": "A person says they were in the study until 7:15 and in the hall from 7:20. What gap between these accounts remains?",
     "options": [
-      "Their attention",
-      "A driving licence",
-      "A new address",
-      "A railway ticket"
+      "Their location between 7:15 and 7:20",
+      "Their location before they entered the study",
+      "Their identity",
+      "The date of their birth"
     ],
     "correct": 0,
-    "why": "The case briefing tells you: Their attention."
+    "why": "Best answer: Their location between 7:15 and 7:20."
   },
   {
     "id": "teaser-variety-1",

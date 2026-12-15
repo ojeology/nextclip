@@ -61,7 +61,7 @@
       title: 'Guilty.',
       lines: [
         'Otto Blackwood was convicted of attempted murder on the ninth of May.',
-        'The sentence was life. He has served seven months.'
+        'The sentence was life. He has served six years.'
       ],
       stamp: 'CONVICTED'
     },
@@ -81,7 +81,7 @@
       title: 'If he is telling the truth.',
       lines: [
         'Then he was at home until eight, and he was not where the court said he was.',
-        'Five people live in that house. One of them has been lying for seven months.'
+        'Five people live in that house. One of them has been lying for six years.'
       ],
       stamp: null
     }
@@ -143,7 +143,7 @@
     verdictCard.appendChild(el('p', 'dt-otto-card-v', 'Attempted murder'));
     verdictCard.appendChild(el('p', 'dt-otto-card-n',
       'He was tried, convicted and sentenced to life. The case is closed, and ' +
-      'seven months have gone by.'));
+      'six years have gone by.'));
     file.appendChild(verdictCard);
 
     var claimCard = el('div', 'dt-otto-card dt-otto-card--claim');
@@ -188,7 +188,11 @@
     var again = el('button', 'dt-btn dt-btn--ghost dt-btn--small', 'Say it again');
     again.type = 'button';
     again.setAttribute('data-otto-again', '1');
-    again.addEventListener('click', function () { speakBeat(); });
+    again.addEventListener('click', function () {
+      if (!VO || !VO.available()) { root.alert('Speech is unavailable on this device. The words remain visible.'); return; }
+      if (root.BRYMESound && root.BRYMESound.prefs && !root.BRYMESound.prefs().sound) { root.alert('Turn sound on to hear Otto.'); return; }
+      speakBeat();
+    });
     row.appendChild(again);
 
     var next = el('button', 'dt-btn dt-btn--small', 'Who is in the house');
@@ -213,6 +217,7 @@
        * advance on each `onend`, which is what makes it sound like a person
        * speaking rather than a machine spelling. */
       if (VO && VO.speak) {
+        if (VO.stopAll) VO.stopAll();
         try { VO.speak(b.lines, OTTO_VOICE); } catch (e) {}
       }
       /* The stamp lands with the first beat only. */

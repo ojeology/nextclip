@@ -3939,3 +3939,17 @@ img.dt-cast-face {
 .dt-end-scene-copy { padding:18px 20px; }
 .dt-ending .dt-end-scene .dt-answer-text { color:#263b2f; font-size:16px; line-height:1.65; }
 .dt-end-art-credit { color:#695f51; font:500 11px/1.4 system-ui,sans-serif; margin:12px 0 0; }
+
+/* Case 001: a warmer illustrated case file, while retaining its own identity. */
+.dt-blackwood-cover { display:block; width:100%; height:auto; border-radius:12px; margin:20px 0 0; }
+.dt-blackwood-art-credit { margin:6px 0 14px; color:#675b49; font:500 11px/1.4 system-ui,sans-serif; }
+.dt-map-link { display:inline-block; margin:10px 0 14px; color:#ffe4ad; font:700 14px system-ui,sans-serif; text-decoration:underline; }
+.dt-blackwood-board .dt-suspects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.dt-body .dt-blackwood-board .dt-suspect { display:flex; flex-direction:column; gap:12px; padding:14px; border:1px solid #d1b992; border-radius:12px; background:#fffaf1; color:#1b382c; }
+.dt-blackwood-board .dt-board-portrait { width:100%; height:clamp(150px,23vw,220px); }
+.dt-blackwood-board img.dt-suspect-initial { width:100%; height:100%; border-radius:8px; border:0; object-fit:cover; object-position:center 25%; }
+.dt-blackwood-board .dt-suspect-name { font-size:20px; color:#193b31; }
+.dt-blackwood-board .dt-suspect-role { color:#76502f; }
+.dt-blackwood-board .dt-suspect-meta { gap:5px; }
+@media(max-width:480px){.dt-blackwood-board .dt-suspects{gap:8px}.dt-body .dt-blackwood-board .dt-suspect{padding:10px}.dt-blackwood-board .dt-board-portrait{height:125px}.dt-blackwood-board .dt-suspect-name{font-size:17px}}
+@media(max-width:340px){.dt-blackwood-board .dt-suspects{grid-template-columns:1fr}}

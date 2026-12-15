@@ -5,14 +5,14 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
 (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{
  const ctx=await browser.newContext({reducedMotion:'reduce',viewport:{width:390,height:844}}),page=await ctx.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- const sentinel=JSON.stringify({caseId:'case-001',introSeen:true,notes:{important:'Do not erase'}});
+ const sentinel=JSON.stringify({caseId:'case-001',introSeen:true,accusation:{correct:true},notes:{important:'Do not erase'}});
  await page.addInitScript(x=>{if(!localStorage.getItem('bryme-detective-case-001'))localStorage.setItem('bryme-detective-case-001',x);localStorage.setItem('bryme.sound.v1',JSON.stringify({sound:false,music:false}));},sentinel);
  await page.goto(base+'/play/detective/case-002/');await page.locator('[data-start]').waitFor();
  const image=page.locator('.au-cover');await image.waitFor();assert(await image.evaluate(x=>x.complete&&x.naturalWidth>0));
  assert((await page.locator('.au-story').first().innerText()).includes('Lagos Star'));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));
  await page.locator('[data-start]').click();
- const bank=await page.evaluate(async()=>[...(await fetch('/assets/detective/data/general-vocab.json?v=91645d859d7f').then(r=>r.json())).filter(q=>q.kind!=='case'),...BRYMEAurelia.caseQuestions]);
+ const bank=await page.evaluate(async()=>[...(await fetch('/assets/detective/data/general-vocab.json?v=3f4d3ac4ddf7').then(r=>r.json())).filter(q=>q.kind!=='case'),...BRYMEAurelia.caseQuestions]);
  async function paper(correctCount){
   for(let i=0;i<10;i++){
    const text=await page.locator('.au-quiz .dt-gate-ask').textContent();const q=bank.find(x=>x.prompt===text);assert(q,'Unrecognised question: '+text);
@@ -24,7 +24,12 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  async function interview(id,round){
   await page.locator(`[data-person="${id}"] [data-question-person]`).click();
   assert.equal(await page.evaluate(()=>document.documentElement.getAttribute("data-ad-hold")),"on");
-  if(id==='ada'&&round==='round1'){
+  if((id==='emeka'&&round==='round1')||(id==='zainab'&&round==='round2')){
+    await page.locator('.dt-node').first().waitFor();
+    const level=await page.evaluate(async()=>{const s=JSON.parse(localStorage.getItem('bryme-detective-case-002-v1'));return (await fetch('/play/detective/connect-sets.json').then(r=>r.json())).find(x=>x.id===s.connectRecent.at(-1));});
+    assert(level && level.answers.length);await page.getByRole('button',{name:'Hint',exact:true}).click();assert((await page.locator('.dt-gate-feedback').innerText()).includes('Hint:'));
+    for(const word of level.answers){const input=page.getByLabel('Or type a word from these letters');await input.fill(word);await input.press('Enter');}
+  }else if(id==='ada'&&round==='round1'){
     await paper(7);assert((await page.locator('.dt-refusal').innerText()).includes('I prefer not to speak'));
     await page.getByRole('button',{name:'Try a new set'}).click();await paper(8);
   }else await paper(10);
