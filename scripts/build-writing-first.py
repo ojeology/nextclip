@@ -4297,6 +4297,11 @@ ST_FUTURE = 21    # dated pages pre-rendered ahead of the build date
 
 _ST_FEE = re.compile(r"\b(reading|submission|entry|application)\s+fee\b", re.I)
 _ST_NEG = re.compile(r"\b(no|not|zero|free|without)\b[^.]{0,40}$", re.I)
+# Some records express a fee as "$4 to enter" or "$4 charge per
+# submission" rather than the literal phrase "submission fee".
+_ST_COST_AMOUNT = re.compile(
+    r"(?:\$|£|€|₦)\s*\d+(?:\.\d{1,2})?\s*(?:to\s+(?:enter|submit)|(?:entry|submission)\b|(?:charge|cost|fee)\s+(?:per|for)\s+(?:submission|entry))",
+    re.I)
 _ST_GATE = re.compile(r"(membership is a paid|members only|only accept[^.]{0,40}members"
                        r"|subscribers? only|must be a (?:paying )?member)", re.I)
 
@@ -4310,9 +4315,20 @@ def _st_costs_money(rec: dict) -> str:
     "No submission fee" and "free to submit" are not gates - the negation check
     looks back along the sentence before counting a fee.
     """
-    for value in rec.values():
-        if not isinstance(value, str):
-            continue
+    def strings(value):
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, dict):
+            for item in value.values():
+                yield from strings(item)
+        elif isinstance(value, (list, tuple)):
+            for item in value:
+                yield from strings(item)
+
+    for value in strings(rec):
+        amount = _ST_COST_AMOUNT.search(value)
+        if amount and not _ST_NEG.search(value[max(0, amount.start() - 45):amount.start()]):
+            return value[max(0, amount.start() - 20):amount.end() + 20].strip()
         for m in _ST_FEE.finditer(value):
             if _ST_NEG.search(value[max(0, m.start() - 45):m.start()]):
                 continue
