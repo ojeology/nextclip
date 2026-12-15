@@ -1,0 +1,33 @@
+#aurelia-root { max-width: 920px; margin: 22px auto 56px; padding: clamp(18px,4vw,38px); border: 1px solid #aa9573; border-radius: 20px; background: #f4eee1; color: #1b3028; box-shadow: 0 14px 35px #14231b20; }
+.au-kicker { margin:0 0 9px; font:700 12px/1.4 system-ui,sans-serif; letter-spacing:.13em; color:#795029; }
+.au-title { color:#15382f; font:700 clamp(32px,6vw,56px)/1.08 Georgia,serif; margin:0 0 12px; }
+.au-lede,.au-story { font:400 17px/1.7 Georgia,serif; color:#273e33; }
+.au-cover { display:block; width:100%; height:auto; margin:22px 0; border-radius:12px; }
+.au-panel { padding:clamp(16px,3vw,24px); margin:18px 0; background:#fffaf1; border:1px solid #d5c5a9; border-radius:12px; color:#22382d; }
+.au-panel h2 { color:#183a30; font:700 21px/1.3 Georgia,serif; }
+.au-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:20px 0; }
+.au-card { background:#fffaf1; border:1px solid #d5c5a9; border-radius:12px; padding:18px; }
+.au-card.is-cleared { opacity:.68; }.au-card.is-cleared .au-name { text-decoration:line-through; }
+.au-initial { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#2d5449; color:#fff6e4; font:700 20px Georgia,serif; }
+.au-name { color:#193b31; margin:12px 0 4px; font:700 20px/1.2 Georgia,serif; }
+.au-role,.au-status,.au-note-label { color:#795029; font:700 12px/1.4 system-ui,sans-serif; }
+.au-hook,.au-answer,.au-panel p { color:#30453b; line-height:1.6; }
+.au-hook { font:400 14px/1.5 system-ui,sans-serif; }.au-status { margin:12px 0; }
+.au-btn,.au-choice { border:1px solid #1c513f; border-radius:8px; background:#214f3f; color:#fffdf5; padding:11px 16px; margin:5px 8px 5px 0; font:700 14px/1.4 system-ui,sans-serif; cursor:pointer; }
+.au-btn:hover,.au-choice:hover:not(:disabled) { background:#133d30; }.au-btn:focus-visible,.au-choice:focus-visible,.au-audio:focus-visible { outline:3px solid #ba793c; outline-offset:2px; }
+.au-choice { display:block; width:100%; text-align:left; background:#fff; color:#243d30; border-color:#b7a88d; }.au-choice:hover:not(:disabled) { color:#fff; }.au-choice:disabled { opacity:.6; }
+.au-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:20px 0; }
+.au-link { display:inline-block; margin:10px 8px; color:#225540; font-weight:700; text-decoration:underline; }
+.au-turn { padding:15px 0; border-bottom:1px solid #ded2bd; }.au-turn:last-child { border-bottom:0; }
+.au-question,.au-note-q { color:#795029; font:700 15px/1.4 system-ui,sans-serif; }.au-answer { font:400 17px/1.65 Georgia,serif; }
+.au-audio { padding:7px 12px; border:1px solid #b3a080; border-radius:999px; color:#294537; background:#faf3e5; font:600 12px system-ui,sans-serif; cursor:pointer; }
+.au-quote { margin:10px 0 20px; padding:12px; border-left:3px solid #b58c54; color:#293f34; background:#f5eee1; font:16px/1.6 Georgia,serif; }
+.au-prompt { margin:20px 0 12px; }.au-feedback { font-weight:700; min-height:1em; }.au-notes { display:block; width:100%; min-height:85px; margin-top:8px; border:1px solid #aa9a80; border-radius:7px; padding:10px; background:white; color:#20352b; font:15px/1.5 system-ui,sans-serif; }
+.au-warning { color:#842a23; font-weight:700; }.au-quiz { margin:20px 0; padding:20px; background:#fffaf1; border:1px solid #d5c5a9; border-radius:12px; }
+.au-quiz .dt-gate-ask,.au-quiz .dt-briefing-label,.au-quiz .dt-overlay-title,.au-quiz .dt-overlay-sub { color:#273d32; }
+@media(max-width:480px){#aurelia-root{margin:10px auto 30px;border-radius:12px}.au-grid{grid-template-columns:1fr 1fr;gap:8px}.au-card{padding:12px}.au-name{font-size:17px}.au-btn{font-size:13px}.au-card .au-btn{width:100%;margin-right:0}.au-title{font-size:32px}}
+@media(max-width:340px){.au-grid{grid-template-columns:1fr}}
+.au-portrait { display:block; width:100%; height:170px; object-fit:cover; object-position:center 32%; border-radius:8px; }
+.au-room-portrait { display:block; width:120px; height:120px; object-fit:cover; object-position:center 32%; border-radius:10px; margin:0 0 16px; }
+.au-art-credit { color:#675b49; font:500 11px/1.4 system-ui,sans-serif; margin-top:-14px; }
+@media(max-width:480px){.au-portrait{height:115px}}

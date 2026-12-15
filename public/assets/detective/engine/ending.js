@@ -97,7 +97,7 @@
 
     lines.push('The evidence you uncovered led police to the real attacker. He was convicted and sent to prison.');
     lines.push('Otto turned to you. Thank you, Detective. You listened when nobody else would, and you gave me my life back.');
-    lines.push('The Blackwood case is closed. Another investigation is coming soon. When it arrives, the agency will need you again.');
+    lines.push('The Blackwood case is closed. Another investigation awaits: the Lagos Star has vanished. The agency needs you again.');
 
     return lines;
   }
@@ -265,8 +265,11 @@
     var next = el('div', 'dt-end-next');
     next.appendChild(el('p', 'dt-hook-label', 'Case closed'));
     next.appendChild(el('p', 'dt-answer-text',
-      'The Blackwood file is closed. A new investigation is coming soon.'));
+      'The Blackwood file is closed. Your next investigation is ready: The Lagos Star.'));
     var nextRow = el('div', 'dt-briefing-controls');
+    var newCase = el('a', 'dt-btn dt-btn--small', 'Play Case 002: The Lagos Star');
+    newCase.href = '/play/detective/case-002/';
+    nextRow.appendChild(newCase);
     var again = el('button', 'dt-btn dt-btn--small', 'Play the case again');
     again.type = 'button';
     again.setAttribute('data-end-again', '1');

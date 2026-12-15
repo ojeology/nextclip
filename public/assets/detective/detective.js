@@ -165,6 +165,9 @@
       hero.appendChild(actsWrap);
     }
 
+    var nextCase = node('a', 'dt-btn dt-btn--ghost dt-btn--wide', 'Play Case 002: The Lagos Star');
+    nextCase.href = '/play/detective/case-002/';
+    hero.appendChild(nextCase);
     wrap.appendChild(hero);
 
     /* THE CAST, ON THE LANDING.

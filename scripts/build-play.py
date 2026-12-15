@@ -135,7 +135,7 @@ def page(*, title: str, description: str, route: str, body: str,
     # profile and retired engine harnesses are noindex and carry no ads.
     publisher = str(cfg().get("adsense", {}).get("caId") or "").strip()
     verification = ""
-    if publisher and not noindex and route in {"/play/", "/play/detective/", "/play/daily-challenge/"}:
+    if publisher and not noindex and route in {"/play/", "/play/detective/", "/play/detective/case-002/", "/play/daily-challenge/"}:
         client = html.escape(publisher, quote=True)
         verification = (f'<meta name="google-adsense-account" content="{client}">\n'
                         f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={client}" crossorigin="anonymous"></script>\n')
@@ -661,6 +661,21 @@ def detective_games() -> str:
     )
 
 
+# Case 002 uses its own state key and story shell; Blackwood remains untouched.
+def aurelia_case() -> str:
+    return page(
+        title="The Lagos Star | BRYME Detective Games",
+        description="A diamond has vanished from a Lagos gallery. Interview witnesses, compare evidence and follow the story.",
+        route="/play/detective/case-002/",
+        body=('<div id="aurelia-root"><h1>The Lagos Star</h1><p>A diamond has vanished from a Lagos gallery. The case is loading.</p><noscript>Please enable JavaScript to play.</noscript></div>'
+              + (ROOT / "content/play/guide-aurelia.html").read_text(encoding="utf-8")),
+        schema={"@context":"https://schema.org", "@type":"VideoGame", "name":"The Lagos Star", "url":ORIGIN + "/play/detective/case-002/", "description":"A fictional detective word game set in a Lagos art gallery.", "genre":["Word game","Puzzle","Mystery"], "gamePlatform":"Web browser", "playMode":"SinglePlayer", "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+        scripts=["/assets/detective/engine/voiceover.js", "/assets/detective/mechanics/vocab-clash.js", "/assets/detective/case-002.js"],
+        styles=["/assets/detective/detective.css", "/assets/detective/case-002.css"],
+        body_class="dt-body",
+    )
+
+
 # ------------------------------------------------------ vocabulary clash ---
 def vocabulary_clash() -> str:
     body = """
@@ -1009,6 +1024,7 @@ PAGES = [
     ("play/daily-challenge/index.html", daily_challenge),
     ("play/profile/index.html", profile_page),
     ("play/detective/index.html", detective_games),
+    ("play/detective/case-002/index.html", aurelia_case),
 ]
 
 # Pages built for their tests only. They must not be indexable, must not appear
