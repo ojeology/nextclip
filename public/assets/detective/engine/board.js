@@ -169,8 +169,8 @@
     clear(container);
 
     var Ev = evidenceApi();
-    var St = stateApi();
-    var ev = Ev ? Ev.buildEvidence(CASE) : { groups: [], conflicts: [], totalFacts: 0 };
+    var St = opt.state || stateApi();
+    var ev = Ev ? Ev.buildEvidence(CASE, St) : { groups: [], conflicts: [], totalFacts: 0 };
     var st = St ? St.state() : { contradictions: [] };
 
     var board = el('div', 'dt-board2');

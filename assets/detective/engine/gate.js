@@ -237,6 +237,7 @@
             container.appendChild(root.document.createTextNode('No word set is available.'));
             return { passed: false, score: 0, details: { reason: 'no-level' } };
           }
+          if (typeof opts.onLevel === 'function') opts.onLevel(level);
           return W.mount(container, {
             level: level,
             words: (root.BRYME_WORDS || []),
@@ -295,7 +296,7 @@
        * statement a word came from. The MECHANIC still never learns who the
        * culprit is - only what this one person said. */
       suspect: cfg.suspect || null,
-      onExit: cfg.onExit
+      onExit: cfg.onExit, onLevel: cfg.onLevel
     });
   }
 

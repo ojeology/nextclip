@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const assert=require('assert');
 const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
 (async()=>{const b=await chromium.launch({headless:true,args:['--no-sandbox']});try{
  const c=await b.newContext({reducedMotion:'reduce'}),p=await c.newPage();
- await p.goto(base+'/play/detective/');await p.waitForFunction(()=>!!window.BRYMEClash);
+ await p.goto(base+'/play/detective/legacy/');await p.waitForFunction(()=>!!window.BRYMEClash);
  async function mount(){return p.evaluate(async()=>{const bank=await fetch('/assets/detective/data/general-vocab.json?v=3f4d3ac4ddf7').then(r=>r.json());let e=document.createElement('div');document.body.appendChild(e);window.BRYMEClash.mount(e,{bank});return window.BRYMEClash.recentHistory();});}
  const saveBefore=await p.evaluate(()=>localStorage.getItem('bryme-detective-case-001'));
  const first=await mount();assert.equal(first.length,10);await p.reload();await p.waitForFunction(()=>!!window.BRYMEClash);

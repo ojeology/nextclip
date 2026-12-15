@@ -192,7 +192,8 @@
    * from a statement the player holds. Sorted so that the groups where accounts
    * DISAGREE come first - the board leads with what is wrong, because that is
    * what a detective is looking for. */
-  function buildEvidence(CASE) {
+  function buildEvidence(CASE, stateOverride) {
+    var State = stateOverride || root.BRYMEDetectiveState;
     var held = {};
     State.allStatements().forEach(function (st) { held[st.id] = st; });
 

@@ -1,0 +1,741 @@
+{
+  "version": 1,
+  "storyId": "blackwood-saga",
+  "title": "The Otto Blackwood Investigation",
+  "notice": "Fictional story; original narrative content.",
+  "characters": [
+    {
+      "id": "butler",
+      "name": "Mr David Adeyemi",
+      "role": "Butler",
+      "portrait": "/assets/detective/portraits/butler.webp",
+      "intro": "David Adeyemi has managed the Blackwood household for years. His calm courtesy makes it hard to tell what he is thinking."
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "role": "Household employee and cleaner",
+      "portrait": "/assets/detective/portraits/sarah.webp",
+      "intro": "Sarah cleans the house and helps with meals. She is careful to say when she does not remember."
+    },
+    {
+      "id": "son",
+      "name": "Master Blackwood",
+      "role": "Otto’s son",
+      "portrait": "/assets/detective/portraits/son.webp",
+      "intro": "Otto’s son has spent six years trying to decide how much of his father’s account he can believe."
+    },
+    {
+      "id": "daughter",
+      "name": "Miss Blackwood",
+      "role": "Otto’s daughter",
+      "portrait": "/assets/detective/portraits/daughter.webp",
+      "intro": "Otto’s daughter hears more than she lets on. She was upstairs on the night of the incident."
+    },
+    {
+      "id": "wife",
+      "name": "Mrs Blackwood",
+      "role": "Otto’s wife",
+      "portrait": "/assets/detective/portraits/wife.webp",
+      "intro": "Mrs Blackwood knew Otto before his conviction. They married in prison two years ago; his children are her stepchildren."
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "The House of Five",
+      "subtitle": "Five accounts. One accusation.",
+      "opening": [
+        {
+          "speaker": "Narrator",
+          "text": "Rain draws a dark line down the detective’s office window. The chief inspector places a worn file on the desk."
+        },
+        {
+          "speaker": "Chief inspector",
+          "text": "Otto Blackwood was convicted of attempted murder six years ago. The visitor survived, but Otto received a life sentence. He insists he did not attack him."
+        },
+        {
+          "speaker": "Detective",
+          "text": "Why reopen it now?"
+        },
+        {
+          "speaker": "Chief inspector",
+          "text": "A request for review has reached my desk. You were not part of the original inquiry. Visit his house, speak to the people who live there separately, and bring me what they actually know. We are looking for facts, not a verdict we happen to prefer."
+        },
+        {
+          "speaker": "Detective",
+          "text": "Then I will start at the house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The detective leaves the office and follows the road up to Blackwood House. At the door, a man waits beneath the porch light."
+        },
+        {
+          "speaker": "Adeyemi",
+          "text": "David Adeyemi, sir. I look after the house. May I help you?"
+        },
+        {
+          "speaker": "Detective",
+          "text": "Good evening, Mr Adeyemi. I am reviewing Otto Blackwood’s case. I would like to speak with the people who live here, beginning with you."
+        },
+        {
+          "speaker": "Adeyemi",
+          "text": "The case again. Yes. Please come in; you must be cold."
+        }
+      ],
+      "interviews": [
+        {
+          "witness": "butler",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "b1-butler-1",
+              "question": "How many people live in this house?",
+              "answer": "Five at present: Mrs Blackwood, the two children, Sarah and me. Mr Blackwood is away, as you know."
+            },
+            {
+              "id": "b1-butler-2",
+              "question": "How long have you worked for Otto?",
+              "answer": "Twelve years before the conviction. I stayed on afterwards. I open the gate, see to visitors and keep the house in order."
+            },
+            {
+              "id": "b1-butler-3",
+              "question": "What do you remember of that night?",
+              "answer": "I opened the gate for Mr Blackwood at close to twenty past seven. I laid the dinner service later, then went to the pantry. I did not attack anyone."
+            }
+          ]
+        },
+        {
+          "witness": "sarah",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "b1-sarah-1",
+              "question": "You are Sarah? How do you know Mr Blackwood?",
+              "answer": "I clean here and help with meals. I had worked for him for three years before he was convicted."
+            },
+            {
+              "id": "b1-sarah-2",
+              "question": "What did you see that night?",
+              "answer": "I carried a meal to the study. A man was at the desk, but I could not swear to his face. I told the police the same thing."
+            },
+            {
+              "id": "b1-sarah-3",
+              "question": "Was anything unusual about the service?",
+              "answer": "Two glasses were set out. I thought there must be a guest. I never saw who the second glass was for."
+            },
+            {
+              "id": "b1-sarah-4",
+              "question": "Do you know everyone who lives here?",
+              "answer": "Yes. Five of us. We know one another’s habits; that does not mean we know every secret."
+            }
+          ]
+        },
+        {
+          "witness": "son",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "b1-son-1",
+              "question": "What was your relationship with your father?",
+              "answer": "I am his son. We argued. He wanted an explanation for every decision I made. I was still his son."
+            },
+            {
+              "id": "b1-son-2",
+              "question": "Where were you that evening?",
+              "answer": "Out. I came back around ten to eight, and he was not there—not that I saw."
+            },
+            {
+              "id": "b1-son-3",
+              "question": "Did you see anyone near the study?",
+              "answer": "Mr Adeyemi carried a tray along the corridor. He usually had something to say, but that time he walked straight past me."
+            }
+          ]
+        },
+        {
+          "witness": "daughter",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "b1-daughter-1",
+              "question": "Tell me about yourself and Otto.",
+              "answer": "I am his daughter. I was upstairs revising that night, with my headphones on."
+            },
+            {
+              "id": "b1-daughter-2",
+              "question": "Did you hear anything?",
+              "answer": "Voices from the study. Two, I thought. I heard something about money and assumed it was another argument, so I turned the music up."
+            },
+            {
+              "id": "b1-daughter-3",
+              "question": "Could you recognise either voice?",
+              "answer": "No. I keep trying to change that part in my head. I cannot."
+            }
+          ]
+        },
+        {
+          "witness": "wife",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "b1-wife-1",
+              "question": "You and Otto married two years ago. How was your relationship before his conviction?",
+              "answer": "We were close, but money was a sore subject even then. We married four years after he went to prison."
+            },
+            {
+              "id": "b1-wife-2",
+              "question": "Have you disagreed recently?",
+              "answer": "Two weeks ago. He still will not tell me where he went that night. He wants me to trust him without an answer."
+            },
+            {
+              "id": "b1-wife-3",
+              "question": "What do you remember about the evening?",
+              "answer": "I saw him leave in his dark coat, a little after seven. Later I heard the service go up and only one glass come down."
+            },
+            {
+              "id": "b1-wife-4",
+              "question": "Who do you think attacked the visitor?",
+              "answer": "Adeyemi was responsible. I am telling you, it was him. No, I did not see him in the study. That is what you must find out."
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "title": "An accusation and a denial",
+        "intro": "The detective pins Adeyemi’s denial beside Mrs Blackwood’s accusation.",
+        "question": "What can these two statements establish on their own?",
+        "options": [
+          "They disagree; neither statement alone proves who attacked the visitor.",
+          "The butler is definitely guilty.",
+          "Mrs Blackwood saw the attack.",
+          "The visitor was never there."
+        ],
+        "correct": 0,
+        "explanation": "A strong accusation is not the same as an eyewitness account. Adeyemi’s denial is not proof either.",
+        "references": [
+          "b1-butler-3",
+          "b1-wife-4"
+        ]
+      },
+      "ending": [
+        {
+          "speaker": "Narrator",
+          "text": "Five interviews. Five accounts in the notebook. The detective draws a line between the butler’s denial and Mrs Blackwood’s accusation."
+        },
+        {
+          "speaker": "Detective",
+          "text": "She says he did it. He says he did not. What can we prove?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Outside, a car door shuts. Somewhere in the house, a glass touches a tray. Was the butler involved—or has someone mistaken certainty for evidence?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "The Man Behind the Verdict",
+      "subtitle": "A lie can conceal more than one truth.",
+      "opening": [
+        {
+          "speaker": "Narrator",
+          "text": "At the prison, Otto Blackwood waits on the other side of a scratched table. The detective places the five statements between them."
+        },
+        {
+          "speaker": "Otto",
+          "text": "They say I left before eight. They are right. I lied about the time, but I did not attack that man."
+        },
+        {
+          "speaker": "Detective",
+          "text": "Why would you give the court a false alibi?"
+        },
+        {
+          "speaker": "Otto",
+          "text": "Because of the meeting I went to. I thought I could keep someone else out of it. I thought the truth would be worse."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The detective leaves the prison with an admission, not an answer. At the house, the same witnesses must be asked different questions."
+        }
+      ],
+      "interviews": [
+        {
+          "witness": "wife",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "b2-wife-1",
+              "question": "Otto admits he left earlier. Did he tell you where?",
+              "answer": "No. Six years of asking, and I still do not know. The last time I visited, he said another person might be harmed if he told me."
+            },
+            {
+              "id": "b2-wife-2",
+              "question": "Why did you accuse Adeyemi?",
+              "answer": "He handled the tray and knew the accounts. That is why I suspect him. I did not see him poison anyone."
+            },
+            {
+              "id": "b2-wife-3",
+              "question": "Did you hear the visitor arrive?",
+              "answer": "I heard a car, then a voice I did not recognise. I never saw the visitor’s face."
+            }
+          ]
+        },
+        {
+          "witness": "sarah",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "b2-sarah-1",
+              "question": "Who asked for two glasses?",
+              "answer": "Mr Adeyemi did. He said there might be a guest and asked me to set them on the tray."
+            },
+            {
+              "id": "b2-sarah-2",
+              "question": "Did you take the tray all the way upstairs?",
+              "answer": "No. I prepared it in the kitchen. Mr Adeyemi carried it into the corridor."
+            },
+            {
+              "id": "b2-sarah-3",
+              "question": "Are you sure about the time?",
+              "answer": "Not to the minute. The son had returned by then, but the kitchen clock had stopped earlier."
+            }
+          ]
+        },
+        {
+          "witness": "son",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "b2-son-1",
+              "question": "When you saw the tray, could you see what was in the glasses?",
+              "answer": "No. They looked empty from where I stood."
+            },
+            {
+              "id": "b2-son-2",
+              "question": "Did you hear anything after that?",
+              "answer": "A raised voice upstairs, then a crash. By the time I reached the study door, Adeyemi was already there."
+            },
+            {
+              "id": "b2-son-3",
+              "question": "Was the door open?",
+              "answer": "Partly. He told me to fetch help. I did not see what happened before I arrived."
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "title": "The tray is not the attack",
+        "intro": "Sarah describes who requested the glasses; Otto has admitted his alibi was false.",
+        "question": "Which conclusion is supported so far?",
+        "options": [
+          "Adeyemi handled the service, but that alone does not prove poisoning.",
+          "Otto’s false alibi proves he attacked the visitor.",
+          "Sarah saw poison in a glass.",
+          "The son saw who administered the poison."
+        ],
+        "correct": 0,
+        "explanation": "Handling a tray establishes an opportunity, not an act; the other claims go beyond the statements.",
+        "references": [
+          "b2-sarah-1",
+          "b2-son-1"
+        ]
+      },
+      "ending": [
+        {
+          "speaker": "Narrator",
+          "text": "Otto’s lie has cost him six years, but the detective still cannot tell whom it protected."
+        },
+        {
+          "speaker": "Chief inspector",
+          "text": "The hospital record identifies the visitor. He survived. If he is willing to speak, you may finally hear the story from inside that room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The file contains an address and a name the house never mentioned: Thomas Reed."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "The Visitor Who Lived",
+      "subtitle": "A witness returns—and a hidden meeting surfaces.",
+      "opening": [
+        {
+          "speaker": "Narrator",
+          "text": "Thomas Reed opens his door slowly. The visitor Otto was convicted of attacking survived, but the poison left him with damaged memory. He does not offer the detective certainty he does not have."
+        },
+        {
+          "speaker": "Thomas",
+          "text": "I remember arguing about an account. I remember being thirsty. After that, there are pieces. I cannot swear who put anything in the drink."
+        },
+        {
+          "speaker": "Detective",
+          "text": "Did you know Otto was out?"
+        },
+        {
+          "speaker": "Thomas",
+          "text": "I went to see him. Someone told me he would be back. A man brought a tray, but the memory of his face is not clear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Thomas produces a copy of an invoice with a handwritten reference: a meeting at the old clinic. The detective returns to Otto."
+        }
+      ],
+      "interviews": [
+        {
+          "witness": "daughter",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "b3-daughter-1",
+              "question": "What was the argument about money?",
+              "answer": "I heard my father and someone on the telephone arguing about a private clinic. I did not understand the details."
+            },
+            {
+              "id": "b3-daughter-2",
+              "question": "Did Otto know Thomas Reed?",
+              "answer": "Only as the accountant who came to see him sometimes. That night I heard a voice, but I cannot identify it."
+            },
+            {
+              "id": "b3-daughter-3",
+              "question": "Is there anything you kept from the police?",
+              "answer": "A message from my father’s old telephone. It says “clinic, half past seven.” I was afraid it would make things worse."
+            }
+          ]
+        },
+        {
+          "witness": "wife",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "b3-wife-1",
+              "question": "Did Otto visit a clinic that evening?",
+              "answer": "He has not told me. But I know a woman who worked there; he helped her family once. I will ask her if she wants to speak to you."
+            },
+            {
+              "id": "b3-wife-2",
+              "question": "Why keep the message?",
+              "answer": "His daughter gave it to me after the trial. I should have taken it to the lawyers, but she begged me to wait."
+            },
+            {
+              "id": "b3-wife-3",
+              "question": "Does the message prove why he went?",
+              "answer": "No. It names a place, not the conversation he had there."
+            }
+          ]
+        },
+        {
+          "witness": "butler",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "b3-butler-1",
+              "question": "Thomas remembers a tray. Did you take one into the study?",
+              "answer": "I took the service upstairs. I told the police I was in the pantry after I laid it."
+            },
+            {
+              "id": "b3-butler-2",
+              "question": "Did you know Thomas Reed was coming?",
+              "answer": "I was told someone might call. I do not remember who told me."
+            },
+            {
+              "id": "b3-butler-3",
+              "question": "Did you know about the clinic meeting?",
+              "answer": "Mr Blackwood had private business. It was not my place to ask."
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "title": "What the message proves",
+        "intro": "The message names a clinic and a time; Thomas cannot identify the person who poisoned him.",
+        "question": "Which conclusion is justified?",
+        "options": [
+          "The message supports a lead about the meeting, not an identification of the attacker.",
+          "Thomas identified the butler as the poisoner.",
+          "The clinic message proves Otto could not have left the house.",
+          "The message proves every statement Otto gave was true."
+        ],
+        "correct": 0,
+        "explanation": "A place and time provide a lead. They do not establish who administered poison or why Otto was there.",
+        "references": [
+          "b3-daughter-3",
+          "b3-wife-3"
+        ]
+      },
+      "ending": [
+        {
+          "speaker": "Narrator",
+          "text": "At the clinic, an archivist finds a consent-to-contact note. The name on it is someone Otto has been protecting—not someone he was meeting to commit a crime."
+        },
+        {
+          "speaker": "Detective",
+          "text": "Ask whether she is willing to talk. We will not make her private life a spectacle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As the detective leaves, a message arrives from Sarah: “I found something behind the old pantry shelf. Please come before he does.”"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "The Missing Record",
+      "subtitle": "A secret kept for love. Another kept for fear.",
+      "opening": [
+        {
+          "speaker": "Narrator",
+          "text": "The clinic contact agrees to speak. Six years ago, Otto had been helping to pay for urgent treatment for a former employee’s child. He met the family privately because they feared publicity and had asked him not to disclose their circumstances."
+        },
+        {
+          "speaker": "Detective",
+          "text": "That explains the meeting. It does not prove what happened in the study."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The family’s dated appointment record and an independent clinic receipt support Otto’s presence there. His original alibi was false; this new evidence still needs formal verification."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the house, Sarah shows the detective a packet discovered behind the pantry shelf: an old duplicate service ledger. Several pages list transfers from Otto’s accounts to a company she does not recognise."
+        }
+      ],
+      "interviews": [
+        {
+          "witness": "sarah",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "b4-sarah-1",
+              "question": "When did you find the ledger?",
+              "answer": "This morning, while a shelf was being repaired. I did not write in it. I left it where it was and called you."
+            },
+            {
+              "id": "b4-sarah-2",
+              "question": "Why were you frightened?",
+              "answer": "Because the name on the transfers appears in Mr Adeyemi’s handwriting in the household book. I cannot say who authorised the payments."
+            },
+            {
+              "id": "b4-sarah-3",
+              "question": "Will you give a formal statement?",
+              "answer": "Yes. I should have called the police before I moved the dust sheet. I will tell them exactly what I touched."
+            }
+          ]
+        },
+        {
+          "witness": "son",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "b4-son-1",
+              "question": "Did Thomas examine the accounts?",
+              "answer": "Yes. He had been asking Dad about missing money. I heard them arguing once, weeks before the attack."
+            },
+            {
+              "id": "b4-son-2",
+              "question": "Do you recognise the company name?",
+              "answer": "I saw it on a household invoice. I do not know who owned it."
+            },
+            {
+              "id": "b4-son-3",
+              "question": "Did you hide the ledger?",
+              "answer": "No. I did not even know the shelf had a space behind it."
+            }
+          ]
+        },
+        {
+          "witness": "butler",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "b4-butler-1",
+              "question": "The ledger shows payments to this company. Did you make them?",
+              "answer": "I handled household payments. That does not mean I stole anything."
+            },
+            {
+              "id": "b4-butler-2",
+              "question": "Did Thomas Reed challenge you about the accounts?",
+              "answer": "He asked questions of everyone. I do not remember exactly what he said to me."
+            },
+            {
+              "id": "b4-butler-3",
+              "question": "The clinic records support Otto’s meeting. Do you want to add anything?",
+              "answer": "I have told you what I can remember. I think you should speak to my solicitor before asking more."
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "title": "A motive is not a verdict",
+        "intro": "The ledger may reveal financial wrongdoing; its authorship and transfers need independent checks.",
+        "question": "What should the detective do with the ledger?",
+        "options": [
+          "Secure it, record who handled it and verify the transfers independently.",
+          "Declare the butler guilty without examination.",
+          "Change the figures to match the witness statements.",
+          "Assume Sarah wrote it because she found it."
+        ],
+        "correct": 0,
+        "explanation": "A documented chain of custody and independent bank records can test what the ledger means.",
+        "references": [
+          "b4-sarah-2",
+          "b4-butler-1"
+        ]
+      },
+      "ending": [
+        {
+          "speaker": "Narrator",
+          "text": "A bank search returns a company registration and payment trail. Investigators ask Thomas to examine the records; he recognises the account discrepancy he was carrying to the house."
+        },
+        {
+          "speaker": "Chief inspector",
+          "text": "The company was controlled by David Adeyemi. But control of a company is not yet proof of what went into a glass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the laboratory calls. A sealed exhibit from the original case has been located in storage. The label reads: SECOND GLASS."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "The Second Glass",
+      "subtitle": "Evidence, confession and the cost of the truth.",
+      "opening": [
+        {
+          "speaker": "Narrator",
+          "text": "The missing glass was not destroyed. It had been packaged under an incorrect exhibit number. Investigators document the seal and send it for testing, alongside the original hospital toxicology records."
+        },
+        {
+          "speaker": "Chief inspector",
+          "text": "The lab found the same sedative in the glass and Thomas’s preserved sample. The result is consistent with that being his drink; it cannot identify who put the substance there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The evidence is put to each witness again. No single discovery can carry the whole accusation."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The detective asks to speak with Adeyemi again. His solicitor is present when the interview begins."
+        }
+      ],
+      "interviews": [
+        {
+          "witness": "sarah",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "b5-sarah-1",
+              "question": "Can you identify the glass?",
+              "answer": "I recognise the pattern from the service, but there were several alike. I cannot identify this individual glass."
+            },
+            {
+              "id": "b5-sarah-2",
+              "question": "Did you see anyone add anything?",
+              "answer": "No. I set the glasses out and gave the tray to Mr Adeyemi."
+            },
+            {
+              "id": "b5-sarah-3",
+              "question": "Will you stand by that statement?",
+              "answer": "Yes. I will also say what I do not know."
+            }
+          ]
+        },
+        {
+          "witness": "son",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "b5-son-1",
+              "question": "What did you see after the crash?",
+              "answer": "Adeyemi was by the study door. Thomas was on the floor. Adeyemi told me to get help."
+            },
+            {
+              "id": "b5-son-2",
+              "question": "Did you see your father?",
+              "answer": "No. I cannot say where he was. The clinic can speak for that."
+            },
+            {
+              "id": "b5-son-3",
+              "question": "Does the glass prove who poisoned Thomas?",
+              "answer": "No. It tells us about the drink, not the hand that touched it."
+            }
+          ]
+        },
+        {
+          "witness": "butler",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "b5-butler-1",
+              "question": "The transfers went to a company you controlled. What happened?",
+              "answer": "I took the money. Thomas found the missing payments. He came that night with copies, and I was afraid he would expose me."
+            },
+            {
+              "id": "b5-butler-2",
+              "question": "What did you do in the study?",
+              "answer": "I put the sedative into his drink before I carried it in. I wanted him unable to talk. I did not know if he would live when he collapsed."
+            },
+            {
+              "id": "b5-butler-3",
+              "question": "What happened to Otto?",
+              "answer": "He was already gone. When the police came, I let them believe he was there. He lied about his meeting and I kept quiet while he was convicted."
+            },
+            {
+              "id": "b5-butler-4",
+              "question": "Will you make this statement formally?",
+              "answer": "Yes. I want my solicitor present. I cannot give him those six years back."
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "title": "A case supported by more than a name",
+        "intro": "The confession is consistent with the payment trail, the service accounts and the laboratory findings.",
+        "question": "Why should investigators still verify the confession?",
+        "options": [
+          "A confession should be tested against independent evidence and proper procedure.",
+          "A confession automatically makes all other evidence irrelevant.",
+          "The glass identifies a person by itself.",
+          "A financial motive alone proves the attack."
+        ],
+        "correct": 0,
+        "explanation": "The confession gains weight when it fits independently checked records; it still requires proper investigation and legal process.",
+        "references": [
+          "b5-sarah-2",
+          "b5-butler-2"
+        ]
+      },
+      "ending": [
+        {
+          "speaker": "Narrator",
+          "text": "The detective submits the clinic records, the payment trail, the laboratory findings and Adeyemi’s formal statement for independent review. Thomas Reed survived the poisoning, though the injury and years of uncertainty changed his life."
+        },
+        {
+          "speaker": "Thomas",
+          "text": "I used to remember the room by trying to force a face into it. Now I know I was right not to guess."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The court considers the new evidence and overturns Otto’s conviction. He walks out after six years; the investigation into Adeyemi proceeds through the courts. Freedom does not restore the time Otto lost."
+        },
+        {
+          "speaker": "Otto",
+          "text": "I thought protecting that family meant keeping silent about the meeting. I should have trusted the people who were trying to help me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His wife waits beyond the prison gate. His children stand a little apart, uncertain for a moment, until Otto steps forward. There will be difficult conversations ahead. This time, they can have them together."
+        },
+        {
+          "speaker": "Chief inspector",
+          "text": "You did not prove an innocent man was truthful in every detail. You proved we had to keep asking what the evidence could actually show."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The detective closes the file. The case is no longer an argument between two voices. At last, the record can be corrected."
+        }
+      ]
+    }
+  ]
+}

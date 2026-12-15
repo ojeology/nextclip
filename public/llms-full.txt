@@ -17,7 +17,7 @@ Each entry is: URL, title and description; a modification date is included only 
 
 - [BRYME DETECTIVE GAMES](https://thebryme.com/play/) - Five suspects, word challenges and a fictional investigation. Play the Blackwood Case in your browser without an account.
 - [The Blackwood case guide .](https://thebryme.com/play/daily-challenge/) - Learn how to question suspects, compare evidence and play the Blackwood Case. Free to play in your browser.
-- [BRYME Detective Games](https://thebryme.com/play/detective/) - A detective word game: interrogate five suspects, collect statements, compare accounts and investigate the Blackwood case.
+- [The Otto Blackwood Investigation](https://thebryme.com/play/detective/) - One detective mystery across five levels. Interview witnesses, solve word puzzles and follow the evidence.
 - [The Lagos Star](https://thebryme.com/play/detective/case-002/) - A diamond has vanished from a Lagos gallery. Interview witnesses, compare evidence and follow the story.
 - [The Broadcast Switch](https://thebryme.com/play/detective/case-003/) - A literary prize broadcast names the wrong winner. Meet five witnesses, solve word puzzles and follow the evidence.
 

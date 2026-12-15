@@ -218,12 +218,12 @@ def landing() -> str:
 
     body = f"""
 <section class="pl-flagship" aria-labelledby="flagship-h">
-  <span class="pl-flag-kicker">Episode 1 · The Blackwood Case</span>
+  <span class="pl-flag-kicker">Five levels · One Blackwood investigation</span>
   <h1 id="flagship-h">BRYME DETECTIVE GAMES</h1>
   <p class="pl-flag-line">Think beyond the obvious. Every statement matters.
      Every clue tells a story.</p>
 
-  <a class="pl-flag-cta" href="/play/detective/map/" id="flagship-play">
+  <a class="pl-flag-cta" href="/play/detective/" id="flagship-play">
     <span>Enter the agency</span>
     <span class="pl-flag-arrow" aria-hidden="true">\u2192</span>
   </a>
@@ -231,7 +231,7 @@ def landing() -> str:
 
   <dl class="pl-flag-facts">
     <div><dt>Suspects</dt><dd>{n_suspects}</dd></div>
-    <div><dt>Interviews</dt><dd>Two rounds</dd></div>
+    <div><dt>Story</dt><dd>Five levels</dd></div>
     <div><dt>Evidence</dt><dd>Every statement</dd></div>
   </dl>
 
@@ -268,10 +268,10 @@ def landing() -> str:
   <div class="pl-tile">
     <div class="pl-tile-icon" aria-hidden="true">\u25c6</div>
     <h3>Evidence analysis</h3>
-    <p>In the laboratory, take apart the words a witness actually used.
-       Every challenge comes from something somebody said to you.</p>
-    <div class="pl-tile-meta"><span>Laboratory</span><span class="pl-dot"></span>
-      <span>from your statements</span></div>
+    <p>Compare the statements and evidence you have collected before
+       following the story to its next chapter.</p>
+    <div class="pl-tile-meta"><span>Case board</span><span class="pl-dot"></span>
+      <span>from the evidence</span></div>
   </div>
 </section>
 
@@ -488,7 +488,7 @@ def word_detective() -> str:
 
 
 # ------------------------------------------------------ detective games ---
-def detective_games() -> str:
+def detective_games(legacy: bool = False) -> str:
     """The one product: BRYME Detective Games.
 
     /play/detective/ is the landing, and it is also every screen after it. The
@@ -622,10 +622,11 @@ def detective_games() -> str:
         title="Word Detective. Think beyond the obvious. | BRYME Detective Games",
         description="A detective word game: interrogate five suspects, collect "
                     "statements, compare accounts and investigate the Blackwood case.",
-        route="/play/detective/",
+        route="/play/detective/legacy/" if legacy else "/play/detective/",
+        noindex=legacy,
         # The game shares as a case, not as a writing site.
         og_image="/assets/og/detective.png",
-        body=body + (ROOT / "content/play/guide-case.html").read_text(encoding="utf-8"),
+        body=body + (ROOT / ("content/play/guide-blackwood-legacy.html" if legacy else "content/play/guide-case.html")).read_text(encoding="utf-8"),
         scripts=[
             "/assets/detective/engine/data-loader.js",
             "/assets/detective/engine/progress.js",
@@ -652,7 +653,7 @@ def detective_games() -> str:
         ],
         styles=["/assets/detective/detective.css"],
         body_class="dt-body",
-        schema=schema,
+        schema=None if legacy else schema,
         # NO INLINE SCRIPT. The site's CSP is script-src 'self' https: with no
         # 'unsafe-inline', so an inline data block would be blocked in
         # production - silently, and only in production, because the local test
@@ -689,6 +690,18 @@ def broadcast_case() -> str:
         scripts=["/assets/detective/engine/progress.js", "/assets/detective/engine/data-loader.js", "/assets/detective/engine/voiceover.js", "/assets/detective/mechanics/vocab-clash.js", "/assets/detective/mechanics/word-connect.js", "/assets/detective/case-003.js"],
         styles=["/assets/detective/detective.css", "/assets/detective/case-002.css"],
         body_class="dt-body",
+    )
+
+
+def blackwood_saga(primary: bool = False) -> str:
+    return page(
+        title="The Otto Blackwood Investigation | BRYME Detective Games",
+        description="One detective mystery across five levels. Interview witnesses, solve word puzzles and follow the evidence.",
+        route="/play/detective/" if primary else "/play/detective/blackwood/", noindex=not primary,
+        body='<div id="dt-root"><h1>The Otto Blackwood Investigation</h1><p>The investigation is loading.</p><noscript>Please enable JavaScript to play.</noscript></div><div id="dt-toast" role="status" aria-live="polite"></div>' + ((ROOT / 'content/play/guide-case.html').read_text(encoding='utf-8') if primary else ''),
+        schema={"@context":"https://schema.org","@type":"VideoGame","name":"The Otto Blackwood Investigation","url":ORIGIN + "/play/detective/","description":"A fictional detective word game across five connected levels.","genre":["Word game","Puzzle","Mystery"],"gamePlatform":"Web browser","playMode":"SinglePlayer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}} if primary else None,
+        scripts=["/assets/detective/engine/data-loader.js", "/assets/detective/engine/state.js", "/assets/detective/engine/voiceover.js", "/assets/detective/engine/gate.js", "/assets/detective/engine/interview.js", "/assets/detective/engine/board.js", "/assets/detective/engine/evidence.js", "/assets/detective/mechanics/vocab-clash.js", "/assets/detective/mechanics/word-connect.js", "/assets/detective/blackwood-saga.js"],
+        styles=["/assets/detective/detective.css", "/assets/detective/blackwood-saga.css"], body_class="dt-body",
     )
 
 
@@ -1050,7 +1063,8 @@ PAGES = [
     (f"{RETIRED_HARNESS}/vocabulary-clash/index.html", vocabulary_clash),
     ("play/daily-challenge/index.html", daily_challenge),
     ("play/profile/index.html", profile_page),
-    ("play/detective/index.html", detective_games),
+    ("play/detective/index.html", lambda: blackwood_saga(primary=True)),
+    ("play/detective/legacy/index.html", lambda: detective_games(legacy=True)),
     ("play/detective/case-002/index.html", aurelia_case),
     ("play/detective/case-003/index.html", broadcast_case),
     ("play/detective/map/index.html", detective_map),

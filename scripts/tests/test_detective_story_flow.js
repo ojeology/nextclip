@@ -11,7 +11,7 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  const statements={};for(const sus of CASE.suspects)for(const q of sus.interviews.first)statements[q.id]={id:q.id,witness:sus.id,question:q.q,answer:q.a,round:1,source:'first'};
  const seed={caseId:'case-001',introSeen:true,stage:'suspects',suspectsActive:CASE.suspects.map(x=>x.id),statements,comparisons:[],contradictions:[],shortlist:[],labPassed:{}};
  await page.addInitScript(s=>{if(!localStorage.getItem('bryme-detective-case-001'))localStorage.setItem('bryme-detective-case-001',JSON.stringify(s));},seed);
- await page.goto(base+'/play/detective/#/suspects');
+ await page.goto(base+'/play/detective/legacy/#/suspects');
  await page.locator('[data-step="trial"]').click({timeout:20000});
  assert((await page.locator('[data-story-chapter="first"]').innerText()).includes('did not attack'));assert.equal(await page.locator('[data-story-chapter="second"]').count(),0);
  const paper=await page.evaluate(c=>window.BRYMETrial.buildPaper(c,window.BRYMEDetectiveState.state(),10).map((x,i)=>window.BRYMETrial.present(x,71+i*13)),CASE);

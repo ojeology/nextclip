@@ -64,6 +64,7 @@
   }
 
   function show(opt, shell) {
+    var State = shell.stateApi ? shell.stateApi() : root.BRYMEDetectiveState;
     opt = opt || {};
     var CASE = shell.caseData();
     var sus = shell.suspectById(opt.suspectId);
@@ -298,11 +299,11 @@
       var firstComplete = round === 1 && State.allRoundsComplete('first');
       var compareReady = round === 2 && State.storyPhase() === 2.5;
       var next = el('button', 'dt-btn dt-btn--small',
-        firstComplete ? 'Go to the laboratory' : compareReady ? 'Compare the evidence' : 'Back to the case');
+        firstComplete ? (shell.firstRoundLabel || 'Go to the laboratory') : compareReady ? 'Compare the evidence' : 'Back to the case');
       next.type = 'button';
       next.addEventListener('click', function () {
         State.leaveInterview();
-        shell.show(firstComplete ? 'trial' : compareReady ? 'compare' : 'suspects');
+        shell.show(firstComplete ? (shell.firstRoundScreen || 'trial') : compareReady ? 'compare' : 'suspects');
       });
       row.appendChild(next);
 

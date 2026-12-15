@@ -1,0 +1,947 @@
+[
+  {
+    "id": "brm-bt-0001",
+    "prompt": "Four parcels P, Q, R and S are lined up left to right. P is immediately left of Q. R is at the far right. S is not next to R. Which parcel is second from the left?",
+    "options": [
+      "P",
+      "Q",
+      "R",
+      "S"
+    ],
+    "correct": 0,
+    "answer": "P",
+    "accepted_alternatives": [],
+    "explanation": "R is fourth. The adjacent P-Q pair cannot occupy slots 3–4; if it occupied 1–2, S would be third beside R. Therefore S, P, Q, R.",
+    "category": "logic",
+    "difficulty": 2,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0001",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0002",
+    "prompt": "Exactly one of these signs is true: Red box: “The key is in the blue box.” Blue box: “The key is not in this box.” The key is in exactly one of the red and blue boxes. Where is it?",
+    "options": [
+      "Not enough information",
+      "Red box",
+      "Blue box",
+      "Both boxes"
+    ],
+    "correct": 0,
+    "answer": "Not enough information",
+    "accepted_alternatives": [],
+    "explanation": "The two signs say opposite things, so exactly one is true whether the key is red or blue. Both locations are possible.",
+    "category": "logic",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0002",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0003",
+    "prompt": "Every sealed envelope is numbered. No numbered envelope is blank. Envelope X is sealed. What must be true?",
+    "options": [
+      "X is not blank",
+      "X contains a letter",
+      "X is the only numbered envelope",
+      "Every unsealed envelope is blank"
+    ],
+    "correct": 0,
+    "answer": "X is not blank",
+    "accepted_alternatives": [],
+    "explanation": "Sealed implies numbered, and numbered implies not blank. The contents are not specified.",
+    "category": "logic",
+    "difficulty": 2,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0003",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0004",
+    "prompt": "Three witnesses arrive at different times. Dara arrives before Ife. Kemi arrives after Ife. Which statement must be true?",
+    "options": [
+      "Dara arrives before Kemi",
+      "Ife arrives first",
+      "Kemi arrives before Dara",
+      "Dara arrives immediately before Ife"
+    ],
+    "correct": 0,
+    "answer": "Dara arrives before Kemi",
+    "accepted_alternatives": [],
+    "explanation": "Dara is before Ife, and Ife is before Kemi. Their precise time gaps are unknown.",
+    "category": "logic",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0004",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0005",
+    "prompt": "A file is released only if both the chief and the clerk sign it. The file was released. Which follows?",
+    "options": [
+      "Both signed it",
+      "Only the chief signed",
+      "At least one refused to sign",
+      "The clerk signed before the chief"
+    ],
+    "correct": 0,
+    "answer": "Both signed it",
+    "accepted_alternatives": [],
+    "explanation": "Both signatures are necessary for release. No ordering is given.",
+    "category": "logic",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0005",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0006",
+    "prompt": "A corridor has three doors: A, B, C. Exactly one is open. A is closed. B and C are in different states. Which door is open?",
+    "options": [
+      "Cannot be determined",
+      "A",
+      "B",
+      "C"
+    ],
+    "correct": 0,
+    "answer": "Cannot be determined",
+    "accepted_alternatives": [],
+    "explanation": "With A closed, either B can be open and C closed, or B closed and C open.",
+    "category": "logic",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0006",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0007",
+    "prompt": "A clock is known to run exactly five minutes fast. It shows 8:17. What is the actual time?",
+    "options": [
+      "8:12",
+      "8:22",
+      "8:17",
+      "8:07"
+    ],
+    "correct": 0,
+    "answer": "8:12",
+    "accepted_alternatives": [],
+    "explanation": "A fast clock shows five minutes more than the actual time, so subtract five minutes.",
+    "category": "detective_reasoning",
+    "difficulty": 2,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0007",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0008",
+    "prompt": "A witness says the lamp was on at 9:00. A photograph proves it was off at 9:10. Which is justified?",
+    "options": [
+      "It could have been switched off in between",
+      "The witness must be lying",
+      "The photograph proves it was off at 9:00",
+      "The lamp never worked"
+    ],
+    "correct": 0,
+    "answer": "It could have been switched off in between",
+    "accepted_alternatives": [],
+    "explanation": "Different observations at different times can both be true; the lamp may have changed state.",
+    "category": "detective_reasoning",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0008",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0009",
+    "prompt": "A locked drawer contains a document. Only Ada and Bisi have keys. A key opened the drawer, but neither key was checked afterwards. What follows?",
+    "options": [
+      "A person with either key could have opened it",
+      "Ada opened it",
+      "Bisi opened it",
+      "Both opened it together"
+    ],
+    "correct": 0,
+    "answer": "A person with either key could have opened it",
+    "accepted_alternatives": [],
+    "explanation": "Access identifies possible key users, not which person actually used a key.",
+    "category": "detective_reasoning",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0009",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0010",
+    "prompt": "A camera records continuously from 10:00 to 10:20. A person appears at 10:08 and leaves at 10:12. Which time is definitely within the recorded interval?",
+    "options": [
+      "10:10",
+      "9:59",
+      "10:21",
+      "10:30"
+    ],
+    "correct": 0,
+    "answer": "10:10",
+    "accepted_alternatives": [],
+    "explanation": "10:10 is after 10:00 and before 10:20.",
+    "category": "detective_reasoning",
+    "difficulty": 2,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0010",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0011",
+    "prompt": "A witness says, “I saw neither the red car nor the blue car.” If this is accurate, which must be true?",
+    "options": [
+      "The witness saw no red car and no blue car",
+      "The witness saw exactly one car",
+      "The witness saw the blue car only",
+      "There were no cars anywhere"
+    ],
+    "correct": 0,
+    "answer": "The witness saw no red car and no blue car",
+    "accepted_alternatives": [],
+    "explanation": "“Neither” excludes both sightings; it says nothing about whether the cars existed elsewhere.",
+    "category": "detective_reasoning",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0011",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0012",
+    "prompt": "A train ticket shows a departure at 14:20. The station clock in the photo reads 14:18 but is known to be three minutes slow. Did the photo necessarily precede the departure?",
+    "options": [
+      "No; the actual time was 14:21",
+      "Yes; the actual time was 14:15",
+      "Yes; the actual time was 14:18",
+      "No; the actual time was 14:17"
+    ],
+    "correct": 0,
+    "answer": "No; the actual time was 14:21",
+    "accepted_alternatives": [],
+    "explanation": "A slow clock shows three minutes less than actual time: 14:18 plus three is 14:21.",
+    "category": "detective_reasoning",
+    "difficulty": 4,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0012",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0013",
+    "prompt": "A notebook and a pen cost ₦1,300 together. The notebook costs ₦700 more than the pen. How much is the pen?",
+    "options": [
+      "₦300",
+      "₦650",
+      "₦350",
+      "₦700"
+    ],
+    "correct": 0,
+    "answer": "₦300",
+    "accepted_alternatives": [],
+    "explanation": "Subtract the ₦700 difference to leave twice the pen price: ₦600. The pen is ₦300.",
+    "category": "mathematical",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0013",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0014",
+    "prompt": "A box contains 12 numbered cards, 1 through 12. How many cards show a multiple of 2 or a multiple of 3, counting each card once?",
+    "options": [
+      "8",
+      "10",
+      "6",
+      "9"
+    ],
+    "correct": 0,
+    "answer": "8",
+    "accepted_alternatives": [],
+    "explanation": "The multiples are 2, 3, 4, 6, 8, 9, 10 and 12. Cards 6 and 12 are not counted twice.",
+    "category": "mathematical",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0014",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0015",
+    "prompt": "A battery loses one quarter of its current charge each hour. It begins at 100%. What charge remains after two hours?",
+    "options": [
+      "56.25%",
+      "50%",
+      "75%",
+      "62.5%"
+    ],
+    "correct": 0,
+    "answer": "56.25%",
+    "accepted_alternatives": [],
+    "explanation": "After one hour 75% remains; three quarters of 75% is 56.25%.",
+    "category": "mathematical",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0015",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0016",
+    "prompt": "A rectangular courtyard is 8 metres long and 5 metres wide. A path runs once around its outer edge. How far is one lap?",
+    "options": [
+      "26 metres",
+      "40 metres",
+      "13 metres",
+      "21 metres"
+    ],
+    "correct": 0,
+    "answer": "26 metres",
+    "accepted_alternatives": [],
+    "explanation": "The perimeter is 2 × (8 + 5), which is 26 metres.",
+    "category": "mathematical",
+    "difficulty": 4,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0016",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0017",
+    "prompt": "A printer produces 3 pages every 2 minutes at a steady rate. How many whole minutes does it take to print 18 pages?",
+    "options": [
+      "12",
+      "6",
+      "9",
+      "18"
+    ],
+    "correct": 0,
+    "answer": "12",
+    "accepted_alternatives": [],
+    "explanation": "Eighteen pages are six groups of three. Six groups take 12 minutes.",
+    "category": "mathematical",
+    "difficulty": 4,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0017",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0018",
+    "prompt": "A jar has 5 red and 7 blue counters. Without looking, what is the fewest counters you must draw to guarantee at least one blue counter?",
+    "options": [
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    "correct": 0,
+    "answer": "6",
+    "accepted_alternatives": [],
+    "explanation": "You could first draw all five red counters. The next, sixth draw must be blue.",
+    "category": "mathematical",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0018",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0019",
+    "prompt": "A display repeats the cycle triangle, circle, square, diamond. What is the 19th symbol?",
+    "options": [
+      "Square",
+      "Triangle",
+      "Circle",
+      "Diamond"
+    ],
+    "correct": 0,
+    "answer": "Square",
+    "accepted_alternatives": [],
+    "explanation": "The cycle has four items. Nineteen leaves a remainder of three, so the third symbol, square, appears.",
+    "category": "pattern",
+    "difficulty": 2,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0019",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0020",
+    "prompt": "A machine starts at 1 and alternates adding 2, then multiplying by 2. It displays 1, 3, 6, 8, 16. What comes next?",
+    "options": [
+      "18",
+      "32",
+      "20",
+      "14"
+    ],
+    "correct": 0,
+    "answer": "18",
+    "accepted_alternatives": [],
+    "explanation": "The last operation was multiplying by 2. The next is adding 2: 16 + 2 = 18.",
+    "category": "pattern",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0020",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0021",
+    "prompt": "The letter sequence uses every second letter of the English alphabet: B, D, F, H. Which letter comes next?",
+    "options": [
+      "J",
+      "I",
+      "K",
+      "L"
+    ],
+    "correct": 0,
+    "answer": "J",
+    "accepted_alternatives": [],
+    "explanation": "Starting at B and skipping one letter each time gives D, F, H, J.",
+    "category": "pattern",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0021",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0022",
+    "prompt": "The gaps in a number sequence increase by two each time: 4, 7, 12, 19. What comes next?",
+    "options": [
+      "28",
+      "26",
+      "27",
+      "29"
+    ],
+    "correct": 0,
+    "answer": "28",
+    "accepted_alternatives": [],
+    "explanation": "The gaps are 3, 5, 7; the next is 9, so 19 + 9 = 28.",
+    "category": "pattern",
+    "difficulty": 4,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0022",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0023",
+    "prompt": "A lift carries a detective from floor 4 to floor 9, then back to floor 6. How many floors upward did it travel in total?",
+    "options": [
+      "5",
+      "2",
+      "3",
+      "8"
+    ],
+    "correct": 0,
+    "answer": "5",
+    "accepted_alternatives": [],
+    "explanation": "Only the first leg moves upward: 9 − 4 = 5 floors. The return is downward.",
+    "category": "situational",
+    "difficulty": 2,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0023",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0024",
+    "prompt": "A sign says a shop is closed on Monday and Tuesday. Today is Wednesday. What can you conclude from that sign alone?",
+    "options": [
+      "It does not prove the shop is open today",
+      "The shop must be open",
+      "The shop will open tomorrow",
+      "The shop is closed every day"
+    ],
+    "correct": 0,
+    "answer": "It does not prove the shop is open today",
+    "accepted_alternatives": [],
+    "explanation": "The sign specifies two closure days; it gives no complete Wednesday opening schedule.",
+    "category": "situational",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0024",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0025",
+    "prompt": "A jug holds 2 litres when full. It contains half a litre. How much more water can fit?",
+    "options": [
+      "1.5 litres",
+      "0.5 litres",
+      "2.5 litres",
+      "1 litre"
+    ],
+    "correct": 0,
+    "answer": "1.5 litres",
+    "accepted_alternatives": [],
+    "explanation": "The remaining capacity is 2 − 0.5 = 1.5 litres.",
+    "category": "situational",
+    "difficulty": 2,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0025",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0026",
+    "prompt": "A museum ticket is valid for any one visit on Friday or Saturday. A visitor uses it on Friday. Is it still valid for another visit on Saturday?",
+    "options": [
+      "No",
+      "Yes",
+      "Only before noon",
+      "Only if Friday was rainy"
+    ],
+    "correct": 0,
+    "answer": "No",
+    "accepted_alternatives": [],
+    "explanation": "The ticket permits one visit in total, not one visit on each day.",
+    "category": "situational",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0026",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0027",
+    "prompt": "Which word can be formed using every letter of LISTEN exactly once?",
+    "options": [
+      "SILENT",
+      "LITTLE",
+      "LINES",
+      "TENSE"
+    ],
+    "correct": 0,
+    "answer": "SILENT",
+    "accepted_alternatives": [],
+    "explanation": "SILENT and LISTEN each contain one E, I, L, N, S and T.",
+    "category": "word_teasers",
+    "difficulty": 2,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0027",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0028",
+    "prompt": "In the written phrase “a quiet clue”, how many letters remain if every space is removed?",
+    "options": [
+      "10",
+      "11",
+      "9",
+      "8"
+    ],
+    "correct": 0,
+    "answer": "10",
+    "accepted_alternatives": [],
+    "explanation": "“a” has 1 letter, “quiet” has 5, and “clue” has 4: 1 + 5 + 4 = 10.",
+    "category": "word_teasers",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0028",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0029",
+    "prompt": "Using the English alphabet, take the first letter of KEY, the last letter of MAP and the middle letter of SUN. Which three-letter sequence results?",
+    "options": [
+      "KPU",
+      "KAP",
+      "KPN",
+      "KMN"
+    ],
+    "correct": 0,
+    "answer": "KPU",
+    "accepted_alternatives": [],
+    "explanation": "KEY starts with K, MAP ends with P, and the middle of SUN is U.",
+    "category": "word_teasers",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0029",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0030",
+    "prompt": "You face north. Turn right, then turn right again, then turn left. Which direction are you facing?",
+    "options": [
+      "East",
+      "North",
+      "South",
+      "West"
+    ],
+    "correct": 0,
+    "answer": "East",
+    "accepted_alternatives": [],
+    "explanation": "North → east → south → east.",
+    "category": "spatial",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0030",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0031",
+    "prompt": "A 2 by 3 grid has two rows and three columns of equal squares. How many individual squares does it contain?",
+    "options": [
+      "6",
+      "5",
+      "8",
+      "12"
+    ],
+    "correct": 0,
+    "answer": "6",
+    "accepted_alternatives": [],
+    "explanation": "There are two rows of three individual cells: 2 × 3 = 6.",
+    "category": "spatial",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0031",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0032",
+    "prompt": "Four identical tiles lie in a row, touching edge to edge. If one end tile is removed, how many touching edges remain between the remaining tiles?",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    "correct": 0,
+    "answer": "2",
+    "accepted_alternatives": [],
+    "explanation": "Three tiles remain in a row; adjacent pairs touch at two edges.",
+    "category": "spatial",
+    "difficulty": 4,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0032",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0033",
+    "prompt": "A report states: “All three guards were asleep at midnight.” Which person could accurately write this from their own direct observation at midnight?",
+    "options": [
+      "Someone other than those three guards",
+      "One of the sleeping guards",
+      "Only the chief inspector",
+      "Nobody could ever know"
+    ],
+    "correct": 0,
+    "answer": "Someone other than those three guards",
+    "accepted_alternatives": [],
+    "explanation": "A person who was awake and observing could record it; the identity of that observer is not specified.",
+    "category": "lateral",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0033",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0034",
+    "prompt": "A door is labelled “PUSH” on the side you are facing. Which action does that label instruct you to try first?",
+    "options": [
+      "Push it away from you",
+      "Pull it towards you",
+      "Turn it upside down",
+      "Knock three times"
+    ],
+    "correct": 0,
+    "answer": "Push it away from you",
+    "accepted_alternatives": [],
+    "explanation": "On the side carrying that instruction, push means apply force away from yourself.",
+    "category": "lateral",
+    "difficulty": 3,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0034",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  },
+  {
+    "id": "brm-bt-0035",
+    "prompt": "I have pages, but no feet; a spine, but no bones. Which object fits these clues?",
+    "options": [
+      "A book",
+      "A coat",
+      "A clock",
+      "A spoon"
+    ],
+    "correct": 0,
+    "answer": "A book",
+    "accepted_alternatives": [],
+    "explanation": "A book has pages and a binding called a spine.",
+    "category": "riddle",
+    "difficulty": 2,
+    "format": "single_choice",
+    "originality": "original_draft_unverified",
+    "concept_id": "brm-concept-0035",
+    "status": "draft",
+    "review": {
+      "answer_check": "pending",
+      "ambiguity_check": "pending",
+      "originality_check": "pending",
+      "reviewer": null
+    },
+    "usage_history": "per_player_local_only_not_stored_in_content"
+  }
+]
