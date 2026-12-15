@@ -4636,7 +4636,7 @@ def _st_body(rec: dict, day: _dt.date, why: str, *, main_page: bool,
 <dt>Verified</dt><dd>{esc((rec.get("lastVerified") or "")[:10])}</dd>
 <dt>Your pipeline</dt><dd><a href="{track}">Add this to the tracker &rarr;</a></dd>
 </dl>
-<p class="st-warn"><b>Never pay to submit.</b> A legitimate publication does not charge a reading fee or ask for identity documents to consider your work.</p>
+<p class="st-warn"><b>Check before submitting.</b> This rotation aims to feature free-to-submit markets, but fees and free windows can change. Some legitimate publications do charge reading fees; verify the current terms and be cautious with sensitive documents.</p>
 </aside>
 </div>
 </div>
@@ -4701,6 +4701,22 @@ def submit_today_pages() -> None:
             current="writing", body=body, robots=robots,
             body_scripts='<script src="/assets/submit-today.js" defer></script>',
         ))
+        # Yesterday's build has already written today's dated URL. Refresh it
+        # with the same current pick as the undated page instead of retaining a
+        # stale recommendation that may have failed a newer fee check.
+        if main_page:
+            dated_route = f"{ST_ROUTE}{d.isoformat()}/"
+            dated_body = _st_body(rec, d, why, main_page=False,
+                                  prev_day=prev_day if prev_rec else None, prev_rec=prev_rec,
+                                  next_day=next_day if next_rec else None, next_rec=next_rec,
+                                  archive=[a for a in archive if a[0] <= d])
+            write(dated_route, page_wf(
+                title=f"Submit today, {d.strftime('%-d %B')}: {pub}",
+                description=f"The {d.strftime('%-d %B %Y')} brief: {pub} &mdash; pay, length, who can send, and how to submit.",
+                route=dated_route, current="writing", body=dated_body,
+                robots="noindex,follow",
+                body_scripts='<script src="/assets/submit-today.js" defer></script>',
+            ))
     # A small manifest so the front doors (house landing page, Writers hub) can
     # carry today's line without re-implementing the pick.
     rec, why = picks[today]
