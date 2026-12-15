@@ -183,6 +183,7 @@
       'they said to you. Say whether the offered word means the SAME as theirs, ' +
       'or the OPPOSITE.'));
     wrap.appendChild(head);
+    if (root.BRYMEStory) wrap.appendChild(root.BRYMEStory.blackwood('first'));
 
     var meter = el('div', 'dt-trial-meter');
     var progress = el('p', 'dt-trial-progress', '');

@@ -631,6 +631,7 @@ def detective_games() -> str:
             "/assets/detective/engine/progress.js",
             "/assets/detective/engine/state.js",
             "/assets/detective/engine/voiceover.js",
+            "/assets/detective/engine/storytelling.js",
             "/assets/detective/engine/gate.js",
             "/assets/detective/engine/interview.js",
             "/assets/detective/engine/notebook.js",

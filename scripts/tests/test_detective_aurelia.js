@@ -41,6 +41,8 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
   await page.locator('[data-back-file]').click();
  }
  for(const id of ['ada','emeka','zainab','femi','teni'])await interview(id,'round1');
+ const chapter1=await page.locator('[data-story-chapter="first"]').innerText();assert(chapter1.includes('medical bills')&&chapter1.includes('not evidence of theft'));assert.equal(await page.locator('[data-story-chapter="second"]').count(),0);
+ await page.locator('[data-story-chapter="first"] .au-audio').click();assert((await page.evaluate(()=>window.__caseSpeech.at(-1))).includes('medical bills'));
  await page.locator('[data-lab]').click();await paper(8);await page.locator('[data-compare]').waitFor();
  async function comparison(phase){await page.locator('[data-compare]').click();for(const q of await page.evaluate(p=>BRYMEAurelia.comparisons[p],phase)){
   await page.locator(`[data-choice="${(q.correct+1)%q.opts.length}"]`).click();assert.equal(await page.locator('[data-compare-next]').count(),0);
@@ -48,9 +50,11 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  await comparison('compare1');assert.equal(await page.locator('.au-card.is-cleared').count(),2);
  await page.locator('[data-notebook]').click();await page.locator('.au-notes').first().fill('Check the badge and the wax.');await page.locator('[data-notebook-back]').click();await page.reload();
  await page.locator('[data-notebook]').click();assert.equal(await page.locator('.au-notes').first().inputValue(),'Check the badge and the wax.');await page.locator('[data-notebook-back]').click();
- for(const id of ['emeka','zainab','femi'])await interview(id,'round2');await comparison('compare2');assert.equal(await page.locator('.au-card.is-cleared').count(),3);
+ for(const id of ['emeka','zainab','femi'])await interview(id,'round2');const chapter2=await page.locator('[data-story-chapter="second"]').innerText();assert(chapter2.includes('badge')&&chapter2.includes('independent evidence'));await comparison('compare2');assert.equal(await page.locator('.au-card.is-cleared').count(),3);
  await page.locator('[data-final]').click();assert((await page.locator('.au-story').first().innerText()).includes('badge'));
- await page.locator('[data-reveal]').click();assert((await page.locator('.au-panel').innerText()).includes('Zainab’s confession'));assert((await page.locator('.au-panel').innerText()).includes('Police recover the diamond'));
+ await page.locator('[data-reveal]').click();assert((await page.locator('[data-end-story]').innerText()).includes('Zainab’s confession'));assert((await page.locator('[data-end-story]').innerText()).includes('Police recover the diamond'));
+ assert.equal(await page.locator('[data-story-archive] [data-story-chapter]').count(),2);
+ const conclusion=await page.locator('[data-end-story]').innerText();for(const fact of ['8:12','8:22','8:24','red seal','uncut recording','convicted','Emeka returns to work'])assert(conclusion.includes(fact),fact);
  assert.equal(await page.evaluate(()=>localStorage.getItem('bryme-detective-case-001')),sentinel);await page.reload();await page.getByText('The diamond comes home').waitFor();assert.equal(await page.evaluate(()=>localStorage.getItem('bryme-detective-case-001')),sentinel);
  assert.deepStrictEqual(errors,[]);console.log('PASS Case 002: real 7/10 failure, 8/10 retry, all interviews, lab, comparisons, final explanation, notes, reload and Blackwood save isolation');await ctx.close();
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

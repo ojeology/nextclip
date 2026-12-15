@@ -44,3 +44,9 @@
 .au-intro-profile h2 { margin:22px 0 9px; }
 .au-intro-statement { font-size:17px; }
 @media(max-width:480px){.au-intro-portrait{max-height:240px}.au-intro-background{font-size:16px}}
+
+.au-story-chapter { border-left:5px solid #a77a40; background:#fff9ec; }
+.au-story-chapter .au-story { margin:12px 0; }
+#aurelia-root [data-end-story] h2:not(:first-child) { border-top:1px solid #ded2bd; padding-top:22px; margin-top:26px; }
+
+.au-story-archive summary { cursor:pointer; color:#214f3f; font:700 15px/1.5 system-ui,sans-serif; }

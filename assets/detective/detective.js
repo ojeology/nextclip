@@ -447,6 +447,12 @@
       head.appendChild(node('p', 'dt-story-reason', reason));
     }
     wrap.appendChild(head);
+    /* Chapters reappear on the file when their round is complete, including
+     * migrated saves. They never alter the player's progress or statements. */
+    if (root.BRYMEStory && State.allRoundsComplete('first')) {
+      if (phase === 2.5 || phase === 3) wrap.appendChild(root.BRYMEStory.blackwood('second'));
+      else wrap.appendChild(root.BRYMEStory.blackwood('first'));
+    }
 
     var list = node('div', 'dt-suspects');
     (CASE.suspects || []).forEach(function (sus) {

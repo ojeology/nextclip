@@ -3959,3 +3959,14 @@ img.dt-cast-face {
 .dt-meet-controls .dt-btn { min-width:0; }
 .dt-meet-quote-label { margin:14px 0 0; color:#ffda9c; font:700 10px/1.4 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.11em; }
 .dt-blackwood-board [data-review-household] { margin-top:14px; color:#214f3f; border-color:#977e5c; background:#faf3e5; }
+
+/* The narrative chapters remain readable even when speech is unavailable. */
+.dt-story-chapter { margin:18px 0; padding:clamp(18px,4vw,27px); background:#fff9ed; color:#253d30; border:1px solid #cbb38a; border-left:5px solid #ad7a3a; border-radius:12px; box-shadow:0 8px 24px #0002; }
+.dt-story-chapter-kicker { margin:0 0 7px; color:#795029; font:700 11px/1.4 system-ui,sans-serif; letter-spacing:.1em; }
+.dt-story-chapter-title { margin:0 0 13px; color:#1c4032; font:700 clamp(21px,4vw,27px)/1.2 Georgia,serif; }
+.dt-story-chapter-text { color:#263d30; font:400 16px/1.7 Georgia,serif; margin:0 0 14px; }
+.dt-story-listen { padding:8px 12px; border:1px solid #a78d67; border-radius:999px; color:#254735; background:#faf1df; font:700 13px/1.4 system-ui,sans-serif; cursor:pointer; }
+.dt-story-listen:focus-visible { outline:3px solid #ba793c; outline-offset:2px; }
+
+.dt-story-archive { margin:18px 0; padding:14px 18px; background:#fff9ed; color:#203d30; border:1px solid #cbb38a; border-radius:10px; }
+.dt-story-archive summary { cursor:pointer; color:#214f3f; font:700 15px/1.5 system-ui,sans-serif; }

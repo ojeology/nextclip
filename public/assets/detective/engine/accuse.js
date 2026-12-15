@@ -43,8 +43,8 @@
       result.setAttribute('data-final-result', '1');
       result.appendChild(el('p', 'dt-hook-label', 'The truth comes out'));
       result.appendChild(el('h2', 'dt-screen-title', (culprit.name || 'The culprit') + ' is apprehended.'));
-      result.appendChild(el('p', 'dt-answer-text', sol.summary || 'The statements reveal the truth.'));
-      result.appendChild(el('p', 'dt-answer-text', 'The police take him into custody. The case against Otto is reopened.'));
+      result.appendChild(el('p', 'dt-answer-text', 'The conflicting accounts about the tray and the pantry give the detective a reason to investigate David further; they are not proof of poisoning on their own.'));
+      result.appendChild(el('p', 'dt-answer-text', 'Police return to Marcus, the visitor who survived. His account of a confrontation over Otto’s accounts leads them back to David. Confronted with the renewed inquiry, David admits the poisoning. Police take him into custody and reopen the case against Otto.'));
       var next = el('button', 'dt-btn dt-btn--small', 'See what happened to Otto');
       next.type = 'button'; next.setAttribute('data-final-ending', '1');
       next.addEventListener('click', function () {

@@ -12,6 +12,7 @@
     head.appendChild(el('h1','dt-screen-title','What do the statements tell you?'));
     head.appendChild(el('p','dt-screen-lede','Read both statements, then choose the conclusion the evidence supports. If you miss one, try again.'));
     wrap.appendChild(head);
+    if(round==='2' && root.BRYMEStory) wrap.appendChild(root.BRYMEStory.blackwood('second'));
     var stage=el('div','dt-compare-stage');wrap.appendChild(stage);mount.appendChild(wrap);
     var i=0;
     function paint() {

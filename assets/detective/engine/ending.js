@@ -64,41 +64,26 @@
     return n;
   }
 
+  /* A complete reconstruction, not just the identity of the attacker. Marcus
+   * is the visitor: the original file named him as a person with study access
+   * and established that the poisoned visitor survived. */
+  var reconstruction = [
+    'Before the attack, Mr. Marcus, a business associate of Otto Blackwood, had come to the house with a ledger. He had discovered money missing from Otto’s accounts and wanted an explanation. David Adeyemi, the butler, feared Marcus would expose what he had been doing.',
+    'Otto left for a private meeting earlier than he later admitted. At the house, David arranged a tray with two glasses. During the visit he poisoned Marcus’s drink, then hid the second glass. Marcus became gravely ill, but he received emergency treatment and survived.',
+    'Police investigated the attempted murder. Otto’s false claim about being at home, his secrecy about the meeting and the confused accounts of dinner helped place him under suspicion. He was convicted, while David kept quiet. Otto spent six years in prison insisting that he had not attacked Marcus.',
+    'The new interviews did not prove the poisoning by themselves. They exposed questions about the tray, the missing glass and David’s movements. Investigators returned to Marcus, who described the ledger and his confrontation with David. When confronted with the renewed inquiry, David admitted what he had done.',
+    'The case against Otto was reopened and his conviction was overturned. David was convicted and sent to prison. Marcus survived the poisoning and recovered; Otto returned to his wife and children. His lie about the private meeting had made the original investigation harder, but he was not the man who poisoned Marcus.'
+  ];
+
   function buildScript(CASE, s, culpritName, tries) {
-    var lines = [];
+    var lines = ['The case against Otto Blackwood was built in an evening and it took six years to undo.'];
+    reconstruction.forEach(function (line) { lines.push(line); });
     var sol = (CASE && CASE.solution) || {};
-
-    lines.push('The case against Otto Blackwood was built in an evening and it took six years to undo.');
-
-    if (sol.summary) lines.push(sol.summary);
-    if (sol.confession) {
-      lines.push('In prison, David Adeyemi finally explained why he framed Otto.');
-      lines.push(sol.confession);
-    }
-
-    /* "It was The butler who" - witness names are titles, so they arrive
-     * capitalised mid-sentence. Lowercased here unless the name is a proper
-     * noun, which is what `speakable` decides. */
-    lines.push('It was ' + speakable(culpritName) + ' who could not keep the account straight. ' +
-               'Two glasses went up to the study and one came down, and the man who ' +
-               'laid the tray could not say where he was when it happened.');
-
-    lines.push('You read it in their own words. That is all a detective ever has - ' +
-               'what people said, and which of it cannot both be true.');
-
-    if (tries > 1) {
-      lines.push('You named the wrong person first, and then you named the right one. ' +
-                 'The law does not care how many times you looked. It cares that you kept looking.');
-    }
-
+    if (sol.confession) { lines.push('In prison, David Adeyemi explained why he framed Otto.'); lines.push(sol.confession); }
     lines.push('Otto Blackwood walked out of that prison on a Tuesday morning with his coat over his arm.');
-
-    lines.push('He did not say anything to the reporters. He stood in the light for a while, as though he had forgotten what it was for.');
-
-    lines.push('The evidence you uncovered led police to the real attacker. He was convicted and sent to prison.');
+    lines.push('He stood in the light for a while, then returned home to the family he had been separated from for six years.');
     lines.push('Otto turned to you. Thank you, Detective. You listened when nobody else would, and you gave me my life back.');
     lines.push('The Blackwood case is closed. Another investigation awaits: the Lagos Star has vanished. The agency needs you again.');
-
     return lines;
   }
 
@@ -162,6 +147,22 @@
       verdict.appendChild(el('p', 'dt-end-named',
         'Named: ' + (culprit.name || '') + (culprit.role ? ' \u00b7 ' + culprit.role : '')));
       wrap.appendChild(verdict);
+    }
+
+    /* Full visible account, also included in spoken narration. */
+    var outcome = el('section', 'dt-story-chapter dt-end-reconstruction');
+    outcome.setAttribute('data-end-reconstruction','1');
+    outcome.appendChild(el('p','dt-story-chapter-kicker','THE COMPLETE STORY'));
+    outcome.appendChild(el('h2','dt-story-chapter-title','What happened to Marcus?'));
+    reconstruction.forEach(function (line) { outcome.appendChild(el('p','dt-story-chapter-text',line)); });
+    wrap.appendChild(outcome);
+    if (root.BRYMEStory) {
+      var chapters = el('details', 'dt-story-archive');
+      chapters.setAttribute('data-story-archive','1');
+      chapters.appendChild(el('summary', null, 'Read the earlier story chapters'));
+      chapters.appendChild(root.BRYMEStory.blackwood('first'));
+      chapters.appendChild(root.BRYMEStory.blackwood('second'));
+      wrap.appendChild(chapters);
     }
 
     // The fictional confession explains the motive in the culprit's words.

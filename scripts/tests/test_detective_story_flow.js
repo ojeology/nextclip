@@ -13,6 +13,7 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  await page.addInitScript(s=>{if(!localStorage.getItem('bryme-detective-case-001'))localStorage.setItem('bryme-detective-case-001',JSON.stringify(s));},seed);
  await page.goto(base+'/play/detective/#/suspects');
  await page.locator('[data-step="trial"]').click({timeout:20000});
+ assert((await page.locator('[data-story-chapter="first"]').innerText()).includes('did not attack'));assert.equal(await page.locator('[data-story-chapter="second"]').count(),0);
  const paper=await page.evaluate(c=>window.BRYMETrial.buildPaper(c,window.BRYMEDetectiveState.state(),10).map((x,i)=>window.BRYMETrial.present(x,71+i*13)),CASE);
  assert.equal(paper.length,10);
  for(let i=0;i<10;i++){const q=paper[i]; const idx=i<8?q.correct:(q.correct+1)%q.options.length;await page.locator(`[data-trial-option="${idx}"]`).click();await page.locator('[data-trial-next]').click();}
@@ -54,7 +55,7 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
    // Observe the narration invocation; speech output itself is device-dependent.
    await page.evaluate(()=>{window.__spoken=[];window.BRYMEVoiceover.available=()=>true;window.BRYMEVoiceover.speakOnce=(text)=>{window.__spoken.push(text);return {stop(){}};};});
    for(const q of person.interviews.second){await page.locator(`[data-q="${q.id}"]`).click();await page.waitForFunction(id=>!!window.BRYMEDetectiveState.state().statements[id],q.id);assert((await page.evaluate(()=>window.__spoken)).includes(q.a));}
-   if(id==='son'){await page.getByRole('button',{name:'Compare the evidence',exact:true}).click();await compare(2);}
+   if(id==='son'){await page.getByRole('button',{name:'Compare the evidence',exact:true}).click();assert((await page.locator('[data-story-chapter="second"]').innerText()).includes('visitor survived'));await compare(2);}
    else await page.getByRole('button',{name:'Back to the case',exact:true}).click();
  }
  assert.equal(await page.locator('.dt-suspect.is-cleared').count(),3);
@@ -64,6 +65,8 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  await page.locator('[data-final-ending]').click();await page.locator('[data-end-skip]').click();
  assert((await page.locator('.dt-end-next').innerText()).includes('case map'));assert.equal(await page.locator('.dt-end-next a[href="/play/detective/map/"]').count(),1);assert.equal(await page.evaluate(()=>localStorage.getItem('bryme-detective-case-001-completed-v1')),'1');
  assert((await page.locator('[data-end-confession]').innerText()).includes('accounts'));
+ assert.equal(await page.locator('[data-story-archive] [data-story-chapter]').count(),2);
+ const reconstruction=await page.locator('[data-end-reconstruction]').innerText();for(const x of ['Marcus','ledger','survived','six years','conviction was overturned','sent to prison'])assert(reconstruction.includes(x),x);
  for(const img of ['[data-end-confession] img','[data-end-family] img']) { await page.locator(img).scrollIntoViewIfNeeded(); await page.waitForFunction(sel=>{const x=document.querySelector(sel);return x&&x.complete&&x.naturalWidth>0;},img); }
  const narration=await page.evaluate(c=>window.BRYMEEnding.buildScript(c,window.BRYMEDetectiveState.state(),'The butler',1).join(' '),CASE);
  for(const phrase of ['sent to prison','Thank you, Detective','Lagos Star']) assert(narration.includes(phrase));
