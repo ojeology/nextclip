@@ -50,3 +50,17 @@
 #aurelia-root [data-end-story] h2:not(:first-child) { border-top:1px solid #ded2bd; padding-top:22px; margin-top:26px; }
 
 .au-story-archive summary { cursor:pointer; color:#214f3f; font:700 15px/1.5 system-ui,sans-serif; }
+
+/* A cinematic, fully readable ending; voice highlights never hide captions. */
+.au-end-controls { margin:20px 0; padding:18px 20px; border:1px solid #a89271; border-radius:12px; background:linear-gradient(120deg,#204538,#2d5946); color:#fff9ea; }
+.au-end-control-title { margin:0 0 7px; color:#fff4d9; font:700 20px/1.25 Georgia,serif; }
+.au-end-status { color:#f6ead5; font:14px/1.5 system-ui,sans-serif; margin:0; }
+.au-end-actions { margin:12px 0 0; }
+.au-end-controls .au-btn { background:#fff7e7; color:#173d30; border-color:#e9d6b5; }
+.au-end-controls .au-btn:hover { background:#e8dcc7; }
+.au-end-art { margin:28px 0 16px; overflow:hidden; border:1px solid #c9b493; border-radius:12px; background:#efe2cd; }
+.au-end-image { display:block; width:100%; height:auto; }
+.au-end-art-credit { padding:7px 10px; color:#625742; font:500 11px/1.4 system-ui,sans-serif; }
+.au-end-line { border-left:3px solid transparent; padding-left:10px; margin-left:-13px; transition:background .2s,border-color .2s; }
+.au-end-line.is-narrating { border-left-color:#a87534; background:#f7efdf; }
+@media (prefers-reduced-motion:reduce){.au-end-line{transition:none}}

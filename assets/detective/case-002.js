@@ -75,18 +75,19 @@ var STORY_CHAPTERS={
   'The crate, its seal and the recording can be checked. Before drawing a conclusion, the detective puts the statements next to the independent evidence.'
  ]}
 };
-var state,bank=[],generation=0,storage=true,introVoice=null;
+var state,bank=[],generation=0,storage=true,introVoice=null,endingVoice=null,endingStatus=null;
 function initial(){return {version:1,phase:'intro',answers:{},unlock:{},notes:{},created:Date.now()};}
 function load(){try{var x=JSON.parse(localStorage.getItem(KEY)||'null');state=x&&x.version===1&&x.answers&&x.unlock&&x.notes?x:initial();}catch(e){state=initial();storage=false;}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));if(state.phase==='ending'&&root.BRYMEProgress)root.BRYMEProgress.markSecond();}catch(e){storage=false;}}
 function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 function rootEl(){return document.getElementById('aurelia-root');}
-function clear(){generation++;document.documentElement.setAttribute('data-ad-hold','on');if(introVoice){try{introVoice.stop()}catch(e){}introVoice=null;}if(root.BRYMEVoiceover)root.BRYMEVoiceover.stopAll();var r=rootEl();r.textContent='';try{root.scrollTo(0,0);}catch(e){}return r;}
+function stopEndingVoice(message){if(endingVoice){try{endingVoice.stop()}catch(e){}endingVoice=null;}if(endingStatus){document.querySelectorAll('.au-end-line.is-narrating').forEach(function(p){p.classList.remove('is-narrating')});if(message)endingStatus.textContent=message;}}
+function clear(){generation++;stopEndingVoice();endingStatus=null;document.documentElement.setAttribute('data-ad-hold','on');if(introVoice){try{introVoice.stop()}catch(e){}introVoice=null;}if(root.BRYMEVoiceover)root.BRYMEVoiceover.stopAll();var r=rootEl();r.textContent='';try{root.scrollTo(0,0);}catch(e){}return r;}
 function btn(text,fn,attr){var b=el('button','au-btn',text);b.type='button';if(attr)b.setAttribute(attr,'1');b.addEventListener('click',function(){fn();});return b;}
 function title(r,kicker,heading,sub){var map=el('a','au-map-link','← Case map');map.href='/play/detective/map/';r.appendChild(map);r.appendChild(el('p','au-kicker',kicker));r.appendChild(el('h1','au-title',heading));if(sub)r.appendChild(el('p','au-lede',sub));if(!storage)r.appendChild(el('p','au-warning','This browser is not saving progress. Keep this tab open to finish.'));}
 var profiles={ada:{rate:0.88,pitch:0.92},emeka:{rate:0.86,pitch:0.72},zainab:{rate:0.92,pitch:1.02},femi:{rate:1.0,pitch:0.78},teni:{rate:0.98,pitch:0.87}};
 function say(text,explicit,person){var v=root.BRYMEVoiceover,sound=root.BRYMESound;if(!v||!v.available()){if(explicit)alert('Speech is unavailable on this device. The text remains visible.');return;}if(sound&&sound.prefs&&!sound.prefs().sound){if(explicit)alert('Turn sound on to hear this.');return;}v.speakOnce(text,profiles[person]||{rate:0.9,pitch:0.9});}
-function audio(text,person){var b=btn(person?'▶ Hear statement':'▶ Hear background',function(){if(introVoice){try{introVoice.stop()}catch(e){}introVoice=null;}say(text,true,person)});b.className='au-audio';return b;}
+function audio(text,person){var b=btn(person?'▶ Hear statement':'▶ Hear background',function(){stopEndingVoice('Full narration stopped. Choose Hear narration again to restart it.');if(introVoice){try{introVoice.stop()}catch(e){}introVoice=null;}say(text,true,person)});b.className='au-audio';return b;}
 function answer(id){return state.answers[id];}
 function all(person,round){return (person[round]||[]).every(function(q){return !!answer(q[0]);});}
 function gotoPhase(x){state.phase=x;save();board();}
@@ -138,8 +139,25 @@ function finale(){var r=clear();title(r,'THE FINAL TWO','The badge and the crate
 function ending(){
  var r=clear();document.documentElement.removeAttribute('data-ad-hold');
  title(r,'CASE CLOSED','The diamond comes home','The evidence identifies Zainab Bello, the restoration specialist.');
- var panel=el('div','au-panel');panel.setAttribute('data-end-story','1');
- function scene(heading,lines){panel.appendChild(el('h2','',heading));lines.forEach(function(line){panel.appendChild(el('p','au-story',line));});var hear=audio(lines.join(' '));hear.textContent='▶ Hear this part';panel.appendChild(hear);}
+ var narration=[],captions=[];
+ var controls=el('div','au-end-controls');controls.appendChild(el('p','au-end-control-title','The story, told aloud'));
+ var status=el('p','au-end-status','');status.setAttribute('role','status');status.setAttribute('aria-live','polite');controls.appendChild(status);endingStatus=status;
+ var controlsRow=el('div','au-actions au-end-actions');
+ controlsRow.appendChild(btn('Stop narration',function(){stopEndingVoice('Narration stopped. The complete story remains visible below.');if(root.BRYMEVoiceover)root.BRYMEVoiceover.stopAll();},'data-end-stop'));
+ controlsRow.appendChild(btn('Hear narration again',function(){playNarration(true)},'data-end-replay'));controls.appendChild(controlsRow);r.appendChild(controls);
+ var panel=el('div','au-panel au-ending-story');panel.setAttribute('data-end-story','1');
+ function addLine(line,quote){var p=el('p','au-story au-end-line',quote?'“'+line+'”':line);panel.appendChild(p);narration.push(line);captions.push(p);}
+ function scene(heading,lines){panel.appendChild(el('h2','',heading));lines.forEach(function(line){addLine(line,false);});var hear=audio(lines.join(' '));hear.textContent='▶ Hear this part';panel.appendChild(hear);}
+ function artwork(src,alt){var figure=el('figure','au-end-art');var image=el('img','au-end-image');image.src=src;image.alt=alt;image.loading='lazy';figure.appendChild(image);figure.appendChild(el('figcaption','au-end-art-credit','Fictional scene · AI-generated illustration'));panel.appendChild(figure);}
+ function playNarration(explicit){
+  stopEndingVoice();captions.forEach(function(p){p.classList.remove('is-narrating')});var voice=root.BRYMEVoiceover,sound=root.BRYMESound,screen=generation;
+  if(!voice||!voice.available()){status.textContent='Speech is unavailable on this device. The complete story is visible below.';return;}
+  if(sound&&sound.prefs&&!sound.prefs().sound){status.textContent='Sound is off. Turn it on, then select Hear narration again. The full story remains visible.';return;}
+  status.textContent=explicit?'Narration started. The full story is visible below.':'Narration is starting. If your browser blocks automatic speech, select Hear narration again.';
+  try {if(voice.stopAll)voice.stopAll();endingVoice=voice.speak(narration,{rate:0.92,pitch:0.9,onLine:function(i){if(screen!==generation)return;captions.forEach(function(p,n){p.classList.toggle('is-narrating',n===i)});},onDone:function(){if(screen!==generation)return;endingVoice=null;captions.forEach(function(p){p.classList.remove('is-narrating')});status.textContent='Narration finished. You can hear it again or read the story below.';}});}
+  catch(e){endingVoice=null;status.textContent='Speech could not start. Select Hear narration again or read the story below.';}
+ }
+
  scene('Why the theft began',[
   'Zainab’s conservation business was in debt, and the pressure of unpaid bills had become overwhelming. She decided to steal the Lagos Star and hoped to sell it. Emeka’s own financial worries had made him look like another possible suspect, but needing money did not make him a thief.',
   'Earlier that evening, Zainab borrowed Emeka’s badge after her own failed. The badge log later recorded its use, not the identity of the person holding it.'
@@ -152,13 +170,16 @@ function ending(){
   'Femi’s uncut recording put him and Emeka together in the security room from 8:10 to 8:18, including the time the system was switched to maintenance. The badge entry alone therefore did not show that Emeka used it.',
   'Zainab claimed she had used blue wax and had not touched red wax. Police photographed an intact red seal with her stamp and scanned the crate before opening it; the scan showed the diamond inside. The seal, the loading record, the recording and her account together led investigators back to her.'
  ]);
- panel.appendChild(el('h2','','Zainab’s confession'));var face=el('img','au-room-portrait');face.src=BY.zainab.portrait;face.alt='Portrait of Zainab Bello';panel.appendChild(face);panel.appendChild(el('p','au-story','“'+confession+'”'));panel.appendChild(audio(confession,'zainab'));
+ artwork('/assets/detective/scenes/aurelia-confession.webp','Zainab at an interview table in Lagos.');
+ panel.appendChild(el('h2','','Zainab’s confession'));addLine(confession,true);panel.appendChild(audio(confession,'zainab'));
+ artwork('/assets/detective/scenes/aurelia-recovery.webp','The recovered diamond on display as Ada and Emeka stand nearby.');
  scene('What happened afterwards',[
   'Police recover the diamond from the sealed crate and take Zainab into custody. She is later convicted of the theft. Her financial troubles explain the pressure she felt; they do not excuse her decision to steal or to let suspicion fall on Emeka.',
   'Ada apologises to Emeka for the suspicion caused by his badge. The gallery restores the Lagos Star to a protected display and introduces separate identity checks. Emeka returns to work, still facing his family’s bills but no longer accused of taking the diamond.',
   'At the end of a long night, Ada thanks the detective. The stone is home because the investigation looked beyond who needed money and checked what the evidence could actually prove.'
  ]);
  r.appendChild(panel);var archive=el('details','au-panel au-story-archive');archive.setAttribute('data-story-archive','1');archive.appendChild(el('summary','','Read the earlier story chapters'));archive.appendChild(storyChapter('first'));archive.appendChild(storyChapter('second'));r.appendChild(archive);r.appendChild(btn('Read the notebook',notebook,'data-notebook'));r.appendChild(btn('Meet the witnesses again',function(){introductions(0,true)},'data-review-witnesses'));r.appendChild(btn('Play this case again',function(){if(confirm('Start Case 002 again? Its saved statements and notes will be reset. Your Blackwood case will not be changed.')){if(root.BRYMEProgress&&!root.BRYMEProgress.restartSecond()){alert('This browser could not preserve your completed case. Replay was cancelled.');return;}state=initial();save();intro()}},'data-replay'));var back=el('a','au-link','View the case map');back.href='/play/detective/map/';r.appendChild(back);
+ playNarration(false);
 }
 function boot(){if(!root.BRYMEProgress||!root.BRYMEProgress.canEnterSecond()){var locked=clear();document.documentElement.removeAttribute('data-ad-hold');title(locked,'CASE 002 · LOCKED','The next case awaits','Complete The Blackwood Case to unlock The Lagos Star.');var map=el('a','au-link','View the case map');map.href='/play/detective/map/';locked.appendChild(map);return;}load();fetch('/assets/detective/data/general-vocab.json?v=3f4d3ac4ddf7').then(function(r){if(!r.ok)throw Error('bank');return r.json()}).then(function(x){bank=x;if(!root.BRYMEClash)throw Error('mechanic');board()}).catch(function(){var r=clear();title(r,'CASE 002','The case could not load','Check your connection and reload. Your saved progress has not been cleared.');});}
 root.BRYMEAurelia={people:S,caseQuestions:caseQuestions,comparisons:comparisons};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
