@@ -680,8 +680,8 @@ def aurelia_case() -> str:
         body=('<div id="aurelia-root"><h1>The Lagos Star</h1><p>A diamond has vanished from a Lagos gallery. The case is loading.</p><noscript>Please enable JavaScript to play.</noscript></div>'
               + (ROOT / "content/play/guide-aurelia.html").read_text(encoding="utf-8")),
         schema={"@context":"https://schema.org", "@type":"VideoGame", "name":"The Lagos Star", "url":ORIGIN + "/play/detective/case-002/", "description":"A fictional detective word game set in a Lagos art gallery.", "genre":["Word game","Puzzle","Mystery"], "gamePlatform":"Web browser", "playMode":"SinglePlayer", "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
-        scripts=["/assets/detective/engine/progress.js", "/assets/detective/engine/data-loader.js", "/assets/detective/engine/voiceover.js", "/assets/detective/mechanics/vocab-clash.js", "/assets/detective/mechanics/word-connect.js", "/assets/detective/case-002.js"],
-        styles=["/assets/detective/detective.css", "/assets/detective/case-002.css"],
+        scripts=["/assets/detective/engine/progress.js", "/assets/detective/engine/data-loader.js", "/assets/detective/engine/voiceover.js", "/assets/detective/mechanics/vocab-clash.js", "/assets/detective/mechanics/word-connect.js", "/assets/detective/engine/story-film.js", "/assets/detective/case-002.js"],
+        styles=["/assets/detective/detective.css", "/assets/detective/case-002.css", "/assets/detective/story-film.css"],
         body_class="dt-body",
     )
 
@@ -694,8 +694,8 @@ def broadcast_case() -> str:
         body=('<div id="aurelia-root"><h1>The Broadcast Switch</h1><p>A literary prize broadcast has gone wrong. The case is loading.</p><noscript>Please enable JavaScript to play.</noscript></div>'
               + (ROOT / "content/play/guide-broadcast.html").read_text(encoding="utf-8")),
         schema={"@context":"https://schema.org", "@type":"VideoGame", "name":"The Broadcast Switch", "url":ORIGIN + "/play/detective/case-003/", "description":"A fictional detective word game about a literary prize broadcast.", "genre":["Word game","Puzzle","Mystery"], "gamePlatform":"Web browser", "playMode":"SinglePlayer", "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
-        scripts=["/assets/detective/engine/progress.js", "/assets/detective/engine/data-loader.js", "/assets/detective/engine/voiceover.js", "/assets/detective/mechanics/vocab-clash.js", "/assets/detective/mechanics/word-connect.js", "/assets/detective/case-003.js"],
-        styles=["/assets/detective/detective.css", "/assets/detective/case-002.css"],
+        scripts=["/assets/detective/engine/progress.js", "/assets/detective/engine/data-loader.js", "/assets/detective/engine/voiceover.js", "/assets/detective/mechanics/vocab-clash.js", "/assets/detective/mechanics/word-connect.js", "/assets/detective/engine/story-film.js", "/assets/detective/case-003.js"],
+        styles=["/assets/detective/detective.css", "/assets/detective/case-002.css", "/assets/detective/story-film.css"],
         body_class="dt-body",
     )
 
@@ -708,8 +708,20 @@ def blackwood_saga(primary: bool = False) -> str:
         route="/play/detective/" if primary else "/play/detective/blackwood/", noindex=not primary,
         body='<div id="dt-root"><h1>The Otto Blackwood Investigation</h1><p>The investigation is loading.</p><noscript>Please enable JavaScript to play.</noscript></div><div id="dt-toast" role="status" aria-live="polite"></div>' + ((ROOT / 'content/play/guide-case.html').read_text(encoding='utf-8') if primary else ''),
         schema={"@context":"https://schema.org","@type":"VideoGame","name":"The Otto Blackwood Investigation","url":ORIGIN + "/play/detective/","description":"A fictional detective word game across five connected levels.","genre":["Word game","Puzzle","Mystery"],"gamePlatform":"Web browser","playMode":"SinglePlayer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}} if primary else None,
-        scripts=["/assets/detective/engine/data-loader.js", "/assets/detective/engine/state.js", "/assets/detective/engine/voiceover.js", "/assets/detective/engine/gate.js", "/assets/detective/engine/interview.js", "/assets/detective/engine/board.js", "/assets/detective/engine/evidence.js", "/assets/detective/mechanics/vocab-clash.js", "/assets/detective/mechanics/word-connect.js", "/assets/detective/blackwood-saga.js"],
-        styles=["/assets/detective/detective.css", "/assets/detective/blackwood-saga.css"], body_class="dt-body",
+        scripts=["/assets/detective/engine/data-loader.js", "/assets/detective/engine/state.js", "/assets/detective/engine/voiceover.js", "/assets/detective/engine/gate.js", "/assets/detective/engine/interview.js", "/assets/detective/engine/board.js", "/assets/detective/engine/evidence.js", "/assets/detective/mechanics/vocab-clash.js", "/assets/detective/mechanics/word-connect.js", "/assets/detective/engine/story-film.js", "/assets/detective/blackwood-saga.js"],
+        styles=["/assets/detective/detective.css", "/assets/detective/blackwood-saga.css", "/assets/detective/story-film.css"], body_class="dt-body",
+    )
+
+
+def london_saga() -> str:
+    stage_detective_data()
+    return page(
+        title="The Woman Who Called After She Died | BRYME Detective Games",
+        description="Begin a London mystery: a missing child and a call from a dead woman's number.",
+        route="/play/detective/london/", noindex=True,
+        body='<div id="dt-root"><h1>The Woman Who Called After She Died</h1><p>The investigation is loading.</p><noscript>Please enable JavaScript to play.</noscript></div><div id="dt-toast" role="status" aria-live="polite"></div>',
+        scripts=["/assets/detective/engine/data-loader.js", "/assets/detective/engine/state.js", "/assets/detective/engine/voiceover.js", "/assets/detective/engine/gate.js", "/assets/detective/engine/interview.js", "/assets/detective/engine/board.js", "/assets/detective/engine/evidence.js", "/assets/detective/mechanics/vocab-clash.js", "/assets/detective/mechanics/word-connect.js", "/assets/detective/engine/story-film.js", "/assets/detective/london-saga.js"],
+        styles=["/assets/detective/detective.css", "/assets/detective/blackwood-saga.css", "/assets/detective/story-film.css"], body_class="dt-body",
     )
 
 
@@ -1075,6 +1087,7 @@ PAGES = [
     ("play/detective/case-002/index.html", aurelia_case),
     ("play/detective/case-003/index.html", broadcast_case),
     ("play/detective/map/index.html", detective_map),
+    ("play/detective/london/index.html", london_saga),
 ]
 
 # Pages built for their tests only. They must not be indexable, must not appear

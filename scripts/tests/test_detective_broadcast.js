@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const assert=require('assert');
 const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
 (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{
  let locked=await browser.newContext({viewport:{width:320,height:844}}),p=await locked.newPage();
- await p.goto(base+'/play/detective/map/');assert((await p.locator('[data-case="3"]').innerText()).toLowerCase().includes('finish case 002'));assert.equal(await p.locator('[data-case="3"] a').count(),0);assert((await p.locator('[data-case="4"]').innerText()).toLowerCase().includes('coming soon'));
+ await p.goto(base+'/play/detective/map/');assert((await p.locator('[data-case="3"]').innerText()).toLowerCase().includes('finish case 002'));assert.equal(await p.locator('[data-case="3"] a').count(),0);assert((await p.locator('[data-case="4"]').innerText()).toLowerCase().includes('playable'));assert.equal(await p.locator('[data-case="4"] a').getAttribute('href'),'/play/detective/london/');
  await p.goto(base+'/play/detective/case-003/');await p.getByText('The next case awaits').waitFor();assert.equal(await p.locator('[data-start]').count(),0);await locked.close();
  const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
  const first=JSON.stringify({caseId:'case-001',introSeen:true,accusation:{correct:true},notes:{wife:'keep one'}}),second=JSON.stringify({version:1,phase:'ending',answers:{},unlock:{},notes:{ada:'keep two'}});

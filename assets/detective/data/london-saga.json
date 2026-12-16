@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "storyId": "london-victoria-bell",
+  "title": "The Woman Who Called After She Died",
+  "notice": "Fictional mystery. Chapters 1 and 2 are playable; the rest of the case is in development.",
+  "characters": [
+    {
+      "id": "cole",
+      "name": "Detective Constable Helen Cole",
+      "role": "First officer at Victoria’s apartment",
+      "location": "Victoria’s apartment",
+      "portrait": "/assets/detective/portraits/london-cole.webp",
+      "intro": "Helen Cole entered the apartment after the emergency call. She knows what the officers found—and what the scene cannot yet tell them."
+    },
+    {
+      "id": "james",
+      "name": "James Bell",
+      "role": "Victoria’s husband",
+      "location": "Bell family home",
+      "portrait": "/assets/detective/portraits/london-james.webp",
+      "intro": "James and Victoria were living apart. Their daughter Iris is missing, and James insists he has not seen her today."
+    },
+    {
+      "id": "grace",
+      "name": "Grace Mills",
+      "role": "Iris’s teacher",
+      "location": "Iris’s school",
+      "portrait": "/assets/detective/portraits/london-grace.webp",
+      "intro": "Grace knows the school’s collection routine. She is careful to separate what she saw from what a colleague recorded."
+    },
+    {
+      "id": "lena",
+      "name": "Lena Ward",
+      "role": "Victoria’s sister",
+      "location": "Lena’s home",
+      "portrait": "/assets/detective/portraits/london-lena.webp",
+      "intro": "Lena was close to Victoria and Iris. She says her sister had been frightened, but cannot—or will not—say of whom."
+    },
+    {
+      "id": "adrian",
+      "name": "Adrian Fox",
+      "role": "Victoria’s business partner",
+      "location": "Fox and Bell office",
+      "portrait": "/assets/detective/portraits/london-adrian.webp",
+      "intro": "Adrian shared a business with Victoria. He says their disagreements were ordinary, although the company was under pressure."
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "The Call",
+      "subtitle": "A missing child. A dead woman’s number.",
+      "opening": [
+        {
+          "speaker": "Narrator",
+          "text": "London. At nine fourteen in the evening, Detective Constable Helen Cole enters Victoria Bell’s locked apartment. Victoria is dead.",
+          "image": "/assets/detective/scenes/london-apartment.webp",
+          "imageAlt": "The table in Victoria Bell’s London apartment, lit by police lights."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beside her is a photograph of her eight-year-old daughter, Iris. On the back, someone has written: Find her before he does.",
+          "image": "/assets/detective/scenes/london-apartment.webp",
+          "imageAlt": "A family photograph and a phone sit on a table."
+        },
+        {
+          "speaker": "Cole",
+          "text": "The girl is missing. We have officers looking for her, but we do not know where she is.",
+          "image": "/assets/detective/portraits/london-cole.webp",
+          "imageAlt": "Detective Constable Helen Cole."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The detective has come to London after closing the Blackwood case. At nine twenty-seven, the chief inspector calls his phone to brief him.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss a case."
+        },
+        {
+          "speaker": "Chief inspector on the phone",
+          "text": "We found Victoria’s phone on the table. The team has secured it. We need to know who last saw Iris and why Victoria was afraid.",
+          "image": "/assets/detective/scenes/london-apartment.webp",
+          "imageAlt": "Victoria’s phone lies on a table in the apartment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Moments later, the detective’s phone rings again. The display shows Victoria Bell’s number.",
+          "image": "/assets/detective/scenes/london-call.webp",
+          "imageAlt": "The detective receives a call while another phone lies on the table."
+        },
+        {
+          "speaker": "Woman on phone",
+          "text": "Please listen carefully. The man who took my daughter is—",
+          "image": "/assets/detective/scenes/london-call.webp",
+          "imageAlt": "The detective listens on his phone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The call cuts off. Across the room, Victoria’s phone remains on the table.",
+          "image": "/assets/detective/scenes/london-call.webp",
+          "imageAlt": "The detective looks toward the phone on the table."
+        },
+        {
+          "speaker": "Detective",
+          "text": "The number appeared on my screen. That does not tell us who made the call. Preserve both phones and the call records.",
+          "image": "/assets/detective/scenes/london-call.webp",
+          "imageAlt": "The detective considers the interrupted call."
+        },
+        {
+          "speaker": "Chief inspector",
+          "text": "Talk to the people who knew Victoria and Iris. Start with Cole. We are searching for a child, not chasing a ghost.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector asks the detective to follow the evidence."
+        }
+      ],
+      "interviews": [
+        {
+          "witness": "cole",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "l1-cole-1",
+              "question": "How did you enter the apartment?",
+              "answer": "The door was locked when we arrived. Building management let us in with a key. I cannot say from that fact alone whether anyone locked it from inside."
+            },
+            {
+              "id": "l1-cole-2",
+              "question": "Where was Victoria’s phone?",
+              "answer": "On the table, beside the photograph. I saw it there when we entered, and the team secured it before your phone rang."
+            },
+            {
+              "id": "l1-cole-3",
+              "question": "What does nine fourteen tell us?",
+              "answer": "That is when our arrival was recorded. A medical examination is still needed to estimate when Victoria died."
+            },
+            {
+              "id": "l1-cole-4",
+              "question": "Did you hear anything before you entered?",
+              "answer": "There was a faint sound behind the door, but I could not make out words. I reported it as an uncertain sound, not a voice."
+            }
+          ]
+        },
+        {
+          "witness": "james",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l1-james-1",
+              "question": "When did you last see Iris?",
+              "answer": "Yesterday evening. Victoria and I are living apart; Iris stayed with her mother last night."
+            },
+            {
+              "id": "l1-james-2",
+              "question": "Did Victoria tell you she was afraid?",
+              "answer": "She said someone had been asking about Iris. She would not name the person, and I should not pretend she did."
+            },
+            {
+              "id": "l1-james-3",
+              "question": "Where were you this evening?",
+              "answer": "At my flat. A delivery came at eight forty; the driver may be able to confirm the time. I did not leave until the police called."
+            },
+            {
+              "id": "l1-james-4",
+              "question": "Did Victoria send you a message?",
+              "answer": "At six ten she sent a photograph of Iris’s blue raincoat. The message said only: Keep this safe. I did not understand why."
+            }
+          ]
+        },
+        {
+          "witness": "grace",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "l1-grace-1",
+              "question": "When did Iris leave school?",
+              "answer": "I saw Iris at school at three ten. The collection book records her leaving at three twenty. My colleague wrote the entry; I was in another classroom then."
+            },
+            {
+              "id": "l1-grace-2",
+              "question": "Who collected her?",
+              "answer": "The entry mentions an adult with a blue umbrella. It does not name the adult. I cannot identify that person from the book."
+            },
+            {
+              "id": "l1-grace-3",
+              "question": "Was Iris expecting someone else?",
+              "answer": "Victoria asked me this morning to call if the collection arrangements changed. I tried her after school, but the call did not connect."
+            },
+            {
+              "id": "l1-grace-4",
+              "question": "Is there a camera at the gate?",
+              "answer": "Yes. Police can request the school’s recording. The book alone does not show who was under the umbrella."
+            }
+          ]
+        },
+        {
+          "witness": "lena",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l1-lena-1",
+              "question": "When did you last see Victoria and Iris?",
+              "answer": "I saw them both yesterday. Victoria called me this afternoon, but I did not see Iris then."
+            },
+            {
+              "id": "l1-lena-2",
+              "question": "What did Victoria say on the call?",
+              "answer": "She asked if I could help her if something went wrong. Before I could ask what she meant, someone knocked at my door and we stopped talking."
+            },
+            {
+              "id": "l1-lena-3",
+              "question": "Were you the person with the blue umbrella?",
+              "answer": "I own a blue umbrella. That does not mean I collected Iris. Ask the school for its recording."
+            },
+            {
+              "id": "l1-lena-4",
+              "question": "Do you know where Iris is now?",
+              "answer": "No. I want her found. I am frightened that whoever frightened Victoria might come looking for her."
+            }
+          ]
+        },
+        {
+          "witness": "adrian",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l1-adrian-1",
+              "question": "What was Victoria worried about at work?",
+              "answer": "Our accounts were being reviewed. She wanted to look at the records herself. That was her right as my partner."
+            },
+            {
+              "id": "l1-adrian-2",
+              "question": "When did you last speak to her?",
+              "answer": "Late this afternoon. We argued about the review, but she left the office alive. Others were still there."
+            },
+            {
+              "id": "l1-adrian-3",
+              "question": "Did you know Iris was missing?",
+              "answer": "Not until the police contacted me. I knew Victoria had a daughter, but I did not know the school’s collection arrangements."
+            },
+            {
+              "id": "l1-adrian-4",
+              "question": "Can investigators see the company records?",
+              "answer": "Yes. Give me the proper request and I will arrange access. A disagreement about money is not a confession to anything else."
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "title": "The call and the phone",
+        "intro": "The detective compares the call display with Cole’s account of the phone at the apartment.",
+        "references": [
+          "l1-cole-2",
+          "l1-cole-3"
+        ],
+        "question": "What can the detective responsibly conclude so far?",
+        "options": [
+          "Victoria’s number appeared on the display, but the caller and the phone’s role still need to be verified.",
+          "Victoria must have called live after her death.",
+          "Cole’s statement proves who took Iris.",
+          "The time officers arrived proves the exact time Victoria died."
+        ],
+        "correct": 0,
+        "explanation": "A displayed number and a reported location are evidence to investigate, not proof of the caller’s identity. Arrival time is not an exact time of death."
+      },
+      "ending": [
+        {
+          "speaker": "Narrator",
+          "text": "Five accounts. One missing child. The detective returns to Victoria’s apartment with more questions than he brought.",
+          "image": "/assets/detective/scenes/london-apartment.webp",
+          "imageAlt": "The evidence table in Victoria’s apartment."
+        },
+        {
+          "speaker": "Detective",
+          "text": "Cole cannot identify the sound. Grace cannot identify the person beneath the umbrella. Neither uncertainty makes the search less urgent.",
+          "image": "/assets/detective/scenes/london-call.webp",
+          "imageAlt": "The detective reflects on the accounts in the apartment."
+        },
+        {
+          "speaker": "Chief inspector",
+          "text": "The school has located its gate recording. It is being preserved now. We will look at it together—not guess at a face.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector speaks with the detective."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the detective’s phone lights up again. The screen shows Victoria’s number. This time, there is a message.",
+          "image": "/assets/detective/scenes/london-call.webp",
+          "imageAlt": "The detective looks at a call on his phone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It reads: You are asking the wrong people. If you want to see Iris alive, come alone.",
+          "image": "/assets/detective/scenes/london-call.webp",
+          "imageAlt": "The detective receives another disturbing message."
+        },
+        {
+          "speaker": "Detective",
+          "text": "No. We preserve the message, trace what we can, and keep the search team together. Whoever sent it wants to control the investigation.",
+          "image": "/assets/detective/scenes/london-call.webp",
+          "imageAlt": "The detective considers the threat and calls the search team."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "The Blue Umbrella",
+      "subtitle": "The first return reveals a familiar face.",
+      "opening": [
+        {
+          "speaker": "Narrator",
+          "text": "The message came from Victoria’s number: You are asking the wrong people. If you want to see Iris alive, come alone.",
+          "image": "/assets/detective/scenes/london-call.webp",
+          "imageAlt": "The detective receives a message in Victoria’s apartment."
+        },
+        {
+          "speaker": "Detective",
+          "text": "We will preserve the message and trace it. Nobody goes alone. First, the school footage.",
+          "image": "/assets/detective/scenes/london-call.webp",
+          "imageAlt": "The detective calls the search team."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the school gate, the detective and Grace watch a timestamped recording from three twenty. An adult arrives beneath a blue umbrella; Iris recognises her and leaves with her.",
+          "image": "/assets/detective/scenes/london-school.webp",
+          "imageAlt": "A primary school gate on a rainy London evening."
+        },
+        {
+          "speaker": "Grace",
+          "text": "That is Lena Ward. I know her from school events. I was not at the gate, so the recording is the first time I have seen who collected Iris.",
+          "image": "/assets/detective/portraits/london-grace.webp",
+          "imageAlt": "Grace Mills at the school."
+        },
+        {
+          "speaker": "Detective",
+          "text": "The collection book gave us an umbrella, not a name. The recording gives us more. Preserve the original and let us speak to Lena again.",
+          "image": "/assets/detective/scenes/london-school.webp",
+          "imageAlt": "The school gate where the recording was made."
+        }
+      ],
+      "interviews": [
+        {
+          "witness": "grace",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "l2-grace-1",
+              "question": "Can the recording be checked?",
+              "answer": "Yes. The school can provide the original footage and its timestamp to the police. I recognised Lena, and the detective can see the same recording."
+            },
+            {
+              "id": "l2-grace-2",
+              "question": "Did Iris appear to resist?",
+              "answer": "No. The recording shows Iris approach Lena and leave beside her. It cannot tell us where they went afterwards."
+            },
+            {
+              "id": "l2-grace-3",
+              "question": "Why did you not know Lena had collected her?",
+              "answer": "I was in another classroom at collection time. I saw Iris at three ten, but I did not see who was at the gate."
+            },
+            {
+              "id": "l2-grace-4",
+              "question": "Did Victoria change the collection arrangement?",
+              "answer": "She told me to call if it changed. My colleague accepted Lena as a known family member; my call to Victoria did not connect."
+            }
+          ]
+        },
+        {
+          "witness": "lena",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l2-lena-1",
+              "question": "The gate recording shows you with Iris. What happened next?",
+              "answer": "Victoria asked me to collect her. I took her to a friend’s home because Victoria said someone was following them. I was afraid to say so while Iris might still be in danger."
+            },
+            {
+              "id": "l2-lena-2",
+              "question": "You said you did not know where she was. Was that true?",
+              "answer": "No. I knew where I had taken her, and I lied. This evening my friend moved Iris after seeing someone outside. I do not know their new address yet."
+            },
+            {
+              "id": "l2-lena-3",
+              "question": "Who was your friend?",
+              "answer": "Nadia Brown. She has cared for Iris before. I can give the search team her number, and I will call with you here."
+            },
+            {
+              "id": "l2-lena-4",
+              "question": "Can you reach Nadia now?",
+              "answer": "Her phone goes to voicemail. The team has her number and her address. Please send officers; I will tell them everything I know."
+            }
+          ]
+        },
+        {
+          "witness": "cole",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "l2-cole-1",
+              "question": "What did the first emergency call actually contain?",
+              "answer": "I originally told the detective the caller had spoken. I have checked the dispatch recording: the first call connected but contained no intelligible words. A second caller gave the address."
+            },
+            {
+              "id": "l2-cole-2",
+              "question": "Why did your account change?",
+              "answer": "I confused the two calls when I briefed the team. I have corrected my report and asked dispatch to preserve both recordings. The records matter more than my recollection."
+            },
+            {
+              "id": "l2-cole-3",
+              "question": "What can the apartment door tell us?",
+              "answer": "It was locked when we arrived, and management opened it with a key. We have not yet established whether the deadbolt can be locked from outside."
+            },
+            {
+              "id": "l2-cole-4",
+              "question": "What are the officers doing about Lena’s friend?",
+              "answer": "A team is checking Nadia’s address and contacting people who know her. A message is not proof Iris is there, so they are checking before drawing conclusions."
+            }
+          ]
+        },
+        {
+          "witness": "adrian",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l2-adrian-1",
+              "question": "Victoria was afraid someone was following Iris. Did she tell you that?",
+              "answer": "No. She told me she wanted to examine the company accounts. I cannot say what else she feared."
+            },
+            {
+              "id": "l2-adrian-2",
+              "question": "Who had access to Victoria’s business calling account?",
+              "answer": "Victoria and I had authorised accounts. The office service could be used on a desk phone or a signed-in computer. The provider can tell police how it works."
+            },
+            {
+              "id": "l2-adrian-3",
+              "question": "Was Victoria’s mobile the only way to use her business number?",
+              "answer": "No. A signed-in computer could place calls using the business number. That does not establish who made a particular call."
+            },
+            {
+              "id": "l2-adrian-4",
+              "question": "Can police preserve the office computers and logs?",
+              "answer": "Yes. I will arrange access. I want Iris found as much as anyone."
+            }
+          ]
+        },
+        {
+          "witness": "james",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l2-james-1",
+              "question": "Did you know Lena collected Iris?",
+              "answer": "No. I wish Victoria had told me, but if she thought Iris was in danger I understand why she wanted her safe."
+            },
+            {
+              "id": "l2-james-2",
+              "question": "Did you know Nadia Brown?",
+              "answer": "Yes. She has looked after Iris before. I will give the officers the contact details I have, but I have not seen them today."
+            },
+            {
+              "id": "l2-james-3",
+              "question": "Can the officers check your evening?",
+              "answer": "The delivery driver came at eight forty. My building also has a front-door camera; please ask the manager for the original recording."
+            },
+            {
+              "id": "l2-james-4",
+              "question": "What is on the photograph Victoria sent you?",
+              "answer": "Iris in her blue raincoat, standing beside a painted red door. I cannot tell you where it was taken. I have given the original message to police."
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "title": "The woman beneath the umbrella",
+        "intro": "At the school, the detective compares the collection record with the gate recording and Lena’s later account.",
+        "references": [
+          "l1-grace-2",
+          "l2-grace-2",
+          "l2-lena-1"
+        ],
+        "question": "What do these accounts and the recording establish?",
+        "options": [
+          "Lena collected Iris; the recording does not establish where Iris is now.",
+          "The collection book alone named the adult.",
+          "The recording proves Lena harmed Iris.",
+          "Because Lena lied, the detective should stop looking for Nadia."
+        ],
+        "correct": 0,
+        "explanation": "The recording and Lena’s account identify the collector. Neither shows Iris’s present location, and a lie is not by itself proof of harm."
+      },
+      "ending": [
+        {
+          "speaker": "Narrator",
+          "text": "Officers reach Nadia’s home. The door is locked; neighbours say they saw her leave with a child earlier, but could not see which way they went.",
+          "image": "/assets/detective/scenes/london-home.webp",
+          "imageAlt": "A terraced house at night."
+        },
+        {
+          "speaker": "Cole",
+          "text": "We will not assume they are in danger—or that they are safe. We are checking the neighbours’ accounts and trying Nadia’s phone again.",
+          "image": "/assets/detective/portraits/london-cole.webp",
+          "imageAlt": "Detective Constable Helen Cole."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Back at the office, a forensic officer examines Victoria’s signed-in computer. One locally saved recording begins with the same words the detective heard on the call.",
+          "image": "/assets/detective/scenes/london-office.webp",
+          "imageAlt": "A London business office, with a computer and desk phone."
+        },
+        {
+          "speaker": "Detective",
+          "text": "Preserve the original file and the account logs. A matching recording could explain what we heard, but it does not yet tell us who made the call—or where Iris is.",
+          "image": "/assets/detective/scenes/london-call.webp",
+          "imageAlt": "The detective considers the new evidence."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Nadia’s phone connects. A child’s voice says, “Auntie Lena?” Before anyone can answer, another voice asks who she is speaking to.",
+          "image": "/assets/detective/scenes/london-home.webp",
+          "imageAlt": "A London house in the rain."
+        }
+      ]
+    }
+  ]
+}

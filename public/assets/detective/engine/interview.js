@@ -194,7 +194,9 @@
     var speakerProfiles = {
       wife: { pitch: 0.78, rate: 0.86 }, butler: { pitch: 0.66, rate: 0.82 },
       sarah: { pitch: 0.92, rate: 0.90 }, son: { pitch: 0.72, rate: 1.04 },
-      daughter: { pitch: 1.16, rate: 0.94 }
+      daughter: { pitch: 1.16, rate: 0.94 },
+      cole: {pitch:1.02, rate:0.91}, james: {pitch:0.75, rate:0.88},
+      grace: {pitch:1.08, rate:0.94}, lena: {pitch:0.96, rate:0.86}, adrian: {pitch:0.8, rate:0.9}
     };
     function speakStatement(text, explicit) {
       var voice = root.BRYMEVoiceover, sound = root.BRYMESound;
