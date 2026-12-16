@@ -121,6 +121,7 @@
      */
     var room = el('div', 'dt-room');
     room.setAttribute('data-room', sus.id);
+    if (shell.cinematicInterviews) room.setAttribute('data-cinematic-interview', '');
 
     /* THE FACE. Big, because this is the one screen in the game where the point
      * is a person. It is decorative - their name is directly beneath it in
@@ -149,8 +150,8 @@
     /* WHO IS SITTING THERE, said in the lower third of the frame the way a film
      * names a character - not stamped across their face. */
     var banner = el('div', 'dt-room-banner');
-    banner.appendChild(el('p', 'dt-room-name', sus.name));
-    banner.appendChild(el('p', 'dt-room-role', sus.role));
+    var bannerName = el('p', 'dt-room-name', sus.name); banner.appendChild(bannerName);
+    var bannerRole = el('p', 'dt-room-role', sus.role); banner.appendChild(bannerRole);
     banner.appendChild(el('p', 'dt-room-lede',
       round === 2 ? 'Second interview · the questions they hoped you would not ask.'
                   : 'First interview · ask what you can.'));
@@ -168,6 +169,17 @@
     var script = el('div', 'dt-room-script');
     room.appendChild(script);
 
+    var dialogueStage = null, dialogueSpeaker = null, dialogueCaption = null, dialogueAccessible = null, dialogueStatus = null, dialogueNext = null;
+    if (shell.cinematicInterviews) {
+      dialogueStage = el('section', 'saga-dialogue-stage'); dialogueStage.setAttribute('aria-label', 'Current dialogue');
+      dialogueSpeaker = el('p', 'saga-dialogue-speaker', 'Choose a question');
+      dialogueCaption = el('p', 'saga-dialogue-caption', 'The detective will ask your question.');
+      dialogueCaption.setAttribute('aria-live', 'off');
+      dialogueAccessible = el('p', 'saga-slide-accessible'); dialogueAccessible.setAttribute('aria-live', 'polite');
+      dialogueStatus = el('p', 'saga-dialogue-status'); dialogueStatus.setAttribute('role', 'status');
+      dialogueNext = el('button', 'dt-btn dt-btn--small saga-dialogue-next'); dialogueNext.type='button'; dialogueNext.hidden=true;
+      dialogueStage.appendChild(dialogueSpeaker); dialogueStage.appendChild(dialogueCaption); dialogueStage.appendChild(dialogueAccessible); dialogueStage.appendChild(dialogueStatus); dialogueStage.appendChild(dialogueNext); script.appendChild(dialogueStage);
+    }
     var transcript = el('div', 'dt-transcript');
     transcript.setAttribute('aria-live', 'polite');
     script.appendChild(transcript);
@@ -193,7 +205,7 @@
     function voiceButton(turn, text) {
       var play = el('button', 'dt-statement-voice', '▶ Hear statement');
       play.type = 'button'; play.setAttribute('aria-label', 'Hear ' + sus.name + '’s statement');
-      play.addEventListener('click', function () { speakStatement(text, true); });
+      play.addEventListener('click', function () { if (shell.cinematicInterviews) { setSpeaker(false); dialogueCaption.textContent=text; dialogueAccessible.textContent=sus.name+': '+text; dialogueStatus.textContent='Replaying this statement.'; } speakStatement(text, true); });
       turn.appendChild(play);
     }
     function addLine(question, answer, instant) {
@@ -237,8 +249,63 @@
       return offer;
     }
 
+    var conversationVoice = null, conversationTimer = null, conversationToken = 0;
+    function cancelConversation() {
+      conversationToken++;
+      if (conversationTimer) clearTimeout(conversationTimer);
+      conversationTimer = null;
+      if (conversationVoice) { try { conversationVoice.stop(); } catch (e) {} conversationVoice = null; }
+    }
+    function setSpeaker(detective) {
+      if (!shell.cinematicInterviews) return;
+      if (img) { img.src = detective ? shell.detectivePortrait : sus.portrait; img.alt = detective ? 'The detective' : sus.name; }
+      bannerName.textContent = detective ? 'Detective' : sus.name;
+      bannerRole.textContent = detective ? 'Asking the question' : sus.role;
+      dialogueSpeaker.textContent = detective ? 'Detective' : sus.name;
+    }
+    /* One line at a time: actual speech events drive captions and the change of
+     * speaker. If speech is muted or blocked, the player reads and advances. */
+    function cinematicLine(text, detective, finished) {
+      cancelConversation(); var token=conversationToken, started=false, gotBoundary=false, completeText=false;
+      setSpeaker(detective); dialogueCaption.textContent=text; dialogueAccessible.textContent=(detective?'Detective':sus.name)+': '+text;
+      dialogueNext.hidden=false; dialogueNext.textContent=detective?'Show reply':'Finish reply';
+      dialogueNext.setAttribute('data-dialogue-next', detective?'reply':'finish');
+      dialogueNext.onclick=function(){ if(token!==conversationToken)return; cancelConversation(); finished(); };
+      var v=root.BRYMEVoiceover, sound=root.BRYMESound;
+      if (!v || !v.available() || !v.speakCinematic || (sound && sound.prefs && !sound.prefs().sound)) {
+        dialogueStatus.textContent='Read the dialogue, then continue.'; return;
+      }
+      dialogueStatus.textContent='Starting voice. You can continue manually.';
+      function valid(){return token===conversationToken && room.isConnected;}
+      conversationVoice=v.speakCinematic(text, {rate:detective?.92:(speakerProfiles[sus.id]||{rate:.9}).rate,pitch:detective?.82:(speakerProfiles[sus.id]||{pitch:.9}).pitch,
+        onStart:function(){if(!valid())return;started=true;dialogueCaption.textContent='';dialogueStatus.textContent='Voice playing. Continue manually at any time.';conversationTimer=setTimeout(function(){if(valid()&&!gotBoundary){completeText=true;dialogueCaption.textContent=text;}},900);},
+        onBoundary:function(e){if(!valid()||completeText)return;gotBoundary=true;var at=Math.max(0,Math.min(text.length,Number(e.charIndex)||0)),end=text.indexOf(' ',at);dialogueCaption.textContent=text.slice(0,end<0?text.length:end);},
+        onDone:function(){if(!valid())return;dialogueCaption.textContent=text;cancelConversation();finished();},
+        onError:function(){if(!valid())return;started=true;dialogueCaption.textContent=text;dialogueStatus.textContent='Voice unavailable. Read and continue.';}
+      });
+      if (!started) conversationTimer=setTimeout(function(){if(valid()&&!started){dialogueCaption.textContent=text;dialogueStatus.textContent='Voice did not start. Read and continue.';}},2500);
+    }
+    function cinematicAsk(q) {
+      clear(offer);
+      var turn=el('div','dt-turn is-fresh'), question=el('p','dt-turn-q'), answer=el('p','dt-turn-a');
+      turn.appendChild(question);turn.appendChild(answer);transcript.appendChild(turn);
+      transcript.querySelectorAll('.dt-statement-voice').forEach(function(b){b.disabled=true;});
+      if (room.scrollIntoView) room.scrollIntoView({behavior:'auto',block:'start'});
+      cinematicLine(q.q,true,function(){
+        question.textContent=q.q;
+        cinematicLine(q.a,false,function(){
+          answer.textContent=q.a;dialogueCaption.textContent=q.a;dialogueStatus.textContent='Reply recorded.';dialogueNext.hidden=true;
+          voiceButton(turn,q.a); transcript.querySelectorAll('.dt-statement-voice').forEach(function(b){b.disabled=false;});
+          var saved=State.saveStatement({id:q.id,witness:sus.id,date:(CASE.claim&&CASE.claim.date)||'',time:firstTime(q.facts)||'',claim:q.a,question:q.q,answer:q.a,source:round===2?'second':'first',round:round});
+          asked[q.id]=1;if(!saved)shell.toast('That statement was already on record.');
+          if(saved&&root.BRYMECaseSound)root.BRYMECaseSound.paper();
+          if(questions.every(function(x){return asked[x.id];}))showHook();else paintOffer();
+        });
+      });
+    }
     function ask(q) {
       if (asked[q.id]) return;
+      if (shell.cinematicInterviews) { cinematicAsk(q); return; }
       // The offer is withdrawn the moment a question is committed: you have
       // asked it, and you cannot ask it again.
       clear(offer);
@@ -338,12 +405,14 @@
     nbAlways.type = 'button';
     nbAlways.setAttribute('data-dt', 'notebook');
     nbAlways.addEventListener('click', function () {
+      cancelConversation();
       shell.show('notebook', { from: 'interview', fromOpts: { suspectId: sus.id, round: round } });
     });
     pad.appendChild(nbAlways);
     var back = el('button', 'dt-pad-btn', 'Leave the room');
     back.type = 'button';
     back.addEventListener('click', function () {
+      cancelConversation();
       State.leaveInterview();
       shell.show('suspects');
     });

@@ -20,3 +20,11 @@
 .saga-transcript{border:1px solid #625341;border-radius:10px;color:#f8eedb;padding:12px 16px;margin:18px 0;line-height:1.65}
 .saga-transcript summary{font-weight:700;cursor:pointer}.saga-transcript-line strong{color:#e6b66f}
 @media(max-width:480px){.saga-caption-box{min-height:135px;padding:12px 16px 18px}.saga-slide-text{font-size:1.08rem}.saga-slide-controls .dt-btn{flex:1 1 calc(50% - 8px)}}
+/* In the Blackwood interview the current speaker and their words form one
+   compact shot. The full transcript and question choices remain below. */
+.saga-dialogue-stage{flex:0 0 auto;padding:14px 20px;background:#15212b;border-bottom:1px solid #66513b;color:#fff8e9}
+.saga-dialogue-speaker{margin:0 0 6px;color:#e6b66f;font:700 .75rem/1.3 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.saga-dialogue-caption{margin:0;min-height:2.8em;font:500 1.08rem/1.5 Georgia,serif;color:#fff8e9}
+.saga-dialogue-status{margin:6px 0;color:#d5c6b0;font:400 .8rem/1.35 system-ui,sans-serif}
+.saga-dialogue-next[hidden]{display:none}.saga-dialogue-next{margin-top:5px;min-height:44px}
+@media(max-width:899px){[data-cinematic-interview] .dt-room-face{aspect-ratio:auto;height:clamp(175px,48vw,255px)}[data-cinematic-interview] .dt-room-portrait{object-position:50% 25%}[data-cinematic-interview] .dt-room-banner{padding-bottom:8px}[data-cinematic-interview] .saga-dialogue-stage{padding:10px 16px}}
