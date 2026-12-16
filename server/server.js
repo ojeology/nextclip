@@ -54,6 +54,9 @@ const server=http.createServer((req,res)=>{
 
  if(!["GET","HEAD"].includes(method)){res.writeHead(405,headers({allow:"GET, HEAD","content-type":"text/plain; charset=utf-8"}));return res.end("Method not allowed")}
  if(raw==="/healthz")return send(res,200,JSON.stringify({ok:true,service:"bryme-work"})+"\n","application/json; charset=utf-8",method);
+ /* Retired Blackwood must not be resurrected by a stale published file.
+    Preserve the browser's old save; only redirect the obsolete address. */
+ if(raw==="/play/detective/legacy"||raw==="/play/detective/legacy/"||raw==="/play/detective/legacy/index.html"){res.writeHead(301,headers({location:"/play/detective/","cache-control":"no-store"}));return res.end()}
  if(/\/index\.html$/i.test(raw)){const target=raw.replace(/index\.html$/i,"")||"/";
   /* Canonicalise only when the directory actually resolves. Answering 308 first
      and 404ing afterwards would hide a containment miss behind a redirect. */
