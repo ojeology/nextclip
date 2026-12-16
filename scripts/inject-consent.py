@@ -24,6 +24,10 @@ applied = skipped = 0
 # Never rglob the repo root: ecosystem/ holds SOURCE index.html copies and must stay pristine.
 for f in sorted(PUB.rglob("index.html")):
     rel = f.relative_to(PUB)
+    # Keep London's existing consent/advertising setup unchanged when its
+    # robots tag changes. Ad monetisation is a separate owner decision.
+    if rel.as_posix() == "play/detective/london/index.html":
+        continue
     for target in (f, ROOT / rel):
         if not target.is_file():
             continue

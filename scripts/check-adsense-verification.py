@@ -53,6 +53,12 @@ def main():
         parser.feed(page.read_text(encoding="utf-8"))
         if parser.noindex:
             errors.append(f"{route}: sitemap includes noindex page")
+        # The London game remains ad-free; being indexable is not consent to
+        # activate advertising. Check it stays free of Google ad code instead.
+        if route == "/play/detective/london/":
+            if parser.meta or parser.scripts:
+                errors.append(f"{route}: unexpected Google advertising code")
+            continue
         if len(parser.meta) > 1 or (parser.meta and parser.meta != [client]):
             errors.append(f"{route}: duplicated or incorrect publisher meta")
         expected = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + client
@@ -63,7 +69,7 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print(f"AdSense verification: {len(urls)} sitemap pages checked; 0 problems")
+    print(f"AdSense verification: {len(urls)} sitemap pages checked; London intentionally ad-free; 0 problems")
     return 0
 
 if __name__ == "__main__":

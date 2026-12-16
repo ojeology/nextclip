@@ -969,6 +969,10 @@ def main() -> int:
     total_bands = 0
 
     for f in targets():
+        # London was published without ad placements. Indexing it must not
+        # silently turn on ads there; monetisation is a separate owner decision.
+        if f.relative_to(ROOT).as_posix() == "public/play/detective/london/index.html":
+            continue
         try:
             t = f.read_text(encoding="utf-8", errors="replace")
         except Exception:
