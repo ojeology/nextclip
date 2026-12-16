@@ -207,6 +207,29 @@
     };
   }
 
+  /* A single cinematic slide. Unlike the briefing timer, advancement is
+   * driven only by the browser's real onend event: if speech is blocked the
+   * caller keeps manual navigation available instead of skipping ahead. */
+  function speakCinematic(text, opts) {
+    opts = opts || {};
+    var s = synth(), stopped = false, u = null;
+    if (!available()) { if (opts.onError) opts.onError('unavailable'); return {stop:function(){}}; }
+    try {
+      if (s) s.cancel();
+      u = new root.SpeechSynthesisUtterance(String(text || ''));
+      u.lang = 'en-GB';
+      u.rate = typeof opts.rate === 'number' ? opts.rate : 0.92;
+      u.pitch = typeof opts.pitch === 'number' ? opts.pitch : 0.9;
+      var v = pickVoice(); if (v) u.voice = v;
+      u.onstart = function () { if (!stopped && opts.onStart) opts.onStart(); };
+      u.onboundary = function (event) { if (!stopped && opts.onBoundary) opts.onBoundary(event); };
+      u.onend = function () { if (!stopped && opts.onDone) { stopped = true; opts.onDone(); } };
+      u.onerror = function () { if (!stopped && opts.onError) { stopped = true; opts.onError('speech-error'); } };
+      s.speak(u);
+    } catch (e) { if (!stopped && opts.onError) { stopped = true; opts.onError('speech-error'); } }
+    return { stop: function () { if (stopped) return; stopped = true; try { if (s) s.cancel(); } catch (e) {} } };
+  }
+
   /* Speak one line on demand (the "Hear introduction" buttons). Cancels
    * anything already speaking so two introductions cannot overlap. */
   function speakOnce(text, opts) {
@@ -228,6 +251,7 @@
     available: available,
     speak: speak,
     speakOnce: speakOnce,
+    speakCinematic: speakCinematic,
     stopAll: stopAll,
     loadVoices: loadVoices,
     _pickVoice: pickVoice

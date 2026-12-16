@@ -48,39 +48,81 @@
       "opening": [
         {
           "speaker": "Narrator",
-          "text": "Rain draws a dark line down the detective’s office window. The chief inspector places a worn file on the desk."
+          "text": "Six years ago, Otto Blackwood was sentenced to life for the attempted murder of a visitor at his home.",
+          "image": "/assets/detective/scenes/blackwood-cinema-otto.webp",
+          "imageAlt": "Otto Blackwood sits alone in prison."
         },
         {
-          "speaker": "Chief inspector",
-          "text": "Otto Blackwood was convicted of attempted murder six years ago. The visitor survived, but Otto received a life sentence. He insists he did not attack him."
-        },
-        {
-          "speaker": "Detective",
-          "text": "Why reopen it now?"
-        },
-        {
-          "speaker": "Chief inspector",
-          "text": "A request for review has reached my desk. You were not part of the original inquiry. Visit his house, speak to the people who live there separately, and bring me what they actually know. We are looking for facts, not a verdict we happen to prefer."
-        },
-        {
-          "speaker": "Detective",
-          "text": "Then I will start at the house."
+          "speaker": "Otto",
+          "text": "I did not attack him. I have said it every day since they brought me here.",
+          "image": "/assets/detective/scenes/blackwood-cinema-otto.webp",
+          "imageAlt": "Otto Blackwood sits alone in prison."
         },
         {
           "speaker": "Narrator",
-          "text": "The detective leaves the office and follows the road up to Blackwood House. At the door, a man waits beneath the porch light."
+          "text": "Beyond the prison walls, a detective is about to open the file that could change everything.",
+          "image": "/assets/detective/scenes/blackwood-cinema-otto.webp",
+          "imageAlt": "Otto Blackwood sits alone in prison."
         },
         {
-          "speaker": "Adeyemi",
-          "text": "David Adeyemi, sir. I look after the house. May I help you?"
+          "speaker": "Narrator",
+          "text": "Rain draws a dark line down the detective’s office window. The chief inspector places a worn file on the desk.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
+        },
+        {
+          "speaker": "Chief inspector",
+          "text": "Otto Blackwood was convicted of attempted murder six years ago. The visitor survived, but Otto received a life sentence. He insists he did not attack him.",
+          "image": "/assets/detective/scenes/blackwood-cinema-office.webp",
+          "imageAlt": "The detective reviews a file in his office."
         },
         {
           "speaker": "Detective",
-          "text": "Good evening, Mr Adeyemi. I am reviewing Otto Blackwood’s case. I would like to speak with the people who live here, beginning with you."
+          "text": "Why reopen it now?",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
+        },
+        {
+          "speaker": "Chief inspector",
+          "text": "A request for review has reached my desk. You were not part of the original inquiry. Visit his house, speak to the people who live there separately, and bring me what they actually know. We are looking for facts, not a verdict we happen to prefer.",
+          "image": "/assets/detective/scenes/blackwood-cinema-office.webp",
+          "imageAlt": "The detective reviews a file in his office."
+        },
+        {
+          "speaker": "Detective",
+          "text": "Then I will start at the house.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The detective leaves the office and follows the road up to Blackwood House. At the door, a man waits beneath the porch light.",
+          "image": "/assets/detective/scenes/blackwood-house.webp",
+          "imageAlt": "The Blackwood residence at night."
         },
         {
           "speaker": "Adeyemi",
-          "text": "The case again. Yes. Please come in; you must be cold."
+          "text": "David Adeyemi, sir. I look after the house. May I help you?",
+          "image": "/assets/detective/scenes/blackwood-cinema-door.webp",
+          "imageAlt": "The detective meets Mr Adeyemi at the door of Blackwood House."
+        },
+        {
+          "speaker": "Detective",
+          "text": "Good evening, Mr Adeyemi. I am reviewing Otto Blackwood’s case. I would like to speak with the people who live here, beginning with you.",
+          "image": "/assets/detective/scenes/blackwood-cinema-door.webp",
+          "imageAlt": "The detective meets Mr Adeyemi at the door of Blackwood House."
+        },
+        {
+          "speaker": "Adeyemi",
+          "text": "The case again. Yes. Please come in; you must be cold.",
+          "image": "/assets/detective/scenes/blackwood-cinema-door.webp",
+          "imageAlt": "The detective meets Mr Adeyemi at the door of Blackwood House."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside, the detective opens his notebook. The investigation begins with a conversation, not a conclusion.",
+          "image": "/assets/detective/scenes/blackwood-cinema-hall.webp",
+          "imageAlt": "The detective speaks to Mr Adeyemi in the entrance hall."
         }
       ],
       "interviews": [
@@ -220,15 +262,21 @@
       "ending": [
         {
           "speaker": "Narrator",
-          "text": "Five interviews. Five accounts in the notebook. The detective draws a line between the butler’s denial and Mrs Blackwood’s accusation."
+          "text": "Five interviews. Five accounts in the notebook. The detective draws a line between the butler’s denial and Mrs Blackwood’s accusation.",
+          "image": "/assets/detective/scenes/blackwood-cinema-office.webp",
+          "imageAlt": "The detective reviews a file in his office."
         },
         {
           "speaker": "Detective",
-          "text": "She says he did it. He says he did not. What can we prove?"
+          "text": "She says he did it. He says he did not. What can we prove?",
+          "image": "/assets/detective/scenes/blackwood-cinema-office.webp",
+          "imageAlt": "The detective reviews a file in his office."
         },
         {
           "speaker": "Narrator",
-          "text": "Outside, a car door shuts. Somewhere in the house, a glass touches a tray. Was the butler involved—or has someone mistaken certainty for evidence?"
+          "text": "Outside, a car door shuts. Somewhere in the house, a glass touches a tray. Was the butler involved—or has someone mistaken certainty for evidence?",
+          "image": "/assets/detective/scenes/blackwood-cinema-office.webp",
+          "imageAlt": "The detective reviews a file in his office."
         }
       ]
     },
@@ -239,23 +287,33 @@
       "opening": [
         {
           "speaker": "Narrator",
-          "text": "At the prison, Otto Blackwood waits on the other side of a scratched table. The detective places the five statements between them."
+          "text": "At the prison, Otto Blackwood waits on the other side of a scratched table. The detective places the five statements between them.",
+          "image": "/assets/detective/scenes/blackwood-cinema-otto.webp",
+          "imageAlt": "Otto Blackwood sits alone in prison."
         },
         {
           "speaker": "Otto",
-          "text": "They say I left before eight. They are right. I lied about the time, but I did not attack that man."
+          "text": "They say I left before eight. They are right. I lied about the time, but I did not attack that man.",
+          "image": "/assets/detective/scenes/blackwood-cinema-otto.webp",
+          "imageAlt": "Otto Blackwood sits alone in prison."
         },
         {
           "speaker": "Detective",
-          "text": "Why would you give the court a false alibi?"
+          "text": "Why would you give the court a false alibi?",
+          "image": "/assets/detective/scenes/blackwood-cinema-otto.webp",
+          "imageAlt": "Otto Blackwood sits alone in prison."
         },
         {
           "speaker": "Otto",
-          "text": "Because of the meeting I went to. I thought I could keep someone else out of it. I thought the truth would be worse."
+          "text": "Because of the meeting I went to. I thought I could keep someone else out of it. I thought the truth would be worse.",
+          "image": "/assets/detective/scenes/blackwood-cinema-otto.webp",
+          "imageAlt": "Otto Blackwood sits alone in prison."
         },
         {
           "speaker": "Narrator",
-          "text": "The detective leaves the prison with an admission, not an answer. At the house, the same witnesses must be asked different questions."
+          "text": "The detective leaves the prison with an admission, not an answer. At the house, the same witnesses must be asked different questions.",
+          "image": "/assets/detective/scenes/blackwood-house.webp",
+          "imageAlt": "The Blackwood residence at night."
         }
       ],
       "interviews": [
@@ -343,15 +401,21 @@
       "ending": [
         {
           "speaker": "Narrator",
-          "text": "Otto’s lie has cost him six years, but the detective still cannot tell whom it protected."
+          "text": "Otto’s lie has cost him six years, but the detective still cannot tell whom it protected.",
+          "image": "/assets/detective/scenes/blackwood-cinema-office.webp",
+          "imageAlt": "The detective reviews a file in his office."
         },
         {
           "speaker": "Chief inspector",
-          "text": "The hospital record identifies the visitor. He survived. If he is willing to speak, you may finally hear the story from inside that room."
+          "text": "The hospital record identifies the visitor. He survived. If he is willing to speak, you may finally hear the story from inside that room.",
+          "image": "/assets/detective/scenes/blackwood-cinema-office.webp",
+          "imageAlt": "The detective reviews a file in his office."
         },
         {
           "speaker": "Narrator",
-          "text": "The file contains an address and a name the house never mentioned: Thomas Reed."
+          "text": "The file contains an address and a name the house never mentioned: Thomas Reed.",
+          "image": "/assets/detective/scenes/blackwood-house.webp",
+          "imageAlt": "The Blackwood residence at night."
         }
       ]
     },
@@ -362,23 +426,33 @@
       "opening": [
         {
           "speaker": "Narrator",
-          "text": "Thomas Reed opens his door slowly. The visitor Otto was convicted of attacking survived, but the poison left him with damaged memory. He does not offer the detective certainty he does not have."
+          "text": "Thomas Reed opens his door slowly. The visitor Otto was convicted of attacking survived, but the poison left him with damaged memory. He does not offer the detective certainty he does not have.",
+          "image": "/assets/detective/scenes/blackwood-cinema-otto.webp",
+          "imageAlt": "Otto Blackwood sits alone in prison."
         },
         {
           "speaker": "Thomas",
-          "text": "I remember arguing about an account. I remember being thirsty. After that, there are pieces. I cannot swear who put anything in the drink."
+          "text": "I remember arguing about an account. I remember being thirsty. After that, there are pieces. I cannot swear who put anything in the drink.",
+          "image": "/assets/detective/scenes/blackwood-cinema-office.webp",
+          "imageAlt": "The detective reviews a file in his office."
         },
         {
           "speaker": "Detective",
-          "text": "Did you know Otto was out?"
+          "text": "Did you know Otto was out?",
+          "image": "/assets/detective/scenes/blackwood-cinema-otto.webp",
+          "imageAlt": "Otto Blackwood sits alone in prison."
         },
         {
           "speaker": "Thomas",
-          "text": "I went to see him. Someone told me he would be back. A man brought a tray, but the memory of his face is not clear."
+          "text": "I went to see him. Someone told me he would be back. A man brought a tray, but the memory of his face is not clear.",
+          "image": "/assets/detective/scenes/blackwood-cinema-office.webp",
+          "imageAlt": "The detective reviews a file in his office."
         },
         {
           "speaker": "Narrator",
-          "text": "Thomas produces a copy of an invoice with a handwritten reference: a meeting at the old clinic. The detective returns to Otto."
+          "text": "Thomas produces a copy of an invoice with a handwritten reference: a meeting at the old clinic. The detective returns to Otto.",
+          "image": "/assets/detective/scenes/blackwood-cinema-otto.webp",
+          "imageAlt": "Otto Blackwood sits alone in prison."
         }
       ],
       "interviews": [
@@ -466,15 +540,21 @@
       "ending": [
         {
           "speaker": "Narrator",
-          "text": "At the clinic, an archivist finds a consent-to-contact note. The name on it is someone Otto has been protecting—not someone he was meeting to commit a crime."
+          "text": "At the clinic, an archivist finds a consent-to-contact note. The name on it is someone Otto has been protecting—not someone he was meeting to commit a crime.",
+          "image": "/assets/detective/scenes/blackwood-cinema-otto.webp",
+          "imageAlt": "Otto Blackwood sits alone in prison."
         },
         {
           "speaker": "Detective",
-          "text": "Ask whether she is willing to talk. We will not make her private life a spectacle."
+          "text": "Ask whether she is willing to talk. We will not make her private life a spectacle.",
+          "image": "/assets/detective/scenes/blackwood-cinema-office.webp",
+          "imageAlt": "The detective reviews a file in his office."
         },
         {
           "speaker": "Narrator",
-          "text": "As the detective leaves, a message arrives from Sarah: “I found something behind the old pantry shelf. Please come before he does.”"
+          "text": "As the detective leaves, a message arrives from Sarah: “I found something behind the old pantry shelf. Please come before he does.”",
+          "image": "/assets/detective/scenes/blackwood-cinema-office.webp",
+          "imageAlt": "The detective reviews a file in his office."
         }
       ]
     },
@@ -485,19 +565,27 @@
       "opening": [
         {
           "speaker": "Narrator",
-          "text": "The clinic contact agrees to speak. Six years ago, Otto had been helping to pay for urgent treatment for a former employee’s child. He met the family privately because they feared publicity and had asked him not to disclose their circumstances."
+          "text": "The clinic contact agrees to speak. Six years ago, Otto had been helping to pay for urgent treatment for a former employee’s child. He met the family privately because they feared publicity and had asked him not to disclose their circumstances.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         },
         {
           "speaker": "Detective",
-          "text": "That explains the meeting. It does not prove what happened in the study."
+          "text": "That explains the meeting. It does not prove what happened in the study.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         },
         {
           "speaker": "Narrator",
-          "text": "The family’s dated appointment record and an independent clinic receipt support Otto’s presence there. His original alibi was false; this new evidence still needs formal verification."
+          "text": "The family’s dated appointment record and an independent clinic receipt support Otto’s presence there. His original alibi was false; this new evidence still needs formal verification.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         },
         {
           "speaker": "Narrator",
-          "text": "At the house, Sarah shows the detective a packet discovered behind the pantry shelf: an old duplicate service ledger. Several pages list transfers from Otto’s accounts to a company she does not recognise."
+          "text": "At the house, Sarah shows the detective a packet discovered behind the pantry shelf: an old duplicate service ledger. Several pages list transfers from Otto’s accounts to a company she does not recognise.",
+          "image": "/assets/detective/scenes/blackwood-house.webp",
+          "imageAlt": "The Blackwood residence at night."
         }
       ],
       "interviews": [
@@ -585,15 +673,21 @@
       "ending": [
         {
           "speaker": "Narrator",
-          "text": "A bank search returns a company registration and payment trail. Investigators ask Thomas to examine the records; he recognises the account discrepancy he was carrying to the house."
+          "text": "A bank search returns a company registration and payment trail. Investigators ask Thomas to examine the records; he recognises the account discrepancy he was carrying to the house.",
+          "image": "/assets/detective/scenes/blackwood-house.webp",
+          "imageAlt": "The Blackwood residence at night."
         },
         {
           "speaker": "Chief inspector",
-          "text": "The company was controlled by David Adeyemi. But control of a company is not yet proof of what went into a glass."
+          "text": "The company was controlled by David Adeyemi. But control of a company is not yet proof of what went into a glass.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         },
         {
           "speaker": "Narrator",
-          "text": "Then the laboratory calls. A sealed exhibit from the original case has been located in storage. The label reads: SECOND GLASS."
+          "text": "Then the laboratory calls. A sealed exhibit from the original case has been located in storage. The label reads: SECOND GLASS.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         }
       ]
     },
@@ -604,19 +698,27 @@
       "opening": [
         {
           "speaker": "Narrator",
-          "text": "The missing glass was not destroyed. It had been packaged under an incorrect exhibit number. Investigators document the seal and send it for testing, alongside the original hospital toxicology records."
+          "text": "The missing glass was not destroyed. It had been packaged under an incorrect exhibit number. Investigators document the seal and send it for testing, alongside the original hospital toxicology records.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         },
         {
           "speaker": "Chief inspector",
-          "text": "The lab found the same sedative in the glass and Thomas’s preserved sample. The result is consistent with that being his drink; it cannot identify who put the substance there."
+          "text": "The lab found the same sedative in the glass and Thomas’s preserved sample. The result is consistent with that being his drink; it cannot identify who put the substance there.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         },
         {
           "speaker": "Narrator",
-          "text": "The evidence is put to each witness again. No single discovery can carry the whole accusation."
+          "text": "The evidence is put to each witness again. No single discovery can carry the whole accusation.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         },
         {
           "speaker": "Narrator",
-          "text": "The detective asks to speak with Adeyemi again. His solicitor is present when the interview begins."
+          "text": "The detective asks to speak with Adeyemi again. His solicitor is present when the interview begins.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         }
       ],
       "interviews": [
@@ -709,31 +811,45 @@
       "ending": [
         {
           "speaker": "Narrator",
-          "text": "The detective submits the clinic records, the payment trail, the laboratory findings and Adeyemi’s formal statement for independent review. Thomas Reed survived the poisoning, though the injury and years of uncertainty changed his life."
+          "text": "The detective submits the clinic records, the payment trail, the laboratory findings and Adeyemi’s formal statement for independent review. Thomas Reed survived the poisoning, though the injury and years of uncertainty changed his life.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         },
         {
           "speaker": "Thomas",
-          "text": "I used to remember the room by trying to force a face into it. Now I know I was right not to guess."
+          "text": "I used to remember the room by trying to force a face into it. Now I know I was right not to guess.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         },
         {
           "speaker": "Narrator",
-          "text": "The court considers the new evidence and overturns Otto’s conviction. He walks out after six years; the investigation into Adeyemi proceeds through the courts. Freedom does not restore the time Otto lost."
+          "text": "The court considers the new evidence and overturns Otto’s conviction. He walks out after six years; the investigation into Adeyemi proceeds through the courts. Freedom does not restore the time Otto lost.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         },
         {
           "speaker": "Otto",
-          "text": "I thought protecting that family meant keeping silent about the meeting. I should have trusted the people who were trying to help me."
+          "text": "I thought protecting that family meant keeping silent about the meeting. I should have trusted the people who were trying to help me.",
+          "image": "/assets/detective/scenes/blackwood-reunion.webp",
+          "imageAlt": "Otto reunites with his family."
         },
         {
           "speaker": "Narrator",
-          "text": "His wife waits beyond the prison gate. His children stand a little apart, uncertain for a moment, until Otto steps forward. There will be difficult conversations ahead. This time, they can have them together."
+          "text": "His wife waits beyond the prison gate. His children stand a little apart, uncertain for a moment, until Otto steps forward. There will be difficult conversations ahead. This time, they can have them together.",
+          "image": "/assets/detective/scenes/blackwood-reunion.webp",
+          "imageAlt": "Otto reunites with his family."
         },
         {
           "speaker": "Chief inspector",
-          "text": "You did not prove an innocent man was truthful in every detail. You proved we had to keep asking what the evidence could actually show."
+          "text": "You did not prove an innocent man was truthful in every detail. You proved we had to keep asking what the evidence could actually show.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         },
         {
           "speaker": "Narrator",
-          "text": "The detective closes the file. The case is no longer an argument between two voices. At last, the record can be corrected."
+          "text": "The detective closes the file. The case is no longer an argument between two voices. At last, the record can be corrected.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector and detective discuss the case."
         }
       ]
     }

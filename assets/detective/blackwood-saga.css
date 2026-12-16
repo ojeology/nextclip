@@ -4,3 +4,19 @@
 /* The shared detective title style is intended for light panels; this story
    uses a dark stage, so override it explicitly for readable contrast. */
 .saga-shell>.dt-title{color:#fff8e9!important;text-shadow:none}.saga-shell>.dt-screen-lede,.saga-shell>.saga-copy,.saga-shell>.saga-note{color:#e9deca!important}.saga-shell>.dt-kicker{color:#e6b66f!important}html[data-saga-playing] .dt-case-guide{display:none}
+/* Story scenes are cinematic slides: images lead, with readable captions and
+   controls that remain usable when speech/autoplay is unavailable. */
+.saga-cinema{padding:0;overflow:hidden;background:#121b24;border-color:#554737;color:#fff8e9;box-shadow:0 18px 48px #0007}
+.saga-slide-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1b2631}
+.saga-slide-credit{margin:0;padding:5px 16px 0;color:#b6aa97;font:500 .7rem/1.4 system-ui,sans-serif;letter-spacing:.03em}
+.saga-caption-box{padding:14px clamp(18px,4vw,30px) 22px;min-height:140px}
+.saga-slide-count{margin:0 0 8px;color:#d8ac6c;font:700 .72rem/1.4 system-ui,sans-serif;letter-spacing:.15em}
+.saga-slide-speaker{margin:0 0 8px;color:#e6b66f;font:700 .82rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.saga-slide-text{margin:0;color:#fff9ef;font:500 clamp(1.08rem,2.8vw,1.35rem)/1.58 Georgia,serif;min-height:3.15em}
+.saga-slide-accessible{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.saga-slide-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 8px}
+.saga-slide-controls .dt-btn{margin:0;min-height:44px}.saga-slide-controls .dt-btn:disabled{opacity:.42;cursor:not-allowed}
+.saga-shell>.saga-audio-status{color:#f2e7d2;line-height:1.5;min-height:1.5em;font-size:.9rem}
+.saga-transcript{border:1px solid #625341;border-radius:10px;color:#f8eedb;padding:12px 16px;margin:18px 0;line-height:1.65}
+.saga-transcript summary{font-weight:700;cursor:pointer}.saga-transcript-line strong{color:#e6b66f}
+@media(max-width:480px){.saga-caption-box{min-height:135px;padding:12px 16px 18px}.saga-slide-text{font-size:1.08rem}.saga-slide-controls .dt-btn{flex:1 1 calc(50% - 8px)}}

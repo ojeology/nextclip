@@ -3,10 +3,10 @@
  * This save is independent of the legacy Blackwood case and other cases. */
 (function (root) {
   'use strict';
-  var KEY='bryme-blackwood-saga-v1', REPLAY_KEY='bryme-blackwood-saga-replay-v1', doc=null, state=null, original=null, replaying=false, mount=null, voice=null, generation=0, storage=true;
+  var KEY='bryme-blackwood-saga-v1', REPLAY_KEY='bryme-blackwood-saga-replay-v1', doc=null, state=null, original=null, replaying=false, mount=null, voice=null, generation=0, storage=true, slideTimers=[];
   function node(t,c,text){var x=document.createElement(t);if(c)x.className=c;if(text!==undefined)x.textContent=text;return x;}
   function button(text,fn,attr){var x=node('button','dt-btn dt-btn--small',text);x.type='button';if(attr)x.setAttribute(attr,'');x.addEventListener('click',fn);return x;}
-  function fresh(){return {version:1,level:1,phase:'landing',answers:{},notes:{},completed:{},inInterview:null,unlock:null,connectRecent:[]};}
+  function fresh(){return {version:1,level:1,phase:'landing',sceneKey:'',sceneAt:0,answers:{},notes:{},completed:{},inInterview:null,unlock:null,connectRecent:[]};}
   function load(){try{var raw=localStorage.getItem(KEY),o=raw?JSON.parse(raw):null;original=null;replaying=false;state=fresh();if(o&&o.version===1){Object.keys(state).forEach(function(k){if(o[k]!==undefined&&o[k]!==null)state[k]=o[k]});}if(!Number.isInteger(state.level)||state.level<1||state.level>5)state.level=1;for(var i=1;i<state.level;i++)if(!state.completed[i]){state.level=i;state.phase='landing';break;}var practice=localStorage.getItem(REPLAY_KEY);if(practice){var replay=JSON.parse(practice);if(replay&&replay.version===1&&Number.isInteger(replay.level)&&replay.level>=1&&replay.level<=5){original=state;state=replay;replaying=true;}}}catch(e){state=fresh();storage=false;}}
   function save(){try{localStorage.setItem(replaying?REPLAY_KEY:KEY,JSON.stringify(state));return true;}catch(e){storage=false;return false;}}
   function legacyLink(w){try{if(!localStorage.getItem('bryme-detective-case-001'))return;var a=node('a','dt-btn dt-btn--ghost dt-btn--small','Continue your original Blackwood save');a.href='/play/detective/legacy/';a.setAttribute('data-legacy-save','');w.appendChild(a);}catch(e){}}
@@ -16,12 +16,65 @@
   function done(t){return t.questions.every(function(q){return !!state.answers[q.id];});}
   function allDone(){return level().interviews.every(done);}
   function activeTask(){return level().interviews.find(function(t){return !done(t);});}
-  function stop(){generation++;if(voice){try{voice.stop()}catch(e){}voice=null}if(root.BRYMEVoiceover)root.BRYMEVoiceover.stopAll();}
+  function stop(){generation++;slideTimers.forEach(clearTimeout);slideTimers=[];if(voice){try{voice.stop()}catch(e){}voice=null}if(root.BRYMEVoiceover)root.BRYMEVoiceover.stopAll();}
   function say(lines,status,automatic){stop();var v=root.BRYMEVoiceover,s=root.BRYMESound;if(!v||!v.available()){status.textContent='Speech is unavailable on this device. The complete text is visible.';return;}if(s&&s.prefs&&!s.prefs().sound){status.textContent='Sound is off. Turn it on and select Hear this scene.';return;}status.textContent=automatic?'Narration is starting. If your browser blocks it, select Hear this scene.':'Narration started. The full text remains visible.';var g=generation;voice=v.speak(lines,{rate:.92,pitch:.9,onDone:function(){if(g===generation)status.textContent='Narration finished. You can hear it again.';}});}
   function clear(){stop();mount.textContent='';try{scrollTo(0,0)}catch(e){}return mount;}
   function frame(kicker,title,sub){if(state&&state.phase!=='landing')document.documentElement.setAttribute('data-saga-playing','');else document.documentElement.removeAttribute('data-saga-playing');var r=clear(),w=node('div','dt-shell saga-shell');w.appendChild(node('p','dt-kicker',kicker));w.appendChild(node('h1','dt-title',title));if(sub)w.appendChild(node('p','dt-screen-lede',sub));r.appendChild(w);if(replaying)w.appendChild(button('Exit replay and return to saved investigation',exitReplay,'data-exit-replay'));return w;}
   function audioBlock(w,lines,automatic){var box=node('div','saga-audio');var status=node('p','saga-audio-status','The full scene is visible.');status.setAttribute('role','status');var hear=button('▶ Hear this scene',function(){say(lines,status,false)},'data-scene-audio');var stopBtn=button('Stop narration',function(){stop();status.textContent='Narration stopped. The full scene remains visible.'},'data-scene-stop');box.appendChild(status);box.appendChild(hear);box.appendChild(stopBtn);w.appendChild(box);if(automatic)say(lines,status,true);}
-  function scene(lines,title,nextText,next,auto){document.documentElement.setAttribute('data-ad-hold','on');var w=frame('OTTO BLACKWOOD · LEVEL '+state.level,title,level().subtitle),panel=node('section','saga-scene');lines.forEach(function(l){var p=node('p','saga-line');p.appendChild(node('strong','saga-speaker',l.speaker+': '));p.appendChild(document.createTextNode(l.text));panel.appendChild(p)});w.appendChild(panel);if(state.level===5&&state.phase==='ending'){var art=node('figure','saga-end-art'),im=node('img','saga-end-image');im.src='/assets/detective/scenes/blackwood-reunion.webp';im.alt='Otto reunites with his family after his conviction is overturned.';art.appendChild(im);art.appendChild(node('figcaption','saga-note','Fictional scene · AI-generated illustration'));w.appendChild(art);}audioBlock(w,lines.map(function(l){return l.speaker+'. '+l.text}),auto);w.appendChild(button(nextText,next,'data-scene-next'));w.appendChild(button('Open notebook',notebook,'data-open-notebook'));}
+  /* Each slide owns exactly one spoken line. We advance only on the real
+   * speech end event, not an estimated timer; manual navigation always works. */
+  function scene(lines,title,nextText,next,auto){
+    document.documentElement.setAttribute('data-ad-hold','on');
+    var key=state.level+':'+state.phase;
+    if(state.sceneKey!==key){state.sceneKey=key;state.sceneAt=0;save();}
+    var w=frame('OTTO BLACKWOOD · LEVEL '+state.level,title,level().subtitle);
+    var stage=node('section','saga-scene saga-cinema');stage.setAttribute('aria-label','Illustrated story scene');
+    var image=node('img','saga-slide-image');image.decoding='async';stage.appendChild(image);
+    var credit=node('p','saga-slide-credit','Fictional scene · AI-generated illustration');stage.appendChild(credit);
+    var captionBox=node('div','saga-caption-box');
+    var count=node('p','saga-slide-count');count.setAttribute('aria-live','polite');captionBox.appendChild(count);
+    var speaker=node('p','saga-slide-speaker');captionBox.appendChild(speaker);
+    var caption=node('p','saga-slide-text');caption.setAttribute('aria-live','off');captionBox.appendChild(caption);
+    var accessible=node('p','saga-slide-accessible');captionBox.appendChild(accessible);
+    stage.appendChild(captionBox);w.appendChild(stage);
+    var controls=node('div','saga-slide-controls');
+    var back=button('← Previous',function(){paint(Math.max(0,state.sceneAt-1),true)},'data-slide-prev');
+    var hear=button('▶ Hear this slide',function(){play()},'data-scene-audio');
+    var stopButton=button('Stop voice',function(){stop();caption.textContent=lines[state.sceneAt].text;status.textContent='Voice stopped. Use Next or hear the slide again.'},'data-scene-stop');
+    var forward=button('Next →',function(){paint(Math.min(lines.length-1,state.sceneAt+1),true)},'data-slide-next');
+    controls.appendChild(back);controls.appendChild(hear);controls.appendChild(stopButton);controls.appendChild(forward);w.appendChild(controls);
+    var status=node('p','saga-audio-status','');status.setAttribute('role','status');status.setAttribute('aria-live','polite');w.appendChild(status);
+    var transcript=node('details','saga-transcript');transcript.appendChild(node('summary','','Read the full scene'));
+    lines.forEach(function(l){var p=node('p','saga-transcript-line');p.appendChild(node('strong','',l.speaker+': '));p.appendChild(document.createTextNode(l.text));transcript.appendChild(p);});w.appendChild(transcript);
+    w.appendChild(button(nextText,next,'data-scene-next'));
+    w.appendChild(button('Open notebook',notebook,'data-open-notebook'));
+    function revealEnd(text,index){var at=Math.max(0,Math.min(text.length,Number(index)||0)),end=text.indexOf(' ',at);return end<0?text.length:end;}
+    function paint(i,playNow){
+      stop();i=Math.max(0,Math.min(lines.length-1,i));state.sceneAt=i;save();var l=lines[i];
+      image.src=l.image||'/assets/detective/scenes/blackwood-house.webp';image.alt=l.imageAlt||'A scene from the Blackwood investigation.';
+      count.textContent='SCENE '+(i+1)+' / '+lines.length;speaker.textContent=l.speaker;caption.textContent=l.text;accessible.textContent=l.text;
+      back.disabled=i===0;forward.disabled=i===lines.length-1;
+      status.textContent=i===lines.length-1?'Last slide. Continue when you are ready.':'Use Next or play the narration.';
+      if(playNow)play();
+    }
+    function play(){
+      stop();var i=state.sceneAt,l=lines[i],v=root.BRYMEVoiceover,sound=root.BRYMESound;
+      caption.textContent=l.text;
+      if(!v||!v.available()||!v.speakCinematic){status.textContent='Speech is unavailable. Read the text and use Next.';return;}
+      if(sound&&sound.prefs&&!sound.prefs().sound){status.textContent='Sound is off. Turn it on, then select Hear this slide, or use Next.';return;}
+      var g=generation,started=false,failed=false,gotBoundary=false,fullFallback=false;
+      status.textContent='Starting narration. If it does not begin, select Hear this slide or use Next.';
+      var pitch=l.speaker==='Otto'?.72:l.speaker==='Chief inspector'?.96:l.speaker==='Detective'?.82:.9;
+      voice=v.speakCinematic(l.text,{rate:.92,pitch:pitch,
+        onStart:function(){if(g!==generation)return;started=true;caption.textContent='';status.textContent='Narration playing. The text follows the voice where supported.';slideTimers.push(setTimeout(function(){if(g===generation&&!gotBoundary){fullFallback=true;caption.textContent=l.text;}},900));},
+        onBoundary:function(e){if(g!==generation||fullFallback)return;gotBoundary=true;caption.textContent=l.text.slice(0,revealEnd(l.text,e.charIndex));},
+        onDone:function(){if(g!==generation)return;started=true;caption.textContent=l.text;voice=null;if(i+1<lines.length){status.textContent='Moving to the next slide.';slideTimers.push(setTimeout(function(){if(g===generation)paint(i+1,true)},700));}else status.textContent='Scene finished. Continue when you are ready.';},
+        onError:function(){if(g!==generation)return;failed=true;caption.textContent=l.text;status.textContent='Voice could not start. Select Hear this slide or use Next.';}
+      });
+      slideTimers.push(setTimeout(function(){if(g===generation&&!started&&!failed){caption.textContent=l.text;status.textContent='The browser did not start the voice. Select Hear this slide or use Next.';}},2500));
+    }
+    paint(Number.isInteger(state.sceneAt)?state.sceneAt:0,!!auto);
+  }
   function landing(){document.documentElement.removeAttribute('data-ad-hold');state.phase='landing';save();var w=frame('BRYME DETECTIVE · ONE CASE, FIVE LEVELS','The Otto Blackwood Investigation','A conviction. Five people in one house. A truth hidden in their stories.');var image=node('img','saga-cover');image.src='/assets/detective/scenes/blackwood-house.webp';image.alt='The Blackwood residence';w.appendChild(image);w.appendChild(node('p','saga-copy','Follow one continuous investigation across five levels. Solve word challenges, speak to the household, record statements and test the evidence.'));w.appendChild(button('Begin Level 1',function(){state.phase='opening';save();opening(true)},'data-start-saga'));w.appendChild(node('p','saga-note','Progress is saved on this browser and device when storage is available.'));legacyLink(w);}
   function opening(auto){state.phase='opening';save();scene(level().opening,level().title,'Enter the investigation',function(){state.phase='board';save();board();},auto);}
   function board(){document.documentElement.removeAttribute('data-ad-hold');state.phase='board';save();var l=level(),w=frame('THE INVESTIGATION · LEVEL '+l.id,l.title,'Collect the statements in order. Each person has their own story to tell.');var first=activeTask();var list=node('div','saga-cast');l.interviews.forEach(function(t,i){var p=person(t.witness),card=node('section','saga-person');card.setAttribute('data-witness',p.id);var img=node('img','saga-portrait');img.src=p.portrait;img.alt='Portrait of '+p.name;card.appendChild(img);var body=node('div','saga-person-body');body.appendChild(node('h2','',p.name));body.appendChild(node('p','saga-role',p.role));body.appendChild(node('p','',p.intro));var completed=done(t),active=first&&first.witness===p.id;body.appendChild(node('p','saga-progress',completed?'Statements recorded':active?'Ready to meet':'Available after the previous interview'));if(active)body.appendChild(button('Meet '+p.name,function(){meet(t)},'data-meet-witness'));card.appendChild(body);list.appendChild(card)});w.appendChild(list);
