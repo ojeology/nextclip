@@ -17,6 +17,13 @@
 (function (root) {
   'use strict';
 
+  /* Cached copies of the retired page may outlive deployment. Never start
+   * the former case there; leave browser-local progress untouched. */
+  if (root.location && /^\/play\/detective\/legacy\/?$/.test(root.location.pathname)) {
+    root.location.replace('/play/detective/');
+    return;
+  }
+
   var State = root.BRYMEDetectiveState;
   var VO = root.BRYMEVoiceover;
 
