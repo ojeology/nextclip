@@ -1,0 +1,266 @@
+[
+  {
+    "id": "classic-generations",
+    "kind": "classic",
+    "prompt": "Three relatives eat lunch: two are fathers and two are sons. Each person eats one sandwich, and only three sandwiches are eaten. How?",
+    "options": [
+      "They are a grandfather, his son and his grandson",
+      "One person skipped lunch",
+      "Two people shared one sandwich",
+      "There are four people"
+    ],
+    "correct": 0,
+    "why": "The middle person is both a father and a son.",
+    "origin": "traditional puzzle concept; original wording"
+  },
+  {
+    "id": "classic-race",
+    "kind": "classic",
+    "prompt": "In a race you pass the runner who is in second place. What place are you in immediately afterwards?",
+    "options": [
+      "First",
+      "Second",
+      "Third",
+      "Last"
+    ],
+    "correct": 1,
+    "why": "You take the place of the runner you passed: second.",
+    "origin": "traditional puzzle concept; original wording"
+  },
+  {
+    "id": "classic-weight",
+    "kind": "classic",
+    "prompt": "On an ordinary scale, which has the greater mass: one kilogram of iron or one kilogram of feathers?",
+    "options": [
+      "Iron",
+      "Feathers",
+      "They have equal mass",
+      "It depends on the container"
+    ],
+    "correct": 2,
+    "why": "Both have a mass of one kilogram.",
+    "origin": "traditional puzzle concept; original wording"
+  },
+  {
+    "id": "classic-machines",
+    "kind": "classic",
+    "prompt": "Five identical machines make five badges in five minutes. Each machine makes one badge at the same steady rate. How long do 100 machines take to make 100 badges?",
+    "options": [
+      "Five minutes",
+      "Twenty minutes",
+      "One hundred minutes",
+      "One minute"
+    ],
+    "correct": 0,
+    "why": "Each machine makes one badge in five minutes, so 100 machines make 100 badges in five minutes.",
+    "origin": "traditional puzzle concept; original wording"
+  },
+  {
+    "id": "classic-wrong-labels",
+    "kind": "classic",
+    "prompt": "Three boxes are labelled APPLES, ORANGES and MIXED. Every label is wrong. You may take one fruit from one box without looking inside. Which box should you sample first?",
+    "options": [
+      "APPLES",
+      "ORANGES",
+      "MIXED",
+      "Any box gives equal information"
+    ],
+    "correct": 2,
+    "why": "The MIXED label is wrong, so that box contains only one fruit. Its sample identifies it; the other wrong labels then determine the rest.",
+    "origin": "traditional puzzle concept; original wording"
+  },
+  {
+    "id": "classic-switches",
+    "kind": "classic",
+    "prompt": "Three switches outside a closed room control three old-style bulbs inside. You may enter the room once. The bulbs become warm when on. How can you identify every switch?",
+    "options": [
+      "Leave all three on",
+      "Turn one on for a while then off; leave another on; enter and check light and warmth",
+      "Turn each on and off quickly, then enter",
+      "Enter with every switch off"
+    ],
+    "correct": 1,
+    "why": "The lit bulb belongs to the switch left on; the unlit warm bulb to the switch turned off; the cold bulb to the untouched switch.",
+    "origin": "traditional puzzle concept; original wording"
+  },
+  {
+    "id": "classic-bridges",
+    "kind": "classic",
+    "prompt": "Four people must cross a bridge at night with one torch. At most two cross together; a pair moves at the slower person’s speed. Their times are 1, 2, 5 and 10 minutes. What is the shortest total time?",
+    "options": [
+      "15 minutes",
+      "16 minutes",
+      "17 minutes",
+      "19 minutes"
+    ],
+    "correct": 2,
+    "why": "Send 1 and 2 across (2), 1 back (1), 5 and 10 across (10), 2 back (2), then 1 and 2 across (2): 17 minutes.",
+    "origin": "traditional puzzle concept; original wording"
+  },
+  {
+    "id": "classic-coins",
+    "kind": "classic",
+    "prompt": "Two coins chosen from 5-cent, 10-cent and 25-cent coins total 30 cents. One of them is not a five-cent coin. Which pair is possible?",
+    "options": [
+      "A 25-cent coin and a 5-cent coin",
+      "Two 10-cent coins",
+      "A 20-cent coin and a 5-cent coin",
+      "Three 10-cent coins"
+    ],
+    "correct": 0,
+    "why": "One coin is not a five-cent coin: it is the 25-cent coin. The other coin can be five cents.",
+    "origin": "traditional puzzle concept; original wording"
+  },
+  {
+    "id": "classic-balls",
+    "kind": "classic",
+    "prompt": "Nine identical-looking balls contain one heavier ball. The other eight weigh the same. Using a balance scale, what is the fewest weighings needed to guarantee finding the heavier ball?",
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "correct": 1,
+    "why": "Weigh three against three. The heavier group contains it; if balanced, it is in the remaining three. Then weigh one against one from that group.",
+    "origin": "traditional puzzle concept; original wording"
+  },
+  {
+    "id": "classic-calendar",
+    "kind": "classic",
+    "prompt": "A month has 28 days. How many other months in an ordinary year have at least 28 days?",
+    "options": [
+      "None",
+      "One",
+      "Ten",
+      "Eleven"
+    ],
+    "correct": 3,
+    "why": "Every month has at least 28 days, so the other eleven do too.",
+    "origin": "traditional puzzle concept; original wording"
+  },
+  {
+    "id": "classic-clock",
+    "kind": "classic",
+    "prompt": "A clock strikes once at 1 o’clock, twice at 2 o’clock and so on. How many strikes does it make from 1 through 5 o’clock inclusive?",
+    "options": [
+      "5",
+      "10",
+      "15",
+      "25"
+    ],
+    "correct": 2,
+    "why": "Add the strikes: 1 + 2 + 3 + 4 + 5 = 15.",
+    "origin": "traditional puzzle concept; original wording"
+  },
+  {
+    "id": "classic-candles",
+    "kind": "classic",
+    "prompt": "Six candles are burning. A gust blows out two, and the remaining candles burn down completely. Once everything is cool, how many candles remain?",
+    "options": [
+      "None",
+      "Two",
+      "Four",
+      "Six"
+    ],
+    "correct": 1,
+    "why": "The two blown-out candles remain; the other four burn down completely.",
+    "origin": "traditional puzzle concept; original wording"
+  },
+  {
+    "id": "guess-witness",
+    "kind": "guess",
+    "prompt": "A person who saw an event and can describe it. Seven letters; starts W and ends S.",
+    "answer": "witness",
+    "alternatives": [],
+    "why": "Witness fits the clue."
+  },
+  {
+    "id": "guess-evidence",
+    "kind": "guess",
+    "prompt": "Information used to support or test a claim. Eight letters; starts E and ends E.",
+    "answer": "evidence",
+    "alternatives": [],
+    "why": "Evidence fits the clue."
+  },
+  {
+    "id": "guess-suspect",
+    "kind": "guess",
+    "prompt": "A person investigators think may have been involved. Seven letters; starts S and ends T.",
+    "answer": "suspect",
+    "alternatives": [],
+    "why": "Suspect fits the clue."
+  },
+  {
+    "id": "guess-motive",
+    "kind": "guess",
+    "prompt": "A reason someone might commit an act. Six letters; starts M and ends E.",
+    "answer": "motive",
+    "alternatives": [],
+    "why": "Motive fits the clue."
+  },
+  {
+    "id": "guess-alibi",
+    "kind": "guess",
+    "prompt": "An account claiming a person was elsewhere when an event happened. Five letters; starts A and ends I.",
+    "answer": "alibi",
+    "alternatives": [],
+    "why": "Alibi fits the clue."
+  },
+  {
+    "id": "guess-verdict",
+    "kind": "guess",
+    "prompt": "A jury’s decision in a trial. Seven letters; starts V and ends T.",
+    "answer": "verdict",
+    "alternatives": [],
+    "why": "Verdict fits the clue."
+  },
+  {
+    "id": "guess-ledger",
+    "kind": "guess",
+    "prompt": "A book used to record financial transactions. Six letters; starts L and ends R.",
+    "answer": "ledger",
+    "alternatives": [],
+    "why": "Ledger fits the clue."
+  },
+  {
+    "id": "guess-forensic",
+    "kind": "guess",
+    "prompt": "Relating to scientific tests used in an investigation. Eight letters; starts F and ends C.",
+    "answer": "forensic",
+    "alternatives": [],
+    "why": "Forensic fits the clue."
+  },
+  {
+    "id": "guess-inspect",
+    "kind": "guess",
+    "prompt": "To examine something carefully. Seven letters; starts I and ends T.",
+    "answer": "inspect",
+    "alternatives": [],
+    "why": "Inspect fits the clue."
+  },
+  {
+    "id": "guess-observe",
+    "kind": "guess",
+    "prompt": "To watch or notice carefully. Seven letters; starts O and ends E.",
+    "answer": "observe",
+    "alternatives": [],
+    "why": "Observe fits the clue."
+  },
+  {
+    "id": "guess-inquiry",
+    "kind": "guess",
+    "prompt": "An investigation or request for information. Seven letters; starts I and ends Y.",
+    "answer": "inquiry",
+    "alternatives": [],
+    "why": "Inquiry fits the clue."
+  },
+  {
+    "id": "guess-testimony",
+    "kind": "guess",
+    "prompt": "A witness’s formal account of what they know. Nine letters; starts T and ends Y.",
+    "answer": "testimony",
+    "alternatives": [],
+    "why": "Testimony fits the clue."
+  }
+]

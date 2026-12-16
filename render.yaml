@@ -825,6 +825,9 @@ services:
       # ORDER MATTERS: the specific paths come before any /play/* catch-all,
       # and there is no catch-all, because /play/ itself, /play/daily-challenge/
       # and /play/profile/ are still live pages.
+      - { type: redirect, source: /play/detective/legacy, destination: /play/detective/ }
+      - { type: redirect, source: /play/detective/legacy/, destination: /play/detective/ }
+      - { type: redirect, source: /play/detective/legacy/*, destination: /play/detective/ }
       - { type: redirect, source: /play/vocabulary-clash, destination: /play/detective/ }
       - { type: redirect, source: /play/vocabulary-clash/*, destination: /play/detective/ }
       - { type: redirect, source: /play/word-connect, destination: /play/detective/ }

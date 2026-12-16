@@ -6,7 +6,7 @@
  function put(key){try{root.localStorage.setItem(key,'1');return true;}catch(e){return false;}}
  function parse(key){try{var s=get(key);return s?JSON.parse(s):null;}catch(e){return null;}}
  function first(){return parse(ONE);} function second(){return parse(TWO);} function third(){return parse(THREE);}
- function firstComplete(){var s=first();var yes=get(ONE_DONE)==='1'||!!(s&&s.accusation&&s.accusation.correct===true);if(yes)put(ONE_DONE);return yes;}
+ function firstComplete(){var s=first(),saga=parse('bryme-blackwood-saga-v1');var yes=get(ONE_DONE)==='1'||!!(s&&s.accusation&&s.accusation.correct===true)||!!(saga&&saga.version===1&&saga.completed&&saga.completed['5']===true);if(yes)put(ONE_DONE);return yes;}
  function legacySecond(){var s=second();return !!(s&&s.version===1&&typeof s.phase==='string'&&s.phase!=='intro');}
  function secondComplete(){var s=second();var yes=get(TWO_DONE)==='1'||!!(s&&s.phase==='ending');if(yes)put(TWO_DONE);return yes;}
  function thirdComplete(){var s=third();var yes=get(THREE_DONE)==='1'||!!(s&&s.phase==='ending');if(yes)put(THREE_DONE);return yes;}

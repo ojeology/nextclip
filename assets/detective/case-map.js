@@ -16,9 +16,10 @@ function boot(){var m=document.getElementById('case-map');if(!m||!P)return;m.tex
   media.appendChild(el('span','cm-number',String(n).padStart(2,'0')));li.appendChild(media);
   var copy=el('div','cm-copy');copy.appendChild(el('p','cm-status',status));copy.appendChild(el('h2','cm-name',title));copy.appendChild(el('p','cm-desc',desc));
   var row=el('div','cm-actions');actions.forEach(function(a){row.appendChild(a)});copy.appendChild(row);li.appendChild(copy);list.appendChild(li);}
- var a1=[];a1.push(link(d1&&s1&&s1.accusation&&s1.accusation.correct?'View the ending':s1&&s1.introSeen?'Continue case':'Start original Case 001','/play/detective/legacy/'));
- if(d1)a1.push(replay('Play Case 001 again',1,'/play/detective/legacy/'));
- card(1,'The Blackwood Case','A conviction, five accounts and a story someone wants buried.','/assets/detective/scenes/blackwood-house.webp',d1?'✓ Completed':s1&&s1.introSeen?'In progress':'Start here',a1,false);
+ var saga=null;try{saga=JSON.parse(localStorage.getItem('bryme-blackwood-saga-v1')||'null')}catch(e){}
+ var a1=[];a1.push(link(saga?'Continue Blackwood':'Start Blackwood','/play/detective/'));
+ if(d1&&saga)a1.push(link('Replay a completed level','/play/detective/'));
+ card(1,'The Blackwood Case','A conviction, five accounts and a story someone wants buried.','/assets/detective/scenes/blackwood-house.webp',d1?'✓ Completed':saga?'In progress':'Start here',a1,false);
  var a2=[];if(unlocked){a2.push(link(d2&&s2&&s2.phase==='ending'?'View the ending':s2&&s2.phase!=='intro'?'Continue case':'Start Case 002','/play/detective/case-002/'));if(d2)a2.push(replay('Play Case 002 again',2,'/play/detective/case-002/'));}
  card(2,'The Lagos Star','A diamond vanishes from a Lagos gallery. Five witnesses remain.','/assets/detective/scenes/aurelia-gallery.webp',unlocked?(d2?'✓ Completed':s2&&s2.phase!=='intro'?'In progress':'Unlocked'):'🔒 Finish Case 001 to unlock',a2,!unlocked);
  var a3=[];if(unlocked3){a3.push(link(d3&&s3&&s3.phase==='ending'?'View the ending':s3&&s3.phase!=='intro'?'Continue case':'Start Case 003','/play/detective/case-003/'));if(d3)a3.push(replay('Play Case 003 again',3,'/play/detective/case-003/'));}

@@ -13,12 +13,13 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));
  await page.locator('[data-start]').click();
  for(let i=0;i<5;i++)await page.locator('[data-intro-next]').click();
- const bank=await page.evaluate(async()=>[...(await fetch('/assets/detective/data/general-vocab.json?v=3f4d3ac4ddf7').then(r=>r.json())).filter(q=>q.kind!=='case'),...BRYMEAurelia.caseQuestions]);
+ const bank=await page.evaluate(async()=>[...(await fetch('/assets/detective/data/general-vocab.json?v=3f4d3ac4ddf7').then(r=>r.json())).filter(q=>q.kind!=='case'),...BRYMEAurelia.caseQuestions,...await fetch('/assets/detective/data/clash-specials.json').then(r=>r.json())]);
  async function paper(correctCount){
-  for(let i=0;i<10;i++){
-   const text=await page.locator('.au-quiz .dt-gate-ask').textContent();const q=bank.find(x=>x.prompt===text);assert(q,'Unrecognised question: '+text);
-   const choices=page.locator('.au-quiz .dt-option');const texts=await choices.allTextContents();const good=q.options[q.correct];let ix=texts.findIndex(x=>i<correctCount?x===good:x!==good);assert(ix>=0,text);
-   await choices.nth(ix).click();await page.locator('.au-quiz .dt-feedback button').click();
+  for(let i=0;i<5;i++){
+   const text=await page.locator('.au-quiz .dt-gate-ask').textContent(),q=bank.find(x=>x.prompt===text);assert(q,'Unrecognised question: '+text);
+   if(q.kind==='guess'){await page.getByLabel('Type your word guess').fill(i<correctCount?q.answer:'wrongword');await page.getByRole('button',{name:'Submit guess'}).click();}
+   else{const choices=page.locator('.au-quiz .dt-option'),texts=await choices.allTextContents(),good=q.options[q.correct];let ix=texts.findIndex(x=>i<correctCount?x===good:x!==good);assert(ix>=0,text);await choices.nth(ix).click();}
+   await page.locator('.au-quiz .dt-feedback button').click();
   }
  }
  const people=await page.evaluate(()=>BRYMEAurelia.people);
@@ -31,9 +32,9 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
     assert(level && level.answers.length);await page.getByRole('button',{name:'Hint',exact:true}).click();assert((await page.locator('.dt-gate-feedback').innerText()).includes('Hint:'));
     for(const word of level.answers){const input=page.getByLabel('Or type a word from these letters');await input.fill(word);await input.press('Enter');}
   }else if(id==='ada'&&round==='round1'){
-    await paper(7);assert((await page.locator('.dt-refusal').innerText()).includes('I prefer not to speak'));
-    await page.getByRole('button',{name:'Try a new set'}).click();await paper(8);
-  }else await paper(10);
+    await paper(3);assert((await page.locator('.dt-refusal').innerText()).includes('I prefer not to speak'));
+    await page.getByRole('button',{name:'Try a new set'}).click();await paper(4);
+  }else await paper(5);
   await page.locator('.au-turn').first().waitFor();
   await page.evaluate(()=>{window.__caseSpeech=[];window.BRYMEVoiceover.available=()=>true;window.BRYMESound.prefs=()=>({sound:true});window.BRYMEVoiceover.speakOnce=t=>{window.__caseSpeech.push(t);return {stop(){}};};});
   for(const q of people.find(p=>p.id===id)[round]) {await page.locator(`[data-qid="${q[0]}"]`).click();assert((await page.evaluate(()=>window.__caseSpeech)).includes(q[2]));}
@@ -43,7 +44,7 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  for(const id of ['ada','emeka','zainab','femi','teni'])await interview(id,'round1');
  const chapter1=await page.locator('[data-story-chapter="first"]').innerText();assert(chapter1.includes('medical bills')&&chapter1.includes('not evidence of theft'));assert.equal(await page.locator('[data-story-chapter="second"]').count(),0);
  await page.locator('[data-story-chapter="first"] .au-audio').click();assert((await page.evaluate(()=>window.__caseSpeech.at(-1))).includes('medical bills'));
- await page.locator('[data-lab]').click();await paper(8);await page.locator('[data-compare]').waitFor();
+ await page.locator('[data-lab]').click();await paper(4);await page.locator('[data-compare]').waitFor();
  async function comparison(phase){await page.locator('[data-compare]').click();for(const q of await page.evaluate(p=>BRYMEAurelia.comparisons[p],phase)){
   await page.locator(`[data-choice="${(q.correct+1)%q.opts.length}"]`).click();assert.equal(await page.locator('[data-compare-next]').count(),0);
   await page.locator(`[data-choice="${q.correct}"]`).click();await page.locator('[data-compare-next]').click();}}
@@ -56,5 +57,5 @@ const base=process.env.BRYME_TEST_URL||'http://127.0.0.1:8801';
  assert.equal(await page.locator('[data-story-archive] [data-story-chapter]').count(),2);
  const conclusion=await page.locator('[data-end-story]').innerText();for(const fact of ['8:12','8:22','8:24','red seal','uncut recording','convicted','Emeka returns to work'])assert(conclusion.includes(fact),fact);
  assert.equal(await page.evaluate(()=>localStorage.getItem('bryme-detective-case-001')),sentinel);await page.reload();await page.getByText('The diamond comes home').waitFor();assert.equal(await page.evaluate(()=>localStorage.getItem('bryme-detective-case-001')),sentinel);
- assert.deepStrictEqual(errors,[]);console.log('PASS Case 002: real 7/10 failure, 8/10 retry, all interviews, lab, comparisons, final explanation, notes, reload and Blackwood save isolation');await ctx.close();
+ assert.deepStrictEqual(errors,[]);console.log('PASS Case 002: real 3/5 failure, 4/5 retry, all interviews, lab, comparisons, final explanation, notes, reload and Blackwood save isolation');await ctx.close();
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

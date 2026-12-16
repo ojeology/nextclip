@@ -1,5 +1,9 @@
 # Brain-teaser bank — work in progress
 
+## Live classic mix (current)
+
+The detective interview quiz now draws five questions, passing at four. Each mixed paper includes one of 12 traditional brain-teaser concepts (newly worded, not claimed as original inventions) and one of 12 typed word clues, plus vocabulary. The separate word laboratories remain synonym/antonym quizzes, also five with four to pass. The classic answers have been checked, with programmatic enumeration for the box and bridge puzzles and arithmetic or structural tests for others; these are not independent human review or player-tested difficulty. These 24 live items are separate from, and do not approve, the 35 staged original drafts or count toward the 500-original-question goal.
+
 ## Inventory
 
 The current shared detective multiple-choice bank contains **395** entries (151 logic, 79 synonyms, 79 antonyms, 70 meanings, 16 case). It is also used by Cases 2 and 3, so it has not been changed. Level 1 additionally uses the existing Word Connect bank of **250 sets**.
@@ -19,7 +23,7 @@ The approved-only export currently refuses to create a file because no item has 
 3. For every candidate, have a reviewer solve from the question alone, check every distractor, compare the explanation, seek alternative valid answers and document a reviewer. Where feasible run an independent enumerator or calculation test. Reject or revise ambiguous items.
 4. Test representative candidates in the real four-option mobile UI, including long prompts and all answer positions. Player-test difficulty; then update labels based on reasoning complexity, not obscure vocabulary. Include enough genuinely multi-step material before claiming expert coverage.
 5. Transition `draft → reviewed → approved` only after recorded checks. Export approved content into a separate generated asset; never silently change the 395-question shared bank. No runtime question generation.
-6. Integrate the staged selector into the rewritten **Level 1 only**. Track only questions actually displayed, maintain memory fallback if storage is unavailable, avoid repeated concepts, meet requested category and difficulty targets when enough reviewed content exists, and surface a shortage safely while retaining ten questions and 8/10 passing. Run full browser/save/replay tests before release.
+6. Integrate the staged selector into the rewritten **Level 1 only**. Track only questions actually displayed, maintain memory fallback if storage is unavailable, avoid repeated concepts, meet requested category and difficulty targets when enough reviewed content exists, and surface a shortage safely under the current five-question, four-to-pass rule. Run full browser/save/replay tests before release.
 7. Continue batches until at least 500 genuinely distinct, approved questions exist. Report approved—not drafted—counts, unresolved semantic candidates, independent review coverage, difficulty gaps, mobile results and the available fresh-pool size. Do not fill the bank with superficial reskins.
 
 ## Remaining gaps

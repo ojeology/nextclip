@@ -2,7 +2,7 @@
  *
  * This is the existing engine's rules, not a competing rewrite of them:
  *
- *   10 questions, 4 options, pass at 8 (ceil(10 * 0.8), same PASS_FRACTION)
+ *   5 questions, pass at 4; includes a typed word guess and classic puzzle
  *   no duplicate question inside one attempt
  *   answer positions shuffled on every draw
  *   retries avoid recently served questions while the pool allows it
@@ -21,7 +21,7 @@
 (function (root) {
   'use strict';
 
-  var QUESTIONS_PER_ROUND = 10;
+  var QUESTIONS_PER_ROUND = 5;
   var OPTIONS_PER_QUESTION = 4;
   var PASS_FRACTION = 0.8;
   var RECENT_KEY = 'bryme-detective-clash-recent-v1';
@@ -52,6 +52,9 @@
    * The brief fixes four options per question; a three-option question is not
    * made to four by padding it with nothing. */
   function fourOptions(q) {
+    if (q && q.kind === 'guess' && typeof q.answer === 'string' && q.answer.trim() && (q.prompt || '').trim()) {
+      return {id:String(q.id),kind:'guess',prompt:q.prompt,answer:q.answer,alternatives:Array.isArray(q.alternatives)?q.alternatives.slice():[],why:q.why||''};
+    }
     if (!valid(q)) return null;
     if (q.options.length !== OPTIONS_PER_QUESTION) return null;
     /* Shuffle the option ORDER and carry `correct` with it. */
@@ -104,14 +107,22 @@
       var pool = usable.filter(function (q) { return q.kind === kind && chosen.indexOf(q) === -1; });
       var fresh = shuffled(pool.filter(function (q) { return !recent[q.id]; }));
       var repeats = shuffled(pool.filter(function (q) { return !!recent[q.id]; }));
-      fresh.concat(repeats).slice(0, amount).forEach(function (q) { chosen.push(q); });
+      fresh.concat(repeats).slice(0, Math.min(amount, Math.max(0, n - chosen.length))).forEach(function (q) { chosen.push(q); });
     }
-    // Every ten-question paper contains all five types, including case
-    // facts known from the briefing before the first statement is collected.
-    take('logic', 2); take('meaning', 2); take('synonym', 2);
-    take('antonym', 2); take('case', 2);
-    shuffled(usable.filter(function (q) { return chosen.indexOf(q) === -1; }))
-      .slice(0, Math.max(0, n - chosen.length)).forEach(function (q) { chosen.push(q); });
+    // Five-question interviews deliberately include a genuine traditional
+    // brain teaser and a typed word guess, then other vocabulary types.
+    // A caller's specialist-only bank (e.g. the lab) remains specialist-only.
+    if (n === 5 && usable.some(function(q){return q.kind==='classic';}) && usable.some(function(q){return q.kind==='guess';})) {
+      take('classic',1); take('guess',1); take('synonym',1); take('antonym',1);
+      shuffled(['meaning','case']).forEach(function(kind){take(kind,1);});
+    } else if (n >= 10) {
+      take('logic',2); take('meaning',2); take('synonym',2); take('antonym',2); take('case',2);
+    } else {
+      take('synonym',1); take('antonym',1); take('meaning',1); take('logic',1); take('case',1);
+    }
+    var remaining=usable.filter(function(q){return chosen.indexOf(q)===-1;});
+    shuffled(remaining.filter(function(q){return !recent[q.id];})).concat(shuffled(remaining.filter(function(q){return !!recent[q.id];})))
+      .slice(0, Math.max(0,n-chosen.length)).forEach(function(q){chosen.push(q);});
     var drawn = shuffled(chosen).slice(0, n);
     return drawn;
   }
@@ -152,7 +163,22 @@
    * opts.onExit()    called when the player gives up or finishes
    * opts.attempt     attempt number, for the heading
    */
+  var specialsPromise = null;
+  function loadSpecials() {
+    if (!specialsPromise) specialsPromise = root.fetch('/assets/detective/data/clash-specials.json?v=1', {credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('specials unavailable');return r.json();}).catch(function(e){specialsPromise=null;throw e;});
+    return specialsPromise;
+  }
   function mount(container, opts) {
+    opts=opts||{};
+    if (opts.specials === false || opts.specialsLoaded) return mountPrepared(container,opts);
+    clear(container);container.appendChild(el('p','dt-empty','Loading the question mix…'));
+    return loadSpecials().then(function(extra){
+      if (!container.isConnected) return {passed:false,score:0,details:{reason:'closed'}};
+      if (!Array.isArray(extra) || !extra.some(function(q){return q.kind==='classic';}) || !extra.some(function(q){return q.kind==='guess';})) throw new Error('incomplete question mix');
+      return mountPrepared(container,Object.assign({},opts,{bank:(opts.bank||[]).concat(extra),specialsLoaded:true}));
+    }).catch(function(){clear(container);container.appendChild(el('p','dt-empty','The question mix could not load. Close this panel and try again.'));return {passed:false,score:0,details:{reason:'specials-unavailable'}};});
+  }
+  function mountPrepared(container, opts) {
     opts = opts || {};
     return new Promise(function (resolve) {
       var bank = opts.bank || [];
@@ -208,7 +234,7 @@
             /* A FRESH DRAW, not the same ten again. recentIds carries what was
              * just asked so the retry genuinely differs. */
             mount(container, {
-              bank: bank,
+              bank: bank, specialsLoaded: true, specials: opts.specials,
               suspect: opts.suspect,
               attempt: attempt + 1,
               recentIds: recent.concat(details.ids),
@@ -252,7 +278,7 @@
        * the word means in the case, so a miss teaches you something about the
        * night rather than just costing you a point.
        *
-       * The pass rule is unchanged (8 of 10, no timer, retry free). The mechanic
+       * The current rule is 4 of 5, no timer, retry free. The mechanic
        * is unchanged. Only the fiction around it moved, which was the point. */
       function renderQuestion() {
         clear(container);
@@ -287,10 +313,18 @@
          * than one paragraph with a line break in it. That lets the ask stay
          * small and constant and the clue carry the weight in the evidence
          * serif, which is where the player's eye should go. */
+        if(q.kind==='classic'||q.kind==='guess')container.appendChild(el('p','dt-briefing-label',q.kind==='classic'?'CLASSIC BRAIN TEASER':'GUESS THE WORD'));
         var parts = String(q.prompt || '').split('\n\n');
         container.appendChild(el('p', 'dt-gate-ask', parts[0] || ''));
         if (parts[1]) container.appendChild(el('p', 'dt-gate-prompt', parts[1]));
 
+        if (q.kind === 'guess') {
+          var row=el('div','dt-inputrow'), input=el('input','dt-input');
+          input.type='text';input.autocomplete='off';input.setAttribute('autocapitalize','none');input.setAttribute('spellcheck','false');input.setAttribute('aria-label','Type your word guess');input.setAttribute('enterkeyhint','done');
+          var submit=el('button','dt-btn dt-btn--small','Submit guess');submit.type='button';row.appendChild(input);row.appendChild(submit);container.appendChild(row);
+          function guess(){var value=String(input.value||'').trim().toLocaleLowerCase();if(!value)return;input.disabled=true;submit.disabled=true;var accepted=[q.answer].concat(q.alternatives||[]).map(function(x){return String(x).trim().toLocaleLowerCase();});var right=accepted.indexOf(value)!==-1;if(right)score++;var fb=el('div','dt-feedback '+(right?'is-right':'is-wrong'));fb.appendChild(el('p','dt-feedback-h',right?'Correct':'The word was “'+q.answer+'”'));if(q.why)fb.appendChild(el('p','dt-feedback-why',q.why));var next=el('button','dt-btn dt-btn--small',idx+1>=questions.length?'See result':'Next question');next.type='button';next.addEventListener('click',function(){idx++;renderQuestion();});fb.appendChild(next);container.appendChild(fb);next.focus();}
+          submit.addEventListener('click',guess);input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();guess();}});return;
+        }
         var list = el('div', 'dt-gate-options');
         var buttons = [];
         q.options.forEach(function (text, i) {

@@ -28,3 +28,9 @@
 .saga-dialogue-status{margin:6px 0;color:#d5c6b0;font:400 .8rem/1.35 system-ui,sans-serif}
 .saga-dialogue-next[hidden]{display:none}.saga-dialogue-next{margin-top:5px;min-height:44px}
 @media(max-width:899px){[data-cinematic-interview] .dt-room-face{aspect-ratio:auto;height:clamp(175px,48vw,255px)}[data-cinematic-interview] .dt-room-portrait{object-position:50% 25%}[data-cinematic-interview] .dt-room-banner{padding-bottom:8px}[data-cinematic-interview] .saga-dialogue-stage{padding:10px 16px}}
+/* Quizzes use a light case-file panel so all clues remain readable against the
+   saga's dark background, including the typed-word variant. */
+.saga-gate{padding:clamp(16px,4vw,24px);background:#fffaf1;color:#20352b;border:1px solid #d5c5a9;border-radius:12px}
+.saga-gate .dt-gate-ask{color:#20352b;font:600 1.05rem/1.55 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+.saga-gate .dt-briefing-label,.saga-gate .dt-gate-title,.saga-gate .dt-gate-blurb,.saga-gate .dt-overlay-title,.saga-gate .dt-overlay-sub,.saga-gate .dt-empty{color:#20352b}
+.saga-gate .dt-btn--ghost{color:#20352b;background:#fffaf1;border-color:#8b795e}

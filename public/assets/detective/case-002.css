@@ -64,3 +64,5 @@
 .au-end-line { border-left:3px solid transparent; padding-left:10px; margin-left:-13px; transition:background .2s,border-color .2s; }
 .au-end-line.is-narrating { border-left-color:#a87534; background:#f7efdf; }
 @media (prefers-reduced-motion:reduce){.au-end-line{transition:none}}
+/* The question itself is prose, not a tiny all-caps label. */
+.au-quiz .dt-gate-ask{color:#20352b;font:600 1.05rem/1.55 system-ui,sans-serif;letter-spacing:normal;text-transform:none}

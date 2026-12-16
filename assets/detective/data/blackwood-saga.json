@@ -856,6 +856,12 @@
           "text": "The detective closes the file. The case is no longer an argument between two voices. At last, the record can be corrected.",
           "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
           "imageAlt": "The chief inspector and detective discuss the case."
+        },
+        {
+          "speaker": "Chief inspector",
+          "text": "Detective, your service will be needed in London. A similar case is waiting to be investigated there. Rest for now; I will brief you when the file arrives.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector briefs the detective in the office."
         }
       ]
     }

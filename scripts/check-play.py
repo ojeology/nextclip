@@ -416,6 +416,13 @@ def main() -> int:
                  f"(connect {len(connect_daily)}, detective {det_rota}, "
                  f"clash {clash_rounds} rounds)")
 
+    # Every detective case still needs the shared data after the original
+    # Blackwood route is retired. Missing files silently break Word Connect.
+    for rel in ("detective/connect-sets.json", "detective/words.json", "detective/vocab-bank.json"):
+        check((PUB / rel).is_file(), f"missing shared detective data: {rel}")
+    check((ROOT / "public/assets/detective/data/clash-specials.json").is_file(),
+          "missing detective brain teasers and word-guess data")
+
     # ---- the honest check: does today's answer sit in the shipped HTML? ----
     # It must not. The data file necessarily contains it (static site), and that
     # limitation is documented, but no page may render it.

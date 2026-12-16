@@ -487,21 +487,9 @@ def word_detective() -> str:
     )
 
 
-# ------------------------------------------------------ detective games ---
-def detective_games(legacy: bool = False) -> str:
-    """The one product: BRYME Detective Games.
-
-    /play/detective/ is the landing, and it is also every screen after it. The
-    shell (assets/detective/detective.js) mounts one root and swaps screens into
-    it, so a gate opens where the player already is instead of navigating them
-    to another route and back - which is the whole point of the rebuild.
-
-    The case file is EMBEDDED, not fetched. It is ~24KB of JSON, it is needed
-    before the first screen can render, and a fetch would put a network round
-    trip between the tap and the hero. build-play.py reads it from the source
-    tree and inlines it, so the page cannot ship with a case that disagrees
-    with the file on disk.
-    """
+# Shared mechanic data is required by every case, even after the old
+# Blackwood page has been retired. Do not couple it to rendering that page.
+def stage_detective_data():
     import json as _json
     case_path = ROOT / "assets" / "detective" / "data" / "cases" / "case-001.json"
     if not case_path.exists():
@@ -574,6 +562,25 @@ def detective_games(legacy: bool = False) -> str:
         _json.dumps(_words, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (data_dest / "case-001.json").write_text(
         _json.dumps(case_doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return case_path, case_doc, case_js
+
+
+# ------------------------------------------------------ detective games ---
+def detective_games(legacy: bool = False) -> str:
+    """The one product: BRYME Detective Games.
+
+    /play/detective/ is the landing, and it is also every screen after it. The
+    shell (assets/detective/detective.js) mounts one root and swaps screens into
+    it, so a gate opens where the player already is instead of navigating them
+    to another route and back - which is the whole point of the rebuild.
+
+    The case file is EMBEDDED, not fetched. It is ~24KB of JSON, it is needed
+    before the first screen can render, and a fetch would put a network round
+    trip between the tap and the hero. build-play.py reads it from the source
+    tree and inlines it, so the page cannot ship with a case that disagrees
+    with the file on disk.
+    """
+    case_path, case_doc, case_js = stage_detective_data()
     # NOTHING HERE ANY MORE.
     #
     # This slot used to carry a second <script> tag for data-loader.js, which the
@@ -694,6 +701,7 @@ def broadcast_case() -> str:
 
 
 def blackwood_saga(primary: bool = False) -> str:
+    stage_detective_data()
     return page(
         title="The Otto Blackwood Investigation | BRYME Detective Games",
         description="One detective mystery across five levels. Interview witnesses, solve word puzzles and follow the evidence.",
@@ -1064,7 +1072,6 @@ PAGES = [
     ("play/daily-challenge/index.html", daily_challenge),
     ("play/profile/index.html", profile_page),
     ("play/detective/index.html", lambda: blackwood_saga(primary=True)),
-    ("play/detective/legacy/index.html", lambda: detective_games(legacy=True)),
     ("play/detective/case-002/index.html", aurelia_case),
     ("play/detective/case-003/index.html", broadcast_case),
     ("play/detective/map/index.html", detective_map),
@@ -1230,6 +1237,7 @@ RETIRED_PUBLIC_PATHS = (
     "play/vocabulary-clash",
     "play/word-connect",
     "play/word-detective",
+    "play/detective/legacy",
 )
 
 
