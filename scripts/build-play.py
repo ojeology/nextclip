@@ -211,14 +211,16 @@ LANES = """
 
 # ---------------------------------------------------------------- landing ---
 def landing() -> str:
-    """The games hub, focused on the one currently playable case."""
+    """The games hub, with a progress-aware map of both detective stories."""
     # Count only the five suspects in the case actually shipped to players.
     case_doc = json.loads((ROOT / "assets/detective/data/cases/case-001.json").read_text())
     n_suspects = len(case_doc.get("suspects", []))
+    blackwood_data_version = hashlib.sha256((ROOT / "assets/detective/data/blackwood-saga.json").read_bytes()).hexdigest()[:12]
+    london_data_version = hashlib.sha256((ROOT / "assets/detective/data/london-saga.json").read_bytes()).hexdigest()[:12]
 
     body = f"""
 <section class="pl-flagship" aria-labelledby="flagship-h">
-  <span class="pl-flag-kicker">Five levels · One Blackwood investigation</span>
+  <span class="pl-flag-kicker">Two mysteries · Ten connected chapters</span>
   <h1 id="flagship-h">BRYME DETECTIVE GAMES</h1>
   <p class="pl-flag-line">Think beyond the obvious. Every statement matters.
      Every clue tells a story.</p>
@@ -227,21 +229,27 @@ def landing() -> str:
     <span>Enter the agency</span>
     <span class="pl-flag-arrow" aria-hidden="true">\u2192</span>
   </a>
-  <p class="pl-flag-sub">Free to play. No account required.</p>
+  <p class="pl-flag-sub">Free to play. No account required. <a class="journey-jump" href="#case-journey">Explore all 10 levels ↓</a></p>
 
   <dl class="pl-flag-facts">
-    <div><dt>Suspects</dt><dd>{n_suspects}</dd></div>
-    <div><dt>Story</dt><dd>Five levels</dd></div>
+    <div><dt>Suspects per case</dt><dd>{n_suspects}</dd></div>
+    <div><dt>Stories</dt><dd>Two cases</dd></div>
     <div><dt>Evidence</dt><dd>Every statement</dd></div>
   </dl>
 
   <p class="pl-flag-pitch">
-    Otto Blackwood was convicted of attempted murder. He says he was at home
-    between seven and eight on the evening of 14 November. Five people live
-    under his roof, and each of them knows something. Earn your way into an
-    interview, take down every statement, and weigh the accounts against each
-    other before you name the person responsible.
+    Follow the evidence through Otto Blackwood’s house, then take on a missing-child mystery in London. Each case is a complete story with five connected chapters.
   </p>
+</section>
+
+<section id="case-journey" class="level-journey" aria-labelledby="journey-heading">
+  <p class="journey-kicker">YOUR DETECTIVE JOURNEY</p>
+  <h2 id="journey-heading">Choose your next stop</h2>
+  <p>Two mysteries, ten chapters. Follow the winding paths, select a stop and continue your story. Completed levels can be replayed without erasing progress.</p>
+  <div class="journey-legend" aria-label="Map key"><span><i></i>Current</span><span><i class="legend-done"></i>Completed</span><span><i class="legend-locked"></i>Locked</span></div>
+  <div id="journey-tracks" data-blackwood="/assets/detective/data/blackwood-saga.json?v={blackwood_data_version}" data-london="/assets/detective/data/london-saga.json?v={london_data_version}">
+    <p>Loading the level map. <a href="/play/detective/">Play Blackwood</a> or <a href="/play/detective/london/">play London</a>.</p>
+  </div>
 </section>
 
 <section class="pl-support" aria-labelledby="support-h">
@@ -260,10 +268,10 @@ def landing() -> str:
   <div class="pl-tile">
     <div class="pl-tile-icon" aria-hidden="true">\u26a1</div>
     <h3>Vocabulary Clash</h3>
-    <p>Ten questions, four options, eight to pass. The other way into an
+    <p>Five questions, four correct to pass. The other way into an
        interview - and every answer explains itself.</p>
     <div class="pl-tile-meta"><span>Gate</span><span class="pl-dot"></span>
-      <span>ten questions</span></div>
+      <span>five questions</span></div>
   </div>
   <div class="pl-tile">
     <div class="pl-tile-icon" aria-hidden="true">\u25c6</div>
@@ -276,9 +284,12 @@ def landing() -> str:
 </section>
 
 <section class="pl-daily" aria-labelledby="case-links-h">
-  <div class="pl-daily-head"><h2 id="case-links-h">Explore the case</h2></div>
+  <div class="pl-daily-head"><h2 id="case-links-h">Explore the cases</h2></div>
   <a class="pl-daily-row" href="/play/detective/">
     <span><b>Play the Blackwood Case</b><small>Open the investigation</small></span>
+  </a>
+  <a class="pl-daily-row" href="/play/detective/london/">
+    <span><b>Play the London Case</b><small>The Woman Who Called After She Died</small></span>
   </a>
   <a class="pl-daily-row" href="/play/daily-challenge/">
     <span><b>Read the case guide</b><small>What to expect before you play</small></span>
@@ -286,26 +297,27 @@ def landing() -> str:
 </section>
 <div id="pl-promo-slot"></div>
 {LANES}
-<p class="pl-hub-foot">One playable case, with word challenges inside the investigation.</p>
+<p class="pl-hub-foot">Two playable cases, with word challenges inside each investigation.</p>
 """ + (ROOT / "content/play/guide-hub.html").read_text(encoding="utf-8")
     schema = {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "BRYME Word Games",
         "url": ORIGIN + "/play/",
-        "description": "Play the Blackwood investigation: five suspects, evidence and word challenges in one fictional case.",
+        "description": "Play two detective stories: ten connected chapters, evidence and word challenges.",
         "publisher": {"@type": "Organization", "name": "THE BRYME", "url": ORIGIN + "/"},
         "inLanguage": "en",
     }
     return page(
         title="Word Detective | BRYME Games - Solve the Case",
-        description="Five suspects, word challenges and a fictional investigation. Play the Blackwood Case in your browser without an account.",
+        description="Two detective stories, ten chapters and word challenges. Follow the evidence in your browser without an account.",
         route="/play/",
         body=body,
         # bryme-promo.js MUST come first: play-landing.js mounts a promotion
         # during its own IIFE, and a deferred script that runs before the
         # module exists silently does nothing. (Found by test, not by reading.)
-        scripts=["/assets/bryme-promo.js", "/assets/play-landing.js"],
+        scripts=["/assets/bryme-promo.js", "/assets/play-landing.js", "/assets/detective/level-trail.js"],
+        styles=["/assets/detective/level-trail.css"],
         schema=schema,
     )
 
