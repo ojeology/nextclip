@@ -2,7 +2,7 @@
   "version": 1,
   "storyId": "london-victoria-bell",
   "title": "The Woman Who Called After She Died",
-  "notice": "Fictional mystery. Chapters 1 and 2 are playable; the rest of the case is in development.",
+  "notice": "Fictional mystery. All five chapters are playable.",
   "characters": [
     {
       "id": "cole",
@@ -10,7 +10,7 @@
       "role": "First officer at Victoria’s apartment",
       "location": "Victoria’s apartment",
       "portrait": "/assets/detective/portraits/london-cole.webp",
-      "intro": "Helen Cole entered the apartment after the emergency call. She knows what the officers found—and what the scene cannot yet tell them."
+      "intro": "Detective Constable Cole was the first officer at Victoria’s apartment. She is helping to check the evidence and coordinate the search."
     },
     {
       "id": "james",
@@ -18,7 +18,7 @@
       "role": "Victoria’s husband",
       "location": "Bell family home",
       "portrait": "/assets/detective/portraits/london-james.webp",
-      "intro": "James and Victoria were living apart. Their daughter Iris is missing, and James insists he has not seen her today."
+      "intro": "James is Victoria’s husband and Iris’s father. The detective returns to his account as the search develops."
     },
     {
       "id": "grace",
@@ -26,7 +26,7 @@
       "role": "Iris’s teacher",
       "location": "Iris’s school",
       "portrait": "/assets/detective/portraits/london-grace.webp",
-      "intro": "Grace knows the school’s collection routine. She is careful to separate what she saw from what a colleague recorded."
+      "intro": "Grace is Iris’s teacher. She helps the detective check the school’s collection routine and records."
     },
     {
       "id": "lena",
@@ -34,7 +34,7 @@
       "role": "Victoria’s sister",
       "location": "Lena’s home",
       "portrait": "/assets/detective/portraits/london-lena.webp",
-      "intro": "Lena was close to Victoria and Iris. She says her sister had been frightened, but cannot—or will not—say of whom."
+      "intro": "Lena is Victoria’s sister and Iris’s aunt. Her account is central to the search."
     },
     {
       "id": "adrian",
@@ -42,7 +42,7 @@
       "role": "Victoria’s business partner",
       "location": "Fox and Bell office",
       "portrait": "/assets/detective/portraits/london-adrian.webp",
-      "intro": "Adrian shared a business with Victoria. He says their disagreements were ordinary, although the company was under pressure."
+      "intro": "Adrian shared a business with Victoria. The detective is examining their work and his account of the evening."
     }
   ],
   "levels": [
@@ -516,6 +516,587 @@
           "text": "Then Nadia’s phone connects. A child’s voice says, “Auntie Lena?” Before anyone can answer, another voice asks who she is speaking to.",
           "image": "/assets/detective/scenes/london-home.webp",
           "imageAlt": "A London house in the rain."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "The Door That Lied",
+      "subtitle": "A voice on the line. A key on the wrong side of the door.",
+      "opening": [
+        {
+          "speaker": "Narrator",
+          "text": "“Auntie Lena?” Iris whispers. Another voice tells her to put the phone down. The line dies.",
+          "image": "/assets/detective/scenes/london-home.webp",
+          "imageAlt": "A house at night in the rain."
+        },
+        {
+          "speaker": "Lena",
+          "text": "That was Nadia’s voice. She sounds frightened. Please find them.",
+          "image": "/assets/detective/portraits/london-lena.webp",
+          "imageAlt": "Lena Ward."
+        },
+        {
+          "speaker": "Cole",
+          "text": "We cannot locate them from that call alone. Nadia’s phone is no longer answering. Our officers are checking her contacts and the places she could have gone.",
+          "image": "/assets/detective/portraits/london-cole.webp",
+          "imageAlt": "Detective Constable Helen Cole."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Back at Victoria’s apartment, the detective tests the deadbolt with the building manager. The same key turns it from either side. The door was locked, but it did not have to be locked from within.",
+          "image": "/assets/detective/scenes/london-door.webp",
+          "imageAlt": "The locked door of Victoria’s apartment."
+        },
+        {
+          "speaker": "Detective",
+          "text": "A locked door is a fact. An impossible room was our assumption. Now let us find out who had a key.",
+          "image": "/assets/detective/scenes/london-evidence.webp",
+          "imageAlt": "A key and an evidence folder on a desk."
+        }
+      ],
+      "interviews": [
+        {
+          "witness": "cole",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "l3-cole-1",
+              "question": "What does the medical examination tell us?",
+              "answer": "The pathologist estimates Victoria died between seven fifty and eight twenty-five. It is an estimate, not an exact clock time. Nine fourteen is when our officers entered."
+            },
+            {
+              "id": "l3-cole-2",
+              "question": "Could someone lock the door from the corridor?",
+              "answer": "Yes. In the presence of the building manager we tested the deadbolt: a matching key locks and unlocks it from outside. The door also latches shut when pulled closed."
+            },
+            {
+              "id": "l3-cole-3",
+              "question": "Who had a key?",
+              "answer": "Victoria had one. A duplicate for business visits was kept in a sealed envelope at her office. We are checking who signed it out and when."
+            },
+            {
+              "id": "l3-cole-4",
+              "question": "What is on the building camera?",
+              "answer": "The preserved entrance video shows Adrian entering at eight oh two and leaving at eight seventeen. It does not show what happened inside the apartment."
+            }
+          ]
+        },
+        {
+          "witness": "lena",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l3-lena-1",
+              "question": "Who made the call from Victoria’s number?",
+              "answer": "I did. After I learned Victoria was dead, the chief’s office gave me your number when I called for news. I went to her nearby office. Her laptop was already signed into the business calling service. I played a recording she had left me."
+            },
+            {
+              "id": "l3-lena-2",
+              "question": "Why play her recording instead of telling me?",
+              "answer": "Victoria had told me to pass it to a detective if anything happened. I was afraid whoever had frightened her might be watching my own phone. I wanted you to hear her voice without naming myself."
+            },
+            {
+              "id": "l3-lena-3",
+              "question": "Did you cut off her message?",
+              "answer": "No. The file ended there. I hoped you would recognise that Iris was in danger. I should have spoken to you afterwards, and I am sorry."
+            },
+            {
+              "id": "l3-lena-4",
+              "question": "What did Victoria believe had happened to Iris?",
+              "answer": "She told me a man had messaged claiming he had Iris. I had collected Iris as Victoria asked, but Victoria had not received my message confirming she was safe."
+            }
+          ]
+        },
+        {
+          "witness": "adrian",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l3-adrian-1",
+              "question": "When did you last see Victoria?",
+              "answer": "I told you we argued at the office. I did not go to her apartment that evening. You have no reason to put me there."
+            },
+            {
+              "id": "l3-adrian-2",
+              "question": "Did you take the office duplicate key?",
+              "answer": "No. People use that cabinet. A name on a sign-out sheet would not prove who held a key."
+            },
+            {
+              "id": "l3-adrian-3",
+              "question": "Why did Victoria want the accounts?",
+              "answer": "She thought something was wrong with our client records. She had not proved anything. Disagreeing about accounts is not a crime."
+            },
+            {
+              "id": "l3-adrian-4",
+              "question": "Did you send a threat from the business account?",
+              "answer": "No. We both had logins and other devices existed. Check the records if you like."
+            }
+          ]
+        },
+        {
+          "witness": "james",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "l3-james-1",
+              "question": "Can your evening at home be checked?",
+              "answer": "The delivery driver confirmed eight forty. The camera covering my flat door shows me enter at seven forty and does not show me leaving before the police called. Officers have the original recording."
+            },
+            {
+              "id": "l3-james-2",
+              "question": "Did Victoria mention a threatening message?",
+              "answer": "Not to me. The photo she sent at six ten showed Iris’s blue coat and a red door. I thought she wanted me to keep the picture, not that she was asking for help."
+            },
+            {
+              "id": "l3-james-3",
+              "question": "Did you ever use the office duplicate key?",
+              "answer": "No. Victoria and I lived apart. I had my own old key, which I returned when I moved out; the building manager recorded the return."
+            },
+            {
+              "id": "l3-james-4",
+              "question": "What should happen when Iris is found?",
+              "answer": "Get her and Nadia somewhere safe first. I will go wherever the officers ask me to. I do not want anyone taking risks with her."
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "title": "A key and a camera",
+        "intro": "The tested door and the entrance recording are different kinds of evidence.",
+        "references": [
+          "l3-cole-2",
+          "l3-cole-4",
+          "l3-adrian-1"
+        ],
+        "question": "What can the detective conclude from the verified door test and entrance video?",
+        "options": [
+          "The door could be locked from outside, and Adrian was at the building during the estimated window.",
+          "The locked door proves Victoria locked it from inside.",
+          "The entrance camera shows Adrian killing Victoria.",
+          "A visitor’s presence alone proves murder."
+        ],
+        "correct": 0,
+        "explanation": "The key test resolves the claimed impossibility. The recording establishes Adrian’s movements, not what happened inside."
+      },
+      "ending": [
+        {
+          "speaker": "Narrator",
+          "text": "At the office, the detective finds the duplicate-key log. It records Adrian signing the envelope out at seven thirty-five and returning it at eight forty-five. The camera shows him taking and returning the envelope.",
+          "image": "/assets/detective/scenes/london-office.webp",
+          "imageAlt": "The business office and its key cabinet."
+        },
+        {
+          "speaker": "Detective",
+          "text": "That contradicts Adrian’s account. It places a key in his hands; it still does not show what happened inside the flat. Preserve the original log and video.",
+          "image": "/assets/detective/scenes/london-evidence.webp",
+          "imageAlt": "Documents and an evidence bag."
+        },
+        {
+          "speaker": "Cole",
+          "text": "Nadia has sent one message from her phone. It contains an address and two words: He’s here.",
+          "image": "/assets/detective/portraits/london-cole.webp",
+          "imageAlt": "Detective Constable Helen Cole."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The search team moves. The detective does not go alone.",
+          "image": "/assets/detective/scenes/london-rescue.webp",
+          "imageAlt": "Police approach a building on a rainy street."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "The Red Door",
+      "subtitle": "The child is close. So is the person looking for her.",
+      "opening": [
+        {
+          "speaker": "Narrator",
+          "text": "After hours of searching, just before dawn, Nadia’s message gives an address at an old community workshop. Officers verify it against her contact details and the message metadata before they approach.",
+          "image": "/assets/detective/scenes/london-rescue.webp",
+          "imageAlt": "Officers approach a community building."
+        },
+        {
+          "speaker": "Chief inspector",
+          "text": "No sirens at the door. We protect Iris and Nadia first. We do not know who else is inside.",
+          "image": "/assets/detective/scenes/blackwood-cinema-briefing.webp",
+          "imageAlt": "The chief inspector directs the search."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the back entrance, Nadia opens the door. She has Iris with her. Both are frightened, but neither needs emergency medical treatment.",
+          "image": "/assets/detective/scenes/london-rescue.webp",
+          "imageAlt": "The entrance of the community building."
+        },
+        {
+          "speaker": "Nadia",
+          "text": "A man came to my home asking for Iris. We left through the back, but he found us here. He said he would not leave until Victoria’s records were handed over. He has just gone outside.",
+          "image": "/assets/detective/scenes/london-home.webp",
+          "imageAlt": "A London house at night."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Officers see a man leave the other side of the building. They stop him without putting Iris in his path. It is Adrian Fox.",
+          "image": "/assets/detective/scenes/london-rescue.webp",
+          "imageAlt": "Officers at the community building."
+        }
+      ],
+      "interviews": [
+        {
+          "witness": "cole",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "l4-cole-1",
+              "question": "Are Iris and Nadia safe now?",
+              "answer": "Yes. Officers have taken them to a protected location. A trained officer is speaking to Iris with her family; the investigation will not ask her to confront Adrian."
+            },
+            {
+              "id": "l4-cole-2",
+              "question": "Did Nadia identify the man?",
+              "answer": "Yes. She knew Adrian from photographs Victoria had shown her and identified him in person to officers. Identification is one part of the evidence, not a verdict on the murder."
+            },
+            {
+              "id": "l4-cole-3",
+              "question": "What did Nadia preserve?",
+              "answer": "She made a phone recording while he threatened her. She kept it running in her pocket. Officers preserved the original file and documented when she handed it over."
+            },
+            {
+              "id": "l4-cole-4",
+              "question": "What does the recording say?",
+              "answer": "Adrian says, “I hit Victoria with the brass paperweight. I locked the door. Give me the ledger or I will take the girl.” The recording includes his demand and voice; it needs corroboration."
+            }
+          ]
+        },
+        {
+          "witness": "lena",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l4-lena-1",
+              "question": "Why did Victoria ask you to collect Iris?",
+              "answer": "Adrian had threatened to make Iris disappear if Victoria showed anyone the accounts. Victoria asked me to collect her quietly and take her to Nadia."
+            },
+            {
+              "id": "l4-lena-2",
+              "question": "Why did Victoria believe a man had taken her?",
+              "answer": "Adrian sent Victoria a message claiming he had Iris. Victoria rang me, but my phone had died before I could tell her Iris was safe. I did not hear from Victoria again."
+            },
+            {
+              "id": "l4-lena-3",
+              "question": "Why did Nadia move Iris?",
+              "answer": "She saw a man watching her home. She went to the workshop of a friend, then sent police the address when he found them. She kept Iris with her."
+            },
+            {
+              "id": "l4-lena-4",
+              "question": "What did Victoria leave with you?",
+              "answer": "A copy of her business records and a message saying where to find the matching bank confirmation. I was afraid to hand them over until Iris was safe. Officers have both now."
+            }
+          ]
+        },
+        {
+          "witness": "grace",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "l4-grace-1",
+              "question": "Is Iris able to return to school immediately?",
+              "answer": "That will be a decision for Iris, her family and the safeguarding team. For now, the school will protect her information and follow the officers’ advice."
+            },
+            {
+              "id": "l4-grace-2",
+              "question": "Can you help check Nadia’s account?",
+              "answer": "The school’s records show Nadia was an authorised emergency contact. That supports why Lena trusted her; it does not tell us what happened at Victoria’s apartment."
+            },
+            {
+              "id": "l4-grace-3",
+              "question": "Was anyone else asking about Iris?",
+              "answer": "A staff member recorded a man asking about the collection routine yesterday. She did not get his name. The entry is a lead, not an identification."
+            },
+            {
+              "id": "l4-grace-4",
+              "question": "What will you tell the other children?",
+              "answer": "Only what Iris’s family and the safeguarding team agree is appropriate. She deserves privacy as well as safety."
+            }
+          ]
+        },
+        {
+          "witness": "james",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l4-james-1",
+              "question": "Have you spoken to Iris?",
+              "answer": "A safeguarding officer helped us speak. She knows she is safe. I am grateful to Lena and Nadia for protecting her."
+            },
+            {
+              "id": "l4-james-2",
+              "question": "What do you remember of Victoria’s business?",
+              "answer": "She was worried about missing client funds. She said she was checking a bank confirmation against the ledger; she did not tell me who was responsible."
+            },
+            {
+              "id": "l4-james-3",
+              "question": "Did Victoria mention Adrian’s threat?",
+              "answer": "No. I knew she was afraid, but not the name. I will not claim I knew more now that Iris has been found."
+            },
+            {
+              "id": "l4-james-4",
+              "question": "Can you identify the brass paperweight?",
+              "answer": "It belonged to Victoria and sat on her desk at the apartment. She had it for years. Anyone who had visited could have seen it."
+            }
+          ]
+        },
+        {
+          "witness": "adrian",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l4-adrian-1",
+              "question": "Why were you at the workshop?",
+              "answer": "I wanted to speak to Nadia about Victoria’s records. I did not take Iris away from her and I did not hurt the child."
+            },
+            {
+              "id": "l4-adrian-2",
+              "question": "Nadia recorded you threatening her. What do you say?",
+              "answer": "I was angry. I said things I should not have said. That does not make every word true."
+            },
+            {
+              "id": "l4-adrian-3",
+              "question": "Why did you deny visiting Victoria’s apartment?",
+              "answer": "I was there to discuss the accounts. I left before anything happened to her. I should not have denied the visit."
+            },
+            {
+              "id": "l4-adrian-4",
+              "question": "Did you hit Victoria?",
+              "answer": "No. I knew her desk and may have touched the paperweight on an earlier visit. If my prints are there, that could explain them."
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "title": "A child found, a claim to test",
+        "intro": "The recorded threat and the physical evidence must be checked together.",
+        "references": [
+          "l4-cole-3",
+          "l4-cole-4",
+          "l4-adrian-2"
+        ],
+        "question": "What is the responsible next step?",
+        "options": [
+          "Preserve and authenticate Nadia’s recording, then compare it with the scene and other records.",
+          "Treat a threatening tone alone as proof of murder.",
+          "Discard the recording because Adrian says he was angry.",
+          "Ask Iris to confront Adrian to decide who is truthful."
+        ],
+        "correct": 0,
+        "explanation": "A recorded admission is important, but investigators should authenticate it and seek corroboration while protecting Iris."
+      },
+      "ending": [
+        {
+          "speaker": "Narrator",
+          "text": "Iris is reunited with her father. Lena stays close. For the first time since the call, the detective hears the child laugh.",
+          "image": "/assets/detective/scenes/london-home.webp",
+          "imageAlt": "A quiet London home at night."
+        },
+        {
+          "speaker": "Cole",
+          "text": "The original recording is intact. The audio examiner finds no sign of a cut in the relevant passage. The voice is consistent with Adrian’s known interview recording, though the audio alone is not a verdict.",
+          "image": "/assets/detective/portraits/london-cole.webp",
+          "imageAlt": "Detective Constable Helen Cole."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the evidence bag lies the brass paperweight from Victoria’s desk. The laboratory report is ready.",
+          "image": "/assets/detective/scenes/london-evidence.webp",
+          "imageAlt": "A sealed evidence folder on a desk."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "The Woman Who Called",
+      "subtitle": "Put the call, the key and the evidence together.",
+      "opening": [
+        {
+          "speaker": "Narrator",
+          "text": "Morning light reaches the apartment. Victoria’s phone is still evidence, not a voice from beyond the grave. The detective returns to the table where the case began.",
+          "image": "/assets/detective/scenes/london-apartment.webp",
+          "imageAlt": "The evidence table in Victoria Bell’s apartment."
+        },
+        {
+          "speaker": "Cole",
+          "text": "The laboratory found Victoria’s blood and a fresh impact mark on the brass paperweight. Adrian’s fingerprint is on it, but we cannot date the print. His earlier visits mean the print alone does not establish when he touched it.",
+          "image": "/assets/detective/portraits/london-cole.webp",
+          "imageAlt": "Detective Constable Helen Cole."
+        },
+        {
+          "speaker": "Detective",
+          "text": "The medical estimate, key, camera, recording and physical evidence must be considered together. We will hear each explanation before making an accusation.",
+          "image": "/assets/detective/scenes/london-evidence.webp",
+          "imageAlt": "An evidence folder and key on a desk."
+        }
+      ],
+      "interviews": [
+        {
+          "witness": "cole",
+          "mechanic": "connect",
+          "questions": [
+            {
+              "id": "l5-cole-1",
+              "question": "What links the weapon to Victoria’s death?",
+              "answer": "The pathologist found an injury consistent with the brass paperweight. Victoria’s blood and an impact mark were on it. Those findings support Nadia’s recording; they do not identify the person who struck her on their own."
+            },
+            {
+              "id": "l5-cole-2",
+              "question": "What do the time and camera records establish?",
+              "answer": "The estimated death window is seven fifty to eight twenty-five. Building video shows Adrian enter at eight oh two and leave at eight seventeen. It does not show the killing."
+            },
+            {
+              "id": "l5-cole-3",
+              "question": "What do the duplicate-key records establish?",
+              "answer": "The signed log and office video show Adrian take the duplicate at seven thirty-five and return the envelope at eight forty-five. The apartment deadbolt can be locked from outside with that key."
+            },
+            {
+              "id": "l5-cole-4",
+              "question": "What do the business service records show?",
+              "answer": "The provider confirms a call at nine twenty-seven through the office laptop session, matching Lena’s account. A later threatening message used Adrian’s separate signed-in session. The number displayed on the detective’s phone was the verified business number, not proof of a handset."
+            }
+          ]
+        },
+        {
+          "witness": "lena",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l5-lena-1",
+              "question": "Was the recording actually Victoria’s voice?",
+              "answer": "Yes. Victoria sent me the original file before she died. The file ends mid-sentence. The examiner found the same file on her office computer, created before the estimated time of death."
+            },
+            {
+              "id": "l5-lena-2",
+              "question": "What was in the records you gave police?",
+              "answer": "A copy of the client ledger and a bank confirmation. Together they show transfers to an account controlled by Adrian. The bank has independently confirmed the account and transfers."
+            },
+            {
+              "id": "l5-lena-3",
+              "question": "Why was the message on Iris’s photograph?",
+              "answer": "Victoria wrote it after Adrian claimed he had taken Iris. She was frightened he would find her before the police did. She did not know I had already taken her to Nadia."
+            },
+            {
+              "id": "l5-lena-4",
+              "question": "Do you know who sent the later threat?",
+              "answer": "Not from the number alone. I used the office laptop for the earlier call; the service records identify a separate Adrian session for the later message. I cannot say who physically held his device."
+            }
+          ]
+        },
+        {
+          "witness": "adrian",
+          "mechanic": "vocab",
+          "questions": [
+            {
+              "id": "l5-adrian-1",
+              "question": "You were recorded saying you hit Victoria and locked the door. Was that true?",
+              "answer": "I said it. I was trying to frighten Nadia into giving me the ledger. You cannot tell whether I meant it from my words alone."
+            },
+            {
+              "id": "l5-adrian-2",
+              "question": "Why did you take the duplicate key and deny the visit?",
+              "answer": "Victoria asked me to come about the accounts. I took the key in case she was late. I panicked and lied when I found out she was dead."
+            },
+            {
+              "id": "l5-adrian-3",
+              "question": "The bank confirmed your control of the account receiving client funds. What is your explanation?",
+              "answer": "I moved the money to cover a shortfall. Victoria was going to report it. I thought if I could get the ledger back, I could put the money back before anyone knew."
+            },
+            {
+              "id": "l5-adrian-4",
+              "question": "Did you send the threatening message to the detective?",
+              "answer": "The message went through my session, but I am not admitting I wrote it. You have the service record; make of it what you will."
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "title": "The accusation",
+        "intro": "Set the recorded admission beside the preserved camera, key, medical and physical evidence. Each piece has a limit; together they must support the conclusion.",
+        "references": [
+          "l4-cole-4",
+          "l5-cole-1",
+          "l5-cole-2",
+          "l5-cole-3",
+          "l5-adrian-1"
+        ],
+        "question": "Whom does the corroborated evidence support accusing of Victoria’s killing?",
+        "options": [
+          "Adrian Fox: his recorded admission is supported by the injury, the key records and his presence during the estimated window.",
+          "Lena Ward: she played the recording, so she must have killed Victoria.",
+          "James Bell: a photograph proves he was at the apartment.",
+          "Grace Mills: she saw Iris at school, so she must have locked the door."
+        ],
+        "correct": 0,
+        "explanation": "Adrian’s recorded account matches the injury and the independently documented opportunity and key. The caller, a photograph and a school sighting do not establish that someone killed Victoria."
+      },
+      "ending": [
+        {
+          "speaker": "Narrator",
+          "text": "The detective places the records in order. The first impossible fact is no longer impossible.",
+          "image": "/assets/detective/scenes/london-evidence.webp",
+          "imageAlt": "Evidence arranged on a detective’s desk."
+        },
+        {
+          "speaker": "Detective",
+          "text": "Victoria was alive when she recorded the unfinished message. Lena played it through the signed-in business service after Victoria died. The number on my screen belonged to the service; it did not prove that the phone on the table had made the call.",
+          "image": "/assets/detective/scenes/london-recording.webp",
+          "imageAlt": "A laptop, phone and recorder on a desk."
+        },
+        {
+          "speaker": "Lena",
+          "text": "I was frightened and I made you waste time. Victoria wanted Iris found. I only knew she had asked me to play the message if anything happened.",
+          "image": "/assets/detective/portraits/london-lena.webp",
+          "imageAlt": "Lena Ward."
+        },
+        {
+          "speaker": "Detective",
+          "text": "The door was locked, but the deadbolt worked from outside. The key records and the entrance video put Adrian at the building within the estimated window. The injury and the paperweight support what he was recorded saying to Nadia.",
+          "image": "/assets/detective/scenes/london-door.webp",
+          "imageAlt": "The apartment door and its keyhole."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Confronted with the records and Nadia’s preserved recording, Adrian admits that he struck Victoria during their argument, locked the door and left. He had wanted to stop her exposing the transfers.",
+          "image": "/assets/detective/portraits/london-adrian.webp",
+          "imageAlt": "Adrian Fox in an office."
+        },
+        {
+          "speaker": "Adrian",
+          "text": "I told her I had Iris to make her hand over the records. She would not. I struck her with the paperweight, took the key and locked the door behind me. I did not know Lena had already taken the girl to safety.",
+          "image": "/assets/detective/portraits/london-adrian.webp",
+          "imageAlt": "Adrian Fox gives his account."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Adrian is arrested. The records go to the financial investigators, and the evidence in Victoria’s death is submitted for prosecution.",
+          "image": "/assets/detective/scenes/london-office.webp",
+          "imageAlt": "The office where the records were kept."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victoria had been wrong about one thing: when she recorded her warning, the man had not yet taken Iris. But she was right that he intended to find her. Lena and Nadia’s choices gave the search team time.",
+          "image": "/assets/detective/scenes/london-home.webp",
+          "imageAlt": "A quiet London home at dawn."
+        },
+        {
+          "speaker": "Cole",
+          "text": "The first call, the locked room, the time of death—none meant what we thought at first. The evidence was there. We had to ask the right questions.",
+          "image": "/assets/detective/portraits/london-cole.webp",
+          "imageAlt": "Detective Constable Helen Cole."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Iris goes home with James and Lena. Victoria cannot come back. But the person who threatened her daughter cannot reach them now, and the truth will not be buried with her.",
+          "image": "/assets/detective/scenes/london-rescue.webp",
+          "imageAlt": "Morning light on a quiet street after rain."
         }
       ]
     }

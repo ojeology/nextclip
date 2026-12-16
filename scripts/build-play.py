@@ -700,6 +700,16 @@ def broadcast_case() -> str:
     )
 
 
+def retired_detective_case(route: str) -> str:
+    return page(
+        title="This detective case has been retired | BRYME",
+        description="Explore the Blackwood and London detective investigations.",
+        route=route, noindex=True,
+        body='<section class="dt-shell" style="color:#fff7e8"><h1 style="color:#fff7e8">This case has been retired</h1><p>Your saved progress has not been deleted. Explore the Blackwood and London investigations instead.</p><p><a class="dt-btn" href="/play/detective/map/">View the case map</a></p></section>',
+        scripts=[], styles=["/assets/detective/detective.css"], body_class="dt-body",
+    )
+
+
 def blackwood_saga(primary: bool = False) -> str:
     stage_detective_data()
     return page(
@@ -1084,8 +1094,8 @@ PAGES = [
     ("play/daily-challenge/index.html", daily_challenge),
     ("play/profile/index.html", profile_page),
     ("play/detective/index.html", lambda: blackwood_saga(primary=True)),
-    ("play/detective/case-002/index.html", aurelia_case),
-    ("play/detective/case-003/index.html", broadcast_case),
+    ("play/detective/case-002/index.html", lambda: retired_detective_case("/play/detective/case-002/")),
+    ("play/detective/case-003/index.html", lambda: retired_detective_case("/play/detective/case-003/")),
     ("play/detective/map/index.html", detective_map),
     ("play/detective/london/index.html", london_saga),
 ]

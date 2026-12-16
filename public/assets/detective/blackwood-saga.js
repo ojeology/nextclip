@@ -46,6 +46,7 @@
     var transcript=node('details','saga-transcript');transcript.appendChild(node('summary','','Read the full scene'));
     lines.forEach(function(l){var p=node('p','saga-transcript-line');p.appendChild(node('strong','',l.speaker+': '));p.appendChild(document.createTextNode(l.text));transcript.appendChild(p);});w.appendChild(transcript);
     w.appendChild(button(nextText,next,'data-scene-next'));
+    if(state.phase==='ending'&&state.level===5&&state.completed[5]&&!replaying&&root.BRYMEStoryFilm)w.appendChild(button('▶ Watch the complete story',watchStory,'data-watch-story'));
     w.appendChild(button('Open notebook',notebook,'data-open-notebook'));
     function revealEnd(text,index){var at=Math.max(0,Math.min(text.length,Number(index)||0)),end=text.indexOf(' ',at);return end<0?text.length:end;}
     function paint(i,playNow){
