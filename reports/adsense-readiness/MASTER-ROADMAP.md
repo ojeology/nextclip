@@ -2,7 +2,7 @@
 
 ## Scope and guardrails
 
-This is a phased website-wide improvement project, not a promise of rankings, indexing or AdSense approval. The current assignment authorises Phase 1 auditing and reporting only. Obtain the owner's approval before major changes in later phases. Preserve content, games, saved progress, routes and working integrations; do not fabricate sources, identities, research, credentials or claims.
+This is a phased website-wide improvement project, not a promise of rankings, indexing or AdSense approval. The owner has authorised Phase 2 and execution of the roadmap, including needed pushes. Phase 1 uncertainties remain open; document them and do not represent them as resolved. Follow phase gates and preserve the separate Phase 10 authorisation requirement. Preserve content, games, saved progress, routes and working integrations; do not fabricate sources, identities, research, credentials or claims.
 
 **Adsterra is to remain unchanged through Phases 1–9. Phase 10 requires Phase 9 to pass and separate explicit owner authorisation.** Record any advertising-related findings; do not alter scripts, placements, settings or consent as part of the Phase 1 audit. Account-only actions must be documented as pending, not claimed complete. Never submit an AdSense application without the account owner.
 
@@ -11,7 +11,7 @@ This is a phased website-wide improvement project, not a promise of rankings, in
 | Phase | Status | Evidence / gate |
 |---|---|---|
 | 1. Inventory and baseline | AUDITING | [BASELINE-AUDIT.md](BASELINE-AUDIT.md); technical inventory and sampled UX/performance evidence collected. Editorial judgments, certain live-route/hosting questions, external-link confirmation and real-user data remain open. Do not represent the entire baseline as verified. |
-| 2. Content quality | NOT STARTED | Owner approval after Phase 1; content-by-content review required. |
+| 2. Content quality | IN PROGRESS | [CONTENT-QUALITY-AUDIT.md](CONTENT-QUALITY-AUDIT.md): two source-backed corrections implemented locally; content-by-content review and production verification remain open. |
 | 3. Brand, trust and policies | NOT STARTED | Must reflect actual operator, funding, storage, analytics and ad practices. |
 | 4. Technical SEO | NOT STARTED | Validate live deployment as well as generated artifact. |
 | 5. Structured data and AI discovery | NOT STARTED | Syntax is not semantic or rich-result validation. |
@@ -34,8 +34,8 @@ Status values: NOT STARTED · AUDITING · IN PROGRESS · BLOCKED · IMPLEMENTED 
 | P1-005 | Build date, published editions, time-sensitive records | Audit reference date and audit environment/site timestamps conflict; the site displays a December 2026 edition. Date-derived warnings and freshness cannot be relied on without independent clock verification. | Confirm current date and deployment clock with owner/host and recheck listings and dates before changing them; never mark a record verified from elapsed time alone. | BLOCKED | Site output and tool/server timestamps observed; audit reference date is 19 November 2026. | None; report only |
 | P1-006 | Sitemap vs non-sitemap URLs and crawlers | Some intentional noindex and utility pages exist; robots explicitly disallows several named bots, while the wildcard allows ordinary crawling. Appropriate coverage is a policy decision, not automatically a defect. | Review intended crawler access and route-by-route index policy; do not blanket-index or change robots without approval. | AUDITING | Live robots, generated sitemap and route inventory. | None; report only |
 | P1-007 | Google services and live AdSense configuration | Site code includes the Google client and public ads.txt but site audit finds no locally wired AdSense unit; a browser requested Google ad-related endpoints. Account approval and Auto ads settings are unknown. | Ask owner for account status/exports and verify actual dashboard settings; do not infer approval or active revenue from requests. | BLOCKED | `check:adsense` from prior build, live browser network sample and config inspection. | None; report only |
-| P1-008 | Whole-site content and semantic quality | A technical crawl and word counts cannot establish originality, factual accuracy, completeness or unique value of 697 pages. | Conduct phased, page-level editorial review with real source verification, recording judgments and actions; no filler or invented reporting. | NOT STARTED | Human-review field intentionally left unassessed in the inventory. | None; report only |
+| P1-008 | Whole-site content and semantic quality | A technical crawl and word counts cannot establish originality, factual accuracy, completeness or unique value of 697 pages. | Conduct phased, page-level editorial review with real source verification, recording judgments and actions; no filler or invented reporting. | IN PROGRESS | Phase 2 triage and two corrections; remaining human-review fields still unassessed. | Phase 2 release pending |
 
 ## Decision gate
 
-Do not proceed to broad Phase 2 changes while Phase 1 critical uncertainties remain. Present the audit and prioritised plan to the owner; seek approval for major work. Provide account-dependent steps separately. Report the current phase honestly if verification is still pending.
+The owner has directed us to start Phase 2. Phase 1 uncertainties remain open and must be investigated, not treated as passed. Continue the content audit in controlled batches, report account-dependent actions separately, and do not declare a phase complete until its critical work is verified. Phase 10 still requires the Phase 9 gate and separate explicit authorisation.

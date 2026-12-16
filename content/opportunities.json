@@ -7936,59 +7936,72 @@
         "essays",
         "poetry"
       ],
-      "officialUrl": "https://agnimag.submittable.com/submit/",
+      "officialUrl": "https://agnionline.bu.edu/submit/",
       "status": "open",
-      "excerpt": "AGNI pays $10 per printed page for accepted prose and $20 per page for poetry, up to $150.",
+      "excerpt": "AGNI pays $30 per printed page for accepted prose and $50 per page for poetry, up to $300; translations receive 50% more. Its online portal charges $3, with a waiver available, and paper submissions are free.",
       "pay": {
-        "amountMin": 10,
-        "amountMax": 20,
+        "amountMin": 30,
+        "amountMax": 50,
         "currency": "USD",
-        "display": "$10/page prose, $20/page poetry (max $150)",
-        "conditions": "The official site states $10 per printed page for prose and $20 per page for poetry, up to a maximum of $150.",
+        "display": "$30/page prose, $50/page poetry (max $300)",
+        "conditions": "AGNI states $30 per printed or printed-out page for prose and $50 per page for poetry, with a $300 maximum. Translations receive 50% more in each category; contributors also receive a one-year subscription.",
         "timing": "Not stated precisely"
       },
       "wordCount": {
-        "display": "Variable",
+        "display": "No hard-and-fast word limit",
         "min": null,
         "max": null
       },
       "eligibility": {
-        "mode": "not-stated",
-        "notStated": true,
-        "summary": "No stated country restriction. Online submissions carry a fee; free by mail.",
+        "mode": "open",
+        "notStated": false,
+        "summary": "AGNI encourages submissions from writers of all identities, living anywhere, regardless of publication history.",
         "includesRegions": [],
         "allowsDiaspora": null
       },
       "response": {
-        "label": "Academic-year reading cycle; response varies",
-        "band": "not-stated",
+        "label": "Two to four months for online submissions; paper may take longer",
+        "band": "months",
         "official": true
       },
       "howToSubmit": [
-        "Submit online via Submittable (a small fee applies) or free by mail through the academic year.",
-        "Reading period runs September–May."
+        "Check the official guidelines and the Subfolio portal for available calls before submitting.",
+        "Send one story, one essay, or up to five poems once per reading period through Subfolio; the online fee is $3, with a waiver available on request.",
+        "Alternatively mail a paper submission free; do not mail work in June, July or August."
       ],
       "requirements": [
-        "Poetry or prose",
-        "Previously unpublished"
+        "Previously unpublished in English",
+        "One story, one essay or up to five poems",
+        "Online submission fee $3; waiver on request, or free by mail",
+        "One submission per reading period",
+        "Own work; read AGNI’s AI policy"
       ],
       "whatTheyWant": [
-        "Poetry and prose of high craft",
-        "Experimental and formally adventurous work"
+        "Poetry, fiction, personal essays, memoir and other prose that follows the official guidelines.",
+        "Writing in English or translated into English; standalone excerpts are considered."
       ],
       "whatTheyDontWant": [
-        "Previously published work"
+        "Work previously published in English, including on a public website or social media.",
+        "Academic essays or purely journalistic writing; AGNI does not publish genre romance, horror, mystery or science fiction, but considers writing that borrows elements from them.",
+        "More than one submission per reading period."
       ],
-      "rights": "Not stated in detail.",
-      "aiPolicy": "not-stated",
-      "applyMethod": "Submittable (fee), or by mail",
-      "applyUrl": "https://agnimag.submittable.com/submit/",
+      "rights": "AGNI buys first worldwide serial rights; copyright remains with the author.",
+      "aiPolicy": "strict",
+      "applyMethod": "Subfolio ($3; waiver available), or free by mail",
+      "applyUrl": "https://agni.subfolios.com/submit",
       "applyEmail": null,
-      "deadline": null,
+      "deadline": {
+        "display": "September 1–December 15 and January 15–May 31. The portal currently lists no open calls; confirm availability before submitting.",
+        "recurring": true
+      },
       "sources": [
         {
-          "name": "AGNI — submit (official)",
-          "url": "https://agnimag.submittable.com/submit/"
+          "name": "AGNI — submission guidelines (official)",
+          "url": "https://agnionline.bu.edu/submit/"
+        },
+        {
+          "name": "AGNI — Subfolio portal (official)",
+          "url": "https://agni.subfolios.com/submit"
         }
       ],
       "keywords": [
@@ -7997,16 +8010,18 @@
         "poetry",
         "prose"
       ],
-      "experience": "not-stated",
+      "experience": "first-timer-friendly",
       "editorExperience": {
         "applied": false
       },
-      "seoTitle": "AGNI: $10/page prose, $20/page poetry",
+      "seoTitle": "AGNI: $30/page prose, $50/page poetry",
       "publishedAt": "2026-09-05",
       "vertical": "writing",
-      "lastVerified": "2026-09-05",
-      "submissionStatus": "open",
-      "simultaneousSubmissions": "not-stated"
+      "lastVerified": "2026-11-19",
+      "submissionStatus": "unknown",
+      "simultaneousSubmissions": "accepted",
+      "experienceNote": "We encourage submissions from writers of all identities, living anywhere, regardless of publication history. — https://agnionline.bu.edu/submit/ (read 2026-11-19)",
+      "simultaneousNote": "You are welcome to submit the same work to other magazines simultaneously. — https://agnionline.bu.edu/submit/ (read 2026-11-19)"
     },
     {
       "id": "litmag-online",
