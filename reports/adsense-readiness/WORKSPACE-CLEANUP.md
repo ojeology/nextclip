@@ -20,3 +20,27 @@ Scope: only byte-identical root-level temporary build/check logs and the Python 
 | `/home/user/bryme-release-build.log` | `/home/user/bryme-release-final-build.log` | `de579e1bc6e5189b1603ccbae9e348e7fb03a541974d53134e4562f39081be70` | 40700 |
 
 Also removed `/home/user/bryme-active/reports/adsense-readiness/__pycache__` containing 2 disposable `.pyc` files. This cache may be regenerated automatically.
+
+## Owner-authorised larger cleanup — session date 19 November 2026
+
+The owner explicitly authorised deletion of the eight `clean6`–`clean13` workspace copies **and** the older `/home/user/bryme` copy, and deletion of old review screenshots in `shots`, `shots-r3` and `tour`. These copies were not treated as exact duplicates; unique historical versions may have been removed under that authorisation. The active `/home/user/bryme-active` repository, its pending changes, private untracked design file, browser saves, remaining bundles/backups, current site assets and Phase 1 Lighthouse evidence were preserved.
+
+| Removed | Files | File bytes |
+|---|---:|---:|
+| `clean6`–`clean13` | 1,712 | 47,568,771 |
+| `bryme` old workspace copy | 1,578 | 48,709,114 |
+| `shots`, `shots-r3`, `tour` review screenshots | 422 | 94,825,758 |
+| `.npm/_cacache`, `.npm/_npx` disposable package caches | 14,405 | 337,582,326 |
+| **Total** | **18,117** | **528,685,969** |
+
+Directory disk usage fell from approximately 1.3 GB to 741 MB. The npm caches are excluded from persisted snapshots and may be recreated, so the reduction in *persistent snapshot* use is smaller than the disk-space reduction. Counts and byte figures above are file sizes, not block allocation.
+
+## Additional owner-authorised cleanup — session date 19 November 2026
+
+The owner separately authorised removal of high-resolution originals that visually match active compressed game art, remaining review screenshots, and downloaded language corpora. Removed **37** originals totalling **89,281,266 bytes**; the retained active compressed files are tracked in Git and were SHA-256 checked before deletion. The originals and retained WebP files are not identical: the originals' full-resolution quality is no longer locally available. [ARTWORK-CLEANUP-MANIFEST.csv](ARTWORK-CLEANUP-MANIFEST.csv) records each deleted filename, both hashes, the retained asset and the comparison metric (mean RGB difference after resizing each image to 48×48, under 4/255).
+
+Also deleted `/home/user/preview/shots` (15 files, 7,659,878 bytes), `/home/user/play/shots` (21 files, 3,564,890 bytes), and `/home/user/nltk_data` (8 downloaded corpus ZIPs, 27,041,946 bytes). Existing games, runtime assets and active build outputs were preserved. Optional word-list generation using NLTK requires those corpora to be downloaded again, for example with the applicable `nltk.download()` packages; this is not required to play the existing games.
+
+Git was repacked (`git repack -a -d --quiet`) without pruning: `.git` disk use fell from approximately 101 MiB to 62 MiB; a connectivity-only `git fsck` completed, reporting dangling objects but no connectivity errors. This compacts local history rather than claiming dangling objects are disposable.
+
+After cleanup, `/home/user` was approximately 581 MiB including excluded browser/dependency caches; `du` with known snapshot-excluded caches and dependencies omitted estimated approximately **294 MiB**. This is an approximation, not a platform quota measurement, and may remain over the snapshot budget. The active repository itself is approximately 238 MiB by the same exclusion, including `.git`, tracked sources, published artifacts and audit records. No claim is made that the platform budget is now satisfied.

@@ -17,42 +17,25 @@ import bryme_config as cfg
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = cfg.site_url()  # SITE_URL env wins; otherwise site.config.json (custom-domain ready)
-# Match the allowlist to the tree shape: a routed tree (writers/ present —
-# always true on Render, where the checkout ships the migrated layout) is
-# validated against the routed artifact; a freshly built unrouted tree uses v24.
-_routed_tree = (ROOT / "writers/learn").is_dir()
+# The build generates fresh unrouted pages first and moves them into writers/
+# later. A checked-in writers/ tree can therefore be stale during this step.
+# Prefer the just-generated source tree if it exists; use routed pages only
+# when this script is run against an already-routed tree on its own.
+def uses_routed_tree(root: Path) -> bool:
+    return not (root / "learn").is_dir() and (root / "writers/learn").is_dir()
+
+
+_routed_tree = uses_routed_tree(ROOT)
 _al = ROOT / ("content/index-allowlist.routed.json" if _routed_tree else "content/index-allowlist.json")
 if not _al.is_file():
     _al = ROOT / "content/index-allowlist.json"
 POLICY = json.loads(_al.read_text(encoding="utf-8"))
 ROUTES = list(dict.fromkeys(POLICY["routes"]))
-# reviewedAt is authored policy and it lives in the SOURCE allowlist. The routed
-# artifact is regenerated from that source by build-routing.py, which runs two
-# steps after this one - so reading the stamp off the artifact meant a genuinely
-# bumped stamp could never take effect in the build that needed it. The stamp
-# was advanced to cover today's re-verified records, and this step then rejected
-# those very pages as "Future dateModified". Take the stamp from the source;
-# take only the route list from whichever file matches the tree shape.
-_SOURCE_AL = ROOT / "content/index-allowlist.json"
-_STAMP_DOC = json.loads((_SOURCE_AL if _SOURCE_AL.is_file() else _al).read_text(encoding="utf-8"))
-# THE PIN WINS, OTHERWISE THE BUILD IS NOT REPRODUCIBLE.
-#
-# This used to be `max(stamp, today)`. Under CI's SOURCE_DATE_EPOCH pin that
-# meant the stamp in the source file beat the pin whenever someone had run the
-# allowlist generator on a later calendar day - and every date-derived output
-# (the feeds' lastBuildDate, every dateModified, the change log) then carried a
-# date the rest of the tree did not have. `git diff --exit-code` failed on
-# every CI run from that moment on, on files nobody had edited.
-#
-# Under a pin, `today` is the pin. Unpinned - which is production - the source
-# stamp still wins if it is ahead, so a genuinely bumped review date still takes
-# effect on the live site.
 _EPOCH = os.environ.get("SOURCE_DATE_EPOCH", "")
 _TODAY = (dt.datetime.fromtimestamp(int(_EPOCH), dt.timezone.utc).date()
           if _EPOCH.isdigit() else dt.datetime.now(dt.timezone.utc).date())
-REVIEWED = max(dt.date.fromisoformat(_STAMP_DOC["reviewedAt"]), _TODAY)
-if _EPOCH.isdigit() and REVIEWED > _TODAY:
-    REVIEWED = _TODAY
+# A policy-review stamp is not a clock, even when it is future-dated.
+REVIEWED = _TODAY
 NEWS_POLICY = json.loads((ROOT / "content/news-allowlist.json").read_text(encoding="utf-8"))
 NEWS_ROUTES = set(NEWS_POLICY["routes"])
 
@@ -151,7 +134,9 @@ def read_page(route: str) -> dict:
                 article = obj
                 break
     published = str((article or {}).get("datePublished") or "")[:10]
-    modified = str((article or {}).get("dateModified") or published or POLICY["reviewedAt"])[:10]
+    # No page-specific modification evidence: omit it rather than substituting
+    # the unrelated allowlist review date.
+    modified = str((article or {}).get("dateModified") or published or "")[:10]
     for label, value in (("datePublished", published), ("dateModified", modified)):
         if value:
             try:
@@ -175,6 +160,12 @@ def xml_escape(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
+def sitemap_entry(page: dict) -> str:
+    lastmod = (f"<lastmod>{xml_escape(page['modified'])}</lastmod>"
+               if page.get("modified") else "")
+    return f"  <url><loc>{xml_escape(page['url'])}</loc>{lastmod}</url>"
+
+
 def rss_date(value: str) -> str:
     day = dt.date.fromisoformat(value)
     stamp = dt.datetime.combine(day, dt.time(12, 0), tzinfo=dt.timezone.utc)
@@ -187,10 +178,7 @@ def build() -> None:
     pages = [read_page(route) for route in ROUTES]
 
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sitemap += "\n".join(
-        f"  <url><loc>{xml_escape(page['url'])}</loc><lastmod>{xml_escape(page['modified'])}</lastmod></url>"
-        for page in pages
-    )
+    sitemap += "\n".join(sitemap_entry(page) for page in pages)
     sitemap += "\n</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
 
@@ -257,7 +245,9 @@ def build() -> None:
     rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n'
     rss += f"  <title>BRYME — writing opportunities, guides and verification</title><link>{SITE}/</link>"
     rss += "<description>Legitimate paid-writing opportunities, practical guides and BRYME's firsthand verification record.</description>"
-    rss += f'<language>en-ng</language><lastBuildDate>{rss_date(POLICY["reviewedAt"])}</lastBuildDate>'
+    # lastBuildDate is optional; omit it while the deployment clock disagrees
+    # with the session date, rather than invent a future feed timestamp.
+    rss += '<language>en-ng</language>'
     rss += f'<atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n'
     for page in feed_pages[:30]:
         rss += "  <item><title>{title}</title><link>{url}</link><guid isPermaLink=\"true\">{url}</guid>".format(

@@ -2,7 +2,7 @@
 
 **Status: AUDITING — baseline evidence collected; full Phase 1 verification remains open.** This is a read-only audit of the site and repository, not an AdSense approval assessment or a claim that every page has been editorially evaluated. The repository inspected was `Ojeology/nextclip`, local branch `main`, HEAD `d581803` (Make London mystery discoverable in search). The source tree included one pre-existing untracked private detective-design document; it was not read, changed or included in this report.
 
-**Time caveat:** The audit reference date is 19 November 2026, but the execution environment and observed HTTP server produced December 2026 timestamps, and the deployed Writers page displays a December 2026 edition. Confirm the authoritative clock and deployment environment before relying on date-sensitive status, audit timestamps or deadline warnings. Do not assume the computer-generated warning about three expired listing deadlines proves they are closed. This audit does not set or alter a system clock.
+**Time caveat:** The authoritative session date is 19 November 2026, but the execution environment and observed HTTP server produced December 2026 timestamps, and the deployed Writers page displays a December 2026 edition. Investigate the workspace and deployment clocks before relying on date-sensitive status, audit timestamps or deadline warnings; do not treat those clocks as the authority for the session date. Do not assume the computer-generated warning about three expired listing deadlines proves they are closed. This audit does not set or alter a system clock.
 
 ## 1. Executive summary
 
@@ -110,7 +110,7 @@ A separate browser sample at 390×844 and 1365×900 observed no document-wide ho
 
 ## 9. Priorities and unresolved gates
 
-1. **P1-005 — date authority:** confirm the true clock before any automatic deadline or edition corrections. The date-dependent warning is not a finding of closure.
+1. **P1-005 — date discrepancy:** investigate the workspace and deployment clocks and future-dated source metadata before any automatic deadline or edition corrections. The date-dependent warning is not a finding of closure.
 2. **P1-001 — deployment/legacy mismatch:** inspect the actual host and stale build artifacts; preserve saves and test HTTP plus browser behavior before changing anything.
 3. **P1-002 — external links:** review the 11 HEAD+GET 404 candidates against official sources and find accurate replacements; do not mark publications closed solely from link failures.
 4. **P1-003 / P1-004 — accessibility and performance:** reproduce reported contrast and accessible-name issues; repeat sequential performance tests and obtain real-user metrics. Ad-related UX findings remain documented; do not alter Adsterra at this stage.

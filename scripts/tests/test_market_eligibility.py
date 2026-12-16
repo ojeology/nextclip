@@ -20,6 +20,8 @@ class EligibilityFacts(unittest.TestCase):
         self.assertIn('Open internationally', mod._international_status({'mode':'open','notStated':False}))
         self.assertIn('Open internationally', mod._international_status({'mode':'worldwide'}))
         self.assertIn('Restrictions apply', mod._international_status({'mode':'restricted','allowsDiaspora':True}))
+        self.assertIn('Restrictions apply', mod._international_status({'mode':'conditional'}))
+        self.assertIn('International submissions; conditions apply', mod.docket({'eligibility':{'mode':'conditional','summary':'Payment conditions apply'}}))
     def test_status_is_text_not_escaped_html(self):
         result=mod._facts({'eligibility':{'mode':'not-stated'},'submissionStatus':'unknown'})
         self.assertNotIn('&lt;span',result)

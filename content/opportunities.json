@@ -7439,63 +7439,78 @@
         "essays"
       ],
       "vertical": "writing",
-      "officialUrl": "https://www.aarp.org/about-aarp/information-about-aarp/contact-aarp/",
+      "officialUrl": "https://www.aarp.org/about-aarp/writers-guidelines-aarp-magazine/",
       "status": "published",
-      "excerpt": "AARP pays up to $1 per word for magazine features, essays and service content.",
+      "excerpt": "AARP The Magazine considers story pitches from writers based in the United States and its territories. Its official guidelines do not state a payment rate; a 2016 third-party directory reported up to $1 per word, which BRYME cannot confirm as current.",
       "submissionStatus": "open",
-      "lastVerified": "2026-09-27",
+      "lastVerified": "2026-11-19",
       "pay": {
         "amountMin": null,
-        "amountMax": 1.0,
+        "amountMax": null,
         "currency": "USD",
-        "display": "Up to ~$1/word",
-        "conditions": "AARP pays up to $1 per word for accepted magazine pieces, depending on the article.",
-        "timing": "Not stated precisely on the official page"
+        "display": "Current rate not confirmed by AARP",
+        "conditions": "A 2016 FreelanceWriting directory reported up to $1 per word, but AARP’s current writer guidelines do not publish a rate. Treat the historical third-party report as unconfirmed and ask the editor about the fee before accepting an assignment.",
+        "timing": "Not stated on the official writer guidelines"
       },
       "wordCount": {
-        "display": "800–1,400 words",
-        "min": 800,
-        "max": 1400
+        "display": "Not stated in official guidelines",
+        "min": null,
+        "max": null
       },
       "eligibility": {
-        "mode": "not-stated",
-        "notStated": true,
-        "summary": "No stated country restriction; content is aimed at a 50+ US audience.",
+        "mode": "restricted",
+        "notStated": false,
+        "summary": "AARP The Magazine does not consider pitches from writers based outside the United States and its territories; this is a location rule, not a citizenship requirement.",
+        "includesCountries": [
+          "US"
+        ],
         "includesRegions": [],
         "allowsDiaspora": null
       },
       "response": {
-        "label": "Not stated precisely",
-        "band": "not-stated",
+        "label": "AARP suggests pursuing other channels if eight weeks pass without a response",
+        "band": "1-3-months",
         "official": true
       },
       "howToSubmit": [
-        "Pitch a story idea to the relevant editor (interview/feature etc.)."
+        "Check the official guidelines: AARP The Magazine considers pitches only from writers based in the United States and its territories.",
+        "Email a one-page pitch as plain text to pubspitches@aarp.org, or submit it by post; do not attach files.",
+        "Link to recent writing samples, describe the approach and identify the intended section. Ask the editor to confirm payment terms."
       ],
       "requirements": [
-        "Submit a one-page story idea with links to recent clips, the proposed approach, writing style and intended magazine section. Do not send attachments; paste the pitch into the email body. AARP states it does not consider pitches from writers outside the United States and its territories."
+        "Based in the United States or its territories",
+        "One-page pitch with links to recent writing samples",
+        "Plain-text email; no attachments",
+        "AARP does not consider plagiarized or AI-generated pitches"
       ],
       "whatTheyWant": [
-        "Service, wellness and narrative features",
-        "A clear angle for the 50+ reader"
+        "Story ideas for readers over 50, including work and money, health, travel, relationships and human interest.",
+        "A one-page idea with the planned approach, writing samples and intended magazine section.",
+        "The magazine rarely uses unsolicited ideas; a full draft is not requested except for a personal essay."
       ],
       "whatTheyDontWant": [
-        "Vague pitches"
+        "Pitches from writers based outside the United States and its territories.",
+        "Plagiarized or AI-generated pitches.",
+        "Email attachments or full drafts unless the proposed piece is a personal essay."
       ],
       "rights": "Not stated in detail.",
-      "aiPolicy": "not-stated",
-      "applyMethod": "Editorial pitch",
-      "applyUrl": "https://www.aarp.org/about-aarp/information-about-aarp/contact-aarp/",
-      "applyEmail": null,
+      "aiPolicy": "no-ai",
+      "applyMethod": "Email a plain-text pitch or send it by post",
+      "applyUrl": "mailto:pubspitches@aarp.org",
+      "applyEmail": "pubspitches@aarp.org",
       "deadline": null,
       "sources": [
         {
-          "name": "AARP The Magazine official writer guidelines",
+          "name": "AARP The Magazine — writer guidelines (official)",
           "url": "https://www.aarp.org/about-aarp/writers-guidelines-aarp-magazine/"
         },
         {
-          "name": "AARP official submission instructions",
+          "name": "AARP — how to submit a story idea (official)",
           "url": "https://help.aarp.org/s/article/aarp-the-magazine-or-bulletin-story-ideas"
+        },
+        {
+          "name": "FreelanceWriting — historical third-party rate report (2016; not confirmed current)",
+          "url": "https://www.freelancewriting.com/guideline/aarp-the-magazine/"
         }
       ],
       "keywords": [
@@ -7508,9 +7523,11 @@
       "editorExperience": {
         "applied": false
       },
-      "seoTitle": "AARP: up to ~$1/word",
+      "seoTitle": "AARP The Magazine: pitch guidelines for US-based writers",
       "publishedAt": "2026-09-05",
-      "simultaneousSubmissions": "not-stated"
+      "simultaneousSubmissions": "not-stated",
+      "aiPolicyLabel": "AI-generated pitches are not accepted",
+      "aiPolicyNote": "AARP says it blacklists and blocks the sender of a plagiarized or AI-generated pitch; check its official guidelines for the current policy."
     },
     {
       "id": "wired",
@@ -10560,9 +10577,9 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-09-06",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-09-06",
-      "experience": "emerging",
+      "experience": "not-stated",
       "editorExperience": {
         "status": "not-yet-submitted"
       },
@@ -10571,15 +10588,19 @@
       "publication": "Hinterland",
       "title": "Creative non-fiction",
       "seoTitle": "Hinterland: pays for all published creative non-fiction",
-      "excerpt": "Hinterland publishes creative non-fiction of 500–5,000 words and pays for all the work it publishes, though it does not state a rate. It runs 2–3 windows a year via Submittable; subscribers can submit year-round. There is a £3 readers' fee, waived for subscribers.",
+      "excerpt": "Hinterland pays for published creative nonfiction but does not state a rate. Its guidelines describe 2–3 submission windows a year, a £3 readers’ fee and year-round free submissions for subscribers; the portal currently says there are no open calls. Check availability before submitting.",
       "officialUrl": "https://www.hinterlandnonfiction.com/submissions",
-      "applyUrl": "https://hinterland.submittable.com/submit",
+      "applyUrl": "https://hinterlandnonfiction.submittable.com/submit",
       "applyEmail": null,
       "applyMethod": "Submittable only",
       "sources": [
         {
-          "name": "Hinterland — Nonfiction submissions (official)",
+          "name": "Hinterland — nonfiction submissions (official)",
           "url": "https://www.hinterlandnonfiction.com/submissions"
+        },
+        {
+          "name": "Hinterland — Submittable portal (official)",
+          "url": "https://hinterlandnonfiction.submittable.com/submit"
         }
       ],
       "eligibility": {
@@ -10610,9 +10631,9 @@
         "band": "3-plus-months",
         "official": true
       },
-      "submissionStatus": "upcoming",
+      "submissionStatus": "unknown",
       "deadline": {
-        "display": "They operate 2–3 submission windows a year. Subscribers can submit all year round.",
+        "display": "Guidelines say 2–3 windows a year and year-round subscriber submissions; the official portal displayed no open calls when checked. Confirm current availability, including subscriber access.",
         "recurring": true
       },
       "aiPolicy": "not-stated",
@@ -10626,16 +10647,17 @@
         "Previously published material."
       ],
       "requirements": [
-        "Submittable only",
-        "£3 readers' fee (free for subscribers)",
+        "Submit through the official Submittable portal",
+        "£3 readers’ fee, redeemable against a subscription; subscribers submit free",
         "500–5,000 words",
-        "Previously unpublished"
+        "Previously unpublished",
+        "Check current availability, including subscriber access"
       ],
       "rights": "Not stated on the submissions page.",
       "howToSubmit": [
-        "Follow them or join their newsletter to be notified when a window opens.",
-        "Submit only via Submittable — anything else is returned unopened.",
-        "Subscribers can skip the window and the fee, and submit year-round."
+        "Read https://www.hinterlandnonfiction.com/submissions and check the official portal for current calls.",
+        "Prepare unpublished creative nonfiction of 500–5,000 words, including self-contained extracts.",
+        "Use https://hinterlandnonfiction.submittable.com/submit. Guidelines say subscribers submit year-round for free, but the portal listed no open calls at the last check; confirm subscriber access before relying on it."
       ],
       "keywords": [
         "hinterland",
@@ -10643,8 +10665,7 @@
         "essays",
         "uk"
       ],
-      "simultaneousSubmissions": "not-stated",
-      "experienceNote": "We are always thrilled to feature work from established, well-known authors but have a particular interest in discovering new voices and in pieces that sit outside the usual categories: we ask only that it be a work of non-fiction. — https://www.hinterlandnonfiction.com/submissions (read 2026-09-30)"
+      "simultaneousSubmissions": "not-stated"
     },
     {
       "status": "published",
@@ -10851,7 +10872,7 @@
       "publication": "Briarpatch Magazine",
       "title": "Non-fiction pitches",
       "seoTitle": "Briarpatch: $150–$350 per article, pitches welcome",
-      "excerpt": "Briarpatch pays $150 for profiles, short essays and reviews, $250 for features and photo essays, and $350 for research-based and investigative reporting. The Winter 2027 'AI Resistance' pitch deadline closed on 18 September 2026 and the Spring 2027 (unthemed) deadline is not yet stated; unsolicited pitches are welcome year-round.",
+      "excerpt": "Briarpatch’s previously recorded guidelines listed CAD $150–$350 by article type. BRYME could not fetch the official submissions page during the latest check; verify current rates, issue deadlines and pitching availability with the magazine.",
       "officialUrl": "https://briarpatchmagazine.com/submissions",
       "applyUrl": "mailto:pitch@briarpatchmagazine.com",
       "applyEmail": "pitch@briarpatchmagazine.com",
@@ -10876,10 +10897,10 @@
       "writingTypeLabel": "Reported features, essays, reviews and investigations",
       "pay": {
         "currency": "CAD",
-        "amountMin": 150,
-        "amountMax": 350,
-        "display": "$150–$350 per article",
-        "conditions": "Official standard rates: $150 for profiles, short essays, reviews, reading lists, online-only articles and parting shots (generally 1,500 words or less); $250 for feature stories (generally 1,500–2,000 words) and photo essays; $350 for research-based articles and investigative reporting with extensive primary research (generally 2,000–2,500 words). Online-only stories pay $150. Illustration is paid separately: $100 spot, $150 feature, $300 cover.",
+        "amountMin": null,
+        "amountMax": null,
+        "display": "Previously listed CAD $150–$350; confirm current rate",
+        "conditions": "The previously recorded submissions guidance listed CAD $150 for short pieces, CAD $250 for features and photo essays, and CAD $350 for research-based and investigative reporting. BRYME could not fetch the official guidelines during the latest check; confirm the current fee before accepting an assignment.",
         "timing": "Not publicly stated"
       },
       "wordCount": {
@@ -10888,15 +10909,13 @@
         "display": "700–2,500 words depending on section"
       },
       "response": {
-        "label": "Within a week or two after the pitch deadline; assume no after three weeks",
+        "label": "Previously recorded guidance: one to two weeks after an issue deadline; confirm current terms",
         "band": "2-4-weeks",
-        "official": true
+        "official": false
       },
-      "submissionStatus": "upcoming",
+      "submissionStatus": "unknown",
       "deadline": {
-        "date": "2026-09-18",
-        "display": "Winter 2027 'AI Resistance' pitch deadline closed 18 September 2026 (re-verified on the official submissions page 21 September 2026). Spring 2027 (unthemed) pitch deadline is TBA - the page states no date. Briarpatch welcomes unsolicited pitches year-round at pitch@briarpatchmagazine.com.",
-        "windowEnd": "2026-09-18",
+        "display": "The last recorded Winter 2027 pitch deadline was 18 September 2026. The current issue schedule could not be confirmed; check with Briarpatch before pitching.",
         "recurring": true
       },
       "aiPolicy": "not-stated",
@@ -10918,9 +10937,9 @@
       ],
       "rights": "Not stated on the submissions page.",
       "howToSubmit": [
-        "Read https://briarpatchmagazine.com/submissions and their guide to pitching Briarpatch.",
-        "Check the editorial schedule for the issue theme you want to write for.",
-        "Email your pitch to pitch@briarpatchmagazine.com before the 18 September 2026 deadline."
+        "Consult the official submissions page and guide to pitching Briarpatch, if accessible.",
+        "Confirm the current issue schedule, rates and pitch availability with the magazine.",
+        "Send a pitch to pitch@briarpatchmagazine.com, including an estimated word count and a short writing sample."
       ],
       "keywords": [
         "briarpatch",
@@ -11213,9 +11232,9 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-09-06",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-09-06",
-      "experience": "emerging",
+      "experience": "not-stated",
       "editorExperience": {
         "status": "not-yet-submitted"
       },
@@ -11224,20 +11243,24 @@
       "publication": "PRISM international",
       "title": "Fiction, non-fiction, poetry and translation",
       "seoTitle": "PRISM international: $40 per page for prose, $45 for poetry",
-      "excerpt": "PRISM international, run out of UBC, pays $40 CAD per printed page for prose and $45 CAD per printed page for poetry, plus two contributor copies. It publishes writing and translation from Canada and around the world. Reply times run six to twelve months.",
+      "excerpt": "PRISM pays CAD $40 per printed page for prose and $45 for poetry. Its guidelines list a CAD $3 reading fee and an Inclusive Access option; international payment and UBC eligibility conditions apply.",
       "officialUrl": "https://prismmagazine.ca/submit/",
-      "applyUrl": "https://prism.submittable.com/submit",
+      "applyUrl": "https://prisminternational.submittable.com/submit",
       "applyEmail": null,
-      "applyMethod": "Submittable",
+      "applyMethod": "Submittable; CAD $3 reading fee with Inclusive Access option",
       "sources": [
         {
-          "name": "PRISM international — Submit (official)",
+          "name": "PRISM international — submission guidelines (official)",
           "url": "https://prismmagazine.ca/submit/"
+        },
+        {
+          "name": "PRISM international — submission portal (official)",
+          "url": "https://prisminternational.submittable.com/submit"
         }
       ],
       "eligibility": {
-        "summary": "Open internationally — their mandate is to publish \"the best in contemporary writing and translation from Canada and around the world.\" They ask for a bio of 50 words or fewer that references where you live.",
-        "mode": "open",
+        "summary": "International submissions are welcome, but current and incoming UBC School of Creative Writing students and faculty are excluded, and alumni must meet a two-year condition. Payment is limited to CAD or USD and sanctions may prevent payment to some bank accounts; check the official guidelines.",
+        "mode": "conditional",
         "notStated": false
       },
       "writingTypes": [
@@ -11261,34 +11284,39 @@
         "display": "Preferred length 4,000 words or less"
       },
       "response": {
-        "label": "Six to twelve months; they may not be able to respond to everyone",
+        "label": "Guidelines say six to twelve months; a portal category says two to six months. Check the current call.",
         "band": "3-plus-months",
         "official": true
       },
-      "submissionStatus": "open",
-      "deadline": null,
-      "aiPolicy": "not-stated",
+      "submissionStatus": "unknown",
+      "deadline": {
+        "display": "The guidelines list issue 65.3 through 16 February 2027. Check the portal for the active category and current terms.",
+        "recurring": false
+      },
+      "aiPolicy": "prohibited",
       "whatTheyWant": [
-        "Fiction and creative non-fiction up to about 4,000 words, including flash.",
-        "Up to four poems for a maximum of six pages.",
-        "A cover letter with your contact information and a bio of 50 words or fewer referencing where you live.",
-        "For translations: a copy of the original work, plus confirmed permission from the original author or rights holder."
+        "Fiction, creative non-fiction, comics, hybrid work and literary essays, preferably 4,000 words or less.",
+        "Poetry: the guidelines say up to four poems and six pages; a portal category says five pages. Confirm the limit in the specific call.",
+        "A cover letter with full contact details and a bio of 50 words or fewer that includes where you live.",
+        "Translations into English with the original text and the rights holder’s permission."
       ],
       "whatTheyDontWant": [
-        "More than one piece at a time, unless submitting for a specific call.",
-        "Translations without permission from the rights holder — they will ask to see it before publishing."
+        "AI-assisted submissions, including generative AI used in drafting, editing, proofreading or translation.",
+        "Current or incoming UBC School of Creative Writing students or faculty; alumni must check the two-year rule.",
+        "Email or mail submissions, except from incarcerated writers."
       ],
       "requirements": [
-        "Submittable",
-        "Bio of 50 words or fewer",
-        "One piece at a time",
-        "Preferred length 4,000 words"
+        "Submittable: CAD $3 reading fee; Inclusive Access option for writers unable to pay",
+        "Confirm eligibility and payment restrictions before submitting",
+        "Full contact details and a bio of 50 words or fewer identifying where you live",
+        "Prose preferred length 4,000 words or less; exceptions apply to flash",
+        "Read the current call for category-specific rules"
       ],
       "rights": "PRISM purchases first North American serial rights.",
       "howToSubmit": [
-        "Read https://prismmagazine.ca/submit/ and check which category is open.",
-        "Prepare a cover letter with a 50-word bio that says where you live.",
-        "Submit through Submittable."
+        "Read https://prismmagazine.ca/submit/ and compare it with the current category instructions on the official portal.",
+        "Prepare the work and cover letter, checking word or page limits and applicable eligibility conditions.",
+        "Submit through https://prisminternational.submittable.com/submit and review the reading-fee and Inclusive Access options."
       ],
       "keywords": [
         "prism international",
@@ -11299,9 +11327,8 @@
         "poetry",
         "cad"
       ],
-      "experienceNote": "PRISM international publishes exciting, original, literary material from established and emerging writers in Canada and around the world. — https://prismmagazine.ca/submit/ (read 2026-09-30)",
       "simultaneousSubmissions": "accepted",
-      "simultaneousNote": "We accept simultaneous submissions, and we ask that you let us know if your piece is accepted elsewhere, OR withdraw it from our Submittable. — https://prismmagazine.ca/submit/ (read 2026-09-30)"
+      "simultaneousNote": "We accept simultaneous submissions, and we ask that you let us know if your piece is accepted elsewhere, OR withdraw it from our Submittable. — https://prismmagazine.ca/submit/ (read 2026-11-19)"
     },
     {
       "status": "published",

@@ -75,6 +75,7 @@
          its member countries, and a named country list is emitted as itself. */
       var named = " " + (card.getAttribute("data-open-to") || "") + " ";
       return here || card.getAttribute("data-open") === "international" ||
+        card.getAttribute("data-elig") === "conditional" ||
         named.indexOf(" " + f + " ") !== -1;
     }
     return !!here;

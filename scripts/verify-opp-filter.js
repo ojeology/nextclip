@@ -95,6 +95,8 @@ const check = (ok, label) => { console.log((ok ? "  PASS  " : "  FAIL  ") + labe
     await setSel("#f-country", "NG");
     check(await slugVisible("afrolicious"),
       "OPENTO+NG shows Afrolicious (its own record says \"Nigeria qualifies\")");
+    check(await slugVisible("prism-international"), "OPENTO+NG includes PRISM with its conditions visible on the card");
+    check(!(await slugVisible("aarp-magazine")), "OPENTO+NG excludes US-based-only AARP");
     const ngCount = await visible();
     check(ngCount > 0 && ngCount < EXPECT_TOTAL,
       `OPENTO+NG is a real filter, not everything (${ngCount} of ${EXPECT_TOTAL})`);
@@ -113,6 +115,7 @@ const check = (ok, label) => { console.log((ok ? "  PASS  " : "  FAIL  ") + labe
 
     // ---- 3. the honesty correction -------------------------------------
     await setSel("#f-country", "international");
+    check(!(await slugVisible("prism-international")), "conditional PRISM is not advertised as unrestricted worldwide");
     const intl = await visible();
     check(intl === EXPECT_INTL,
       `"Open worldwide" equals the records that actually say so (${EXPECT_INTL}, got ${intl})`);

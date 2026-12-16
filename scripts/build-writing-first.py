@@ -156,7 +156,7 @@ STATUS_LABELS = {
     "seasonal": ("Seasonal", "Opens in windows. Currently between reading periods."),
     "deadline": ("Deadline", "Open now, but closes on a stated date."),
     "closed": ("Closed", "Not accepting submissions at the last check."),
-    "unknown": ("Unknown", "The official page does not state a current status."),
+    "unknown": ("Unknown", "Check the official page for the current status."),
 }
 
 AI_POLICY_MAP = {
@@ -650,7 +650,7 @@ def _filter_matches(rec: dict, flt: str, mode: str = "based") -> bool:
     here = bool(base) and (flt == base or flt == region_slug(continent_of(base)))
     if mode == "opento":
         # A restricted call that NAMES your country or region is open to you.
-        return here or open_to or flt in eligible_iso_set(rec)
+        return here or open_to or mode_el == "conditional" or flt in eligible_iso_set(rec)
     return here
 
 
@@ -3310,6 +3310,12 @@ def docket(rec: dict) -> str:
         rows.append(_docket_row(
             "Who can submit", "Open internationally",
             "The guideline states no geographic restriction" + diaspora))
+    elif mode == "conditional":
+        # International submissions may be welcomed while non-geographic
+        # eligibility or payment restrictions apply. Do not label the record
+        # unrestricted worldwide or treat those restrictions as silence.
+        rows.append(_docket_row("Who can submit", "International submissions; conditions apply",
+                                esc(summary) if summary else "Check the official guideline."))
     elif mode == "restricted":
         rows.append(_docket_row("Who can submit", "Restricted to a stated group",
                                 esc(summary) if summary else ""))
@@ -3419,7 +3425,11 @@ def docket(rec: dict) -> str:
         "allowed": ("AI use allowed", "The guideline permits AI-assisted writing."),
     }.get(ai)
     if ai_text:
-        rows.append(_docket_row("AI policy", ai_text[0], ai_text[1]))
+        # Some rules apply to a pitch rather than every possible use of AI in
+        # the resulting article; preserve the specific scope when recorded.
+        title = rec.get("aiPolicyLabel") or ai_text[0]
+        note = rec.get("aiPolicyNote") or ai_text[1]
+        rows.append(_docket_row("AI policy", esc(title), esc(note)))
     else:
         rows.append(_docket_row(
             "AI policy", "Not stated",
@@ -3526,7 +3536,7 @@ def _international_status(eligibility: dict) -> str:
     mode = eligibility.get("mode") or "not-stated"
     if mode in ("open", "worldwide") and not eligibility.get("notStated"):
         return "Open internationally — check conditions"
-    if mode == "restricted":
+    if mode in ("restricted", "conditional"):
         return "Restrictions apply — see eligibility"
     return "Not stated — check eligibility"
 
