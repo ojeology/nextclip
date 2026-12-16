@@ -1,0 +1,240 @@
+[
+  {
+    "requestedUrl": "https://thebryme.com/writers/writing/the-republic/",
+    "finalDisplayedUrl": "https://thebryme.com/writers/writing/the-republic/",
+    "lighthouseVersion": "12.8.2",
+    "formFactor": "mobile",
+    "categories": {
+      "performance": 0.79,
+      "accessibility": 0.92,
+      "seo": 1
+    },
+    "audits": {
+      "largest-contentful-paint": {
+        "score": 1,
+        "displayValue": "1.3 s",
+        "nodes": []
+      },
+      "cumulative-layout-shift": {
+        "score": 1,
+        "displayValue": "0",
+        "nodes": []
+      },
+      "total-blocking-time": {
+        "score": 0.29,
+        "displayValue": "960 ms",
+        "nodes": []
+      },
+      "speed-index": {
+        "score": 1,
+        "displayValue": "1.9 s",
+        "nodes": []
+      },
+      "interactive": {
+        "score": 0.45,
+        "displayValue": "7.7 s",
+        "nodes": []
+      },
+      "first-contentful-paint": {
+        "score": 0.99,
+        "displayValue": "1.2 s",
+        "nodes": []
+      },
+      "color-contrast": {
+        "score": 0,
+        "displayValue": null,
+        "nodes": [
+          {
+            "selector": "div.prose > aside.adband-display > div.adband-in > span.adband-label",
+            "snippet": "<span class=\"adband-label\">",
+            "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 3.21 (foreground color: #8a8578, background color: #f4efe5, font size: 8.6pt (11.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "selector": "body > aside.adband-display > div.adband-in > span.adband-label",
+            "snippet": "<span class=\"adband-label\">",
+            "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 3.21 (foreground color: #8a8578, background color: #f4efe5, font size: 8.6pt (11.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      "link-name": {
+        "score": 0,
+        "displayValue": null,
+        "nodes": [
+          {
+            "selector": "header.site-head > nav.main-nav > div.wrap > a.nav-articles",
+            "snippet": "<a class=\"nav-articles\" data-nav-short=\"Articles\" href=\"/writers/articles/\">",
+            "explanation": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          },
+          {
+            "selector": "nav.main-nav > div.wrap > div.has-mega > a",
+            "snippet": "<a data-nav-short=\"Learn\" href=\"/writers/learn/\">",
+            "explanation": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          },
+          {
+            "selector": "nav.main-nav > div.wrap > div.has-mega > a",
+            "snippet": "<a data-nav-short=\"Index\" href=\"/writers/catalogue/\">",
+            "explanation": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          },
+          {
+            "selector": "nav.main-nav > div.wrap > div.has-mega > a",
+            "snippet": "<a data-nav-short=\"About\" href=\"/writers/about/\">",
+            "explanation": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "label-content-name-mismatch": {
+        "score": null,
+        "displayValue": null,
+        "nodes": []
+      }
+    }
+  },
+  {
+    "requestedUrl": "https://thebryme.com/play/detective/london/",
+    "finalDisplayedUrl": "https://thebryme.com/play/detective/london/",
+    "lighthouseVersion": "12.8.2",
+    "formFactor": "mobile",
+    "categories": {
+      "performance": 0.66,
+      "accessibility": 1,
+      "seo": 1
+    },
+    "audits": {
+      "largest-contentful-paint": {
+        "score": 0.13,
+        "displayValue": "6.0 s",
+        "nodes": []
+      },
+      "cumulative-layout-shift": {
+        "score": 0.93,
+        "displayValue": "0.086",
+        "nodes": []
+      },
+      "total-blocking-time": {
+        "score": 0.66,
+        "displayValue": "420 ms",
+        "nodes": []
+      },
+      "speed-index": {
+        "score": 1,
+        "displayValue": "1.7 s",
+        "nodes": []
+      },
+      "interactive": {
+        "score": 0.65,
+        "displayValue": "6.0 s",
+        "nodes": []
+      },
+      "first-contentful-paint": {
+        "score": 0.97,
+        "displayValue": "1.4 s",
+        "nodes": []
+      },
+      "color-contrast": {
+        "score": 1,
+        "displayValue": null,
+        "nodes": []
+      },
+      "link-name": {
+        "score": 1,
+        "displayValue": null,
+        "nodes": []
+      },
+      "label-content-name-mismatch": {
+        "score": 0,
+        "displayValue": null,
+        "nodes": [
+          {
+            "selector": "div.pl-sound-host > div.pl-sound > span.pl-snd-group > button#pl-snd-sound",
+            "snippet": "<button type=\"button\" class=\"pl-snd-btn\" id=\"pl-snd-sound\" aria-pressed=\"true\" aria-label=\"Sound\">",
+            "explanation": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          },
+          {
+            "selector": "div.pl-sound-host > div.pl-sound > span.pl-snd-group > button#pl-snd-music",
+            "snippet": "<button type=\"button\" class=\"pl-snd-btn\" id=\"pl-snd-music\" aria-pressed=\"true\" aria-label=\"Music\">",
+            "explanation": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "requestedUrl": "https://thebryme.com/",
+    "finalDisplayedUrl": "https://thebryme.com/",
+    "lighthouseVersion": "12.8.2",
+    "formFactor": "mobile",
+    "categories": {
+      "performance": 0.72,
+      "accessibility": 0.96,
+      "seo": 1
+    },
+    "audits": {
+      "largest-contentful-paint": {
+        "score": 1,
+        "displayValue": "1.4 s",
+        "nodes": []
+      },
+      "cumulative-layout-shift": {
+        "score": 0.94,
+        "displayValue": "0.082",
+        "nodes": []
+      },
+      "total-blocking-time": {
+        "score": 0.11,
+        "displayValue": "1,680 ms",
+        "nodes": []
+      },
+      "speed-index": {
+        "score": 0.99,
+        "displayValue": "2.2 s",
+        "nodes": []
+      },
+      "interactive": {
+        "score": 0.41,
+        "displayValue": "8.1 s",
+        "nodes": []
+      },
+      "first-contentful-paint": {
+        "score": 0.99,
+        "displayValue": "1.2 s",
+        "nodes": []
+      },
+      "color-contrast": {
+        "score": 0,
+        "displayValue": null,
+        "nodes": [
+          {
+            "selector": "main#main > a.ba-enter > span.ba-enter-in > span.ba-enter-kicker",
+            "snippet": "<span class=\"ba-enter-kicker\">",
+            "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 2.19 (foreground color: #8a5a33, background color: #26352f, font size: 7.9pt (10.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "selector": "main#main > a.ba-enter > span.ba-enter-in > span.ba-enter-cta",
+            "snippet": "<span class=\"ba-enter-cta\">",
+            "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 2.66 (foreground color: #1b2621, background color: #8a5a33, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "selector": "body > aside.adband-display > div.adband-in > span.adband-label",
+            "snippet": "<span class=\"adband-label\">",
+            "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 3.21 (foreground color: #8a8578, background color: #f4efe5, font size: 8.6pt (11.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "selector": "footer.site-foot > div.wrap > div.foot-col > span",
+            "snippet": "<span style=\"font-size:12px;color:var(--dim)\">",
+            "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 2.53 (foreground color: #59645d, background color: #1b2621, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      "link-name": {
+        "score": 1,
+        "displayValue": null,
+        "nodes": []
+      },
+      "label-content-name-mismatch": {
+        "score": 1,
+        "displayValue": null,
+        "nodes": []
+      }
+    }
+  }
+]

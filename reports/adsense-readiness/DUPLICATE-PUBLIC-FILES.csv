@@ -1,0 +1,7 @@
+sha256,paths
+dbe461fd175cd8bac1649aae2806515e8c30c0029f5500954f5d44cd0deb612e,public/assets/icons/icon-512-maskable.png | public/assets/icons/icon-512.png
+0202eacff3e9e0403a221d876d7e976f2b34e804c108df6c6b9313c5f0a15412,public/favicon.ico | public/writers/favicon.ico
+95279437ffdebcc3a1e4d769dfea957bd4c837a5d58cb3fc5088f7910c7909c2,public/news-sitemap.xml | public/writers/news-sitemap.xml
+317b98c709318b8ada848fc0c5fd666fa8a0142438e292d2f82dda318254600e,public/site/sitemap.xml | public/writers/sitemap.xml
+8d8c2d568829f9a3fd00218914240099c12e593060a0f23ffc52cc367466316c,public/sitemap.xml | public/sitemap_index.xml
+c301c5b37f2850044feec74e10797a8cebd6371f765ad5f7326b65355bff286f,public/sw.js | public/writers/sw.js

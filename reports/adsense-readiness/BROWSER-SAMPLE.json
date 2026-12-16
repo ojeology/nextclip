@@ -1,0 +1,104 @@
+[
+  {
+    "name": "home-mobile",
+    "status": 200,
+    "finalUrl": "https://thebryme.com/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "thirdPartyHosts": [
+      "ep1.adtrafficquality.google",
+      "ep2.adtrafficquality.google",
+      "fundingchoicesmessages.google.com",
+      "googleads.g.doubleclick.net",
+      "pagead2.googlesyndication.com",
+      "pl31572329.profitableratecpmnetwork.com",
+      "pl31572331.profitableratecpmnetwork.com",
+      "www.google-analytics.com",
+      "www.google.com",
+      "www.googletagmanager.com",
+      "www.highrevenueformat.com"
+    ],
+    "errors": [],
+    "title": "THE BRYME — verified paid writing markets, guides & tools",
+    "h1": "We read the fine print so you don't have to.",
+    "overflow": false,
+    "adContainers": 7,
+    "bodyText": "Skip to content\nTHE BRYME\n☀\nPLAY\nFLAGSHIP →\nBRYME ARTICLES\nNew: The People Behind the Crossword: How Setters Turn Words Into Puzzles · Writing and Word Games · 10 min read\nENTER THE ARTICLE WORLD\n→\nTHE BRYME\nBRYME WRITERS\nONE EDITORIAL STANDARD\nWe read the fine print so you don't have to.\n\nA practic"
+  },
+  {
+    "name": "listing-desktop",
+    "status": 200,
+    "finalUrl": "https://thebryme.com/writers/writing/the-republic/",
+    "viewport": {
+      "width": 1365,
+      "height": 900
+    },
+    "thirdPartyHosts": [
+      "ep1.adtrafficquality.google",
+      "ep2.adtrafficquality.google",
+      "fundingchoicesmessages.google.com",
+      "googleads.g.doubleclick.net",
+      "pagead2.googlesyndication.com",
+      "pl31572329.profitableratecpmnetwork.com",
+      "pl31572331.profitableratecpmnetwork.com",
+      "www.google-analytics.com",
+      "www.google.com",
+      "www.googletagmanager.com",
+      "www.highrevenueformat.com"
+    ],
+    "errors": [],
+    "title": "The Republic Personal Essay submissions | BRYME",
+    "h1": "The Republic",
+    "overflow": false,
+    "adContainers": 7,
+    "bodyText": "Skip to content\nTHE BRYME\nWRITERS\nDECEMBER 2026 EDITION\nThe business, craft & economics of writing — free, independent, source-checked.\nSwitch to dark theme\nHOME\nBRYME ARTICLES\nLEARN TO WRITE\nGET PAID\nTOOLS\nESSAYS\nCATALOGUE\nABOUT BRYME\nHOME / WRITING OPPORTUNITIES / THE REPUBLIC\n\nPERSONAL ESSAYS, ES"
+  },
+  {
+    "name": "london-mobile",
+    "status": 200,
+    "finalUrl": "https://thebryme.com/play/detective/london/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "thirdPartyHosts": [
+      "www.google-analytics.com",
+      "www.googletagmanager.com"
+    ],
+    "errors": [],
+    "title": "The Woman Who Called After She Died | BRYME Detective Games",
+    "h1": "The Woman Who Called After She Died",
+    "overflow": false,
+    "adContainers": 0,
+    "bodyText": "Skip to content\nTHE BRYME\nPLAY\n♪\nSound on\n♫\nMusic on\n\nBRYME DETECTIVE · LONDON\n\nThe Woman Who Called After She Died\n\nA missing child. A dead woman’s number.\n\nVictoria Bell is dead. Her daughter Iris is missing. Then the detective receives a call from Victoria’s number—while her phone lies across the"
+  },
+  {
+    "name": "legacy-mobile",
+    "status": 200,
+    "finalUrl": "https://thebryme.com/play/detective/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "thirdPartyHosts": [
+      "ep1.adtrafficquality.google",
+      "ep2.adtrafficquality.google",
+      "fundingchoicesmessages.google.com",
+      "googleads.g.doubleclick.net",
+      "pagead2.googlesyndication.com",
+      "pl31572329.profitableratecpmnetwork.com",
+      "pl31572331.profitableratecpmnetwork.com",
+      "www.google.com",
+      "www.googletagmanager.com",
+      "www.highrevenueformat.com"
+    ],
+    "errors": [],
+    "title": "The Otto Blackwood Investigation | BRYME Detective Games",
+    "h1": "The Otto Blackwood Investigation",
+    "overflow": false,
+    "adContainers": 5,
+    "bodyText": "Skip to content\nTHE BRYME\nPLAY\n♪\nSound on\n♫\nMusic on\n\nBRYME DETECTIVE · ONE CASE, FIVE LEVELS\n\nThe Otto Blackwood Investigation\n\nA conviction. Five people in one house. A truth hidden in their stories.\n\nFollow one continuous investigation across five levels. Solve word challenges, speak to the house"
+  }
+]

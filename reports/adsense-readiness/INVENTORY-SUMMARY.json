@@ -1,0 +1,39 @@
+{
+  "html_files": 746,
+  "known_live_routes_checked": 747,
+  "sitemap_urls_local": 697,
+  "sitemap_rows_matched": 697,
+  "status": {
+    "200": 747
+  },
+  "categories": {
+    "Utility and supporting pages": 3,
+    "About and contact": 3,
+    "Homepage": 1,
+    "Games and support": 6,
+    "Detective games and investigations": 6,
+    "Legal and policies": 8,
+    "Writers and support": 83,
+    "Articles and topics": 10,
+    "Publication directories": 31,
+    "Writing guides": 243,
+    "Browser tools": 50,
+    "Individual publication pages": 303
+  },
+  "sitemap_live_status": {
+    "200": 697
+  },
+  "sitemap_noindex": [],
+  "sitemap_redirects": [],
+  "sitemap_missing_titles": 0,
+  "sitemap_missing_descriptions": 0,
+  "sitemap_missing_canonicals": 0,
+  "duplicate_title_groups": 0,
+  "duplicate_description_groups": 0,
+  "invalid_jsonld_pages": 0,
+  "local_asset_references_unresolved_pages": 0,
+  "no_inbound_local_links": 4,
+  "unique_external_targets": 502,
+  "below_300_sitemap_pages": 18,
+  "excluded_sources": "Dynamic/parameter URLs, arbitrary aliases and direct asset URLs are not exhaustively enumerated. Word count is an approximate heuristic, not an assessment of quality."
+}

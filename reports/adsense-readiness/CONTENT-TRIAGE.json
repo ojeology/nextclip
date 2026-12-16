@@ -1,0 +1,27 @@
+{
+  "method": "exact normalized static main text; not a near-duplicate or quality assessment",
+  "exact_main_text_duplicate_groups": [],
+  "indexable_pages_with_microdata": 0,
+  "jsonld_types": {
+    "Organization": 1868,
+    "AboutPage": 2,
+    "BreadcrumbList": 696,
+    "ListItem": 2734,
+    "WebSite": 695,
+    "SearchAction": 691,
+    "EntryPoint": 691,
+    "WebPage": 59,
+    "VideoGame": 2,
+    "Offer": 3,
+    "Person": 708,
+    "BlogPosting": 6,
+    "CollectionPage": 52,
+    "ItemList": 4,
+    "ProfilePage": 1,
+    "Article": 533,
+    "Course": 1,
+    "WebApplication": 50
+  },
+  "missing_alt_instances": 0,
+  "missing_alt_pages": 0
+}
