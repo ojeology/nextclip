@@ -1,6 +1,6 @@
 # THE BRYME - full corpus
 
-> Every indexable page on thebryme.com with its title, one-line description. 698 pages. The curated map is /llms.txt; this file is the complete list.
+> Every indexable page on thebryme.com with its title, one-line description. 696 pages. The curated map is /llms.txt; this file is the complete list.
 
 Each entry is: URL, title and description; a modification date is included only when reliably known. Check the page and its sources for current prices, rates and submission windows.
 
@@ -15,11 +15,9 @@ Each entry is: URL, title and description; a modification date is included only 
 
 ## play
 
-- [BRYME DETECTIVE GAMES](https://thebryme.com/play/) - Five suspects, word challenges and a fictional investigation. Play the Blackwood Case in your browser without an account.
+- [BRYME DETECTIVE GAMES](https://thebryme.com/play/) - Two detective stories, ten chapters and word challenges. Follow the evidence in your browser without an account.
 - [The Blackwood case guide .](https://thebryme.com/play/daily-challenge/) - Learn how to question suspects, compare evidence and play the Blackwood Case. Free to play in your browser.
 - [The Otto Blackwood Investigation](https://thebryme.com/play/detective/) - One detective mystery across five levels. Interview witnesses, solve word puzzles and follow the evidence.
-- [The Lagos Star](https://thebryme.com/play/detective/case-002/) - A diamond has vanished from a Lagos gallery. Interview witnesses, compare evidence and follow the story.
-- [The Broadcast Switch](https://thebryme.com/play/detective/case-003/) - A literary prize broadcast names the wrong winner. Meet five witnesses, solve word puzzles and follow the evidence.
 
 ## privacy
 
@@ -406,7 +404,7 @@ Each entry is: URL, title and description; a modification date is included only 
 
 ## writers / submit-today
 
-- [Smashing Magazine](https://thebryme.com/writers/submit-today/) - Smashing Magazine is open now. What it pays, what it wants, how to send it, and a forty-minute plan for sending it today. Verified 2026-09-26.
+- [Words Without Borders](https://thebryme.com/writers/submit-today/) - Words Without Borders is open now. What it pays, what it wants, how to send it, and a forty-minute plan for sending it today. Verified 2026-08-19.
 
 ## writers / templates
 
@@ -551,7 +549,7 @@ Each entry is: URL, title and description; a modification date is included only 
 - [Aurealis](https://thebryme.com/writers/writing/aurealis/) - Aurealis, Australia's long-running science fiction and fantasy magazine, pays AUD 2–6 cents a word for stories of 2,000–8,000 words.
 - [Australian Book Review](https://thebryme.com/writers/writing/australian-book-review/) - Australian Book Review welcomes pitches for commentary essays on topics of political and cultural moment.
 - [Balkan Insight / Reporting Democracy](https://thebryme.com/writers/writing/balkan-insight/) - Balkan Insight's Reporting Democracy pays a standard rate of 100 euros for a commentary piece and competitive rates for features, news analysis, interviews.
-- [Bayou Magazine](https://thebryme.com/writers/writing/bayou-magazine/) - Bayou Magazine pays $150 for fiction of 3,000 words or more and $100 for shorter stories, and pays other genres in contributor copies.
+- [Bayou Magazine](https://thebryme.com/writers/writing/bayou-magazine/) - Bayou Magazine pays $150 for fiction over 3,000 words, $100 for fiction under 3,000 words and $40 per poem.
 - [Bellevue Literary Review](https://thebryme.com/writers/writing/bellevue-literary-review/) - Bellevue Literary Review pays published authors $150 for prose and $75 for poetry, against a $5 general submission fee that is waived for current subscribers.
 - [Beneath Ceaseless Skies](https://thebryme.com/writers/writing/beneath-ceaseless-skies/) - Beneath Ceaseless Skies pays 8 US cents a word for original literary adventure fantasy in a secondary-world or historical setting.
 - [Bennington Review](https://thebryme.com/writers/writing/bennington-review/) - Bennington Review pays $120 for prose up to six typeset pages and $250 beyond that, plus $25 per poem, along with copies of the issue.
@@ -832,4 +830,4 @@ Each entry is: URL, title and description; a modification date is included only 
 - [Yellow Arrow Journal](https://thebryme.com/writers/writing/yellow-arrow-journal/) - Yellow Arrow Journal pays $10 USD and a PDF of the issue to selected contributors, by PayPal.
 - [Zyzzyva](https://thebryme.com/writers/writing/zyzzyva/) - Zyzzyva pays contributors for accepted poetry, fiction and nonfiction and stays open throughout the year.
 
-_Generated 2026-12-14 by the BRYME build from the published sitemap; every route verified to exist before it was written._
+_Generated 2026-12-16 by the BRYME build from the published sitemap; every route verified to exist before it was written._

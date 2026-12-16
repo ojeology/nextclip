@@ -250,7 +250,13 @@ if(/n6wxm\.com|nap5k\.com|propellerads|monetag\.com|profitableratecpmnetwork|hig
  if(wanted) for(const e of entities){
   if(["Article","NewsArticle","BlogPosting"].includes(e["@type"])){
    const own=norm(e.mainEntityOfPage||e.url);if(own&&own!==norm(r))fail(`${r}: Article schema describes ${own}`);
-   if(!e.author||!e.datePublished||!e.dateModified)fail(`${r}: Article schema missing author/dates`);
+   if(!e.author)fail(`${r}: Article schema missing author`);
+   // Dates are optional when provenance is unknown; fabricated build dates are
+   // worse than omission. If both are known, modification cannot precede publication.
+   for(const key of ["datePublished","dateModified"]){
+    if(e[key] && (typeof e[key]!=="string" || !/^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(e[key]) || Number.isNaN(Date.parse(e[key]))))fail(`${r}: invalid Article ${key}`);
+   }
+   if(e.datePublished && e.dateModified && Date.parse(e.dateModified)<Date.parse(e.datePublished))fail(`${r}: Article dateModified precedes datePublished`);
    const name=Array.isArray(e.author)?e.author[0]?.name:e.author?.name;if(name&&!visible(s).toLowerCase().includes(String(name).toLowerCase()))fail(`${r}: schema author is not visible`);
   }
  }

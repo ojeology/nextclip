@@ -498,8 +498,8 @@ def guide_page(g: dict) -> None:
         schema_data={"@context": "https://schema.org", "@type": "Article",
                      "headline": g["title"], "description": g.get("description", ""),
                      "url": f"{BASE}/learn/{g['section']}/{g['slug']}/",
-                     "datePublished": TODAY + "T00:00:00+01:00", "dateModified": (g.get("updated") or TODAY).replace("-", "-") + "T00:00:00+01:00",
-                     "author": {"@type": "Person", "name": "BRYME Editorial Desk", "url": BASE + "/author/ibrahim-sodiq/"},
+                     **({"dateModified": g["updated"] + "T00:00:00+01:00"} if g.get("updated") else {}),
+                     "author": {"@type": "Organization", "name": "BRYME Editorial Desk"},
                      "publisher": {"@type": "Organization", "name": "BRYME", "url": BASE + "/"},
                      "mainEntityOfPage": f"{BASE}/learn/{g['section']}/{g['slug']}/"},
         schema_extra={"@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -2062,10 +2062,7 @@ def regional_page() -> None:
                      "headline": "Writing by country: what changes when you cross a border",
                      "description": "US, UK and Commonwealth writing conventions compared.",
                      "url": BASE + "/regional/",
-                     "datePublished": TODAY + "T00:00:00+01:00",
-                     "dateModified": TODAY + "T00:00:00+01:00",
-                     "author": {"@type": "Person", "name": "BRYME Editorial Desk",
-                                "url": BASE + "/author/ibrahim-sodiq/"},
+                     "author": {"@type": "Organization", "name": "BRYME Editorial Desk"},
                      "publisher": {"@type": "Organization", "name": "BRYME", "url": BASE + "/"},
                      "mainEntityOfPage": BASE + "/regional/"}))
 

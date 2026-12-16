@@ -1,23 +1,23 @@
 {
- "date": "2026-12-14",
- "dateHuman": "14 December",
+ "date": "2026-12-16",
+ "dateHuman": "16 December",
  "route": "/submit-today/",
- "publication": "Smashing Magazine",
- "call": "Web design and development articles",
- "pay": "~$200–$250",
- "verified": "2026-09-26",
+ "publication": "Words Without Borders",
+ "call": "Book reviews",
+ "pay": "$175",
+ "verified": "2026-08-19",
  "why": "Open right now. Picked on rotation, so every open market in the record gets its day and no market repeats inside a week.",
- "genre": "Web design and development articles",
- "who": "No stated country restriction; strong technical knowledge and writing ability are expected.",
- "method": "Website form",
+ "genre": "Book reviews",
+ "who": "No country list on the current submissions page. WWB publishes international writing in translation.",
+ "method": "Email a review pitch — subject Book review",
  "needs": [
-  "State the target audience and their experience level",
-  "Say what readers take away from the piece",
-  "Work with an assigned editor on an agreed timeline",
-  "Their online form"
+  "Email submissions@wordswithoutborders.org",
+  "Book at least four months from publication",
+  "An email to submissions@wordswithoutborders.org",
+  "Email a review pitch — subject Book review"
  ],
  "deadline": "",
  "free": true,
- "nextDate": "2026-12-15",
- "nextPublication": "The Lemonwood Quarterly"
+ "nextDate": "2026-12-17",
+ "nextPublication": "Gavialidae"
 }

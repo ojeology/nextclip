@@ -30,7 +30,7 @@ The best way to get paid is to pitch the right market. The hard part is not find
 
 **Confirm the pay or its absence.** If pay is not stated, treat it as unknown, not as "unpaid" or "paid." Never assume.
 
-**Never pay to be published.** A legitimate publication does not charge writers to be considered, and does not promise publication for a fee.
+**Check submission fees carefully.** Some legitimate journals charge a fee to submit; a fee alone does not prove fraud. Prefer free options where possible, and be cautious of promises of guaranteed publication or payment.
 
 **Avoid gigs promising guaranteed acceptance or money.** No legitimate editor guarantees a payout before reading your work.
 

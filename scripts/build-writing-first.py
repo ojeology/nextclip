@@ -282,7 +282,9 @@ def effective_submission_status(rec: dict) -> str:
     """Never advertise an expired or unconfirmed future window as open."""
     status = rec.get("submissionStatus") or "unknown"
     if _deadline_past_raw(rec) and status in ("open", "deadline", "rolling", "upcoming"):
-        return "closed"
+        # A recorded window ending does not prove current closure. A publisher
+        # may run consecutive windows (Fahmidan does) or announce a new one.
+        return "unknown"
     dl = rec.get("deadline") or {}
     start = dl.get("openingDate") or dl.get("windowStart")
     try:
@@ -1026,7 +1028,7 @@ def expiry_notice(rec: dict) -> str:
         pretty = _dt.date.fromisoformat(past).strftime("%-d %B %Y")
     except ValueError:
         pretty = past
-    return ('<p class="notice"><b>This recorded window has ended.</b> The deadline was '
+    return ('<p class="notice"><b>Recorded deadline:</b> '
             + esc(pretty) + '. Check the publication&rsquo;s own guideline for current '
             'windows before you pitch.</p>')
 
@@ -3855,6 +3857,10 @@ def pub_page(rec: dict) -> None:
     # and §12: a one-click route into the tracker with the publication prefilled.
     _st = norm_status(rec)
     _stlab, _stdesc = STATUS_LABELS[_st]
+    if _deadline_past_raw(rec) and rec.get("submissionStatus") in ("open", "deadline", "rolling", "upcoming"):
+        _stdesc = "Check the official guideline for the current submission status."
+    elif _st == "open" and (rec.get("deadline") or {}).get("windowEnd"):
+        _stdesc = "A submission window is recorded. Check the official guideline for current dates."
     track_href = f"/tracker/?add={quote(rec.get('publication',''))}&url=/writing/{esc(rec['slug'])}/"
     submit_block = f'''<div class="verify-line"><span class="verify-badge {esc(_st)}">{esc(_stlab)}</span>
 <span class="verify-when">Last verified {esc(rec.get("lastVerified") or "—")}</span>
@@ -3869,7 +3875,7 @@ def pub_page(rec: dict) -> None:
 {f'<li>Submission email: {esc(apply_email)}</li>' if apply_email else ''}
 </ul>
 {_list('What the guideline asks you to prepare', how) if how else ''}
-<div class="notice"><strong>Safety note.</strong> Never pay to submit your work. A legitimate publication does not ask writers to pay a fee or provide identity documents to be considered. If you are asked to, do not proceed.</div>'''
+<div class="notice"><strong>Safety note.</strong> BRYME recommends fee-free submissions. Some journals and competitions charge submission fees; a fee alone does not prove fraud. Check official terms and free options before paying. Never pay to release promised earnings, and verify requests for sensitive identity documents.</div>'''
 
     pitch_route, pitch_keep = _pitch_channel(rec)
     # The most consequential fact about a record is how much of it is missing,
@@ -3948,9 +3954,9 @@ publication. It is not their rule, and their guideline overrides it line by line
         "@context": "https://schema.org", "@type": "Article",
         "headline": f"{rec['publication']}: {rec.get('writingTypeLabel') or rec.get('title') or 'writing opportunity'}",
         "description": desc, "url": f"{BASE}/writing/{slug}/",
-        "datePublished": (rec.get("publishedAt") or rec.get("lastVerified") or TODAY) + "T00:00:00+01:00",
-        "dateModified": (rec.get("lastVerified") or TODAY) + "T00:00:00+01:00",
-        "author": {"@type": "Person", "name": "BRYME Editorial Desk", "url": BASE + "/author/ibrahim-sodiq/"},
+        **({"datePublished": rec["publishedAt"] + "T00:00:00+01:00"} if rec.get("publishedAt") else {}),
+        **({"dateModified": rec["lastVerified"] + "T00:00:00+01:00"} if rec.get("lastVerified") else {}),
+        "author": {"@type": "Organization", "name": "BRYME Editorial Desk"},
         "publisher": {"@type": "Organization", "name": "BRYME", "url": BASE + "/"},
         "mainEntityOfPage": f"{BASE}/writing/{slug}/",
     }
@@ -3990,7 +3996,7 @@ GUIDES = [
     {"slug": "how-to-find-international-writing-opportunities", "title": "How to find international writing opportunities",
      "description": "Find paid markets beyond your home country without falling for scams.",
      "topics": ["international", "opportunities", "remote"], "toc": ["Look for markets that welcome you", "Check the eligibility", "Understand exchange and tax", "Use only official channels", "Beware of upfront fees"],
-     "body": "International opportunities can pay better, but they come with extra things to check.\n\n**Look for markets that explicitly welcome writers where you live.** BRYME records which publications are open to African and diaspora writers, and which are not.\n\n**Check the eligibility carefully.** \u201cInternational submissions welcome\u201d is not the same as \u201copen to writers in every country.\u201d Some markets restrict who can apply, and some are region-specific.\n\n**Understand pay and exchange.** A rate in dollars or euros is not automatically better once conversion and transfer costs are considered. Note the currency and how payment is made.\n\n**Use only official channels.** International submissions go through the publication's own guideline, form or email — never through a third party promising to pitch on your behalf.\n\n**Beware of anything asking you to pay.** A legitimate publication does not charge writers to be considered, and it does not promise publication for a fee."},
+     "body": "International opportunities can pay better, but they come with extra things to check.\n\n**Look for markets that explicitly welcome writers where you live.** BRYME records which publications are open to African and diaspora writers, and which are not.\n\n**Check the eligibility carefully.** \u201cInternational submissions welcome\u201d is not the same as \u201copen to writers in every country.\u201d Some markets restrict who can apply, and some are region-specific.\n\n**Understand pay and exchange.** A rate in dollars or euros is not automatically better once conversion and transfer costs are considered. Note the currency and how payment is made.\n\n**Use only official channels.** International submissions go through the publication's own guideline, form or email — never through a third party promising to pitch on your behalf.\n\n**Check any fee before you submit.** Some legitimate journals charge a submission fee. Compare any free options and verify the official terms; be cautious of promises of guaranteed publication or payment."},
     {"slug": "how-african-writers-can-find-paid-publications", "title": "How African writers find paid publications",
      "description": "Find paid, legitimate markets that welcome African and diaspora writers.",
      "topics": ["african", "opportunities", "international"], "toc": ["Look for markets that name you", "Know the diaspora rules", "Watch the currency and transfer", "Use guidelines, not reposts", "Protect your work"],
@@ -4125,8 +4131,7 @@ def guide_page(g: dict) -> None:
                                           schema_data={"@context": "https://schema.org", "@type": "Article",
                                                        "headline": g["title"], "description": g["description"],
                                                        "url": f"{BASE}/guides/{g['slug']}/",
-                                                       "datePublished": TODAY + "T00:00:00+01:00", "dateModified": TODAY + "T00:00:00+01:00",
-                                                       "author": {"@type": "Person", "name": "BRYME Editorial Desk", "url": BASE + "/author/ibrahim-sodiq/"},
+                                                       "author": {"@type": "Organization", "name": "BRYME Editorial Desk"},
                                                        "publisher": {"@type": "Organization", "name": "BRYME", "url": BASE + "/"},
                                                        "mainEntityOfPage": f"{BASE}/guides/{g['slug']}/"}))
 
@@ -4309,8 +4314,8 @@ _ST_GATE = re.compile(r"(membership is a paid|members only|only accept[^.]{0,40}
 def _st_costs_money(rec: dict) -> str:
     """Does sending work here cost the writer money?
 
-    The brief tells readers, in a box they cannot miss, to never pay to submit,
-    so the day's pick must be free to enter. This returns the phrase that shows
+    The brief recommends fee-free submissions, so the day's pick must be free
+    to enter. This returns the phrase that shows
     the gate (a reading fee, a membership that is a paid subscription), or "".
     "No submission fee" and "free to submit" are not gates - the negation check
     looks back along the sentence before counting a fee.

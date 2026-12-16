@@ -81,8 +81,17 @@ server.listen(0,"127.0.0.1",async()=>{const base=`http://127.0.0.1:${server.addr
    "/writers/learn/writing-basics/sentence-basics/","/writers/tools/","/writers/tools/word-counter/",
    "/writers/glossary/","/writers/templates/","/writers/checklists/","/writers/problems/","/writers/search/",
    "/writers/author/ibrahim-sodiq/","/writers/about/","/about/","/privacy/","/assets/bryme-v2.css","/assets/hub-tools.js",
-   "/assets/theme.js","/favicon.ico","/robots.txt","/sitemap.xml","/writers/sitemap.xml"]){
+   "/assets/theme.js","/favicon.ico","/robots.txt","/sitemap.xml","/writers/sitemap.xml",
+   "/ads.txt","/llms.txt","/llms-full.txt"]){
    r=await get(base,p);check(r.status===200,`${p}: ${r.status}`);await r.arrayBuffer();
+ }
+
+ // These root-level discovery/advertising files must be text over both methods;
+ // otherwise a Node-hosted deployment silently returns 404 despite a good build.
+ for(const p of ["/ads.txt","/llms.txt","/llms-full.txt"]){
+   r=await get(base,p,{method:"HEAD"});
+   check(r.status===200,`${p}: HEAD ${r.status}`);
+   check((r.headers.get("content-type")||"").startsWith("text/plain"),`${p}: wrong content type`);
  }
 
  /* 5. The retired URL surface must be ABSENT from the artifact, and every

@@ -20,7 +20,7 @@ const SECURITY_HEADERS={
    /fitness/, /home/ -- which is why the HTTP and browser gates could not see
    the site that actually ships. Dot-directories stay denied by safeFile. */
 const PUBLIC_HTML_DIRS=new Set((()=>{try{return fs.readdirSync(ROOT,{withFileTypes:true}).filter(d=>d.isDirectory()&&!d.name.startsWith(".")).map(d=>d.name)}catch{return[]}})());
-const PUBLIC_ROOT_FILES=new Set(["index.html","404.html","410.html","robots.txt","sitemap.xml","news-sitemap.xml","feed.xml","favicon.ico","manifest.webmanifest","sw.js","google2ec8f794263d784f.html","yandex_78fdd841f95fa2e1.html","1740cdb82c02b9af13911b38c853e85d2f708322fa0c2c55.txt"]);
+const PUBLIC_ROOT_FILES=new Set(["index.html","404.html","410.html","robots.txt","sitemap.xml","news-sitemap.xml","feed.xml","ads.txt","llms.txt","llms-full.txt","favicon.ico","manifest.webmanifest","sw.js","google2ec8f794263d784f.html","yandex_78fdd841f95fa2e1.html","1740cdb82c02b9af13911b38c853e85d2f708322fa0c2c55.txt"]);
 const PUBLIC_ASSET_EXT=new Set([".css",".js",".jpg",".jpeg",".png",".svg",".webp",".gif",".ico",".woff2"]);
 /* Documents that a published directory may hold. Without these, /writers/sitemap.xml
    and /tech/sitemap.xml 404 -- and robots.txt declares /writers/sitemap.xml to

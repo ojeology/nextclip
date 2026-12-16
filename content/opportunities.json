@@ -23748,13 +23748,13 @@
       "id": "bayou-magazine",
       "slug": "bayou-magazine",
       "publication": "Bayou Magazine",
-      "title": "Fiction: $150 for stories of 3,000 words or more, $100 under",
-      "seoTitle": "Bayou Magazine: $150 or $100 per story by length, open to 15 December 2026",
-      "excerpt": "Bayou Magazine pays $150 for fiction of 3,000 words or more and $100 for shorter stories, and pays other genres in contributor copies. It reads poetry and fiction from 15 September to 15 December, publishes no work touched by AI, and excludes University of New Orleans students, faculty and alumni.",
+      "title": "Fiction and poetry: $40 per poem; fiction rates depend on length",
+      "seoTitle": "Bayou Magazine: $40 poetry, fiction $100–$150",
+      "excerpt": "Bayou Magazine pays $150 for fiction over 3,000 words, $100 for fiction under 3,000 words and $40 per poem. The published fiction rates do not specify exactly 3,000 words. It reads poetry and fiction from 15 September to 15 December, restricts AI use, and excludes University of New Orleans students, faculty and alumni.",
       "officialUrl": "https://bayoumagazine.org/submissions",
       "applyUrl": "https://bayoumagazine.submittable.com/submit",
       "applyEmail": null,
-      "applyMethod": "Online form through Submittable only - mailed and emailed work is discarded",
+      "applyMethod": "Fiction and poetry submissions through Submittable only; mailed submissions are not accepted.",
       "sources": [
         {
           "name": "Bayou Magazine - Submissions (official)",
@@ -23775,10 +23775,10 @@
       "writingTypeLabel": "Fiction and poetry",
       "pay": {
         "currency": "USD",
-        "amountMin": 100,
+        "amountMin": 40,
         "amountMax": 150,
-        "display": "Fiction: $150 for stories of 3,000 words or more, $100 for stories under 3,000 words",
-        "conditions": "Official submissions page: \"Payment for fiction of >3000 words is $150, <3000 words is $100.\" The same page's general payment line reads \"Payment is one contributor's copy unless otherwise specified by genre\", so the cash rate is the fiction rate and other genres are paid in copies.",
+        "display": "Fiction: $150 over 3,000 words, $100 under 3,000; poetry: $40 per piece. Ask the magazine about fiction of exactly 3,000 words.",
+        "conditions": "Official submissions page: \"Payment for fiction of >3000 words is $150, <3000 words is $100\" and \"Payment for poetry is $40 per piece.\" The page does not specify a fiction rate for exactly 3,000 words. A general line says one contributor’s copy unless otherwise specified by genre.",
         "timing": "Not publicly stated"
       },
       "wordCount": {
@@ -23801,26 +23801,25 @@
       "aiPolicy": "prohibited",
       "whatTheyWant": [
         "Original, previously unpublished poetry and fiction.",
-        "Flash fiction and short-shorts, though only one story per submission.",
-        "Work from both established and emerging writers."
+        "Flash fiction and short-shorts, though only one story per submission."
       ],
       "whatTheyDontWant": [
-        "Work composed, revised or edited by AI - the magazine states it will not publish it and reserves the right to check between acceptance and publication.",
+        "AI policy: fiction must be original and entirely human-produced; poetry cannot be composed, revised or edited by AI. Check the official policy for details.",
         "Work already published in print or online.",
         "Submissions from University of New Orleans students, faculty and alumni.",
         "More than one story per submission, or more than 5 poems at a time.",
-        "Work sent by mail or email - Submittable only."
+        "Work sent by mail; fiction and poetry submissions are accepted only through Submittable."
       ],
       "requirements": [
         "Read https://bayoumagazine.org/submissions before sending.",
-        "Submit through Submittable only; mailed and emailed work is discarded without review.",
+        "Submit fiction and poetry through Submittable only; mailed submissions are not accepted.",
         "Fiction: one story per submission, up to 7,500 words, double spaced in 12pt Times New Roman.",
         "Poetry: one submission of up to 5 poems at a time.",
         "Include a cover page with title, author and contact details, plus a third-person bio - that bio is what the magazine will use.",
         "After a rejection, wait three months before submitting again.",
         "There is no submission fee stated on the page."
       ],
-      "rights": "After publication in Bayou Magazine, all rights revert to the author. Payment is one contributor's copy unless otherwise specified by genre, which for fiction means the stated cash rate.",
+      "rights": "After publication in Bayou Magazine, all rights revert to the author. The page says one contributor’s copy unless otherwise specified by genre, and states cash rates for fiction and poetry.",
       "howToSubmit": [
         "Read https://bayoumagazine.org/submissions before sending.",
         "Submit through Submittable - the only channel the magazine accepts.",
@@ -23837,7 +23836,8 @@
         "7500 words",
         "no ai",
         "university of new orleans",
-        "submittable"
+        "submittable",
+        "$40 per poem"
       ],
       "simultaneousSubmissions": "accepted",
       "simultaneousNote": "We accept simultaneous submissions. If your work is accepted elsewhere, we ask that you immediately add a note to your submission specifying the piece/s are no longer available. — https://bayoumagazine.org/submissions (read 2026-10-01)"

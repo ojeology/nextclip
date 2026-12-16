@@ -277,7 +277,7 @@ def full_corpus():
         seen.add(route)
         f = PUB / route.strip("/") / "index.html" if route != "/" else PUB / "index.html"
         if not f.is_file():
-            continue
+            sys.exit("llms-full.txt: sitemap route missing from published tree: " + route)
         src = f.read_text(encoding="utf-8", errors="replace")
         if 'content="noindex' in src:
             continue

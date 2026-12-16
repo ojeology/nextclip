@@ -32,7 +32,7 @@ class WindowStatus(unittest.TestCase):
         with patch.object(mod, '_build_today', return_value=datetime.date(2026,12,14)):
             self.assertEqual(mod.effective_submission_status(rec), 'unknown')
         with patch.object(mod, '_build_today', return_value=datetime.date(2027,2,1)):
-            self.assertEqual(mod.effective_submission_status(rec), 'closed')
+            self.assertEqual(mod.effective_submission_status(rec), 'unknown')
     def test_open_before_window_is_upcoming(self):
         rec={'submissionStatus':'open','deadline':{'openingDate':'2027-01-01','windowEnd':'2027-03-31'}}
         with patch.object(mod, '_build_today', return_value=datetime.date(2026,11,19)):
