@@ -11,7 +11,7 @@ This is a phased website-wide improvement project, not a promise of rankings, in
 | Phase | Status | Evidence / gate |
 |---|---|---|
 | 1. Inventory and baseline | AUDITING | [BASELINE-AUDIT.md](BASELINE-AUDIT.md); technical inventory and sampled UX/performance evidence collected. Editorial judgments, certain live-route/hosting questions, external-link confirmation and real-user data remain open. Do not represent the entire baseline as verified. |
-| 2. Content quality | IN PROGRESS | [CONTENT-QUALITY-AUDIT.md](CONTENT-QUALITY-AUDIT.md): two source-backed corrections implemented locally; content-by-content review and production verification remain open. |
+| 2. Content quality | IN PROGRESS | [CONTENT-QUALITY-AUDIT.md](CONTENT-QUALITY-AUDIT.md): two source-backed corrections verified live in `c1486d9`; the remaining content-by-content review is open. |
 | 3. Brand, trust and policies | NOT STARTED | Must reflect actual operator, funding, storage, analytics and ad practices. |
 | 4. Technical SEO | NOT STARTED | Validate live deployment as well as generated artifact. |
 | 5. Structured data and AI discovery | NOT STARTED | Syntax is not semantic or rich-result validation. |

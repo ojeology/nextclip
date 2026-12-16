@@ -19,7 +19,7 @@ Source-review priorities: (1) health, finance and safety claims; (2) paid opport
 | Detective games: landing, Blackwood, London and chapters | Interactive narratives with independent progress and replay | Earlier local and live play tests passed selected scenarios. Keep game logic, saves, identities and current ad behavior. Do not treat JavaScript-driven gameplay as empty solely from HTML word count. |
 | About, contact, policies and funding disclosures | Existing trust pages, advertising and privacy disclosures | Presence is not proof of accuracy; inspect actual operator information and working contact path without inventing identities. Full policy verification belongs to Phase 3. |
 
-## Implemented corrections awaiting production verification
+## Implemented and live-verified corrections
 
 ### CQ-001 — AGNI listing: changed terms and application portal
 
@@ -27,7 +27,7 @@ Source-review priorities: (1) health, finance and safety claims; (2) paid opport
 
 The guidelines describe recurring reading periods while the portal itself displayed **“There are no open calls for submission.”** Because these observations do not prove a specific future opening or continuing closure, the page now says status needs verification and directs readers to check the portal. The official source was read; `lastVerified` is set to the session's reference date, 2026-11-19. Clock disagreement noted in the baseline remains a reason to verify time-sensitive state separately. The response band is the non-numeric `months`, with the actual two-to-four-month online response shown as text.
 
-**Files:** `content/opportunities.json` and generated pages and indexes. **Tests:** source-data regression test; 303-docket structural audit; route, filter, build and metadata checks. **Status:** IMPLEMENTED locally; TESTING pending live deployment.
+**Files:** `content/opportunities.json` and generated pages and indexes. **Tests:** source-data regression test; 303-docket structural audit; route, filter, build and metadata checks. **Status:** VERIFIED live in release `c1486d9`: HTTP 200, expected corrected text present in a mobile browser, and live HTML byte-matches the local artifact. The sampled page retained its Adsterra loader. This does not establish ad fill, approval or policy compliance.
 
 ### CQ-002 — gambling article: mathematical claims and source attribution
 
@@ -35,7 +35,7 @@ The guidelines describe recurring reading periods while the portal itself displa
 
 **Action:** Corrected the study scope, explained the overround without presenting it as guaranteed profit, removed the deterministic claim and universal accumulator assertion, distinguished an odds ratio from a risk ratio, confined the sample claim to its population, attributed the operator's claim, and added a visible correction. This is a **partial** fact-check of the story, not certification of every other statement. No invented interviews, quotes or lived experience were added.
 
-**Files:** `content/articles/the-life-of-an-addicted-gambler.md`, generated article and homepage excerpt. **Tests:** correction-specific regression tests, article method verification and build/metadata checks. **Status:** IMPLEMENTED locally; TESTING pending live deployment.
+**Files:** `content/articles/the-life-of-an-addicted-gambler.md`, generated article and homepage excerpt. **Tests:** correction-specific regression tests, article method verification and build/metadata checks. **Status:** VERIFIED live in release `c1486d9`: HTTP 200, expected corrected text present in a mobile browser, and live HTML byte-matches the local artifact. The sampled page retained its Adsterra loader. This does not establish ad fill, approval or policy compliance.
 
 ## Tests and advertising preservation
 
@@ -55,5 +55,6 @@ The guidelines describe recurring reading periods while the portal itself displa
 | CQ-007 | Games and static descriptions | Review usefulness and instructions while preserving saves and mechanics. | AUDITING | Selected gameplay tests passed in baseline. |
 | CQ-008 | Trust | Verify accurate owner/editor information, real contact functionality and accurate funding/privacy disclosures. | NOT STARTED | Do not invent identity or claim a policy review occurred. |
 | CQ-009 | Time/host mismatch | Confirm the actual deployment environment and date authority before relying on date-based listing-status warnings. | BLOCKED | Baseline P1-005; no new closure status inferred from the system clock. |
+| CQ-010 | PRISM international listing | Official guidelines show a CAD $3 reading fee and inclusive-access option, strict AI restrictions, submission and payment restrictions, and a different Submittable URL; the current listing omits or misstates these details. Research and correct in the next controlled batch; do not infer current open status from dates alone. | AUDITING | [PRISM official submission guidelines](https://prismmagazine.ca/submit/), compared with `content/opportunities.json`. |
 
 Phase 2 is not complete until prioritised important pages receive real editorial assessment, material accuracy problems are addressed and tested, and remaining external/manual dependencies are documented. Do not promise AdSense approval or claim Google has reviewed the site.
