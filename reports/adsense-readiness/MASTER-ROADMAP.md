@@ -12,7 +12,7 @@ This is a phased website-wide improvement project, not a promise of rankings, in
 |---|---|---|
 | 1. Inventory and baseline | AUDITING | [BASELINE-AUDIT.md](BASELINE-AUDIT.md); technical inventory and sampled UX/performance evidence collected. Editorial judgments, certain live-route/hosting questions, external-link confirmation and real-user data remain open. Do not represent the entire baseline as verified. |
 | 2. Content quality | IN PROGRESS | [CONTENT-QUALITY-AUDIT.md](CONTENT-QUALITY-AUDIT.md): two source-backed corrections verified live in `c1486d9`; PRISM, AARP, Hinterland and Briarpatch corrections are live in `a03a2ac` and verified on mobile; date authority and daily-route policies remain open in P1-005 and P1-009. Remaining content-by-content review is open. |
-| 3. Brand, trust and policies | NOT STARTED | Must reflect actual operator, funding, storage, analytics and ad practices. |
+| 3. Brand, trust and policies | IN PROGRESS | [PHASE3-TRUST-AUDIT.md](PHASE3-TRUST-AUDIT.md): corrected observed contradictions in disclosures, privacy and editorial policy; owner confirmation, complete tool/network review and legal assessment remain open. |
 | 4. Technical SEO | NOT STARTED | Validate live deployment as well as generated artifact. |
 | 5. Structured data and AI discovery | NOT STARTED | Syntax is not semantic or rich-result validation. |
 | 6. Performance, accessibility, security | NOT STARTED | Lab leads collected as baseline; full device and real-user testing pending. |
@@ -66,3 +66,8 @@ A follow-up source fix defaults ordinary builds to the prepared manifest date wh
 - The follow-up build fix `f414239` deployed successfully on Render. Both public domain markers identified that commit; sampled homepage, corrected listings, London and dated briefs returned 200 and matched the prepared local pages. This supersedes earlier pending-deployment descriptions; it is not an all-route or ad-fill verification.
 - Phase 2: reviewed The Literary Fantasy Magazine's official current guidance and corrected a broken guideline link, general-versus-special-call instructions, uncertain file format and unsupported diaspora flag. Briarpatch's title no longer implies confirmed pitching availability; direct access to the official guidelines still failed. Regression coverage added. Remaining editorial review and owner/account dependencies stay open.
 - Adsterra, consent and account settings were not changed. The dated archive remains a manual release gate, and the site's date-sensitive data needs periodic preparation and publisher rechecks.
+
+
+## Phase 3 execution — 19 November 2026
+
+Trust pages were compared with generated pages, the actual build configuration, the local consent-mode bootstrap, browser-storage code and Google’s published Consent Mode documentation. Corrected the false no-ad claim, unsupported complete human-review/correction-history assertions, and statements that analytics is wholly off when consent storage is denied. The correction log now lists verified examples and states that it is incomplete. Existing ad, consent, analytics and game code/configuration were not changed. The detailed audit records unverified mailbox delivery, publisher/operator and account facts, individual tool behavior and live CMP settings as pending. Do not present this work as a legal or AdSense approval determination.

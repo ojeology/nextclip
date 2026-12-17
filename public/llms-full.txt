@@ -91,7 +91,7 @@ Each entry is: URL, title and description; a modification date is included only 
 
 ## writers / disclosure
 
-- [How BRYME makes money.](https://thebryme.com/writers/disclosure/) - BRYME currently carries no ads, no affiliate links and no paid placements. How the site is funded, and the rules that apply before that ever changes.
+- [How BRYME makes money.](https://thebryme.com/writers/disclosure/) - How BRYME uses advertising, the site’s affiliate configuration, and how readers can report concerns.
 
 ## writers / editorial-policy
 

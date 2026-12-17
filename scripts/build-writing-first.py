@@ -2009,22 +2009,21 @@ def disclosure_page() -> None:
             '<nav class="breadcrumb"><a href="/writers/">Home</a> / Disclosure</nav>'
             '<section class="page-hero"><p class="kicker"><span class="kicker-dot"></span>Transparency</p>'
             '<h1>How BRYME makes money.</h1>'
-            '<p>The short version: it does not yet &mdash; and when it does, the ways are '
-            'listed here first.</p></section>'
+            '<p>BRYME uses advertising on eligible pages. This page explains what is configured and what readers should know. Text updated 19 November 2026.</p></section>'
             '<section class="section"><div class="wrap"><div class="section-head"><div>'
-            '<p class="eyebrow">Current status</p><h2>Right now: no ads, no affiliate links, no paid placement.</h2></div></div>'
+            '<p class="eyebrow">Current status</p><h2>Advertising and editorial information.</h2></div></div>'
             '<div class="prose"><ul>'
-            '<li><b>Opportunity listings cannot be bought.</b> Publications get on this site by being verified, and stay on it the same way. Nobody pays to be listed, ranked, or kept.</li>'
-            '<li><b>No affiliate links exist on the site today.</b> When that changes, every affected guide carries a visible note at the top, and this page names the programmes.</li>'
-            '<li><b>Advertising is planned, not present</b> &mdash; it follows the editorial policy: content first, never designed around ads, ads never dressed as job cards or application buttons.</li>'
+            '<li><b>Listings are editorial information.</b> Check each publisher&rsquo;s own guidance before submitting. Report inaccuracies through the contact page.</li>'
+            '<li><b>Affiliate configuration.</b> The site&rsquo;s affiliate feature is currently disabled. Any future monetised links should be disclosed where they appear.</li>'
+            '<li><b>Adsterra advertising is configured</b> on eligible pages, including placements within some page bodies. The Google AdSense publisher tag is present, but the configuration specifies no AdSense ad unit. Actual ad delivery and revenue are not confirmed by these settings.</li>'
             '</ul></div></section>'
             '<section class="section alt"><div class="wrap"><div class="section-head"><div>'
             '<p class="eyebrow">When links are ever monetised</p><h2>The rules that will apply.</h2></div></div>'
             '<div class="prose"><ul>'
             '<li><b>Recommendations are criteria-first.</b> Each software guide states what it compares on; commissions do not enter the criteria, and free tools are recommended over paid ones when they serve the writer better.</li>'
             '<li><b>Marked in context.</b> Money links are identifiable as such in the sentence, not buried in a footnote.</li>'
-            '<li><b>The verification record stays out.</b> Opportunity pages, status labels and rate data are never monetised and never influenced by any commercial relationship.</li>'
-            '<li><b>This page is updated before</b> any programme goes live, not after.</li>'
+            '<li><b>Opportunity information.</b> Ads can appear on pages containing listings; advertising is distinct from the listing itself and is not evidence that an opportunity is endorsed or open.</li>'
+            '<li><b>Changes should be disclosed.</b> Report any link or disclosure concern through the contact page.</li>'
             '</ul></div></section>'
             '<section class="section"><div class="wrap"><div class="prose">'
             '<p>Questions about any of this &mdash; or a report that a link looks like an exception '
@@ -2033,7 +2032,7 @@ def disclosure_page() -> None:
             '</div></div></section></div>')
     write("/disclosure/", page_wf(
         title="How BRYME makes money — disclosure | BRYME",
-        description="BRYME currently carries no ads, no affiliate links and no paid placements. How the site is funded, and the rules that apply before that ever changes.",
+        description="How BRYME uses advertising, the site’s affiliate configuration, and how readers can report concerns.",
         route="/disclosure/", current="", robots="index,follow", body=body))
 
 
@@ -4238,6 +4237,8 @@ def empty_pages() -> None:
         body = f'''<div class="wrap"><nav class="breadcrumb"><a href="/">Home</a> / {esc(title)}</nav>
 <section class="page-hero"><p class="kicker"><span class="kicker-dot"></span>{esc(kicker)}</p><h1>{esc(title)}.</h1><p>{esc(intro)}</p></section>
 <section class="section"><div class="prose">{prose}</div></section></div>'''
+        if key in {"editorial-policy", "privacy", "corrections", "contact"}:
+            body += '<p>Text updated 19 November 2026.</p>'
         write(route, page_wf(title=f"{title} | BRYME", description=ds, route=route, current="about", body=body,
                              schema_data={"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": BASE + route, "publisher": {"@type": "Organization", "name": "BRYME", "url": BASE + "/"}}))
 

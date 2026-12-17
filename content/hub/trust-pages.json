@@ -6,15 +6,15 @@
     "sections": [
       [
         "Who publishes BRYME",
-        "<p>BRYME is an independent writing resource run by Ibrahim Sodiq from Lagos, Nigeria. There is no parent company, no investor and no sponsor directing what is published. Where BRYME writes about a publication, BRYME has no commercial relationship with it unless that is stated on the page.</p>"
+        "<p>BRYME describes itself as an independent writing resource run by Ibrahim Sodiq in Lagos, Nigeria. For questions about the publication or its records, use the <a href=\"/contact/\">contact page</a>.</p>"
       ],
       [
         "Where opportunity information comes from",
-        "<p>Every publication record is built from the publication's <b>own submission guideline</b> — not from an aggregator, a screenshot, a mailing list or another blog's summary. Each record links to that official source so you can check it yourself.</p><p>Where a detail is not stated in the guideline, BRYME records it as not stated. BRYME does not fill gaps with estimates. If a publication does not publish a rate, the page will not invent one.</p>"
+        "<p>BRYME aims to use publishers' own guidelines for opportunity records and link to the relevant source. Some records need further review, and a source can move or change. Check the publisher's current guidance before submitting.</p><p>Where details cannot be confirmed, the record should say so rather than filling gaps with estimates.</p><p>Publisher terms can vary by section, genre and submission window. A quoted rate may apply only to a particular kind of work, and a historical rate or expired deadline should not be taken as a current offer. Check fees, rights, eligibility and the correct submission channel directly before making a decision.</p><p>When a publisher page is unavailable or conflicting, the listing should describe that uncertainty. An older source or a third-party listing can provide context, but is not a substitute for a current publisher statement.</p>"
       ],
       [
         "How verification works",
-        "<p>Verification means a human at BRYME opened the official guideline and compared it, line by line, against the record. The month of that check appears on the page as “Last verified”.</p><p>It is shown to the month, not the day, because that is the honest resolution: a guideline can change the day after any check. That is exactly why every record links to the original.</p><p>A full explanation of every badge is on the <a href=\"/verification/\">verification statuses page</a>.</p>"
+        "<p>Listings include a recorded verification date, but the date alone does not guarantee that every field is accurate or that a submission window is still open. BRYME is reviewing records against publishers' guidance and correcting errors as they are found.</p><p>Sources, dates and any qualifications should be checked on the individual listing. See the <a href=\"/verification/\">verification statuses page</a>. For an opportunity record, a useful check compares the original source with the site’s description of status, payment, eligibility, word count and how to submit. The scope and evidence of past checks vary. A recorded date indicates the site’s recorded check, not a guarantee that every field received the same review. Readers can report a broken link or a discrepancy with the affected URL and, where possible, the publisher’s current guidance. BRYME can then investigate without claiming that a report itself proves the current terms.</p>"
       ],
       [
         "Firsthand experience is labelled separately",
@@ -22,15 +22,15 @@
       ],
       [
         "Authorship and AI",
-        "<p>Guides and records on BRYME are written and edited by a human. BRYME does not mass-generate pages to fill a sitemap, and does not publish machine-written text as though a person researched it.</p><p>Where a tool assists with drafting, a human is responsible for every factual claim, every rate, every date and every link before it publishes. Responsibility for what appears here sits with the editor, not a tool.</p>"
+        "<p>BRYME uses automated tools, including AI assistance, in some research, drafting and maintenance work. Automated output can be wrong and is not proof of a firsthand experience or of a publisher's terms.</p><p>BRYME is responsible for what it publishes. Readers should check linked primary sources, especially for pay, eligibility, deadlines and submission rules. Editorial review of existing pages is ongoing.</p>"
       ],
       [
         "Corrections",
-        "<p>BRYME would rather be corrected than wrong. Material corrections — a wrong rate, a dead link, a market recorded as open when it had closed — are fixed and logged on the <a href=\"/corrections/\">corrections page</a> with the date.</p><p>Every publication page carries a <b>Report an outdated listing</b> link. You can also <a href=\"/contact/\">contact the desk</a> directly.</p>"
+        "<p>BRYME corrects material errors as they are identified. The <a href=\"/corrections/\">corrections page</a> lists recent examples; the record is not yet a complete history of all changes.</p><p>Use the <a href=\"/contact/\">contact page</a> to report an error and include the affected page and a source where possible.</p><p>A useful report identifies the BRYME page, the statement that appears wrong and the source that supports a correction. Submission instructions and rates can change, so a current publisher link is more useful than an undated screenshot when one is available.</p><p>Corrections may involve distinguishing a previous claim from current guidance, removing an unverified figure or changing a status to unknown. They do not guarantee a publisher will accept a submission or pay a particular rate.</p>"
       ],
       [
         "Advertising and money",
-        "<p>BRYME does not take payment from a publication in exchange for being listed, ranked higher, or described more favourably. No listing on this site has been paid for.</p><p>If display advertising is introduced, it will be clearly distinguishable from editorial content and will never be styled to resemble an opportunity card or a submission button. Reader experience stays primary.</p>"
+        "<p>BRYME displays Adsterra advertising on eligible pages. Ad placements may appear between sections as well as near the top or bottom of a page. The site also includes a Google AdSense publisher tag; its configuration does not specify an AdSense ad unit.</p><p>Advertising should be identifiable and distinct from editorial material. See the <a href=\"/disclosure/\">disclosure page</a> and <a href=\"/privacy/\">privacy policy</a>.</p>"
       ],
       [
         "What BRYME will never claim",
@@ -45,31 +45,31 @@
     "sections": [
       [
         "The short version",
-        "<p>BRYME does not ask you to create an account, does not ask for your name or email to read anything, and does not sell data. The writing tools run entirely inside your browser.</p>"
+        "<p>No account is needed to read BRYME. Some writing tools process information in your browser and may save it on your device. The site also uses analytics and advertising services described below.</p><p>Different parts of the site have different purposes. Information you enter into a browser tool may be kept in local site storage if that tool offers saving; when you follow an external link or send an email, the receiving service processes that interaction under its own policies.</p>"
       ],
       [
-        "The tools never upload your writing",
-        "<p>All 49 writing tools — the counters, the readability and passive-voice checkers, the rate and tax calculators, and the PDF and document tools — process your text <b>locally in your browser using JavaScript</b>. Your draft is not transmitted to BRYME, not stored on a server, and not logged.</p><p>Close the tab and the text is gone. That is a consequence of how the tools are built, not a promise about how carefully a server is managed.</p>"
+        "Writing tools and local storage",
+        "<p>BRYME's writing tools are designed to process text and files in the browser. Some tools also offer local saving, so closing a tab does not necessarily erase saved information. Use the tool's clear option where available or clear site storage in your browser.</p><p>Third-party scripts on a page may receive technical data when they load; see the <a href=\"/privacy/\">house privacy policy</a> for more detail. A complete independent network audit of every tool remains outstanding.</p><p>Browser storage can persist beyond the current visit. Clearing site data can remove saved drafts, game progress and preferences, so consider whether you need to export or copy anything you want to keep first. Clearing storage does not remove information already sent to a separate service.</p>"
       ],
       [
         "What is collected",
-        "<p>Standard web-server request information (the page requested, timestamp, and technical details your browser sends such as user agent) may be recorded by the hosting provider for reliability and abuse prevention. BRYME does not combine this into a profile of you.</p><p>BRYME runs no account system and sells no data. The Google AdSense verification tag is present on every page, though no AdSense ad units are placed on article pages while the site is in its current review stage. Advertising from Adsterra appears on content pages, and Google Analytics 4 is present too. Each is described below, and Adsterra units are loaded by BRYME's own first-party script (<code>/assets/adsterra-loader.js</code>), which sets no cookies.</p>"
+        "<p>The hosting provider may process request data such as IP address, requested URL, time and browser details. BRYME also uses Google Analytics and displays Adsterra advertising on eligible pages. Google and ad providers may receive technical information when their services load.</p><p>Privacy questions can be sent to <a href=\"mailto:hello@thebryme.com\">hello@thebryme.com</a>.</p><p>Requests for pages and other resources can contain technical information supplied by the browser. Providers may process this information to deliver their services and for their own operational purposes. The exact data retention, account settings and provider-side practices have not been independently verified here.</p>"
       ],
       [
         "Third parties",
-        "<p>BRYME loads no third-party fonts. Every stylesheet and script is served from BRYME's own domain, with these sanctioned exceptions: the Google AdSense publisher verification tag, Google's consent message, Google Analytics 4 (measurement ID G-0KEKJH9960), and the advertising scripts of Adsterra, all described under <em>Analytics, advertising and cookies</em> below. That boundary is enforced by an automated check in the release process, which fails the build if any unsanctioned third-party advertising or analytics endpoint appears.</p><p>Links out to publications are ordinary links. Once you follow one, that publication's own privacy policy applies, not this one.</p>"
+        "<p>Google's analytics and publisher tags, Google's consent message and Adsterra advertising scripts are used on eligible pages. External links lead to other organisations' websites and their own privacy policies.</p>"
       ],
       [
         "Analytics, advertising and cookies",
-        "<p><b>Updated 22 October 2026.</b> BRYME carries advertising to keep the publication free, from the two partners named below. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the internet.</p><p><b>Advertising partners.</b> Advertising is served by two partners, and we would rather you knew both by name than had to guess from a network log. <b>Google AdSense</b> provides the publisher tag; no AdSense ad units are placed on article pages while the site is in its current review stage. <b>Adsterra</b> serves a native banner at the top of a content page, a classic 300×250 display banner after the article ends and before the footer, and a Social Bar widget.</p><p>The Adsterra ads are loaded by our own small script (<code>/assets/adsterra-loader.js</code>), which sets no cookies and stores nothing. Outside the EEA, the UK, and Switzerland they load when the page does. Inside them they wait for a granted advertising consent from the consent message, and if consent is refused or never given, nothing from Adsterra loads and no request is made to Adsterra at all.</p><p>Once an ad network's own script runs, it is that network's code, not ours: it may set cookies or use local storage and device identifiers of its own, and it receives your IP address and basic device and page information in order to deliver and measure advertising. Adsterra's practices are described in its own privacy policy on its website. Ads are never placed inside the text of an article and are never styled to look like a site control.</p><p><b>Analytics (added 22 September 2026).</b> Every page loads Google Analytics 4 (measurement ID G-0KEKJH9960), which counts pages, sessions, and rough location so the desk can see what is worth writing next. It sets cookies such as <code>_ga</code> to tell one visit from the next; it does not identify you personally, and BRYME neither combines it with anything else nor sells it. For visitors in the EEA, the UK, and Switzerland, Analytics and advertising both stay switched off until you accept them in the cookie message — rejecting it leaves them off. Anywhere else you can block them in your browser and every page reads and works exactly the same.</p><p>You may manage or opt out of personalised Google advertising by visiting <a href=\"https://adssettings.google.com/\">Google Ads Settings</a>, or opt out of participating vendors' cookies at <a href=\"https://www.aboutads.info/\">aboutads.info</a>.</p>"
+        "<p>BRYME uses Google Analytics 4 (measurement ID <code>G-0KEKJH9960</code>). Google tags load on pages that include them. For the EEA, UK and Switzerland, the site configures Google Consent Mode with advertising and analytics storage denied by default. Depending on the tag and consent settings, Google may still receive cookieless consent or measurement signals when storage is denied. See <a href=\"https://support.google.com/analytics/answer/13802165\">Google's consent mode reference</a>.</p><p>Eligible pages include Adsterra placements, which can appear at the top, between sections or near the footer, plus a Social Bar. The site's loader is designed to wait for an advertising-consent signal in the EEA, UK and Switzerland. Elsewhere it is configured to load ads without that regional wait. Runtime behaviour and the available consent interface depend on service configuration and should be verified.</p><p>When advertising services load, they may receive IP address, browser and page information and may use cookies or other browser storage. The site also includes a Google AdSense publisher tag; the current configuration specifies no AdSense ad unit. This does not establish the status of any account or dashboard setting.</p><p>Where available, use the site's consent controls to manage choices. You can also use browser privacy settings, <a href=\"https://adssettings.google.com/\">Google Ads Settings</a> or <a href=\"https://www.aboutads.info/choices/\">aboutads.info</a> to opt out of participating vendors’ personalised advertising.</p>"
       ],
       [
         "Browser storage used by BRYME",
-        "<p>Three things are saved in your browser&rsquo;s own storage, and none of them leaves your device: your light/dark theme choice; anything you voluntarily enter into the client-side submission or income tracker tools; and, for the editorial story suggestion on BRYME Articles, a timestamp plus a per-visit counter (in <code>localStorage</code> and <code>sessionStorage</code> respectively) that exist for one reason &mdash; so a suggestion is never shown to the same reader twice in a row. They hold no identifier, no history of what you read, and nothing is sent anywhere. You can clear all of it at any time from your browser settings or using the clear button inside each tool.</p>"
+        "<p>BRYME uses browser storage for features such as theme preferences, game progress and optional tool data. Some tools can save information after the tab is closed. Third-party services may also use storage when enabled. Clearing site data in your browser can remove locally saved progress and preferences.</p><p>Local storage is controlled through your browser and usually applies to a particular site or origin. Clearing cookies and site data can affect tools and games that rely on saved progress, so make a copy of information you need before clearing it where an export or copy option is available.</p><p>Privacy controls differ between browsers. Blocking third-party scripts or storage can prevent some features, including advertising or consent interfaces, from loading. Google and the advertising provider have their own policies explaining their processing; BRYME cannot control what happens on sites you visit after following an external link.</p><p>For a question about this site’s privacy practices, use the contact address below and include the page involved. Please avoid sending passwords, financial account details or other sensitive information in a routine support message.</p><p>Advertising and analytics providers can change their products and settings. This page describes the site configuration reviewed here, not a complete inventory of every possible provider request. The operator should periodically review the deployed consent interface, provider policies and actual network behavior.</p>"
       ],
       [
         "Contact",
-        "<p>Privacy questions go to <a href=\"mailto:hello@thebryme.com\">hello@thebryme.com</a> or the <a href=\"/contact/\">contact page</a>.</p>"
+        "<p>Privacy questions go to <a href=\"mailto:hello@thebryme.com\">hello@thebryme.com</a> or the <a href=\"/contact/\">contact page</a>.</p><p>If you have a question about data or a privacy choice, explain which page or feature is involved and what you would like to know. Do not include passwords, payment-card numbers, identity documents or other sensitive information unless a secure and appropriate method has been agreed.</p><p>Because some information may be held by independent providers, requests involving those providers may also require contacting them directly. Email delivery, account monitoring and provider retention settings remain to be checked with the site operator.</p>"
       ]
     ]
   },
@@ -146,7 +146,7 @@
     "sections": [
       [
         "Why this page exists",
-        "<p>A resource that never admits an error is not more accurate than one that does — it is just less honest about it. Publications change their rules constantly, and BRYME will sometimes record something wrongly or fail to notice a change. When that happens it is fixed and logged here, with the date.</p>"
+        "<p>Publications change their rules and BRYME can make mistakes. This page explains how to report an error and gives examples of corrections. The current log is incomplete; it does not claim to cover every previous change.</p>"
       ],
       [
         "What counts as a material correction",
@@ -154,7 +154,7 @@
       ],
       [
         "The log",
-        "<p>No material corrections have been logged yet. Entries will appear here with the date, the page affected, what was wrong and what it now says. Records are corrected, not quietly deleted.</p>"
+        "<p>Recent corrections include the following examples. This list is not a complete history of past changes.</p><ul><li><a href=\"/writing/agni/\">AGNI</a>: updated the submission destination and qualified portal availability and fees.</li><li><a href=\"/writing/prism-international/\">PRISM international</a>: corrected the submission portal and clarified eligibility and fee conditions.</li><li><a href=\"/writing/overtime/\">Overtime</a> and <a href=\"/writing/literary-fantasy-magazine/\">The Literary Fantasy Magazine</a>: replaced broken guidelines links and clarified submission instructions.</li><li><a href=\"/articles/the-life-of-an-addicted-gambler/\">The Life of an Addicted Gambler</a>: corrected the description of research findings and distinguished a reported transaction from an independently verified one.</li></ul>"
       ],
       [
         "Report something",
@@ -162,7 +162,7 @@
       ],
       [
         "What a fix looks like",
-        "<p>A real correction says what was wrong, what is right now, and when it changed &mdash; on the page that made the claim, not in a silent edit. Silent deletions are treated as a failure of the standard, not a way to meet it. If you ever spot a fix that looks silent, that report is as valuable as the first kind.</p>"
+        "<p>A useful correction explains what was wrong, what changed, and when the correction was made. BRYME is improving its public correction history; older changes may not yet be listed here.</p>"
       ]
     ]
   },
@@ -204,7 +204,7 @@
     "sections": [
       [
         "How to reach BRYME",
-        "<p>Email <a href=\"mailto:hello@thebryme.com\">hello@thebryme.com</a>. It reaches the editor directly — there is no support queue and no form that disappears into nothing.</p>"
+        "<p>Email <a href=\"mailto:hello@thebryme.com\">hello@thebryme.com</a>. The site uses this address for contact; delivery and mailbox monitoring have not been independently tested.</p>"
       ],
       [
         "Reporting an outdated listing",
