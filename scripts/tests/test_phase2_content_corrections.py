@@ -62,6 +62,7 @@ class Corrections(unittest.TestCase):
         records = json.loads((ROOT / 'content/opportunities.json').read_text())['opportunities']
         r = next(x for x in records if x['slug'] == 'briarpatch')
         self.assertEqual(r['submissionStatus'], 'unknown')
+        self.assertNotIn('pitches welcome', r['seoTitle'].lower())
         self.assertNotIn('18 September 2026', ' '.join(r['howToSubmit']))
         self.assertIn('could not fetch', r['excerpt'])
         self.assertIn('confirm current', r['pay']['display'])
@@ -93,6 +94,19 @@ class Corrections(unittest.TestCase):
         self.assertEqual(w['submissionStatus'], 'unknown')
         self.assertIn('404', w['excerpt'])
         self.assertIsNone(w['wordCount']['max'])
+
+    def test_literary_fantasy_publisher_guidelines_and_windows(self):
+        records = json.loads((ROOT / 'content/opportunities.json').read_text())['opportunities']
+        r = next(x for x in records if x['slug'] == 'literary-fantasy-magazine')
+        url = 'https://magazine.thearcanist.net/submissions/'
+        self.assertEqual(r['officialUrl'], url)
+        self.assertEqual(r['applyUrl'], url)
+        self.assertNotIn('www.thearcanist.net/submissions', str(r))
+        self.assertEqual(r['submissionStatus'], 'closed')
+        self.assertIsNone(r['eligibility']['allowsDiaspora'])
+        self.assertIn('participant', ' '.join(r['howToSubmit']))
+        self.assertIn('disagree on .rtf', ' '.join(r['requirements']))
+        self.assertEqual(r['lastVerified'], '2026-11-19')
 
     def test_guidelines_are_not_misrepresented_as_a_submission_form(self):
         tree = ast.parse((ROOT / 'scripts/build-writing-first.py').read_text())

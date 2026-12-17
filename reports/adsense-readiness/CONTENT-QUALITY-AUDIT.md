@@ -118,3 +118,11 @@ This is a **manual release procedure**, not a durable automatic archive for inde
 | CQ-013 | Briarpatch listing | Remove expired pitch instruction and treat historical rates as unconfirmed until official source accessible. | PARTIALLY VERIFIED; publisher recheck open | Live `a03a2ac`: HTTP 200, local HTML byte match and mobile text checked. Direct publisher fetch failed; original verification date retained. |
 
 Phase 2 is not complete until prioritised important pages receive real editorial assessment, material accuracy problems are addressed and tested, and remaining external/manual dependencies are documented. Do not promise AdSense approval or claim Google has reviewed the site.
+
+
+## Editorial follow-up — 19 November 2026
+
+- **The Literary Fantasy Magazine / Arcanist Online:** The prior `www.thearcanist.net/submissions` link returned 404. The publisher's [working submission guidance](https://magazine.thearcanist.net/submissions/) was checked directly. It states that general submissions are closed; describes a separate October participant-only call that uses email, unlike the general form; and lists $10 for web acceptances. Its two formatting sections disagree about `.rtf`, so the listing flags the conflict instead of choosing one. Removed the unsupported diaspora eligibility flag. This is a source-specific review, not proof that any call is open now.
+- **Briarpatch:** Its title no longer states that pitches are welcome when current pitch availability has not been confirmed. The previously recorded fee remains clearly historical; an indexed publisher page was found, but direct retrieval still failed, so no fresh verification date or open-status claim was assigned.
+
+**Deployment update:** Render subsequently deployed `f414239` successfully, with the public commit marker and sampled homepage, listing, London and dated-brief pages verified on both domains. The prepared-date fallback is live. Future date changes still require a reviewed archive; most sitemap pages remain unreviewed. The paragraphs above describing the prior release as unverified or the gate as a local prototype are historical snapshots, not the current deployment status.

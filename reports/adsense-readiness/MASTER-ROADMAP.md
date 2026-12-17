@@ -59,3 +59,10 @@ A local source archive and fail-closed build gate retain known dated routes and 
 The owner supplied a scoped key for read-only inspection. The public static service is **Bryme** in workspace **BRYME.**, with both `thebryme.com` and `www.thebryme.com` configured. Its auto-deploy uses branch `main`; its build installs production dependencies, cleans the public output and invokes `npm run build`. The deployment of `9fb4b74` failed at the dated-brief archive gate; `a03a2ac` remains live. This establishes a build failure, not a Cloudflare-only cache problem. No Render settings or deployments were changed.
 
 A follow-up source fix defaults ordinary builds to the prepared manifest date when no explicit `SOURCE_DATE_EPOCH` exists. A clean, unpinned reproduction preserved all 773 HTML paths byte-for-byte against the reviewed release. This creates a manual freshness requirement: prepare and review a new date and archive before the pre-generated daily window expires. Verify the follow-up deployment before claiming it is live. Revoke keys shared in chat.
+
+
+## Execution update — 19 November 2026
+
+- The follow-up build fix `f414239` deployed successfully on Render. Both public domain markers identified that commit; sampled homepage, corrected listings, London and dated briefs returned 200 and matched the prepared local pages. This supersedes earlier pending-deployment descriptions; it is not an all-route or ad-fill verification.
+- Phase 2: reviewed The Literary Fantasy Magazine's official current guidance and corrected a broken guideline link, general-versus-special-call instructions, uncertain file format and unsupported diaspora flag. Briarpatch's title no longer implies confirmed pitching availability; direct access to the official guidelines still failed. Regression coverage added. Remaining editorial review and owner/account dependencies stay open.
+- Adsterra, consent and account settings were not changed. The dated archive remains a manual release gate, and the site's date-sensitive data needs periodic preparation and publisher rechecks.

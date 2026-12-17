@@ -10864,7 +10864,7 @@
       "slug": "briarpatch",
       "publication": "Briarpatch Magazine",
       "title": "Non-fiction pitches",
-      "seoTitle": "Briarpatch: $150–$350 per article, pitches welcome",
+      "seoTitle": "Briarpatch: confirm current pitch availability and rates",
       "excerpt": "Briarpatch’s previously recorded guidelines listed CAD $150–$350 by article type. BRYME could not fetch the official submissions page during the latest check; verify current rates, issue deadlines and pitching availability with the magazine.",
       "officialUrl": "https://briarpatchmagazine.com/submissions",
       "applyUrl": "mailto:pitch@briarpatchmagazine.com",
@@ -25621,7 +25621,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-10-01",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-10-01",
       "experience": "not-stated",
       "editorExperience": {
@@ -25632,22 +25632,22 @@
       "publication": "The Literary Fantasy Magazine",
       "title": "Arcanist Online: a $10 token payment per story, print pays more",
       "seoTitle": "The Literary Fantasy Magazine: $10 token payment for stories on the web",
-      "excerpt": "The Literary Fantasy Magazine pays a $10 token payment for fiction accepted for Arcanist Online, its web publication, and says its print magazines pay more. Stories run 4,000 to 10,000 words, serials 20,000 to 50,000, and creative nonfiction 700 to 5,000. General submissions are closed after a 376-submission window; only a special October window for Short Story September participants is announced. It asks for first printing and internet archival rights.",
-      "officialUrl": "https://www.thearcanist.net/submissions",
-      "applyUrl": "https://www.thearcanist.net/submissions",
+      "excerpt": "Arcanist Online publishes fantasy fiction and fantasy-related nonfiction and lists a $10 token payment for pieces accepted for the web. Its guidelines say general submissions are closed; check the publisher for the next window and current terms.",
+      "officialUrl": "https://magazine.thearcanist.net/submissions/",
+      "applyUrl": "https://magazine.thearcanist.net/submissions/",
       "applyEmail": null,
-      "applyMethod": "Online submission form; contact support@thearcanist.net only if the form fails.",
+      "applyMethod": "General submissions are closed; check the publisher’s guidelines for the next window.",
       "sources": [
         {
-          "name": "The Literary Fantasy Magazine - Submissions (official)",
-          "url": "https://www.thearcanist.net/submissions"
+          "name": "Arcanist Online — submission guidelines (official)",
+          "url": "https://magazine.thearcanist.net/submissions/"
         }
       ],
       "eligibility": {
         "summary": "No stated country restriction on the guidelines page.",
         "mode": "not-stated",
         "includesRegions": [],
-        "allowsDiaspora": true,
+        "allowsDiaspora": null,
         "notStated": true
       },
       "writingTypes": [
@@ -25675,8 +25675,7 @@
       },
       "submissionStatus": "closed",
       "deadline": {
-        "display": "General submissions closed after the June 2026 window drew 376 submissions; a special window in October 2026 runs for Storytelling Collective's Short Story September participants only",
-        "windowEnd": "2026-10-31",
+        "display": "The publisher says general submissions are closed. An October participant-only call is described separately; check the publisher for current windows.",
         "recurring": false
       },
       "aiPolicy": "prohibited",
@@ -25689,22 +25688,22 @@
       "whatTheyDontWant": [
         "Anything touched by AI: \"Anything touched by AI. Grammarly and ProWritingAid is allowed, but highly discouraged.\"",
         "Curse words that would not fly on television.",
-        "PDF files - the page accepts .docx, .doc or .odt only.",
-        "General submissions at present: the window is closed until the backlog is read."
+        "PDF files — the publisher says it will not read PDFs.",
+        "General submissions while the publisher says the window is closed."
       ],
       "requirements": [
-        "Read https://www.thearcanist.net/submissions before sending.",
-        "Submit through the online form; the general window is closed and only the October 2026 Storytelling Collective window is announced.",
-        "Keep to the word counts: 4,000-10,000 short fiction, 20,000-50,000 serial in one document, 700-5,000 creative nonfiction.",
-        "Send .docx, .doc or .odt files - no PDFs.",
-        "Check the site for the Writer Circle and future window announcements."
+        "Read https://magazine.thearcanist.net/submissions/ and check whether the relevant window is open.",
+        "The general submission form is not the route for the separate Short Story September participant call; follow the publisher’s specific instructions for any call.",
+        "Keep to the stated word counts: 4,000–10,000 for short fiction, 20,000–50,000 for serials and 700–5,000 for fantasy-related nonfiction.",
+        "The guidelines list .docx, .doc and .odt in both formatting sections and exclude PDFs; they disagree on .rtf, so confirm if needed.",
+        "Do not submit AI-touched work; the publisher discourages but allows Grammarly and ProWritingAid."
       ],
       "rights": "The magazine asks for first printing rights and internet archival rights; work may be republished six months after the release date with credit.",
       "howToSubmit": [
-        "Read https://www.thearcanist.net/submissions before sending.",
-        "Wait for a window to open - general submissions are closed and the announced October 2026 window is limited to Short Story September participants.",
-        "Send .docx, .doc or .odt files within the stated word counts.",
-        "Note the $10 web rate applies to Arcanist Online; print rates are not published."
+        "Read the current guidelines at https://magazine.thearcanist.net/submissions/.",
+        "Wait for an eligible window and follow that call’s instructions. The publisher says its general window is closed.",
+        "For general submissions, use the publisher’s form when open; the separately described participant-only October call uses email instead.",
+        "Note that the $10 token payment applies to web publication; print rates are not stated."
       ],
       "keywords": [
         "literary fantasy magazine",
@@ -25717,7 +25716,7 @@
         "first printing rights"
       ],
       "simultaneousSubmissions": "accepted",
-      "simultaneousNote": "Simultaneous submissions are allowed. Please inform us immediately if it is accepted elsewhere and accept our sincere congratulations. — https://www.thearcanist.net/submissions (read 2026-10-01)"
+      "simultaneousNote": "Simultaneous submissions are allowed; inform the publisher immediately if the work is accepted elsewhere. — https://magazine.thearcanist.net/submissions/ (read 2026-11-19)"
     },
     {
       "status": "published",
