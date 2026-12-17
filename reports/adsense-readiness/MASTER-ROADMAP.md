@@ -52,3 +52,10 @@ The owner has directed us to start Phase 2. Phase 1 uncertainties remain open an
 ## P1-009 local prototype — guarded archive, not deployed
 
 A local source archive and fail-closed build gate retain known dated routes and reject new or changed briefs that are not snapshotted. The 19 November build retained all 746 baseline HTML routes and their ad/CMP signatures and added 27. A 17 December simulation initially failed the unprepared gate; after preparing the simulation archive, all 773 earlier routes remained and one was added. The active archive was not replaced with the future simulation. The final full suite exited 0 (2,082 browser cases, no failures), all 17 ad/consent checks passed, and all 36 previously tracked dated routes returned live HTTP 200 with `noindex,follow`. This is a manual release workflow, not proof of automatic preservation on an unknown host. Before release confirm actual public service build clock, identical inputs and failed-build behavior; inspect live-only routes. [Release procedure](DATED-BRIEF-RELEASE-GATE.md).
+
+
+## Public service identified — read-only inspection
+
+The owner supplied a scoped key for read-only inspection. The public static service is **Bryme** in workspace **BRYME.**, with both `thebryme.com` and `www.thebryme.com` configured. Its auto-deploy uses branch `main`; its build installs production dependencies, cleans the public output and invokes `npm run build`. The deployment of `9fb4b74` failed at the dated-brief archive gate; `a03a2ac` remains live. This establishes a build failure, not a Cloudflare-only cache problem. No Render settings or deployments were changed.
+
+A follow-up source fix defaults ordinary builds to the prepared manifest date when no explicit `SOURCE_DATE_EPOCH` exists. A clean, unpinned reproduction preserved all 773 HTML paths byte-for-byte against the reviewed release. This creates a manual freshness requirement: prepare and review a new date and archive before the pre-generated daily window expires. Verify the follow-up deployment before claiming it is live. Revoke keys shared in chat.

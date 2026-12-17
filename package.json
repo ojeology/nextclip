@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "start": "node server/server.js",
-    "build": "set -e; python3 scripts/check-py-compat.py; python3 scripts/check-detective-case.py; python3 scripts/build-og-images.py; python3 scripts/build-content-css.py; python3 scripts/expand-author-page.py; python3 scripts/build-writing-first.py; python3 scripts/build-writing-hub.py; python3 scripts/build-articles.py; python3 scripts/build-catalogue.py; python3 scripts/build-play.py --stage-only; python3 scripts/build-discovery.py; python3 scripts/build-landing.py; python3 scripts/build-routing.py; python3 scripts/build-public-dir.py; python3 scripts/build-play.py; python3 scripts/fix-writers-lastmod.py; python3 scripts/purge-stale-publish.py; python3 scripts/inject-analytics.py; python3 scripts/inject-breadcrumbs.py; python3 scripts/inject-sources.py; python3 scripts/inject-consent.py; python3 scripts/inject-ads.py; python3 scripts/build-llms-txt.py; python3 scripts/trim-meta-descriptions.py --apply; python3 scripts/fix-stub-canonicals.py; python3 scripts/restore-dated-briefs.py",
+    "build": "set -e; if [ -z \"${SOURCE_DATE_EPOCH:-}\" ]; then SOURCE_DATE_EPOCH=$(python3 scripts/prepared-build-epoch.py); export SOURCE_DATE_EPOCH; echo \"build: using the prepared release date\"; fi; case \"$SOURCE_DATE_EPOCH\" in *[!0-9]*|'') echo \"invalid SOURCE_DATE_EPOCH\" >&2; exit 1;; esac; python3 scripts/check-py-compat.py; python3 scripts/check-detective-case.py; python3 scripts/build-og-images.py; python3 scripts/build-content-css.py; python3 scripts/expand-author-page.py; python3 scripts/build-writing-first.py; python3 scripts/build-writing-hub.py; python3 scripts/build-articles.py; python3 scripts/build-catalogue.py; python3 scripts/build-play.py --stage-only; python3 scripts/build-discovery.py; python3 scripts/build-landing.py; python3 scripts/build-routing.py; python3 scripts/build-public-dir.py; python3 scripts/build-play.py; python3 scripts/fix-writers-lastmod.py; python3 scripts/purge-stale-publish.py; python3 scripts/inject-analytics.py; python3 scripts/inject-breadcrumbs.py; python3 scripts/inject-sources.py; python3 scripts/inject-consent.py; python3 scripts/inject-ads.py; python3 scripts/build-llms-txt.py; python3 scripts/trim-meta-descriptions.py --apply; python3 scripts/fix-stub-canonicals.py; python3 scripts/restore-dated-briefs.py",
     "submit:engines": "python3 scripts/ping-search-engines.py",
     "check:domain": "python3 scripts/check-canonical-domain.py",
     "validate": "node scripts/validate-site-quality.js && node scripts/validate-http.js",
@@ -26,7 +26,7 @@
     "check:play": "python3 scripts/check-play.py && python3 scripts/check-cases.py && python3 scripts/check-investigation.py && python3 scripts/check-detective-case.py && node scripts/tests/test_detective_clash_pool.js",
     "test:play": "bash scripts/play-tests/run.sh",
     "verify:methods": "python3 scripts/verify-article-methods.py",
-    "check:content-quality": "python3 -m unittest discover -s scripts/tests -p test_phase2_content_corrections.py && python3 -m unittest discover -s scripts/tests -p test_dated_brief_preservation.py",
+    "check:content-quality": "python3 -m unittest discover -s scripts/tests -p test_phase2_content_corrections.py && python3 -m unittest discover -s scripts/tests -p test_dated_brief_preservation.py && python3 -m unittest discover -s scripts/tests -p test_prepared_build_epoch.py",
     "snapshot:dated-briefs": "python3 scripts/snapshot-dated-briefs.py --update"
   },
   "engines": {
