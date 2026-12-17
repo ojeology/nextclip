@@ -1,0 +1,234 @@
+{
+  "analog-fact": {
+    "name": "Analog Science Fiction and Fact",
+    "url": "https://thebryme.com/writers/writing/analog-fact/",
+    "source": "https://analogsf.com/contact-us/writers-guidelines/",
+    "fields": {
+      "Payment": "Fact articles: 9 cents per word, paid on acceptance.",
+      "Length": "Fact articles should be about 4,000 words.",
+      "Response time": "Average two to three months; query after four months.",
+      "Simultaneous submissions": "The manual-submission section says no simultaneous submissions. Whether this applies to electronic fact articles is not verified; ask the publisher.",
+      "Experience": "Any writer is considered on merit; the publisher welcomes new, capable writers.",
+      "AI policy": "The publisher does not consider submissions written, developed or assisted by AI writing tools such as ChatGPT."
+    }
+  },
+  "beneath-ceaseless-skies": {
+    "name": "Beneath Ceaseless Skies",
+    "url": "https://thebryme.com/writers/writing/beneath-ceaseless-skies/",
+    "source": "https://www.beneath-ceaseless-skies.com/submissions/",
+    "fields": {
+      "Payment": "8 US cents per word for standard acceptances.",
+      "Length": "Strong preference for under 15,000 words; longer stories may be considered.",
+      "Who can submit": "Writers of all locations and backgrounds are welcome.",
+      "Response time": "Average one to three weeks, occasionally five to seven. Query only after a slush update says replies have been sent for your submission date.",
+      "Simultaneous submissions": "Allowed if disclosed in the cover letter; notify immediately if accepted elsewhere.",
+      "AI policy": "Spell check, basic grammar check and AI-generated prompts are permitted if the author writes the story. AI drafting or editing, including AI-based grammar check, is not accepted.",
+      "Rights": "First world serial and electronic rights, non-exclusive world audio and anthology reprint rights; see the publisher for full terms.",
+      "Experience": "New and unpublished writers are welcome."
+    }
+  },
+  "blue-bell-review": {
+    "name": "The Blue Bell Review",
+    "url": "https://thebryme.com/writers/writing/blue-bell-review/",
+    "source": "https://thebluebellreview.info/submit",
+    "fields": {
+      "Length": "Prose: up to two pieces, each under 2,500 words.",
+      "Who can submit": "Students aged 6–16 globally; parental or legal-guardian consent is required on acceptance.",
+      "Reading period": "The publisher says submissions are accepted year-round.",
+      "Response time": "At least 30 days; do not inquire before that period has passed.",
+      "Simultaneous submissions": "Permitted; notify the journal and withdraw immediately if accepted elsewhere.",
+      "AI policy": "AI-generated content is not accepted.",
+      "Rights": "First serial rights; rights revert to the author on publication."
+    }
+  },
+  "fantastic-other": {
+    "name": "Fantastic Other",
+    "url": "https://thebryme.com/writers/writing/fantastic-other/",
+    "source": "https://fantasticother.com/submissions/",
+    "fields": {
+      "Payment": "$5 USD per accepted piece, paid via PayPal.",
+      "Length": "Fiction up to 3,500 words; poems no more than 50 lines and under three pages.",
+      "Simultaneous submissions": "Accepted; inform the editors if work is accepted elsewhere.",
+      "Rights": "First North American serial rights; rights revert on publication."
+    }
+  },
+  "free-the-verse": {
+    "name": "Free the Verse",
+    "url": "https://thebryme.com/writers/writing/free-the-verse/",
+    "source": "https://www.free-the-verse.com/poetry-submissions",
+    "fields": {
+      "Payment": "$10 per issue poem, $20 per Marginalia piece and $100 per essay.",
+      "Length": "Essay submissions: 1,000–2,000 words.",
+      "Who can submit": "Poets aged 18 or older from anywhere in the world. Essay-specific eligibility: not verified.",
+      "Reading period": "Marginalia and essay submissions are described as always open; confirm issue deadlines on the publisher page."
+    }
+  },
+  "khoreo": {
+    "name": "khōréō",
+    "url": "https://thebryme.com/writers/writing/khoreo/",
+    "source": "https://www.khoreomag.com/submissions-fiction/",
+    "fields": {
+      "Payment": "Fiction: $0.10 per word.",
+      "Length": "Under 5,000 words; stories under 3,500 words preferred. The flash queue accepts up to 1,500 words and the short-story queue 1,501–5,000.",
+      "Who can submit": "Writers identifying as immigrants or members of a diaspora, broadly defined.",
+      "Reading period": "The publisher lists a fiction cycle from November 1–30, 2026; check the source for current status.",
+      "Response time": "The publisher endeavors to respond within two weeks after each submission period closes.",
+      "Simultaneous submissions": "Allowed if disclosed; withdraw immediately if accepted elsewhere.",
+      "AI policy": "AI-generated submissions are not accepted.",
+      "Rights": "First-world English-language digital, ebook and print rights, with specified anthology, archive and audio rights; see the publisher for complete terms."
+    }
+  },
+  "lady-churchills-rosebud-wristlet": {
+    "name": "Lady Churchill's Rosebud Wristlet",
+    "url": "https://thebryme.com/writers/writing/lady-churchills-rosebud-wristlet/",
+    "source": "https://smallbeerpress.com/about/submission-guidelines/",
+    "fields": {
+      "Payment": "Fiction: US $0.03 per word, $25 minimum; poetry: $10 per poem.",
+      "Length": "Submissions up to 40,000 words.",
+      "Reading period": "The publisher says Lady Churchill’s Rosebud Wristlet is open; book submissions to Small Beer Press are separate and closed.",
+      "Response time": "If six months have passed, the publisher will try to respond to a query.",
+      "Simultaneous submissions": "The publisher prefers not to receive simultaneous submissions but permits them.",
+      "AI policy": "Work written or assisted by AI is not accepted.",
+      "Rights": "First North American serial rights, exclusive electronic rights for 90 days and a non-exclusive anthology right.",
+      "Experience": "The publisher says it often publishes new writers."
+    }
+  },
+  "literary-fantasy-magazine": {
+    "name": "The Literary Fantasy Magazine",
+    "url": "https://thebryme.com/writers/writing/literary-fantasy-magazine/",
+    "source": "https://magazine.thearcanist.net/submissions/",
+    "fields": {
+      "Payment": "$10 per submission accepted for online publication; print magazines pay more.",
+      "Length": "Short fiction 4,000–10,000 words; serial fiction 20,000–50,000; creative nonfiction 700–5,000.",
+      "Reading period": "The publisher says general submissions are closed; special calls are separate.",
+      "Simultaneous submissions": "Allowed; notify the publisher immediately if accepted elsewhere.",
+      "AI policy": "The publisher rejects work touched by AI, but allows Grammarly and ProWritingAid while strongly discouraging them.",
+      "Rights": "First printing rights and internet archival rights; republication permitted after six months with credit."
+    }
+  },
+  "modern-haiku": {
+    "name": "Modern Haiku",
+    "url": "https://thebryme.com/writers/writing/modern-haiku/",
+    "source": "https://modernhaiku.org/submissions.html",
+    "fields": {
+      "Payment": "Essays and longer reviews: $5 per printed page or part; most prose is commissioned.",
+      "Length": "Not verified; see the publisher’s guidelines.",
+      "Simultaneous submissions": "The work must not be under consideration by another publication.",
+      "Rights": "International serial rights for print, website and social media; rights revert after publication subject to specified reuse rights. Essay authors agree not to republish online for one year.",
+      "AI policy": "AI-generated work is not considered."
+    }
+  },
+  "palette-poetry": {
+    "name": "Palette Poetry",
+    "url": "https://thebryme.com/writers/writing/palette-poetry/",
+    "source": "https://www.palettepoetry.com/submit/",
+    "fields": {
+      "Payment": "Featured Poetry: $50 per poem, up to $150.",
+      "Length": "Featured Poetry: up to five poems, no more than ten pages, in one document.",
+      "Who can submit": "Featured Poetry is open internationally to poets writing largely in English; translations require the writer to be the original author.",
+      "Reading period": "Featured Poetry is described as open year-round.",
+      "Response time": "Featured Poetry: expect twelve weeks and do not query before four months. A separate historically marginalized voices route states two to four weeks.",
+      "Simultaneous submissions": "Accepted; notify the publisher through Submittable if work is accepted elsewhere.",
+      "AI policy": "Featured Poetry does not consider AI-generated work and declines submissions using AI tools.",
+      "Rights": "First publication rights for three months after publication, then rights revert.",
+      "Experience": "Featured Poetry welcomes poets at any career stage and encourages emerging authors."
+    }
+  },
+  "pinhole-poetry": {
+    "name": "Pinhole Poetry",
+    "url": "https://thebryme.com/writers/writing/pinhole-poetry/",
+    "source": "https://pinholepoetry.ca/poetry-pinhole-photography-guidelines/",
+    "fields": {
+      "Payment": "$5 CAD honorarium per contributor.",
+      "Length": "Up to five poems; poems no longer than two standard pages are encouraged.",
+      "Response time": "The journal tries to respond in four to six weeks.",
+      "Simultaneous submissions": "Allowed; contact the journal if the work becomes unavailable.",
+      "Reading period": "The journal reads submissions on a rolling basis.",
+      "AI policy": "The journal asks writers not to send work created with AI."
+    }
+  },
+  "pure-in-heart-stories": {
+    "name": "Pure in Heart Stories",
+    "url": "https://thebryme.com/writers/writing/pure-in-heart-stories/",
+    "source": "https://pureinheartstories.com/submissions/",
+    "fields": {
+      "Payment": "Unpaid; contributors receive a free digital issue.",
+      "Length": "Poetry: writers 17 or younger may send 1–3 poems; adults may send 1–5.",
+      "Who can submit": "Writers aged six and older, including children, teens and adults.",
+      "Reading period": "The publisher says submissions are currently closed. It lists January 20–February 28 and July 20–August 31 reading periods.",
+      "Simultaneous submissions": "The adult guidelines allow simultaneous submissions with notice if accepted elsewhere.",
+      "AI policy": "The publisher asks contributors not to send AI-generated work.",
+      "Rights": "First electronic, non-exclusive digital, first North American serial and archival rights; see the publisher for full terms."
+    }
+  },
+  "river-teeth": {
+    "name": "River Teeth: A Journal of Nonfiction Narrative",
+    "url": "https://thebryme.com/writers/writing/river-teeth/",
+    "source": "https://riverteethjournal.com/submission-guidelines/",
+    "fields": {
+      "Payment": "River Teeth: $100, two issues and a one-year subscription; the Beautiful Things category has different terms.",
+      "Length": "No page or word-count limit for nonfiction narrative; book reviews around 1,000–1,200 words.",
+      "Reading period": "The publisher says River Teeth will not reopen until February 1, 2027. Beautiful Things is a separate category.",
+      "Response time": "The publisher tries to respond in three to six months.",
+      "Simultaneous submissions": "Essays may be submitted simultaneously if disclosed and withdrawn promptly upon acceptance elsewhere.",
+      "AI policy": "Submissions created with assistance from generative AI are not accepted.",
+      "Rights": "River Teeth requests first North American serial rights."
+    }
+  },
+  "sho-poetry-journal": {
+    "name": "Shō Poetry Journal",
+    "url": "https://thebryme.com/writers/writing/sho-poetry-journal/",
+    "source": "https://shopoetryjournal.com/submissions/",
+    "fields": {
+      "Payment": "$25 per contributor plus one contributor copy; $3 reading fee, with publisher-stated fee-free options.",
+      "Length": "Up to five poems in a single PDF or Word document.",
+      "Response time": "30 days for Submittable submissions; mail submissions by incarcerated poets: allow one to four months.",
+      "Simultaneous submissions": "Allowed if disclosed in the cover letter.",
+      "Rights": "First serial rights and specified website and promotional rights; rights revert on publication.",
+      "AI policy": "AI-generated work is not accepted.",
+      "Reading period": "Poetry: December 15–March 24 and June 1–August 31; check the publisher for current status."
+    }
+  },
+  "spellbinder-magazine": {
+    "name": "Spellbinder Magazine",
+    "url": "https://thebryme.com/writers/writing/spellbinder-magazine/",
+    "source": "https://www.spellbindermag.com/submission-guidelines/",
+    "fields": {
+      "Length": "Fiction up to 3,000 words.",
+      "Who can submit": "Writers and artists from every country are welcome.",
+      "Reading period": "Submissions are open year-round, with quarterly reading periods.",
+      "Response time": "The journal aims to respond within six weeks of the submission window closing.",
+      "Simultaneous submissions": "Accepted; notify immediately if accepted elsewhere.",
+      "AI policy": "AI-generated or AI-assisted creative work is not accepted.",
+      "Rights": "First publication rights only; rights revert to the author after publication."
+    }
+  },
+  "variety-pack": {
+    "name": "Variety Pack",
+    "url": "https://thebryme.com/writers/writing/variety-pack/",
+    "source": "https://varietypack.net/submissions-2/",
+    "fields": {
+      "Payment": "$23 prose; $13 poetry and visual art. Interviews and reviews are unpaid.",
+      "Length": "Short fiction 1,001–9,000 words; nonfiction up to three pieces and 5,000 words total; up to four poems. Flash has a separate limit.",
+      "Reading period": "The publisher says general submissions are closed and gives 04-01-27 for its next unthemed call; confirm the date format with the publisher.",
+      "Response time": "Usually between the end of the reading period and the week before the issue is released.",
+      "Simultaneous submissions": "Allowed; withdraw if accepted elsewhere.",
+      "AI policy": "The publisher rejects written or visual work created through generative AI.",
+      "Rights": "First electronic and non-exclusive archival rights; rights revert 60 days after publication."
+    }
+  },
+  "west-trade-review": {
+    "name": "West Trade Review",
+    "url": "https://thebryme.com/writers/writing/west-trade-review/",
+    "source": "https://www.westtradereview.com/submissionguidelines20.html",
+    "fields": {
+      "Length": "One fiction piece up to 5,000 words; creative nonfiction up to 6,000 words.",
+      "Reading period": "Regular reading periods: April 1–August 1 and August 15–December 15.",
+      "Response time": "Final decisions typically take no more than three months; most receive responses within one month or less.",
+      "Simultaneous submissions": "Notify the journal immediately if the work is published elsewhere.",
+      "AI policy": "Work written by or with the assistance of generative AI is not published.",
+      "Rights": "First North American publishing rights and promotional-use rights; authors and artists retain future publication and use rights.",
+      "Experience": "The journal seeks work by new and established writers."
+    }
+  }
+}
