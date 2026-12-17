@@ -48,3 +48,7 @@ Render's [monorepo documentation](https://render.com/docs/monorepo-support) says
 ## Decision gate
 
 The owner has directed us to start Phase 2. Phase 1 uncertainties remain open and must be investigated, not treated as passed. Continue the content audit in controlled batches, report account-dependent actions separately, and do not declare a phase complete until its critical work is verified. Phase 10 still requires the Phase 9 gate and separate explicit authorisation.
+
+## P1-009 local prototype — guarded archive, not deployed
+
+A local source archive and fail-closed build gate retain known dated routes and reject new or changed briefs that are not snapshotted. The 19 November build retained all 746 baseline HTML routes and their ad/CMP signatures and added 27. A 17 December simulation initially failed the unprepared gate; after preparing the simulation archive, all 773 earlier routes remained and one was added. The active archive was not replaced with the future simulation. The final full suite exited 0 (2,082 browser cases, no failures), all 17 ad/consent checks passed, and all 36 previously tracked dated routes returned live HTTP 200 with `noindex,follow`. This is a manual release workflow, not proof of automatic preservation on an unknown host. Before release confirm actual public service build clock, identical inputs and failed-build behavior; inspect live-only routes. [Release procedure](DATED-BRIEF-RELEASE-GATE.md).

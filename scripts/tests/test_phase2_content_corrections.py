@@ -1,5 +1,7 @@
 """Regression tests for source-backed Phase 2 editorial corrections."""
+import ast
 import json
+import re
 from pathlib import Path
 import unittest
 
@@ -66,6 +68,55 @@ class Corrections(unittest.TestCase):
         self.assertIsNone(r['pay']['amountMin'])
         self.assertIsNone(r['pay']['amountMax'])
         self.assertEqual(r['lastVerified'], '2026-09-21')
+
+    def test_dead_guidelines_and_unconfirmed_pay_are_corrected(self):
+        records = json.loads((ROOT / 'content/opportunities.json').read_text())['opportunities']
+        records = {r['slug']: r for r in records}
+        o = records['overtime']
+        self.assertEqual(o['applyUrl'], 'https://www.workerswritejournal.com/overtime.htm')
+        self.assertNotIn('overtime.html', str(o))
+        w = records['writers-digest']
+        self.assertEqual(w['applyUrl'], 'https://www.writersdigest.com/resources/submission-guidelines')
+        self.assertIn('usually unpaid', w['pay']['display'])
+        self.assertIn('acceptance', w['pay']['timing'])
+        self.assertIn('AI-generated pitches', w['aiPolicyLabel'])
+        w = records['wired']
+        self.assertEqual(w['applyUrl'], 'https://www.wired.com/about/how-to-pitch-stories-to-wired/')
+        self.assertIsNone(w['pay']['amountMin'])
+        self.assertIsNone(w['wordCount']['max'])
+        self.assertNotIn('$2,500', str(w))
+        for slug in ('rest-of-world', 'rest-of-world-2'):
+            self.assertEqual(records[slug]['submissionStatus'], 'unknown')
+        self.assertNotIn('$1/word', records['rest-of-world-2']['pay']['display'])
+        self.assertIsNone(records['rest-of-world-2']['pay']['amountMin'])
+        w = records['wasafiri-interviews']
+        self.assertEqual(w['submissionStatus'], 'unknown')
+        self.assertIn('404', w['excerpt'])
+        self.assertIsNone(w['wordCount']['max'])
+
+    def test_guidelines_are_not_misrepresented_as_a_submission_form(self):
+        tree = ast.parse((ROOT / 'scripts/build-writing-first.py').read_text())
+        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == '_st_needs')
+        namespace = {'re': re}
+        exec(compile(ast.Module(body=[fn], type_ignores=[]), '<submit-today-needs>', 'exec'), namespace)
+        needs = namespace['_st_needs']({'applyUrl': 'https://example.org/guidelines',
+                                         'applyMethod': 'Pitch the relevant editor', 'requirements': []})
+        self.assertNotIn('Their online form', needs)
+        self.assertIn('Read the official submission guidance', needs)
+        portal = namespace['_st_needs']({'applyUrl': 'https://example.org/portal',
+                                          'applyMethod': 'Submit via the portal', 'requirements': []})
+        self.assertIn('Their online form', portal)
+        home = (ROOT / 'public/index.html').read_text()
+        manifest = json.loads((ROOT / 'content/submit-today.json').read_text())
+        self.assertFalse(manifest['free'])
+        self.assertIn('Check submission fees', home)
+        self.assertIn('check with the publisher', home)
+        self.assertNotIn('Open right now', manifest['why'])
+        self.assertIn('Verify the current status', manifest['why'])
+        brief = (ROOT / 'public/writers/submit-today/index.html').read_text()
+        self.assertIn('This brief was generated on', brief)
+        self.assertIn('Availability, fees and deadlines can change', brief)
+        self.assertIn('Recorded at build:', brief)
 
     def test_gambling_article_discloses_correction_and_study_scope(self):
         text = (ROOT / 'content/articles/the-life-of-an-addicted-gambler.md').read_text()

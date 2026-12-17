@@ -4395,8 +4395,8 @@ def st_pick(day: _dt.date, recent: list[str] | None = None,
     if dated:
         left, rec = sorted(dated, key=lambda pair: (pair[0], pair[1].get("publication") or ""))[0]
         billed.add((rec.get("publication") or "").lower())
-        return rec, (f"Closes in {left} day{'s' if left != 1 else ''} &mdash; a real deadline "
-                     f"inside the week, and the nearest one still open in the record.")
+        return rec, ("A recorded closing date falls within seven days of this brief's date. "
+                     "Verify the deadline and current status with the publisher.")
 
     # 2. rotation. Walk on past anything used in the past week; if the whole
     #    pool has been used (only possible on a tiny pool) take the rotation
@@ -4407,8 +4407,8 @@ def st_pick(day: _dt.date, recent: list[str] | None = None,
         rec = ordered[(start + step) % len(ordered)]
         if (rec.get("publication") or "").lower() not in recent:
             break
-    return rec, ("Open right now. Picked on rotation, so every open market in the record gets "
-                 "its day and no market repeats inside a week.")
+    return rec, ("Selected from listings recorded as open when this brief was built. "
+                 "Verify the current status with the publisher before submitting.")
 
 
 def st_plan(days: list[_dt.date]) -> dict:
@@ -4466,12 +4466,16 @@ def _st_needs(rec: dict) -> list[str]:
             out.append(item)
 
     channel = (rec.get("applyEmail") or "").strip()
+    method = " ".join(str(rec.get("applyMethod") or "").split()).rstrip(".")
     if channel:
         out.append(f"An email to {channel}")
     elif (rec.get("applyUrl") or "").startswith("http"):
-        out.append("Their online form")
+        # A publisher guideline is not necessarily a submission form.
+        if re.search(r"\b(form|portal|submittable)\b", method, re.I):
+            out.append("Their online form")
+        else:
+            out.append("Read the official submission guidance")
 
-    method = " ".join(str(rec.get("applyMethod") or "").split()).rstrip(".")
     if method and not re.fullmatch(r"(editorial|email|online|e-?mail)\s*(pitch|submission)?", method, re.I):
         out.append(method if len(method) <= 56 else method.split(" or ")[0][:56].rstrip(" ,;"))
 
@@ -4505,7 +4509,7 @@ def _st_facts(rec: dict) -> str:
     deadline_display = (dl.get("display") or "").strip() if isinstance(dl, dict) else ""
     if not deadline_display:
         deadline_display = (f"Stated closing date {_dl_date(rec)}" if _dl_date(rec)
-                            else "No closing date given &mdash; treated as open while the page stands")
+                            else "No closing date recorded &mdash; check the publisher for current status")
     rows = [
         ("Pays", pay.get("display") or "Not publicly stated", ""),
         ("Length", wc.get("display") or "Not stated", ""),
@@ -4579,7 +4583,7 @@ def _st_body(rec: dict, day: _dt.date, why: str, *, main_page: bool,
          "today is a skip &mdash; come back tomorrow."),
         ("Send it", "15 minutes",
          "Follow their route exactly: the subject line, the file name, the bio. Most rejections "
-         "here are formatting, not writing."),
+         "make sure your materials follow the stated instructions."),
         ("Log it", "5 minutes",
          "Put it in the tracker with today's date, so you know when the follow-up is due and you "
          "never pitch the same piece twice by accident."),
@@ -4620,8 +4624,9 @@ def _st_body(rec: dict, day: _dt.date, why: str, *, main_page: bool,
 <header class="st-hero">
 <p class="kicker"><span class="kicker-dot"></span>Submit today &middot; {esc(kicker_day)}</p>
 <h1>{pub}</h1>
+<p class="notice"><b>Snapshot:</b> This brief was generated on {esc(TODAY)}. Availability, fees and deadlines can change; check the publisher before sending.</p>
 <p class="st-dek">{esc(rec.get("excerpt") or rec.get("title") or "")}</p>
-<p class="st-meta">{status_badge(rec)} <span class="verify-badge {esc(cls)}">Verified {esc((rec.get("lastVerified") or TODAY)[:10])}</span> <span class="st-type">{esc(rec.get("writingTypeLabel") or "")}</span></p>
+<p class="st-meta">Recorded at build: {status_badge(rec)} <span class="verify-badge {esc(cls)}">Verified {esc((rec.get("lastVerified") or TODAY)[:10])}</span> <span class="st-type">{esc(rec.get("writingTypeLabel") or "")}</span></p>
 <p class="st-why"><b>Why this one today:</b> {why} <a href="{dossier}">The full dossier &rarr;</a></p>
 </header></div>
 
@@ -4675,7 +4680,7 @@ def _st_body(rec: dict, day: _dt.date, why: str, *, main_page: bool,
 <div class="card-grid">{"".join(nav_bits)}</div>
 <h3 style="margin-top:26px">Earlier briefs</h3>
 <div class="st-archive">{archive_html}</div>
-<p class="tool-note" style="margin-top:16px">How the pick works: a dated closing window inside three weeks always wins; otherwise every open market in the record takes its turn, one a day. Markets that charge a reading fee, or that only read work from paying members, are left out of the rotation &mdash; the brief tells readers never to pay to submit, so the pick cannot be a market that asks them to. No market is promoted for money.</p>
+<p class="tool-note" style="margin-top:16px">How the pick works: a dated closing window inside three weeks always wins; otherwise every open market in the record takes its turn, one a day. Markets with a recorded reading fee or paid-membership requirement are left out of the rotation. A missing fee in our record does not prove submission is free: check the publisher before sending. No market is promoted for money.</p>
 </div></section></div>'''
 
 
@@ -4697,7 +4702,7 @@ def submit_today_pages() -> None:
         if main_page:
             route = ST_ROUTE
             title = f"Submit today: {pub}"
-            desc = (f"{pub} is open now. What it pays, what it wants, how to send it, and a "
+            desc = (f"{pub} is listed as open in this record; confirm current status. What it pays, what it wants, how to send it, and a "
                     f"forty-minute plan for sending it today. Verified "
                     f"{(rec.get('lastVerified') or TODAY)[:10]}.")
             robots = "index,follow"
@@ -4751,7 +4756,8 @@ def submit_today_pages() -> None:
         "method": " ".join(str(rec.get("applyMethod") or "").split()),
         "needs": _st_needs(rec),
         "deadline": (rec.get("deadline") or {}).get("display") if isinstance(rec.get("deadline"), dict) else "",
-        "free": True,
+        # No recorded fee does not establish that submission is free.
+        "free": False,
         "nextDate": (today + _dt.timedelta(days=1)).isoformat(),
         "nextPublication": (picks.get(today + _dt.timedelta(days=1)) or ({}, ""))[0].get("publication", "")
         if picks.get(today + _dt.timedelta(days=1)) else "",

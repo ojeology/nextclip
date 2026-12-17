@@ -2115,16 +2115,12 @@
       "publication": "Rest of World",
       "title": "Tech stories from outside the West",
       "seoTitle": "Rest of World pitches: tech reporting outside the West",
-      "excerpt": "Rest of World wants pre-reported pitches of 300 words or less on tech outside the West, including Africa. Official pitch page does not state a fee. Do not invent one.",
-      "officialUrl": "https://restofworld.org/about/how-to-pitch-rest-of-world/",
-      "applyUrl": "https://restofworld.org/about/how-to-pitch-rest-of-world/",
+      "excerpt": "Rest of World covers technology outside the West, including Africa. Its general pitch page could not be fetched during this check; verify current instructions and fees with an editor.",
+      "officialUrl": "https://restofworld.org/about/team/",
+      "applyUrl": "https://restofworld.org/about/team/",
       "applyEmail": null,
-      "applyMethod": "Email a 300-word pre-reported pitch to the relevant editor on the About Us team page",
+      "applyMethod": "Check the team page and confirm current pitching instructions with the relevant editor.",
       "sources": [
-        {
-          "name": "How to pitch a story to Rest of World (official)",
-          "url": "https://restofworld.org/about/how-to-pitch-rest-of-world/"
-        },
         {
           "name": "Rest of World — Our Team (official)",
           "url": "https://restofworld.org/about/team/"
@@ -2146,8 +2142,8 @@
         "currency": null,
         "amountMin": null,
         "amountMax": null,
-        "display": "Not publicly stated on the official pitch page",
-        "conditions": "The official how-to-pitch page does not publish a rate. Their donate page says donations support freelance journalist compensation. That is not a per-piece fee.",
+        "display": "General commissioning rate not confirmed",
+        "conditions": "The general pitch page did not load during this check; discuss the fee with the editor.",
         "timing": "Not publicly stated"
       },
       "wordCount": {
@@ -2160,28 +2156,24 @@
         "band": "not-stated",
         "official": false
       },
-      "submissionStatus": "open",
+      "submissionStatus": "unknown",
       "deadline": null,
       "aiPolicy": "not-stated",
       "experience": "not-stated",
       "whatTheyWant": [
         "On-the-ground reporting connecting tech across places usually overlooked.",
-        "Official 2025 coverage areas still listed on the page: EV revolution; China outside China; US tech giants in emerging markets; innovation built outside the West.",
-        "Pre-reported pitch: headline, ≤300-word synopsis (angle, why now, what’s already been covered, length, delivery), and at least six named source types."
+        "Previously recorded coverage areas included EVs, Chinese technology outside China, US tech giants in emerging markets and innovation beyond the West; confirm current priorities.",
+        "A previously indexed pitch guide requested pre-reporting, a short synopsis and at least six sources; confirm current instructions."
       ],
       "whatTheyDontWant": [
-        "A pitch that is not pre-reported.",
-        "A made-up fee. The official pitch page does not state one."
+        "Confirm the publication’s current requirements with the relevant editor."
       ],
       "requirements": [
-        "Pre-reported 300-word pitch",
-        "At least six sources listed",
-        "Send to the relevant editor on the team page"
+        "Contact the appropriate editor and confirm the current pitch format and submission availability."
       ],
-      "rights": "Not publicly stated on the pitch page.",
+      "rights": "Not confirmed during this check.",
       "howToSubmit": [
-        "Use the template at https://restofworld.org/about/how-to-pitch-rest-of-world/.",
-        "Find the right editor at https://restofworld.org/about/team/ (Africa is listed under the Middle East and Africa editor)."
+        "Check https://restofworld.org/about/team/ for an appropriate editor and confirm current pitch instructions."
       ],
       "keywords": [
         "rest of world",
@@ -3712,7 +3704,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-08-19",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-08-19",
       "experience": "not-stated",
       "editorExperience": {
@@ -3722,12 +3714,12 @@
       "slug": "wasafiri-interviews",
       "publication": "Wasafiri",
       "title": "Interviews",
-      "seoTitle": "Wasafiri interviews: typically £150, currently open",
-      "excerpt": "Wasafiri is open year-round for interviews via its Taylor & Francis portal. Official typical fee is £150 for a transcribed and edited interview of 4,000–5,000 words. Fiction, life writing and poetry are closed on the same page. AI-generated content is not permitted.",
+      "seoTitle": "Wasafiri interviews: check current submission status",
+      "excerpt": "Wasafiri lists a typical £150 interview fee. Its submissions page and search result disagree about availability, and the linked portal returned 404 during our check; confirm with the publisher.",
       "officialUrl": "https://www.wasafiri.org/submit/",
-      "applyUrl": "https://rp.tandfonline.com/submission/create?journalCode=rwas",
+      "applyUrl": "https://www.wasafiri.org/submit/",
       "applyEmail": null,
-      "applyMethod": "Official Taylor & Francis submissions portal",
+      "applyMethod": "Check the official submit page and contact Wasafiri if the linked portal is unavailable",
       "sources": [
         {
           "name": "Wasafiri — Submit (official)",
@@ -3752,33 +3744,32 @@
         "timing": "Not publicly stated"
       },
       "wordCount": {
-        "min": 4000,
-        "max": 5000,
-        "display": "4,000–5,000 words"
+        "min": null,
+        "max": null,
+        "display": "Confirm the current interview length with Wasafiri; publisher guidance has changed."
       },
       "response": {
         "label": "Not separately stated for interviews. Critical articles: 9–12 months.",
         "band": "not-stated",
         "official": false
       },
-      "submissionStatus": "open",
+      "submissionStatus": "unknown",
       "deadline": null,
-      "aiPolicy": "limited",
+      "aiPolicy": "no-ai",
       "whatTheyWant": [
-        "A transcribed and edited interview of 4,000–5,000 words submitted through the official portal."
+        "Transcribed and edited interviews; confirm current length and submission availability with Wasafiri."
       ],
       "whatTheyDontWant": [
-        "Fiction, life writing or poetry while those doors are closed.",
-        "Articles formed of AI-generated content, or produced through machine translation — treated as plagiarism. Assistive software is permitted."
+        "Drafts or submissions produced with or by generative AI, including AI translation and drafting; see the publisher’s full policy."
       ],
       "requirements": [
-        "Taylor & Francis portal",
-        "4,000–5,000 words"
+        "Check the official submissions page and confirm the current interview length and availability.",
+        "The portal linked on the publisher page returned 404 in our check; contact the publisher if it remains unavailable."
       ],
       "rights": "Not fully stated on the submit page.",
       "howToSubmit": [
-        "Read https://www.wasafiri.org/submit/.",
-        "Submit at the Taylor & Francis link on that page."
+        "Read https://www.wasafiri.org/submit/ and check current interview status.",
+        "The Taylor & Francis portal linked there returned 404 during our check; use the publisher contact on the official page if necessary."
       ],
       "keywords": [
         "wasafiri",
@@ -3786,7 +3777,9 @@
         "gbp",
         "commonwealth"
       ],
-      "simultaneousSubmissions": "not-stated"
+      "simultaneousSubmissions": "not-stated",
+      "aiPolicyLabel": "Generative AI drafts and submissions not accepted",
+      "aiPolicyNote": "The publisher prohibits drafts or submissions produced with or by generative AI, including translation and drafting; check the complete policy."
     },
     {
       "status": "published",
@@ -7191,18 +7184,18 @@
         "essays"
       ],
       "vertical": "writing",
-      "officialUrl": "https://www.writersdigest.com/write-better/",
+      "officialUrl": "https://www.writersdigest.com/resources/submission-guidelines",
       "status": "published",
-      "excerpt": "Writer's Digest pays roughly $0.30–$0.50 per word for writing-craft articles in the print magazine.",
+      "excerpt": "Writer's Digest states 50 cents per word for print manuscripts, paid on acceptance. Unsolicited online guest posts are usually unpaid, with limited exceptions.",
       "submissionStatus": "open",
-      "lastVerified": "2026-09-27",
+      "lastVerified": "2026-11-19",
       "pay": {
         "amountMin": null,
         "amountMax": null,
         "currency": "USD",
-        "display": "~$0.30–$0.50/word",
-        "conditions": "Writer's Digest publishes craft articles and pays a per-word rate for accepted work.",
-        "timing": "Not stated precisely on the official page"
+        "display": "$0.50/word for print manuscripts; unsolicited online posts usually unpaid",
+        "conditions": "Print manuscripts: 50 cents per word on acceptance. Unsolicited online posts are usually unpaid, with occasional $50–$100 exceptions; confirm terms before accepting an assignment.",
+        "timing": "On acceptance for print manuscripts"
       },
       "wordCount": {
         "display": "Variable",
@@ -7217,12 +7210,13 @@
         "allowsDiaspora": null
       },
       "response": {
-        "label": "Not stated precisely",
-        "band": "not-stated",
+        "label": "Allow 2–4 months for print queries",
+        "band": "months",
         "official": true
       },
       "howToSubmit": [
-        "Pitch or submit per the magazine's writer guidelines."
+        "For print, use an issue pitch form in the editorial calendar or the general form linked from the official guidelines.",
+        "For online guest posts, use the editor contact and required materials specified in the guidelines."
       ],
       "requirements": [
         "For magazine pitches, include a detailed outline, reader benefit, timeliness and why you are qualified; include relevant credentials and clips. Accepted work must be original, fact-checked and submitted electronically. Writer’s Digest says it does not accept AI-generated pitches or articles. Online guest-post submissions should include a summary or completed article, bio, headshot and relevant images."
@@ -7234,20 +7228,16 @@
       "whatTheyDontWant": [
         "Non-craft topics"
       ],
-      "rights": "Not stated in detail.",
-      "aiPolicy": "not-stated",
-      "applyMethod": "Editorial pitch",
-      "applyUrl": "https://www.writersdigest.com/write-better/",
+      "rights": "For print manuscripts, first world rights for one-time print use and perpetual electronic use; other print reprints pay 25% of the original price per use.",
+      "aiPolicy": "no-ai",
+      "applyMethod": "Print pitch forms or online editor contact, as specified in official guidelines",
+      "applyUrl": "https://www.writersdigest.com/resources/submission-guidelines",
       "applyEmail": null,
       "deadline": null,
       "sources": [
         {
           "name": "Writer's Digest official submission guidelines",
           "url": "https://www.writersdigest.com/resources/submission-guidelines"
-        },
-        {
-          "name": "Writer's Digest — Submissions (official)",
-          "url": "https://www.writersdigest.com/submissions/"
         }
       ],
       "keywords": [
@@ -7259,10 +7249,12 @@
       "editorExperience": {
         "applied": false
       },
-      "seoTitle": "Writer's Digest: ~$0.30–$0.50/word",
+      "seoTitle": "Writer's Digest: print and online submission terms",
       "publishedAt": "2026-09-05",
       "experienceNote": "Although we welcome the work of new writers, we believe the established writer can better instruct our reader. — https://www.writersdigest.com/resources/submission-guidelines (read 2026-09-30)",
-      "simultaneousSubmissions": "not-stated"
+      "simultaneousSubmissions": "not-stated",
+      "aiPolicyLabel": "AI-generated pitches or articles not accepted",
+      "aiPolicyNote": "The publisher says it does not accept pitches or articles generated by AI; check the guidelines for its complete terms."
     },
     {
       "id": "eater",
@@ -7540,23 +7532,23 @@
         "reportage"
       ],
       "vertical": "writing",
-      "officialUrl": "https://www.wired.com/about/",
+      "officialUrl": "https://www.wired.com/about/how-to-pitch-stories-to-wired/",
       "status": "published",
-      "excerpt": "WIRED pays $2,500+ for deeply reported features, pitched before writing.",
+      "excerpt": "WIRED commissions deeply reported features for negotiated project fees; its guide says a typical assignment might work out to $1 per word.",
       "submissionStatus": "open",
-      "lastVerified": "2026-09-27",
+      "lastVerified": "2026-11-19",
       "pay": {
-        "amountMin": 2500,
+        "amountMin": null,
         "amountMax": null,
         "currency": "USD",
-        "display": "$2,500+ per feature",
-        "conditions": "WIRED pays a high per-feature rate for accepted reported pieces, often $2,500 and above.",
-        "timing": "Not stated precisely on the official page"
+        "display": "Project fee; a typical assignment might work out to $1/word",
+        "conditions": "WIRED describes set project fees varying with length, time and reporting intensity; $1/word is an illustrative typical equivalent, not a minimum or guaranteed rate.",
+        "timing": "Not publicly stated"
       },
       "wordCount": {
-        "display": "~5,000 words",
+        "display": "Longform features vary; about 5,000 words is a typical length, not a maximum.",
         "min": null,
-        "max": 5000
+        "max": null
       },
       "eligibility": {
         "mode": "not-stated",
@@ -7568,10 +7560,11 @@
       "response": {
         "label": "Not stated precisely",
         "band": "not-stated",
-        "official": true
+        "official": false
       },
       "howToSubmit": [
-        "Pitch a reported feature on the official site."
+        "Read the official pitching guidelines and contact the appropriate editor listed there.",
+        "For longform, outline the narrative, reporting and significance, and include relevant clips; WIRED suggests 500–700 words for the pitch."
       ],
       "requirements": [
         "Pitch a reported story rather than a broad topic. For longform features, explain the narrative, central characters or scenes, reporting angle and evidence; a 500–700 word pitch is a useful range. Include relevant clips, especially longform narrative work. WIRED says it rarely runs opinion pieces and expects original reporting."
@@ -7585,8 +7578,8 @@
       ],
       "rights": "Not stated in detail.",
       "aiPolicy": "not-stated",
-      "applyMethod": "Editorial pitch",
-      "applyUrl": "https://www.wired.com/about/",
+      "applyMethod": "Pitch the appropriate editor named in the official guidelines",
+      "applyUrl": "https://www.wired.com/about/how-to-pitch-stories-to-wired/",
       "applyEmail": null,
       "deadline": null,
       "sources": [
@@ -7605,7 +7598,7 @@
       "editorExperience": {
         "applied": false
       },
-      "seoTitle": "WIRED: $2,500+ per reported feature",
+      "seoTitle": "WIRED: pitch deeply reported features",
       "publishedAt": "2026-09-05",
       "simultaneousSubmissions": "not-stated"
     },
@@ -7790,18 +7783,18 @@
         "reportage"
       ],
       "vertical": "writing",
-      "officialUrl": "https://restofworld.org/",
+      "officialUrl": "https://restofworld.org/about/team/",
       "status": "published",
-      "excerpt": "Rest of World pays $1 per word for tech reporting from non-Western countries, and it welcomes pitches from regional writers.",
-      "submissionStatus": "open",
+      "excerpt": "Rest of World commissions reporting on technology outside the West. Its general pitch page could not be fetched during this check; confirm current terms with the publication.",
+      "submissionStatus": "unknown",
       "lastVerified": "2026-09-27",
       "pay": {
         "amountMin": null,
         "amountMax": null,
-        "currency": "USD",
-        "display": "$1/word",
-        "conditions": "Rest of World states a $1 per word rate for accepted reported pieces.",
-        "timing": "Not stated precisely on the official page"
+        "currency": null,
+        "display": "General commissioning rate not confirmed",
+        "conditions": "An earlier $1/word claim could not be verified from an accessible current general pitch guide; discuss fees with the editor.",
+        "timing": "Not confirmed"
       },
       "wordCount": {
         "display": "Variable",
@@ -7811,20 +7804,20 @@
       "eligibility": {
         "mode": "not-stated",
         "notStated": true,
-        "summary": "Open to writers in non-Western countries; pitches from regional writers welcome.",
+        "summary": "The publication focuses on technology outside the West and prioritises local reporting; this is not a verified blanket nationality rule.",
         "includesRegions": [],
         "allowsDiaspora": null
       },
       "response": {
         "label": "Not stated precisely",
         "band": "not-stated",
-        "official": true
+        "official": false
       },
       "howToSubmit": [
-        "Pitch a specific tech story from your region."
+        "Check the publication’s official site and contact the relevant editor to confirm current pitch instructions."
       ],
       "requirements": [
-        "Submit a pre-reported pitch of 300 words or less to the relevant editor. Include a working headline, story angle and importance, broader context, why now, what has already been reported, expected length and delivery timing, and at least six potential sources spanning relevant companies, workers, government, policy and academic voices."
+        "Confirm current pitch requirements and the appropriate editor with the publication. A previously indexed pitch guide described pre-reporting, a short pitch and source list, but the page could not be fetched directly."
       ],
       "whatTheyWant": [
         "Tech reporting in non-Western contexts",
@@ -7835,14 +7828,14 @@
       ],
       "rights": "Not stated in detail.",
       "aiPolicy": "not-stated",
-      "applyMethod": "Editorial pitch",
-      "applyUrl": "https://restofworld.org/",
+      "applyMethod": "Confirm current pitch instructions with the publication",
+      "applyUrl": "https://restofworld.org/about/team/",
       "applyEmail": null,
       "deadline": null,
       "sources": [
         {
-          "name": "Rest of World official pitch guidelines",
-          "url": "https://restofworld.org/about/how-to-pitch-rest-of-world/"
+          "name": "Rest of World — Our Team (official)",
+          "url": "https://restofworld.org/about/team/"
         }
       ],
       "keywords": [
@@ -7854,7 +7847,7 @@
       "editorExperience": {
         "applied": false
       },
-      "seoTitle": "Rest of World: $1/word",
+      "seoTitle": "Rest of World: tech reporting beyond the West",
       "publishedAt": "2026-09-05",
       "simultaneousSubmissions": "not-stated"
     },
@@ -27451,7 +27444,7 @@
     {
       "status": "published",
       "vertical": "writing",
-      "lastVerified": "2026-10-02",
+      "lastVerified": "2026-11-19",
       "publishedAt": "2026-10-02",
       "experience": "not-stated",
       "editorExperience": {
@@ -27463,21 +27456,21 @@
       "title": "Workplace stories: $40 to $60 a story",
       "seoTitle": "Overtime: $40-$60 per story, 5,000-10,000 words, work as the theme",
       "excerpt": "Overtime, the one-story chapbook series from Workers Write!, pays $40 to $60 per story, depending on length and rights available. It wants stories of 5,000 to 10,000 words with work as a central theme, and will consider serialising novels about the workplace by query first. Send a query or the full story to overtime@workerswritejournal.com or by post; the page refuses work generated or co-written by AI, and states no submission fee.",
-      "officialUrl": "https://www.workerswritejournal.com/overtime.html",
-      "applyUrl": "https://www.workerswritejournal.com/overtime.html",
+      "officialUrl": "https://www.workerswritejournal.com/overtime.htm",
+      "applyUrl": "https://www.workerswritejournal.com/overtime.htm",
       "applyEmail": "overtime@workerswritejournal.com",
       "applyMethod": "Email a query or the full story to overtime@workerswritejournal.com, or post it to P.O. Box 250382, Plano, TX 75025-0382.",
       "sources": [
         {
           "name": "Overtime (Workers Write!) - Submissions (official)",
-          "url": "https://www.workerswritejournal.com/overtime.html"
+          "url": "https://www.workerswritejournal.com/overtime.htm"
         }
       ],
       "eligibility": {
         "summary": "No stated country restriction on the guidelines page.",
         "mode": "not-stated",
         "includesRegions": [],
-        "allowsDiaspora": true,
+        "allowsDiaspora": null,
         "notStated": true
       },
       "writingTypes": [
@@ -27516,7 +27509,7 @@
         "Work generated or co-written by artificial intelligence."
       ],
       "requirements": [
-        "Read the Overtime page at https://www.workerswritejournal.com/overtime.html before sending.",
+        "Read the Overtime page at https://www.workerswritejournal.com/overtime.htm before sending.",
         "Email a query or the full story to overtime@workerswritejournal.com, or post it to P.O. Box 250382, Plano, TX 75025-0382.",
         "Keep the story between 5,000 and 10,000 words with work as a central theme.",
         "No fee is stated on the page; subscriptions listed there are for readers."

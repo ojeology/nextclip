@@ -493,7 +493,7 @@ def submit_today_feature() -> str:
     esc = lambda s: html.escape(str(s or ""), quote=False)  # noqa: E731
     href = "/writers" + (m.get("route") or "/submit-today/")
 
-    meta = ["Submit today", m.get("dateHuman") or "", "Free to enter", m.get("pay") or ""]
+    meta = ["Submit today", m.get("dateHuman") or "", "Free to enter" if m.get("free") else "Check submission fees", m.get("pay") or ""]
     kicker = '<span class="dot">&middot;</span>'.join(
         f"<span>{esc(x)}</span>" for x in meta if x)
 
@@ -509,7 +509,7 @@ def submit_today_feature() -> str:
 
     tomorrow = m.get("nextPublication") or ""
     facts = [("Deadline", (m.get("deadline") or "").split("&mdash;")[0].strip() or "No closing date given"),
-             ("Cost", "no submission fee" if m.get("free") else "check the brief"),
+             ("Cost", "no submission fee" if m.get("free") else "check with the publisher"),
              ("Verified", m.get("verified") or "")]
     meta_line = ('<p class="st-feat-meta">' + ' <span>&middot;</span> '.join(
         f"{esc(k)}: <b>{esc(v)}</b>" for k, v in facts if v) + "</p>")

@@ -1,23 +1,22 @@
 {
- "date": "2026-12-16",
- "dateHuman": "16 December",
+ "date": "2026-11-19",
+ "dateHuman": "19 November",
  "route": "/submit-today/",
- "publication": "Words Without Borders",
- "call": "Book reviews",
- "pay": "$175",
- "verified": "2026-08-19",
- "why": "Open right now. Picked on rotation, so every open market in the record gets its day and no market repeats inside a week.",
- "genre": "Book reviews",
- "who": "No country list on the current submissions page. WWB publishes international writing in translation.",
- "method": "Email a review pitch — subject Book review",
+ "publication": "WIRED",
+ "call": "Deeply reported features",
+ "pay": "Project fee; a typical assignment might work out to $1/word",
+ "verified": "2026-11-19",
+ "why": "Selected from listings recorded as open when this brief was built. Verify the current status with the publisher before submitting.",
+ "genre": "Deeply reported features",
+ "who": "No stated country restriction; strong reporting required.",
+ "method": "Pitch the appropriate editor named in the official guidelines",
  "needs": [
-  "Email submissions@wordswithoutborders.org",
-  "Book at least four months from publication",
-  "An email to submissions@wordswithoutborders.org",
-  "Email a review pitch — subject Book review"
+  "Read the official submission guidance",
+  "Pitch the appropriate editor named in the official guide",
+  "An idea they have not run"
  ],
  "deadline": "",
- "free": true,
- "nextDate": "2026-12-17",
- "nextPublication": "Gavialidae"
+ "free": false,
+ "nextDate": "2026-11-20",
+ "nextPublication": "WordSwell Journal"
 }

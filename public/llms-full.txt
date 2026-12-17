@@ -216,7 +216,7 @@ Each entry is: URL, title and description; a modification date is included only 
 - [What freelance writers can claim as expenses](https://thebryme.com/writers/learn/freelance-paid-writing/business-expenses-for-writers/) - The categories that apply to writing specifically, across the US, UK, Canada and Australia — and the three writers most often get wrong.
 - [Canadian tax for freelance writers — file by June 15, pay by April 30](https://thebryme.com/writers/learn/freelance-paid-writing/canada-tax-for-freelance-writers/) - The two deadlines are six weeks apart, and the interest clock starts at the earlier one. CPP at 11.9%, the $30,000 GST/HST trigger measured on revenue, and the writer-specific parts.
 - [How to choose a grammar checker (and why "best" is the wrong question)](https://thebryme.com/writers/learn/freelance-paid-writing/choosing-a-grammar-checker/) - A grammar checker that does not know your publication's house style will confidently make your work wrong. What to test before you trust one.
-- [Using AI tools as a writer without losing markets](https://thebryme.com/writers/learn/freelance-paid-writing/choosing-ai-writing-tools/) - 140 of 303 verified publications prohibit AI-assisted work, one of them contractually and including grammar tools. Read the policy before you choose the tool.
+- [Using AI tools as a writer without losing markets](https://thebryme.com/writers/learn/freelance-paid-writing/choosing-ai-writing-tools/) - 142 of 303 verified publications prohibit AI-assisted work, one of them contractually and including grammar tools. Read the policy before you choose the tool.
 - [Choosing software for long-form writing](https://thebryme.com/writers/learn/freelance-paid-writing/choosing-long-form-writing-software/) - Scrivener, Ulysses, Obsidian and plain Markdown solve different problems. The question is not which is best but whether your project actually needs any of them.
 - [How to choose a note-taking app — the ownership question comes first](https://thebryme.com/writers/learn/freelance-paid-writing/choosing-note-taking-apps/) - The note app you choose matters less than whether you can leave it. Plain files versus cloud databases, capture versus thinking, and what writers actually pay for.
 - [PDF and document tools for freelance writers — most writers need three, not thirteen](https://thebryme.com/writers/learn/freelance-paid-writing/choosing-pdf-and-document-tools/) - Marking up edits, signing contracts, and converting formats are the only PDF jobs a writing business actually has. The honest tool list, the privacy rule for unpublished manuscripts, and what…
@@ -267,7 +267,7 @@ Each entry is: URL, title and description; a modification date is included only 
 - [US tax for freelance writers — the 2026 1099 changes, the 15.3% bill, and the $400 line that starts it all](https://thebryme.com/writers/learn/freelance-paid-writing/us-tax-for-freelance-writers/) - Two 1099 thresholds changed for 2026, and neither one changes what is taxable. Self-employment tax dates and rates, the QBI deduction, and the writer-specific parts.
 - [UX writing — what it pays and how to move into it](https://thebryme.com/writers/learn/freelance-paid-writing/ux-writing-for-writers/) - UK content writers average £345 a day. UX sits at £456–£550. The gap is not writing skill; it is proximity to product decisions.
 - [When to follow up on a pitch (and when to stop)](https://thebryme.com/writers/learn/freelance-paid-writing/when-to-follow-up-on-a-pitch/) - The timing rules for following up on a pitch to an editor - how long to wait, what to send, how many times, and the signals that say move on.
-- [What rights are you actually signing away? Real terms from 162 publications](https://thebryme.com/writers/learn/freelance-paid-writing/writing-contracts-what-to-check/) - Only 162 of 303 verified publications state their rights terms at all. Here is what those 162 actually ask for, and the five clauses worth reading twice.
+- [What rights are you actually signing away? Real terms from 164 publications](https://thebryme.com/writers/learn/freelance-paid-writing/writing-contracts-what-to-check/) - Only 164 of 303 verified publications state their rights terms at all. Here is what those 164 actually ask for, and the five clauses worth reading twice.
 - [Grammar & language.](https://thebryme.com/writers/learn/grammar-language/) - Nouns, verbs, punctuation, tenses, subject-verb agreement, commonly confused words, British vs American English and more.
 - [Australian and Canadian English for writers](https://thebryme.com/writers/learn/grammar-language/australian-and-canadian-english-for-writers/) - The two varieties that sit between British and American convention — what each borrows from which, and what editors in Sydney and Toronto expect.
 - [British vs American English](https://thebryme.com/writers/learn/grammar-language/british-vs-american-english/) - The main spelling, word and punctuation differences, and how to be consistent in whichever one you use.
@@ -405,7 +405,7 @@ Each entry is: URL, title and description; a modification date is included only 
 
 ## writers / submit-today
 
-- [Words Without Borders](https://thebryme.com/writers/submit-today/) - Words Without Borders is open now. What it pays, what it wants, how to send it, and a forty-minute plan for sending it today. Verified 2026-08-19.
+- [WIRED](https://thebryme.com/writers/submit-today/) - WIRED is listed as open in this record; confirm current status. What it pays, what it wants, how to send it, and a forty-minute plan for sending it today. Verified 2026-11-19.
 
 ## writers / templates
 
@@ -748,8 +748,8 @@ Each entry is: URL, title and description; a modification date is included only 
 - [Rawhead](https://thebryme.com/writers/writing/rawhead/) - Rawhead takes poetry of up to seven poems across fifteen pages and fiction or nonfiction of up to 3,000 words.
 - [Red River Review](https://thebryme.com/writers/writing/red-river-review/) - Red River Review states plainly that it does not currently offer contributor payment, and charges a $10 non-refundable submission fee that does not…
 - [Redivider](https://thebryme.com/writers/writing/redivider/) - Redivider, published at Emerson College, takes prose of 1,200 to 6,000 words and routes anything shorter to its Flash Fiction category.
-- [Rest of World](https://thebryme.com/writers/writing/rest-of-world-2/) - Rest of World pays $1 per word for tech reporting from non-Western countries, and it welcomes pitches from regional writers.
-- [Rest of World](https://thebryme.com/writers/writing/rest-of-world/) - Rest of World wants pre-reported pitches of 300 words or less on tech outside the West, including Africa. Official pitch page does not state a fee.
+- [Rest of World](https://thebryme.com/writers/writing/rest-of-world-2/) - Rest of World commissions reporting on technology outside the West.
+- [Rest of World](https://thebryme.com/writers/writing/rest-of-world/) - Rest of World covers technology outside the West, including Africa.
 - [River Styx Magazine](https://thebryme.com/writers/writing/river-styx-magazine/) - River Styx Magazine pays contributors but states no rate, and is explicit that it pays only by PayPal or Venmo.
 - [River Teeth: A Journal of Nonfiction Narrative](https://thebryme.com/writers/writing/river-teeth/) - River Teeth pays $100 for published work, plus two complimentary issues, a one-year subscription.
 - [Shō Poetry Journal](https://thebryme.com/writers/writing/sho-poetry-journal/) - Shō Poetry Journal pays one contributor's copy and charges a $3 reading fee that funds print issues for all contributors, including international ones.
@@ -817,18 +817,18 @@ Each entry is: URL, title and description; a modification date is included only 
 - [Vox](https://thebryme.com/writers/writing/vox-future-perfect/) - Vox’s official How to pitch page currently accepts Future Perfect freelance pitches. Most stories run 1,500–2,500 words. Email futureperfectfreelance@vox.com.
 - [Wallstrait](https://thebryme.com/writers/writing/wallstrait/) - Wallstrait pays $100 upon publication, by PayPal only, against a $3 submission fee that is waived between 1 and 8 October.
 - [The Walrus](https://thebryme.com/writers/writing/walrus-essays/) - The Walrus official submissions page: short essays of around 1,000 words start at $500; long-form reported features pay up to $1 per word.
-- [Wasafiri](https://thebryme.com/writers/writing/wasafiri-interviews/) - Wasafiri is open year-round for interviews via its Taylor & Francis portal.
+- [Wasafiri](https://thebryme.com/writers/writing/wasafiri-interviews/) - Wasafiri lists a typical £150 interview fee. Its submissions page and search result disagree about availability.
 - [West Branch](https://thebryme.com/writers/writing/west-branch/) - West Branch pays $100 per poetry submission and $0.10/word for prose up to a maximum of $200, plus two contributor copies and a one-year subscription.
 - [West Trade Review](https://thebryme.com/writers/writing/west-trade-review/) - West Trade Review takes one prose piece of up to 5,000 words for a $3 general submission fee, with paid expedited options at $10 for a quick decision and…
 - [Westerly](https://thebryme.com/writers/writing/westerly/) - Westerly, published twice a year out of the University of Western Australia, pays $250 for one poem, $300 for a poetic sequence, $500 for prose.
 - [WhatCulture](https://thebryme.com/writers/writing/whatculture/) - WhatCulture pays £40 per published list article (typical) and more for certain content. No limit on articles; unpaid out in the month after publication.
 - [The Wire Science](https://thebryme.com/writers/writing/wire-science/) - The Wire Science, the science desk of India's The Wire, pays per piece rather than per word and publishes its full 18-point house style publicly.
-- [WIRED](https://thebryme.com/writers/writing/wired/) - WIRED pays $2,500+ for deeply reported features, pitched before writing.
+- [WIRED](https://thebryme.com/writers/writing/wired/) - WIRED commissions deeply reported features for negotiated project fees; its guide says a typical assignment might work out to $1 per word.
 - [WondersList](https://thebryme.com/writers/writing/wonderslist/) - WondersList pays $5 per published list article (1,500+ words, by PayPal) and credits you as the author. They retain the copyright after publication.
 - [Words Without Borders](https://thebryme.com/writers/writing/words-without-borders-reviews/) - Words Without Borders closed general submissions on 10 August 2026. Official exception: book-review pitches for titles at least four months from publication.
 - [WordSwell Journal](https://thebryme.com/writers/writing/wordswell-journal/) - WordSwell Journal takes up to three poems totalling nine pages or less, or one piece of prose between 500 and 2,500 words with the word count noted at the…
-- [Writer's Digest](https://thebryme.com/writers/writing/writers-digest/) - Writer's Digest pays roughly $0.30–$0.50 per word for writing-craft articles in the print magazine.
+- [Writer's Digest](https://thebryme.com/writers/writing/writers-digest/) - Writer's Digest states 50 cents per word for print manuscripts, paid on acceptance.
 - [Yellow Arrow Journal](https://thebryme.com/writers/writing/yellow-arrow-journal/) - Yellow Arrow Journal pays $10 USD and a PDF of the issue to selected contributors, by PayPal.
 - [Zyzzyva](https://thebryme.com/writers/writing/zyzzyva/) - Zyzzyva pays contributors for accepted poetry, fiction and nonfiction and stays open throughout the year.
 
-_Generated 2026-12-16 by the BRYME build from the published sitemap; every route verified to exist before it was written._
+_Generated 2026-11-19 by the BRYME build from the published sitemap; every route verified to exist before it was written._
