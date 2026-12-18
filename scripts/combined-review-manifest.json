@@ -1,0 +1,307 @@
+[
+  {
+    "slug": "african-arguments",
+    "current_sha256": "8ff03a8d494af5b0293318874bfac375af3e8142b96710915888217ed73f2364",
+    "candidate_sha256": "930cded42d97268221b051a317ba45f8ea39516b73c13f58a02db1fb91a6d442"
+  },
+  {
+    "slug": "after-dinner-conversation",
+    "current_sha256": "1370bfcf21b2ad3e44f40102bb73d97d790c498177f405c64be10a3d6a214d42",
+    "candidate_sha256": "8f3d3e83890b9b9f67b6cdfd502e117a8b67c95988c20e7384e26f83a51f0fb9"
+  },
+  {
+    "slug": "agbowo-essays",
+    "current_sha256": "3fbf588305f546daa13482554aa9fc52b228b4d167ee5bb214b544c6f5fa44e9",
+    "candidate_sha256": "5edfebac7a1160d2f29b0fcfd1697752985735b75cdee40d13181c3ec534ae70"
+  },
+  {
+    "slug": "analog-fact",
+    "current_sha256": "e9b05eb3177b3777ab408ccd7412f1d26d7960916f5bc227e75e025380100161",
+    "candidate_sha256": "b6cfa4c4fb243ed52abca72cec0d6a9b9dd9e229fb510609399e512b33299b93"
+  },
+  {
+    "slug": "beneath-ceaseless-skies",
+    "current_sha256": "e474839f889e4d0e4b852e6669e2c39bdf8b8205227494c940b4233a14ec5318",
+    "candidate_sha256": "650e531a8faca04d9c358a2d6d796ddf2df1bf31c728ab46d5a86f547215dd46"
+  },
+  {
+    "slug": "berkeley-fiction-review",
+    "current_sha256": "109e76976e2603632085a7724f6c6a49deed0640aca691bae59119a715bed9cc",
+    "candidate_sha256": "30e2712c2349e4d0d349d8ba5126ea32e226996000108bc74c0f66c54c20428a"
+  },
+  {
+    "slug": "blank-spaces",
+    "current_sha256": "1bd618d2069aaa14686579f66197d966039a3ff4eb2efe3c141b6b373cffcf5a",
+    "candidate_sha256": "f81c556b38fdeaab9e7cd59ac3661a7c2c6513ac6e5a5e1ba6b3a93b16b402d5"
+  },
+  {
+    "slug": "blue-bell-review",
+    "current_sha256": "b6893fa0f74c2f88fdf024aa1ab7ef974d5c850944a697d3523fbb7499f830dd",
+    "candidate_sha256": "2c426cfbbf44aee61023929aaf84286b9ffb6f35bf71c47a2976a545742f5e5a"
+  },
+  {
+    "slug": "brilliant-flash-fiction",
+    "current_sha256": "3ce820f8ca691ffd69b6e07e988d6cff683e58a5efeb061099619266320f6397",
+    "candidate_sha256": "30ccb2cadb399d739c0d02c98644530f80b507eabf3b84688d4c08c8bb01b0ef"
+  },
+  {
+    "slug": "cholla-needles",
+    "current_sha256": "623df6e2e558127f8dbf02f7bb0ab352befc5a331dcaaf3e536b0994de9a8b82",
+    "candidate_sha256": "5127dad76f4c495decfa24f5ccb025542c5891d7f591e98833c9e77fa4864130"
+  },
+  {
+    "slug": "collider",
+    "current_sha256": "f1d0dfff936c5154e15d8dd0e79e79c5fb44419bd77de0e691f978896852c3ac",
+    "candidate_sha256": "2db2c0c0538581a3bbd8194012accade772fa0b2f581ab34ca85b0780729340b"
+  },
+  {
+    "slug": "colorado-review",
+    "current_sha256": "a917c3ffdc47f0594f0467b521cdae52697751bd7045af8ec031469e6edd32f0",
+    "candidate_sha256": "b6fd684b450ac5e492c7b5daf3bb693931dfcb6a90bc0e4bbbb59c79e18b6f55"
+  },
+  {
+    "slug": "fairy-tale-review",
+    "current_sha256": "b8502648dbd7d735f97bc43eff47e971b1ce4c6c3bc1230e8108b8d1f6ff07c2",
+    "candidate_sha256": "516c33a70803aace123ae6317c33cda28b57930971996f76945cb9cbbc5ae18d"
+  },
+  {
+    "slug": "fantastic-other",
+    "current_sha256": "877cbe4c7318ade1469baa220c6c9ed2597c2b3509ddf7da601e2b3e2c344ac8",
+    "candidate_sha256": "11a2589e7dd4a781eee77f95761667b29da7086c8a5ec8f097770f62222da67b"
+  },
+  {
+    "slug": "first-line",
+    "current_sha256": "40fd9a563dbfaf676e375120b038f758713c2c7ebe7a139f9f600b08b4eb8279",
+    "candidate_sha256": "3fbcd2615d8b5651b83d8928545692f224e8d0fd46e60bbe84132278c2202973"
+  },
+  {
+    "slug": "free-the-verse",
+    "current_sha256": "b8b107854a4cd342ebcc229257424070db61bf2b4a246951accd72670197797b",
+    "candidate_sha256": "c220bd3ae13b5576630440ec1078c59e1164df5bb8b983d641ffaa88e095737c"
+  },
+  {
+    "slug": "gavialidae",
+    "current_sha256": "7374a468851bc788377834e7a3b32d236849bedfe487c86ab8fdd0cc8cece9b9",
+    "candidate_sha256": "bd5733bb8b06fb518b61e731dcf9c570f16cfde244c5148947ea3b5cc0b77ff3"
+  },
+  {
+    "slug": "goya-journal",
+    "current_sha256": "b09c9ad547862a0ed95962dfff6fdfdab0857381841cf77f8f0f683dd4e09235",
+    "candidate_sha256": "8ee31ffa8c2d1f3a77a48681b60a84598bec79bd842b5c574870fd7d88c29c20"
+  },
+  {
+    "slug": "grist-journal",
+    "current_sha256": "b117b45ef5a3a0eea5f1fc2fa9bcd4bd413ace11bb9f3f16cae2b7ee8ec5528b",
+    "candidate_sha256": "5d4ee5ea9b7189959fe701ff30f5d91c2abb65f986dae6fcdd8aad10e79971e3"
+  },
+  {
+    "slug": "guernica",
+    "current_sha256": "4545d6a545c6a321f734e237b4050d3fec906735683fd5965603e0921685d195",
+    "candidate_sha256": "c1bd0d173d09d9c533abbcbcd5ddf298195bef1eb79074cd3951051dc7fca42f"
+  },
+  {
+    "slug": "gulf-stream-magazine",
+    "current_sha256": "1ceb6c69dbedbaffc9a304734072dd28cfb6613784e16931900b15e5a672e000",
+    "candidate_sha256": "7538417ee5d6b240ac1360686398482bf4e9a19087118f46cc17d5062f8316c5"
+  },
+  {
+    "slug": "half-mystic-journal",
+    "current_sha256": "82384ee237e1fcf9c0326ae16f6d31d741dd336ec83a17e9bee32f008e405c44",
+    "candidate_sha256": "166f4d61f9c53021fa38628b8fd1cadd0eb7b7b759e576b3f20ba6fc6b18b929"
+  },
+  {
+    "slug": "hanging-loose",
+    "current_sha256": "1d7f295e8f35cb28658d97f0e281ff5fcd5a85f23d7f81633ed3e54493f6beb0",
+    "candidate_sha256": "7c0f0cd2c9eeddade2d53e94aae8cc1adeff6715b4826b68bd53ab85ca67b85c"
+  },
+  {
+    "slug": "haven-speculative",
+    "current_sha256": "42a01ac4bba32d36e86bf0ae5f4dac0aa1ace2a9dec00ea27e3496b9b65ba3bc",
+    "candidate_sha256": "929778151b805095e28cef9a6dfb1fee4739894f25dfc8433f9b98b941f04649"
+  },
+  {
+    "slug": "hobart",
+    "current_sha256": "d78fd3a2c401070d8f024f653eab17f4212af9358f7259bec95390a73f041963",
+    "candidate_sha256": "3783e106033ad0baf330ed6baf9e0326260804bc44a3b9af57629440e8054663"
+  },
+  {
+    "slug": "in-short-journal",
+    "current_sha256": "446918dc4437770d484b3fcd28a50e515b01002cd3e4bd9cc95ea48921aa617b",
+    "candidate_sha256": "87d9650399fafd31d84efe2e40e8a835ab3c1e20e3245b39489038af0859904b"
+  },
+  {
+    "slug": "infrarrealista-review",
+    "current_sha256": "268f568db0adb0eb68c1ffee90fcd0a98e1e3cf8d0cb7216d931ef48c5f60361",
+    "candidate_sha256": "de2efa6397318397dec9212463b11e38fdfae79fa75a5e53fcda00eac6bcd63a"
+  },
+  {
+    "slug": "inscape-journal",
+    "current_sha256": "224618af4a2b65f40ce4ac5066346b2f7748d9805c2542e8792b8eb092c5f019",
+    "candidate_sha256": "35e0b118b12cbf09e099306d48afcd46db3677ff681353835b17ea88ccd6b343"
+  },
+  {
+    "slug": "jabberwock-review",
+    "current_sha256": "4051e42bac61f4b5535bf5ae73db9bd2988d181fc7b2171f11efc61a0f11eb76",
+    "candidate_sha256": "752de4c7e12adff269447af4f23ec1dbf781342f5e248499fcf1b15734e47071"
+  },
+  {
+    "slug": "khoreo",
+    "current_sha256": "6c6f1b996a14e49060e61afaa9a4863659b81433f63e53d8ed6b1b2cbb7acf65",
+    "candidate_sha256": "6257f9e36d99508b5422dfdf67c1479833fba444590eb695f41bb9178c75350f"
+  },
+  {
+    "slug": "lady-churchills-rosebud-wristlet",
+    "current_sha256": "dca64bb329ffee0a3328ef3f648ea9be59708fe4dd5b2c4cd836f77b109737af",
+    "candidate_sha256": "85c18d119d2f6cc0b4f974c3615a8c2808d2548be38905ecfc39a54dc753689f"
+  },
+  {
+    "slug": "lemonwood-quarterly",
+    "current_sha256": "0e04adf001b6a12ed1a7e03960f2fcfa986e3c4f6124709d2329a8c4f33c75c5",
+    "candidate_sha256": "f79a9dfa8a859fc6b87a5eaa10c7ed67d40f64c6137c0171db692a1238adfb03"
+  },
+  {
+    "slug": "litbop",
+    "current_sha256": "06a1e7f534ec4a0f5a2841a8f37dc1b1d939c41d46782563cd5907458f061570",
+    "candidate_sha256": "86c986f756ab15935d464602c85e7cf7ae3eb13da3a45eb6394cd0f241974045"
+  },
+  {
+    "slug": "literary-fantasy-magazine",
+    "current_sha256": "fcb825da521318e22a60a1a7477824000fc437c0eb789ccfc66f0e7b3ec6c9fd",
+    "candidate_sha256": "6fcf5cad6ffe1ff976fae18c0a44f66801dedf026ef0892c75d84124da4645a0"
+  },
+  {
+    "slug": "long-river-review",
+    "current_sha256": "1865af35252c4e088c74d936f6db7121586d58c4d4b079720d305a9640daa996",
+    "candidate_sha256": "cd3bb9abb878daa4b5bb7a31f47f0d71d0a5dee40a94b425f22f150690f7d0ba"
+  },
+  {
+    "slug": "modern-haiku",
+    "current_sha256": "f4fe138634b157e40e481b2b2e1bcc74a06655d1dc4d4b1ff6f8f056cb22e09f",
+    "candidate_sha256": "402a0c32dfebe6a322dca6ca02cdfeff77e38372dfd95e176fa305c07a5bc08a"
+  },
+  {
+    "slug": "new-lines-magazine",
+    "current_sha256": "083afd1547b9d00ed67be15040da84f47ee6de6513cea432a9359ec0b260a01f",
+    "candidate_sha256": "eb914a695a74022499c4f97e1eaac3ab7c020eee15e96d9c0c4921edcce68cf1"
+  },
+  {
+    "slug": "new-world-writing-quarterly",
+    "current_sha256": "b8d00817b0c1659baebb4d1c44a876efee7411fc8eee2eea14aa410abf5fc718",
+    "candidate_sha256": "cc53970aa44572e501695de1baa4f2efffdcd40be144750ce79e9852642ad47b"
+  },
+  {
+    "slug": "overland-online",
+    "current_sha256": "305f095ff34553168a69966fe8a9e4ec73c3d8b67f72a8d25f81639f6224176d",
+    "candidate_sha256": "b140a8f851b17eeb84f898167ed66a3c9b3c5b46b2c7bbd3f557cebfb7f936fe"
+  },
+  {
+    "slug": "palette-poetry",
+    "current_sha256": "def72ab31ab746f0ef4ac2187a52b924801c530d1e9837effcda613da333f28a",
+    "candidate_sha256": "22b24ad2f7b5147790f1fe18397ef355ce965feb6c6d4780667795ce955b87f9"
+  },
+  {
+    "slug": "pinhole-poetry",
+    "current_sha256": "13dbb83677f2c02778237166b4e799fe405989a1c0785b8238e6d512f7ad37f1",
+    "candidate_sha256": "6f3991448a882b4f47ad0185e8eb7489c02193adcb14ebe6781d84fb05e82b3d"
+  },
+  {
+    "slug": "poetry-pacific",
+    "current_sha256": "5b8de02246e7d4da625f33097fa10601a1ac61902e054dc9491a76fa3b890221",
+    "candidate_sha256": "20dd879795d5a7df0800793033f47519f585444c91f49e8aef82b1a49ff4995a"
+  },
+  {
+    "slug": "poetry-super-highway",
+    "current_sha256": "b4ec3ac6dc5e1025f797539c95057f6e7c0257c5ded7b03ec42ce88eb40a885e",
+    "candidate_sha256": "6677013d471e442f0b599a0d75f4eebb798a9e02664276a45f2e24d945892da4"
+  },
+  {
+    "slug": "poetry-wales-features",
+    "current_sha256": "80cfc109bd134bd5cd193e2127c222d6b463962fc0590350f7da2b8097e68952",
+    "candidate_sha256": "0765de14787ad07c21a5e13c8d0888601f2a6526e7e4d21d9b8ddcefa6a2352b"
+  },
+  {
+    "slug": "pure-in-heart-stories",
+    "current_sha256": "7588b6c6d6627fc83a28382820fdad449fa618d871350ca4668d626cbccedd13",
+    "candidate_sha256": "1a638dde5982ec38291c32d2efb2480f8bd9a66841007a810198b9df7ffe32fa"
+  },
+  {
+    "slug": "raising-mothers",
+    "current_sha256": "637a307b32a2a67d31cadcbdf58963cf25a36f4a2d83036152cb85e4e3ad16cf",
+    "candidate_sha256": "356dcc3083943a96d8d0ceef46e9e68362d7763957a68ad2898261b44473e0ce"
+  },
+  {
+    "slug": "river-teeth",
+    "current_sha256": "daa3bd2e09ea2dd0f97a9e352f0fbd2666291b967615ff66627d4e50a2cdd84a",
+    "candidate_sha256": "3fefbfa5877f8e262b6b0acb6d5e8922f7ef25d9ea9cec862a3c3dde680e4ff2"
+  },
+  {
+    "slug": "sho-poetry-journal",
+    "current_sha256": "49eb70b3a9bcd77de769fe17f9d9d0bd222daa0cee81faf2b0966e5e4e025f51",
+    "candidate_sha256": "7eae1b92d244df29bf0a8db7f9a658e6fed6a01f2fb46ca81b0d22f7bbbaf682"
+  },
+  {
+    "slug": "spellbinder-magazine",
+    "current_sha256": "99c1414cbcdd8ba75e6460cab45a86ac6c7ce64df34ff6fe6fc28a274c2800f5",
+    "candidate_sha256": "416ed74ecbcac667c0abdb5bdd14c6005457fb05207ccead096cdebaff4b37e4"
+  },
+  {
+    "slug": "star-line-sfpa",
+    "current_sha256": "80f09ea38e722da6724c8ed04aab4b58d450e5780b4347ffc45c45270712b716",
+    "candidate_sha256": "05d29dd3b71efbb705f9ed2a4a053003870c7eb71d4cb707c0d400fcdf024388"
+  },
+  {
+    "slug": "the-baltimore-review",
+    "current_sha256": "8b4b7d199102eec4bfede3d3bc8c13b9360d74e7b8ea9cee533d77e873de6174",
+    "candidate_sha256": "d65557c1eedf251ac5a48daf41d456200a00b2d7d10ace5c519fdcf515941796"
+  },
+  {
+    "slug": "the-caravan",
+    "current_sha256": "a8128614f455e26480c8001a2bd5d3888256f674bd4960deabcd4145e04a797f",
+    "candidate_sha256": "c4f277b834187186019a0fc3b87f59c0c53a7323794c68f552f8264d1e42250b"
+  },
+  {
+    "slug": "the-forge-literary-magazine",
+    "current_sha256": "6d9489407824b2f15e5f8545572f6914dbd69a6740ca5c7a24a588ed8b86ccc6",
+    "candidate_sha256": "ef9b1e5fe131b9853cff4c15e7f7e8920240c3e485877a448d07d7342703ce1d"
+  },
+  {
+    "slug": "the-new-verse-news",
+    "current_sha256": "af4696f58fc094941584b6fc4da3b4f3f076fe8ddcc1c748d7ac461b24e29a4f",
+    "candidate_sha256": "bfb3d9af2f21b8c857e8735be5a1f1c779515f658eefb0c218e403ffcbe935d2"
+  },
+  {
+    "slug": "the-pasticheur",
+    "current_sha256": "844b1b3e6826a1e1bc2e5e35326cd9e3aaa7a5a5da1138131d92d64a9bcb8a33",
+    "candidate_sha256": "9d850dc451a7f3c40516319a84d410dbf21014c61612c053396d7733e29734e7"
+  },
+  {
+    "slug": "the-rumpus-el-alboroto",
+    "current_sha256": "216d62d0b33e36525a182196ce0b28f42e95e2f2c023cc18d7a55cabfb1de8c9",
+    "candidate_sha256": "32640bc54fb0c05324d0a304adfdf6b9cb8f58c9be9eff284677d29ad4bad929"
+  },
+  {
+    "slug": "the-temz-review",
+    "current_sha256": "4993b548400b5987b78c12c09755729d55d727bec9becaa55ab66f363d974046",
+    "candidate_sha256": "7c6ba56e56cfe46e790538ced3ff9e976ef69421b4a985cc534090fa6386137e"
+  },
+  {
+    "slug": "variety-pack",
+    "current_sha256": "c86c916adf588a4d70acdaedf3b2d9d4512b44b2daef129ad54f8eab36a0911d",
+    "candidate_sha256": "8def2162ded173b3a6a9f1f51eb3aa764d7fd42cbf99bd101a7761e502229de9"
+  },
+  {
+    "slug": "wallstrait",
+    "current_sha256": "3110d917770b5c8329bc6ab49200820fe71954b18fbf923cc61e57bc868cac95",
+    "candidate_sha256": "4171fdddab659de596d6c72a8fbc825ff780b4137a3562909bc86bb7a8c31fd2"
+  },
+  {
+    "slug": "walrus-essays",
+    "current_sha256": "dbd33878bbeb2055e7e36f2cc94c0f57c800cbfc64ef1a76c05e7a2605d6781b",
+    "candidate_sha256": "896e7df89b53a640108911af4310ac9d6bf207c4787dd2ad2ff13dc8265bb09f"
+  },
+  {
+    "slug": "west-trade-review",
+    "current_sha256": "07830a2dd30c16c705db87e61d58f8d3dc3b6de111ebdba1af033e79b26737c7",
+    "candidate_sha256": "9bbf256e62fc22c6fbf7bc8252c3d21e7fec13316ce88e8001b095123ea1d89a"
+  }
+]
